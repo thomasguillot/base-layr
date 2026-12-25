@@ -24,7 +24,7 @@ Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testi
 
 Section styles for the Group block, Inverted, Muted and Inset, give a page rhythm. Other block styles cover buttons, cards, badges, alerts, frames, icons, lists, quotes, tables and search.
 
-The Page, No Title template is for pages whose content brings its own heading. On small screens the menu opens as a sheet, which is the Navigation Overlay template part and can be edited in the Site Editor.
+The Page, No Title template is for pages whose content brings its own heading. On small screens the menu opens as a sheet, which is the Navigation Overlay template part and can be edited in the Site Editor. Both headers switch to this overlay menu from 600 to 959 pixels wide as well.
 
 The contact and newsletter patterns use links and buttons, not a form. Put a form block from a plugin in their place if you have one.
 
@@ -44,9 +44,9 @@ While WooCommerce is not active, its styles do not load and its templates and pa
 
 The palettes use modern CSS color functions. WordPress removes those when the person saving is not allowed to post unfiltered HTML, which is the case for site administrators on a multisite network. A network administrator can apply the palette.
 
-= My shop header has no search field on a tablet. Why? =
+= Why does my header have a menu button on a tablet? =
 
-Between 600 and 959 pixels wide, a header that also holds the account link and the cart has no room for the field next to the menu, so it is hidden there.
+Both headers switch to the overlay menu from 600 to 959 pixels wide, where a row of menu links would not fit next to the rest of the header.
 
 = Which browsers does it need? =
 

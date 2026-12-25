@@ -44,7 +44,7 @@ if ( ! function_exists( 'base_layr_enqueue_woocommerce_styles' ) ) :
 			'base-layr-woocommerce',
 			get_parent_theme_file_uri( 'assets/css/woocommerce.css' ),
 			array( 'base-layr-style' ),
-			wp_get_theme( get_template() )->get( 'Version' )
+			base_layr_asset_version( 'assets/css/woocommerce.css' )
 		);
 	}
 endif;
@@ -88,6 +88,26 @@ add_filter( 'page_template_hierarchy', 'base_layr_account_template' );
 
 // The Single Products template shows upsells as cards, so the plain list WooCommerce adds is left out.
 remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
+
+if ( ! function_exists( 'base_layr_related_products_without_upsells' ) ) :
+	/**
+	 * Leaves a product's upsells out of its related products.
+	 *
+	 * The single product template lists both, one under the other.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @param int[] $related    Related product IDs.
+	 * @param int   $product_id The product they are related to.
+	 * @return int[] Related product IDs, without the upsells.
+	 */
+	function base_layr_related_products_without_upsells( $related, $product_id ) {
+		$product = wc_get_product( $product_id );
+
+		return $product ? array_values( array_diff( (array) $related, $product->get_upsell_ids() ) ) : $related;
+	}
+endif;
+add_filter( 'woocommerce_related_products', 'base_layr_related_products_without_upsells', 10, 2 );
 
 if ( ! function_exists( 'base_layr_order_status_badge' ) ) :
 	/**

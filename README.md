@@ -16,7 +16,7 @@ A palette holds a light and a dark value for each color in one CSS `light-dark()
 
 Three styles on the Group block give a page rhythm: **Section, Inverted** (dark on a light site, light on a dark one), **Section, Muted** and **Section, Inset**. Everything inside follows.
 
-The patterns are in the **Base Layr** category of the inserter. The Header and Footer template parts each have a second design under Replace.
+The patterns are in the **Base Layr** category of the inserter. The Header and Footer template parts each have a second design under Replace. Both headers switch to the overlay menu from 600px to 959px wide, as well as on small screens.
 
 ## WooCommerce
 

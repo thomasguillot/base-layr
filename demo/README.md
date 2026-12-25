@@ -13,6 +13,8 @@ docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/theme
 
 The first command is for setting the site up. To seed again, run only the second: on a site with the shop, the first would deactivate WooCommerce.
 
+The seed also puts [`static-export-switch.php`](static-export-switch.php) in `wp-content/mu-plugins/`, for the [static copy](#static-copy).
+
 Running the seed again restores the demo content and creates no duplicates. It overwrites edits made in wp-admin to the items it created, so make lasting changes in the files here.
 
 ## Add the shop
@@ -115,11 +117,26 @@ The author photos in `media/avatars/` are from Pexels and are used under the [Pe
 demo/export-static.py https://base-layr.test https://base-layr-wp.space.fast
 ```
 
-The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. To use another folder, give it as a third argument. The folder is emptied first, and the script refuses to empty one it did not make. It prints a summary and exits with an error if a URL fails or the demo's address is still in the output.
+The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. To use another folder, give it as a third argument. The folder is emptied first, except for a `.spacefast/` folder, and the script refuses to empty one it did not make. It prints a summary and exits with an error if a URL fails or the demo's address is still in the output.
 
-Make the copy from the site without the shop. A cart and a checkout need a server, and the script does not handle them.
+The copy shows the style the site has saved, and leaves out the shop. Two options change that:
 
-The copy shows the style the site has saved. These are left out or changed:
+- `--style light` exports the theme's default look (Light, Neutral palette, default corners), whatever style the site has saved
+- `--shop` includes the shop. A cart and a checkout need a server, and the script does not handle them
+
+```sh
+demo/export-static.py https://base-layr.test https://base-layr-wp.space.fast --style light
+```
+
+Without the shop, the copy has no shop, shop terms, cart, checkout, account or product pages, no Shop menu item, no cart or account icons and no WooCommerce files. The summary lists any link to the shop that is left, for example one written into a post, and the script exits with an error.
+
+Both work through [`static-export-switch.php`](static-export-switch.php), a must-use plugin that the seed installs. It only acts on requests that carry the script's cookie, and saves nothing, so visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites. On a site seeded before it existed, or after changing it, copy it by hand:
+
+```sh
+docker exec <container> sh -c "cd /var/www/html && mkdir -p wp-content/mu-plugins && cp wp-content/themes/base-layr/demo/static-export-switch.php wp-content/mu-plugins/base-layr-static-export-switch.php"
+```
+
+These are also left out or changed:
 
 - Feeds, the REST API, oEmbed, RSD, shortlink and pingback links, the generator tag and prefetch rules
 - The author archive of any account with no posts

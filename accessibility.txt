@@ -43,6 +43,7 @@ Results:
 * Edges of text fields: 3:1 or more on every surface. The lowest is on a muted panel in Dark (3.07:1).
 * The fill of the primary button is 3:1 or more against the page, cards and section styles in every palette.
 * Keyboard: the skip link is the first stop. Every stop has a visible indicator, nothing is covered by the sticky header, and there is no trap other than the open menu, which holds focus until it is closed, as a modal dialog should.
+* Both headers switch to the overlay menu from 600px to 959px wide, as well as below that.
 * Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Escape and the close button close it and return focus to the button that opened it.
 * No skipped heading level in the templates and patterns. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
 * No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard.
@@ -50,7 +51,8 @@ Results:
 
 == Known Limitations ==
 
-* On shop pages, the colors of hovered and pressed controls and of focus rings were not measured again. They use the values measured in round two.
+* On shop pages, the colors of hovered and pressed controls and of focus rings were not measured again. Most use values measured in round two.
+* The overlay menu between 600 and 959 pixels wide was not tested with axe-core or the keyboard. The tests of the menu were at 390 and 320 wide.
 * The order confirmation, the coming soon page, product search and the shop with WooCommerce's payment extensions were not tested with axe-core or the keyboard. Payment extensions bring fields of their own, which the theme does not style.
 * In the single product template, keep the thumbnails before the large picture. In the other order, the Tab key moves in circles between them and cannot leave the gallery.
 * The Front Page template on a static front page and the Page, No Title template print no title, so the page's content has to supply the h1. The patterns start at h2: change the first heading to h1 on such a page.
