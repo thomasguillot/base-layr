@@ -30,6 +30,6 @@
 			"fontSize": "var(--wp--preset--font-size--sm)",
 			"lineHeight": "1.5"
 		},
-		"css": "& > :first-child{font-weight:500;letter-spacing:-0.025em;} & > :not(:first-child){color:color-mix(in oklab, var(--wp--preset--color--destructive) 90%, transparent);}"
+		"css": "& > :first-child{font-weight:500;letter-spacing:-0.025em;} & > :not(:first-child){color:var(--wp--preset--color--destructive);}"
 	}
 }

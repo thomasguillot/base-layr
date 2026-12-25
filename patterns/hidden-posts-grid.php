@@ -17,7 +17,7 @@
 
 <!-- wp:post-date /-->
 
-<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"lg"} /-->
+<!-- wp:post-title {"isLink":true,"fontSize":"lg"} /-->
 
 <!-- wp:post-excerpt {"excerptLength":24} /--></div>
 <!-- /wp:group -->

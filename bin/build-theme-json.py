@@ -15,7 +15,7 @@ LIGHT = {
     "popover": "oklch(1 0 0)", "popover-foreground": "oklch(0.145 0 0)",
     "primary": "oklch(0.205 0 0)", "primary-foreground": "oklch(0.985 0 0)",
     "secondary": "oklch(0.97 0 0)", "secondary-foreground": "oklch(0.205 0 0)",
-    "muted": "oklch(0.97 0 0)", "muted-foreground": "oklch(0.556 0 0)",
+    "muted": "oklch(0.97 0 0)", "muted-foreground": "oklch(0.54 0 0)",
     "accent": "oklch(0.97 0 0)", "accent-foreground": "oklch(0.205 0 0)",
     "destructive": "oklch(0.577 0.245 27.325)",
     "border": "oklch(0.922 0 0)", "input": "oklch(0.922 0 0)", "ring": "oklch(0.708 0 0)",
@@ -60,7 +60,12 @@ def fs(slug):
 def sp(slug):
     return f"var(--wp--preset--spacing--{slug})"
 
-RING = f"0 0 0 3px {mix('ring', 50)}"
+# The focus ring and the edge of a text field are the two places where shadcn's
+# own values fall short of 3:1 against the surfaces they sit on, so they have
+# their own colours here (see CUSTOM_LIGHT and CUSTOM_DARK).
+FOCUS = "var(--wp--custom--focus-ring)"
+FIELD_EDGE = "var(--wp--custom--input-border)"
+RING = f"0 0 0 3px {FOCUS}"
 SHADOW_XS = "var(--wp--preset--shadow--xs)"
 SHADOW_SM = "var(--wp--preset--shadow--sm)"
 
@@ -73,7 +78,11 @@ CUSTOM_LIGHT = {
     "outlineBorder": c("border"),
     "ghostHover": c("accent"),
     "destructiveSurface": c("destructive"),
+    "destructiveHover": mix("destructive", 90),
+    "destructiveActive": "color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black)",
     "inputBackground": "transparent",
+    "inputBorder": "oklch(0.62 0 0)",
+    "focusRing": "oklch(0.556 0 0)",
 }
 CUSTOM_DARK = {
     "colorScheme": "dark",
@@ -82,7 +91,11 @@ CUSTOM_DARK = {
     "outlineBorder": c("input"),
     "ghostHover": mix("accent", 50),
     "destructiveSurface": mix("destructive", 60),
+    "destructiveHover": mix("destructive", 70),
+    "destructiveActive": mix("destructive", 75),
     "inputBackground": mix("input", 30),
+    "inputBorder": "oklch(0.556 0 0)",
+    "focusRing": "oklch(0.708 0 0)",
 }
 
 GEIST_LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
@@ -192,6 +205,10 @@ theme = {
                 "color": {"text": "currentColor"},
                 "typography": {"textDecoration": "underline"},
                 ":hover": {"typography": {"textDecoration": "none"}},
+                ":focus-visible": {
+                    "outline": {"color": FOCUS, "style": "solid", "width": "2px", "offset": "2px"},
+                    "border": {"radius": r("sm")},
+                },
             },
             "heading": {
                 "color": {"text": c("foreground")},
@@ -212,7 +229,7 @@ theme = {
                     "lineHeight": "1.25rem", "textDecoration": "none",
                 },
                 ":hover": {"color": {"background": mix("primary", 90), "text": c("primary-foreground")}},
-                ":focus-visible": {"border": {"color": c("ring")}, "shadow": RING},
+                ":focus-visible": {"border": {"color": FOCUS}, "shadow": RING},
                 ":active": {"color": {"background": mix("primary", 80), "text": c("primary-foreground")}},
             },
             "caption": {
@@ -225,21 +242,21 @@ theme = {
             },
             "label": {"typography": {"fontSize": fs("sm"), "fontWeight": "500", "lineHeight": "1"}},
             "textInput": {
-                "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": c("input")},
+                "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": FIELD_EDGE},
                 "color": {"background": "var(--wp--custom--input-background)", "text": c("foreground")},
                 "shadow": SHADOW_XS,
                 "spacing": {"padding": {"top": "calc(0.5rem - 1px)", "bottom": "calc(0.5rem - 1px)", "left": "0.75rem", "right": "0.75rem"}},
                 "typography": {"fontFamily": "inherit", "fontSize": fs("sm"), "lineHeight": "1.25rem"},
                 "::placeholder": {"color": {"text": c("muted-foreground")}},
-                ":focus-visible": {"border": {"color": c("ring")}, "shadow": RING},
+                ":focus-visible": {"border": {"color": FOCUS}, "shadow": RING},
             },
             "select": {
-                "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": c("input")},
+                "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": FIELD_EDGE},
                 "color": {"background": "var(--wp--custom--input-background)", "text": c("foreground")},
                 "shadow": SHADOW_XS,
                 "spacing": {"padding": {"top": "calc(0.5rem - 1px)", "bottom": "calc(0.5rem - 1px)", "left": "0.75rem", "right": "0.75rem"}},
                 "typography": {"fontFamily": "inherit", "fontSize": fs("sm"), "lineHeight": "1.25rem"},
-                ":focus-visible": {"border": {"color": c("ring")}, "shadow": RING},
+                ":focus-visible": {"border": {"color": FOCUS}, "shadow": RING},
             },
         },
         "blocks": {
@@ -253,6 +270,7 @@ theme = {
                         "spacing": {"padding": button_padding},
                         ":hover": {"color": {"background": "var(--wp--custom--outline-hover)", "text": c("accent-foreground")}},
                         ":active": {"color": {"background": "var(--wp--custom--outline-hover)", "text": c("accent-foreground")}},
+                        ":focus-visible": {"border": {"color": FOCUS}, "shadow": RING},
                     }
                 }
             },
@@ -346,6 +364,7 @@ theme = {
     "templateParts": [
         {"area": "header", "name": "header", "title": "Header"},
         {"area": "footer", "name": "footer", "title": "Footer"},
+        {"area": "navigation-overlay", "name": "navigation-overlay", "title": "Navigation Overlay"},
     ],
 }
 
@@ -385,9 +404,8 @@ variation("button-ghost.json", "Ghost", "ghost", ["core/button"], {
 })
 variation("button-destructive.json", "Destructive", "destructive", ["core/button"], {
     "color": {"background": "var(--wp--custom--destructive-surface)", "text": "#fff"},
-    ":hover": {"color": {"background": mix("destructive", 90), "text": "#fff"}},
-    ":active": {"color": {"background": mix("destructive", 80), "text": "#fff"}},
-    ":focus-visible": {"shadow": f"0 0 0 3px {mix('destructive', 20)}"},
+    ":hover": {"color": {"background": "var(--wp--custom--destructive-hover)", "text": "#fff"}},
+    ":active": {"color": {"background": "var(--wp--custom--destructive-active)", "text": "#fff"}},
 })
 variation("button-link.json", "Link", "link", ["core/button"], {
     "color": {"background": "transparent", "text": c("primary")},
@@ -418,7 +436,7 @@ alert = {
 variation("group-alert.json", "Alert", "alert", ["core/group"], alert)
 alert_d = json.loads(json.dumps(alert))
 alert_d["color"]["text"] = c("destructive")
-alert_d["css"] = "& > :first-child{font-weight:500;letter-spacing:-0.025em;} & > :not(:first-child){color:color-mix(in oklab, var(--wp--preset--color--destructive) 90%, transparent);}"
+alert_d["css"] = "& > :first-child{font-weight:500;letter-spacing:-0.025em;} & > :not(:first-child){color:var(--wp--preset--color--destructive);}"
 variation("group-alert-destructive.json", "Alert Destructive", "alert-destructive", ["core/group"], alert_d)
 
 def badge(bg, text, border="transparent"):
@@ -462,7 +480,7 @@ variation("table-bordered.json", "Bordered", "bordered", ["core/table"], {
     "typography": {"fontSize": fs("sm")},
 })
 variation("search-outline.json", "Outline Button", "outline-button", ["core/search"], {
-    "css": "& .wp-block-search__button{background-color:var(--wp--custom--outline-background);border-color:var(--wp--custom--outline-border);color:var(--wp--preset--color--foreground);box-shadow:var(--wp--preset--shadow--xs);} & .wp-block-search__button:hover{background-color:var(--wp--custom--outline-hover);color:var(--wp--preset--color--accent-foreground);}",
+    "css": "& .wp-block-search__button{background-color:var(--wp--custom--outline-background);border-color:var(--wp--custom--outline-border);color:var(--wp--preset--color--foreground);box-shadow:var(--wp--preset--shadow--xs);} & .wp-block-search__button:hover{background-color:var(--wp--custom--outline-hover);color:var(--wp--preset--color--accent-foreground);} & .wp-block-search__button:focus-visible{border-color:var(--wp--custom--focus-ring);box-shadow:0 0 0 3px var(--wp--custom--focus-ring);}",
 })
 variation("image-bordered.json", "Bordered", "bordered", ["core/image", "core/post-featured-image"], {
     "css": "& img{border:1px solid var(--wp--preset--color--border);border-radius:var(--wp--preset--border-radius--xl);}",

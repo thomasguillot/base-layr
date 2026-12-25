@@ -11,7 +11,7 @@ A block theme in a neutral, component-driven visual language.
 
 == Description ==
 
-Base Layr is a block theme with a quiet grayscale palette, hairline borders, soft radii and compact controls. It ships a light and a dark style, and block styles for buttons, cards, badges, alerts, quotes, tables and search. It has no build step and loads no front-end JavaScript.
+Base Layr is a block theme with a quiet grayscale palette, hairline borders, soft radii and compact controls. It ships a light and a dark style, and block styles for buttons, cards, badges, alerts, quotes, tables and search. On small screens the menu opens as a sheet, which is the Navigation Overlay template part and can be edited in the Site Editor. It has no build step and adds no front-end JavaScript of its own.
 
 == Changelog ==
 
@@ -19,6 +19,9 @@ Base Layr is a block theme with a quiet grayscale palette, hairline borders, sof
 * First version.
 * Light and Dark styles, block styles, six templates, four patterns.
 * Right-to-left support through logical CSS properties.
+* A themed small-screen menu: the Navigation Overlay template part, a sheet with the menu and the search field.
+* Interaction states (hover, focus, active, placeholder) are set in theme.json, where the Styles panel can edit them.
+* Accessibility pass: see accessibility.txt for what was tested and what was not.
 
 == Copyright ==
 

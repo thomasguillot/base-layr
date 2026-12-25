@@ -16,9 +16,9 @@
 <div class="wp-block-group alignwide"><!-- wp:site-title {"level":0} /-->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group"><!-- wp:navigation {"icon":"menu","layout":{"type":"flex","justifyContent":"right"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'base-layr' ); ?>"} /-->
+<div class="wp-block-group"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","layout":{"type":"flex","justifyContent":"right"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'base-layr' ); ?>"} /-->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search…', 'base-layr' ); ?>","width":220,"widthUnit":"px","buttonText":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>","buttonPosition":"no-button","className":"base-layr-header-search"} /--></div>
+<!-- wp:search {"label":"<?php esc_attr_e( 'Site search', 'base-layr' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search…', 'base-layr' ); ?>","width":220,"widthUnit":"px","buttonText":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>","buttonPosition":"no-button","className":"base-layr-header-search"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

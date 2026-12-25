@@ -13,18 +13,15 @@
 		},
 		":hover": {
 			"color": {
-				"background": "color-mix(in oklab, var(--wp--preset--color--destructive) 90%, transparent)",
+				"background": "var(--wp--custom--destructive-hover)",
 				"text": "#fff"
 			}
 		},
 		":active": {
 			"color": {
-				"background": "color-mix(in oklab, var(--wp--preset--color--destructive) 80%, transparent)",
+				"background": "var(--wp--custom--destructive-active)",
 				"text": "#fff"
 			}
-		},
-		":focus-visible": {
-			"shadow": "0 0 0 3px color-mix(in oklab, var(--wp--preset--color--destructive) 20%, transparent)"
 		}
 	}
 }

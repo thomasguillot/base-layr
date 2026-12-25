@@ -17,8 +17,8 @@
 <p class="has-text-align-center is-style-badge-secondary"><?php esc_html_e( 'New — version 2 is here', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":1,"style":{"typography":{"textAlign":"center"}},"fontSize":"display"} -->
-<h1 class="wp-block-heading has-text-align-center has-display-font-size"><?php esc_html_e( 'Build your site from quiet, well-made parts', 'base-layr' ); ?></h1>
+<!-- wp:heading {"style":{"typography":{"textAlign":"center","fontWeight":"800","lineHeight":"1.1"}},"fontSize":"display"} -->
+<h2 class="wp-block-heading has-text-align-center has-display-font-size" style="font-weight:800;line-height:1.1"><?php esc_html_e( 'Build your site from quiet, well-made parts', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","style":{"typography":{"textAlign":"center"}}} -->

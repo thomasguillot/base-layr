@@ -104,7 +104,11 @@
 			"outlineBorder": "var(--wp--preset--color--input)",
 			"ghostHover": "color-mix(in oklab, var(--wp--preset--color--accent) 50%, transparent)",
 			"destructiveSurface": "color-mix(in oklab, var(--wp--preset--color--destructive) 60%, transparent)",
-			"inputBackground": "color-mix(in oklab, var(--wp--preset--color--input) 30%, transparent)"
+			"destructiveHover": "color-mix(in oklab, var(--wp--preset--color--destructive) 70%, transparent)",
+			"destructiveActive": "color-mix(in oklab, var(--wp--preset--color--destructive) 75%, transparent)",
+			"inputBackground": "color-mix(in oklab, var(--wp--preset--color--input) 30%, transparent)",
+			"inputBorder": "oklch(0.556 0 0)",
+			"focusRing": "oklch(0.708 0 0)"
 		}
 	}
 }

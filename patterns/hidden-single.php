@@ -48,7 +48,7 @@
 <!-- /wp:group -->
 
 <!-- wp:comments -->
-<div class="wp-block-comments"><!-- wp:comments-title {"level":3} /-->
+<div class="wp-block-comments"><!-- wp:comments-title {"style":{"spacing":{"margin":{"top":"1em","bottom":"1em"}}},"fontSize":"xxl"} /-->
 
 <!-- wp:comment-template -->
 <!-- wp:group {"className":"is-style-card","layout":{"type":"default"}} -->

@@ -1,6 +1,6 @@
 # Base Layr
 
-A WordPress block theme in a neutral, component-driven style. Light by default, with a Dark style, and block styles for buttons, cards, badges, alerts, tables and forms. No front-end JavaScript and no build step: the folder is the theme.
+A WordPress block theme in a neutral, component-driven style. Light by default, with a Dark style, and block styles for buttons, cards, badges, alerts, tables and forms. No front-end JavaScript of its own and no build step: the folder is the theme.
 
 ## Install
 
@@ -19,6 +19,8 @@ python3 bin/build-theme-json.py
 ```
 
 It needs Python 3 and nothing else. Everything else in the theme (`style.css`, `functions.php`, templates, parts and patterns) is written by hand.
+
+`accessibility.txt` says what was tested for accessibility, with which tools, and what still needs a person with a screen reader. Update it when a template, a pattern or a colour changes.
 
 `bin/` and this file are for development; `.distignore` lists what to leave out of a release zip.
 
