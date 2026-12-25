@@ -1,8 +1,7 @@
 /*
 Theme Name: Base Layr
-Theme URI:
 Author: Thomas Guillot
-Author URI:
+Author URI: https://profiles.wordpress.org/thomasguillot/
 Description: A block theme in a neutral, component-driven visual language: quiet grayscale palette, hairline borders, soft radii and compact controls. Ships light and dark styles, and block styles for buttons, cards, badges, alerts, tables and forms. No front-end JavaScript.
 Requires at least: 6.9
 Tested up to: 7.2
@@ -11,7 +10,7 @@ Version: 0.1.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: base-layr
-Tags: one-column, grid-layout, custom-colors, custom-menu, editor-style, featured-images, full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, translation-ready, blog, portfolio
+Tags: one-column, grid-layout, custom-colors, custom-menu, editor-style, featured-images, full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, threaded-comments, translation-ready, rtl-language-support, blog
 */
 
 /*
@@ -109,6 +108,20 @@ textarea {
 	select {
 		transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 	}
+}
+
+/*
+ * Lists and quotes. The indent and the rule sit on the side reading starts
+ * from; theme.json can only say left or right, so they are set here.
+ */
+
+:root :where(.wp-block-list) {
+	padding-inline-start: var(--wp--preset--spacing--40);
+}
+
+:root :where(.wp-block-quote:not(.is-style-card)) {
+	border-inline-start: 2px solid var(--wp--preset--color--border);
+	padding-inline-start: var(--wp--preset--spacing--40);
 }
 
 /* Inline text elements */

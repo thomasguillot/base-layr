@@ -718,11 +718,6 @@
 				}
 			},
 			"core/list": {
-				"spacing": {
-					"padding": {
-						"left": "var(--wp--preset--spacing--40)"
-					}
-				},
 				"css": "& li{margin-top:0.5rem;}"
 			},
 			"core/navigation": {
@@ -869,18 +864,6 @@
 				}
 			},
 			"core/quote": {
-				"border": {
-					"left": {
-						"color": "var(--wp--preset--color--border)",
-						"width": "2px",
-						"style": "solid"
-					}
-				},
-				"spacing": {
-					"padding": {
-						"left": "var(--wp--preset--spacing--40)"
-					}
-				},
 				"typography": {
 					"fontStyle": "italic"
 				},

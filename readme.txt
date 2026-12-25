@@ -1,4 +1,5 @@
 === Base Layr ===
+Contributors: thomasguillot
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -12,16 +13,12 @@ A block theme in a neutral, component-driven visual language.
 
 Base Layr is a block theme with a quiet grayscale palette, hairline borders, soft radii and compact controls. It ships a light and a dark style, and block styles for buttons, cards, badges, alerts, quotes, tables and search. It has no build step and loads no front-end JavaScript.
 
-== Design tokens ==
-
-The colour, radius and shadow tokens follow the "neutral" theme of shadcn/ui (https://github.com/shadcn-ui/ui), which is MIT licensed, Copyright (c) 2023 shadcn. No code from that project is included; only its token values and the look of its components were used as a reference. This theme is not affiliated with or endorsed by shadcn/ui.
-
-The file structure follows Ipsum, the WordPress 7.2 default theme, (C) 2026 WordPress.org and contributors, GPLv2 or later.
-
 == Changelog ==
 
 = 0.1.0 =
-* First working version.
+* First version.
+* Light and Dark styles, block styles, six templates, four patterns.
+* Right-to-left support through logical CSS properties.
 
 == Copyright ==
 
@@ -44,3 +41,15 @@ Geist and Geist Mono fonts
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 License: SIL Open Font License, Version 1.1 (see assets/fonts/geist/OFL.txt and assets/fonts/geist-mono/OFL.txt)
 Source: https://www.npmjs.com/package/@fontsource-variable/geist and https://www.npmjs.com/package/@fontsource-variable/geist-mono (version 5.3.1)
+
+shadcn/ui: the "neutral" theme's colour, radius and shadow token values, rewritten in theme.json. No code from the project is included. This theme is not affiliated with or endorsed by shadcn/ui.
+Copyright (c) 2023 shadcn
+License: MIT License
+Source: https://github.com/shadcn-ui/ui
+
+The file structure follows Ipsum, the WordPress 7.2 default theme
+Copyright 2026 WordPress.org and contributors
+License: GNU General Public License v2 or later
+Source: https://wordpress.org/themes/ipsum/
+
+The picture in screenshot.png is a capture of the theme's own patterns and holds no third-party image.

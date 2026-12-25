@@ -282,7 +282,8 @@ theme = {
                 "css": "& summary{font-weight:500;cursor:pointer;} & summary:hover{text-decoration:underline;text-underline-offset:4px;} & > :not(summary){color:var(--wp--preset--color--muted-foreground);margin-block:0.5rem 0;}",
             },
             "core/image": {"border": {"radius": r("lg")}},
-            "core/list": {"spacing": {"padding": {"left": sp("40")}}, "css": "& li{margin-top:0.5rem;}"},
+            # The list indent and the quote rule are in style.css, as logical properties: theme.json sides are physical.
+            "core/list": {"css": "& li{margin-top:0.5rem;}"},
             "core/navigation": {
                 "typography": {"fontSize": fs("sm"), "fontWeight": "500"},
                 "elements": {
@@ -321,8 +322,6 @@ theme = {
             "core/query-pagination": {"typography": {"fontSize": fs("sm"), "fontWeight": "500"}},
             "core/query-title": {"typography": {"fontSize": fs("xxxl")}},
             "core/quote": {
-                "border": {"left": {"color": c("border"), "width": "2px", "style": "solid"}},
-                "spacing": {"padding": {"left": sp("40")}},
                 "typography": {"fontStyle": "italic"},
                 "css": "& cite{display:block;margin-top:0.75rem;}",
             },
