@@ -962,6 +962,109 @@
 				"color": {
 					"text": "var(--wp--preset--color--muted-foreground)"
 				}
+			},
+			"woocommerce/breadcrumbs": {
+				"color": {
+					"text": "var(--wp--preset--color--muted-foreground)"
+				},
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)"
+				}
+			},
+			"woocommerce/product-results-count": {
+				"color": {
+					"text": "var(--wp--preset--color--muted-foreground)"
+				},
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)"
+				}
+			},
+			"woocommerce/product-sku": {
+				"color": {
+					"text": "var(--wp--preset--color--muted-foreground)"
+				},
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)"
+				}
+			},
+			"woocommerce/product-review-date": {
+				"color": {
+					"text": "var(--wp--preset--color--muted-foreground)"
+				},
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)"
+				}
+			},
+			"woocommerce/product-stock-indicator": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)",
+					"lineHeight": "1.25rem"
+				}
+			},
+			"woocommerce/product-price": {
+				"typography": {
+					"fontWeight": "500",
+					"lineHeight": "1.5rem"
+				}
+			},
+			"woocommerce/product-image": {
+				"border": {
+					"radius": "var(--wp--preset--border-radius--xl)"
+				}
+			},
+			"woocommerce/product-rating": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)"
+				}
+			},
+			"woocommerce/product-summary": {
+				"color": {
+					"text": "var(--wp--preset--color--muted-foreground)"
+				},
+				"typography": {
+					"lineHeight": "1.6"
+				}
+			},
+			"woocommerce/product-review-author-name": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)",
+					"fontWeight": "500"
+				},
+				"elements": {
+					"link": {
+						"color": {
+							"text": "currentColor"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"woocommerce/product-review-content": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)",
+					"lineHeight": "1.6"
+				}
+			},
+			"woocommerce/product-specifications": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)",
+					"lineHeight": "1.25rem"
+				}
+			},
+			"woocommerce/product-categories": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)"
+				}
+			},
+			"woocommerce/category-description": {
+				"color": {
+					"text": "var(--wp--preset--color--muted-foreground)"
+				},
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)"
+				}
 			}
 		}
 	},
@@ -979,6 +1082,11 @@
 			"area": "header",
 			"name": "header",
 			"title": "Header"
+		},
+		{
+			"area": "header",
+			"name": "checkout-header",
+			"title": "Checkout Header"
 		},
 		{
 			"area": "footer",

@@ -6,7 +6,7 @@ showcase and the hidden-* template patterns are written by hand.
 Run from the theme folder: python3 bin/build-patterns.py
 (or pass another output folder as the first argument).
 """
-import json, os, sys
+import json, os, re, sys
 
 
 def T(s):
@@ -270,23 +270,110 @@ def shot_total():
                  "is-style-card", layout=STACK, gap=sp("10"))
 
 
-def pattern(slug, title, description, categories, keywords, body, width=1280):
+def pattern(slug, title, description, categories, keywords, body, width=1280, setup="", page=False):
     return slug, """<?php
 /**
  * Title: %s
  * Slug: base-layr/%s
  * Categories: %s
  * Keywords: %s
- * Viewport width: %d
+%s * Viewport width: %d
  * Description: %s
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
  */
 
-?>
+%s?>
 %s
-""" % (title, slug, ", ".join(["base-layr"] + categories), keywords, width, description, body)
+""" % (title, slug, ", ".join(["base-layr"] + categories), keywords,
+       " * Block Types: core/post-content\n * Post Types: page\n" if page else "",
+       width, description, setup + "\n\n" if setup else "", body)
+
+
+# Shop sections. They are made of WooCommerce blocks, and inc/no-woocommerce.php
+# takes every pattern whose slug starts with "shop-" out while it is not active.
+
+def dynamic(name, attrs=None):
+    return comment(name, attrs or {}).replace(" -->", " /-->")
+
+
+def woo(name, inner, attrs=None, c=""):
+    return '%s\n<div class="%s">%s</div>\n<!-- /wp:woocommerce/%s -->' % (
+        comment("woocommerce/" + name, attrs or {}), cls("wp-block-woocommerce-" + name, c), "\n\n".join(inner), name)
+
+
+def php(name):
+    """A number from the pattern's setup code, in a place where JSON expects a value."""
+    return "@@%s@@" % name
+
+
+def with_php(markup):
+    return re.sub(r'"@@(\w+)@@"', r"<?php echo (int) $base_layr_\1; ?>", markup)
+
+
+PRODUCT_TITLE = {"isLink": True, "fontSize": "base", "__woocommerceNamespace": "woocommerce/product-title"}
+
+
+def product_card(level=3):
+    return group([
+        "%s\n%s\n<!-- /wp:woocommerce/product-image -->" % (
+            comment("woocommerce/product-image", {"showSaleBadge": False, "imageSizing": "thumbnail", "aspectRatio": "1"}),
+            dynamic("woocommerce/product-sale-badge", {"align": "left"})),
+        group([
+            dynamic("post-title", {"level": level, **PRODUCT_TITLE}),
+            dynamic("woocommerce/product-rating"),
+            group([dynamic("woocommerce/product-price"), dynamic("woocommerce/product-button", {"className": "is-style-outline"})],
+                  "base-layr-product-buy", layout={"type": "flex", "flexWrap": "wrap", "justifyContent": "space-between"}, gap=sp("20")),
+        ], "base-layr-product-text", pad={s: sp("30") for s in SIDES}, gap=sp("10")),
+    ], "is-style-card base-layr-product", pad={s: "0" for s in SIDES}, gap="0")
+
+
+def products(count, columns, order_by="date", order="desc", collection=None, align="wide", **query):
+    a = {
+        "query": {
+            "perPage": count, "pages": 1, "offset": 0, "postType": "product", "order": order, "orderBy": order_by,
+            "search": "", "exclude": [], "inherit": False, "taxQuery": {}, "isProductCollectionBlock": True,
+            "featured": False, "woocommerceOnSale": False, "woocommerceStockStatus": ["instock", "onbackorder"],
+            "woocommerceAttributes": [], "woocommerceHandPickedProducts": [], "filterable": False, **query,
+        },
+        "tagName": "div",
+        "displayLayout": {"type": "flex", "columns": columns, "shrinkColumns": True},
+        "dimensions": {"widthType": "fill"},
+        "queryContextIncludes": ["collection"],
+        **({"collection": "woocommerce/product-collection/" + collection} if collection else {}),
+        **({"align": align} if align else {}),
+    }
+    return woo("product-collection", [
+        "<!-- wp:woocommerce/product-template -->\n%s\n<!-- /wp:woocommerce/product-template -->" % product_card(),
+    ], a, "align" + align if align else "")
+
+
+def shop_heading(title, cta):
+    """A heading with a way to the whole shop at the other end of the line."""
+    link = button(cta, "is-style-ghost").replace('href="#"', "href=\"<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>\"")
+    return group([h(2, title, size="xxxl"), buttons([link])], "base-layr-shop-heading", align="wide", layout={**BETWEEN, "flexWrap": "wrap"}, gap=sp("30"))
+
+
+def woo_terms():
+    a = {"termQuery": {"perPage": 4, "taxonomy": "product_cat", "order": "desc", "orderBy": "count", "include": [],
+                       "hideEmpty": True, "showNested": False, "inherit": False}, "className": "base-layr-category-band", "align": "wide"}
+    inner = group([
+        group([dynamic("term-name", {"isLink": True, "level": 3, "fontSize": "base"}), dynamic("term-count", {"fontSize": "sm"})], layout=BETWEEN),
+        dynamic("term-description", {"fontSize": "sm"}),
+    ], layout=STACK, gap=sp("10"))
+    return '%s\n<div class="wp-block-terms-query alignwide base-layr-category-band"><!-- wp:term-template -->\n%s\n<!-- /wp:term-template --></div>\n<!-- /wp:terms-query -->' % (comment("terms-query", a), inner)
+
+
+ALL_REVIEWS = (
+    '<!-- wp:woocommerce/all-reviews {"editMode":false,"reviewsOnPageLoad":3,"showLoadMore":false,"showOrderby":false,"className":"base-layr-reviews"} -->\n'
+    '<div class="wp-block-woocommerce-all-reviews wc-block-all-reviews has-image has-name has-date has-rating has-content has-product-name base-layr-reviews" '
+    'data-image-type="reviewer" data-orderby="most-recent" data-reviews-on-page-load="3" data-reviews-on-load-more="10" data-show-load-more="false" data-show-orderby="false"></div>\n'
+    '<!-- /wp:woocommerce/all-reviews -->')
+
+
+def shop_button(text, c=""):
+    return button(text, c).replace('href="#"', "href=\"<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>\"")
 
 
 def build():
@@ -538,6 +625,148 @@ def build():
             p("Set it up tonight, use it tomorrow. The first 30 days are free.", "is-style-lead", center=True),
             buttons([button("Start a free trial"), button("Talk to us", "is-style-outline")], CENTER),
         ], "is-style-section-inverted", size="44rem", gap="40"))
+
+    shop_sections = {}
+
+    def shop(slug, title, description, keywords, body, setup="", **k):
+        shop_sections[slug] = (body, setup)
+        add("shop-" + slug, title, description, ["base-layr-shop"], keywords, with_php(body), setup=setup, **k)
+
+    shop("product-hero", "Product Hero", "One product at full size: a large picture beside its name, price, summary and add to cart. Shows your newest featured product until you pick another.",
+         "product, hero, single product, buy, featured",
+         section([woo("single-product", [columns([
+             column([
+                 "%s\n%s\n<!-- /wp:woocommerce/product-image -->" % (
+                     comment("woocommerce/product-image", {"showSaleBadge": False, "aspectRatio": "1"}),
+                     dynamic("woocommerce/product-sale-badge", {"align": "left"})),
+             ], width="54%", valign="center"),
+             column([
+                 p("The one to start with", "is-style-badge-secondary"),
+                 dynamic("post-title", {"level": 2, "isLink": True, "fontSize": "display", "__woocommerceNamespace": "woocommerce/product-title"}),
+                 dynamic("woocommerce/product-rating"),
+                 dynamic("woocommerce/product-price", {"fontSize": "xxl"}),
+                 dynamic("woocommerce/product-summary", {"showDescriptionIfEmpty": True, "summaryLength": 40}),
+                 dynamic("woocommerce/add-to-cart-with-options"),
+             ], width="46%", valign="center", gap=sp("30")),
+         ], "base-layr-product-main", align="wide", valign="center", gap=sp("70"))], {"productId": php("product"), "align": "wide"}, "woocommerce alignwide")]),
+         setup="""$base_layr_product = wc_get_products(
+	array(
+		'limit'    => 1,
+		'status'   => 'publish',
+		'featured' => true,
+		'return'   => 'ids',
+	)
+);
+if ( ! $base_layr_product ) {
+	$base_layr_product = wc_get_products(
+		array(
+			'limit'  => 1,
+			'status' => 'publish',
+			'return' => 'ids',
+		)
+	);
+}
+$base_layr_product = $base_layr_product ? $base_layr_product[0] : 0;""")
+
+    shop("featured", "Featured Products", "Four products you marked as featured, under a heading and a line of text.",
+         "products, featured, collection, grid, shop",
+         section([
+             intro("Picked by us", "The things we would buy first. Mark a product as featured and it joins the row."),
+             products(4, 4, featured=True, collection="featured"),
+         ]))
+
+    shop("new-arrivals", "New Arrivals", "The six newest products in three columns, with a link to the whole shop.",
+         "products, new, latest, arrivals, grid, shop",
+         section([shop_heading("New in the shop", "See everything"), products(6, 3)], gap="50"))
+
+    shop("best-sellers", "Best Sellers", "The four products that sell most, in one row on a muted section.",
+         "products, popular, best sellers, bestselling, row, shop",
+         section([shop_heading("What people buy most", "See everything"), products(4, 4, order_by="popularity", collection="best-sellers")],
+                 "is-style-section-muted", gap="50"))
+
+    shop("categories", "Category Grid", "Your largest product categories as pictures with their names, two or four in a row.",
+         "categories, departments, grid, pictures, shop",
+         section([
+             shop_heading("Find your way around", "See everything"),
+             group(["""<?php foreach ( $base_layr_categories as $base_layr_category ) : ?>
+%s
+<?php endforeach; ?>""" % ("%s\n%s\n<!-- /wp:woocommerce/featured-category -->" % (
+                 comment("woocommerce/featured-category", {"categoryId": php("category"), "dimRatio": 0, "contentAlign": "left", "imageFit": "cover", "className": "base-layr-category"}),
+                 dynamic("woocommerce/category-title", {"level": 3, "isLink": True, "backgroundColor": "background", "textColor": "foreground", "fontSize": "sm"})))],
+                   "base-layr-categories", align="wide", layout=grid(4, "9rem"), gap=sp("30")),
+         ], gap="50"),
+         setup="""$base_layr_categories = get_terms(
+	array(
+		'taxonomy' => 'product_cat',
+		'fields'   => 'ids',
+		'number'   => 4,
+		'orderby'  => 'count',
+		'order'    => 'DESC',
+		'parent'   => 0,
+		'exclude'  => array( (int) get_option( 'default_product_cat' ) ),
+	)
+);
+if ( ! $base_layr_categories || is_wp_error( $base_layr_categories ) ) {
+	$base_layr_categories = array( 0 );
+}""")
+
+    shop("category-band", "Shop by Category", "A band of product categories with their descriptions and the number of products in each, divided by hairlines.",
+         "categories, navigation, links, band, shop",
+         section([
+             intro("Shop by category", "Start with what you need it for."),
+             woo_terms(),
+         ], "is-style-section-muted", gap="50"))
+
+    shop("sale-banner", "Sale Banner", "An inverted section that announces a sale, beside two products with a reduced price.",
+         "sale, discount, offer, banner, promotion, shop",
+         section([columns([
+             column([
+                 p("Until Sunday", "is-style-badge"),
+                 h(2, "The spring sale is on", size="display"),
+                 p("Prices are already reduced. No code to remember, and returns work as they always do.", "is-style-lead", size="lg"),
+                 buttons([shop_button("Shop the sale"), button("How returns work", "is-style-ghost")]),
+             ], width="42%", valign="center", gap=sp("40")),
+             column([products(2, 2, order_by="popularity", collection="on-sale", align=None, woocommerceOnSale=True)], width="58%", valign="center"),
+         ], align="wide", valign="center", gap=sp("60"))], "is-style-section-inverted"))
+
+    shop("reviews", "Customer Reviews", "The three latest product reviews as cards, with the product each one is about.",
+         "reviews, ratings, testimonials, customers, stars, shop",
+         section([
+             intro("What customers say", "The latest reviews, straight from the product pages."),
+             group([ALL_REVIEWS], align="wide"),
+         ]))
+
+    promises = [
+        ("payment", "Free over $100", "Below that, standard shipping is a flat $6."),
+        ("calendar", "Out the door in a day", "Orders placed before noon leave the same day."),
+        ("shield", "30 days to change your mind", "Send it back as it arrived and we refund the price."),
+    ]
+    questions = [
+        ("How long does shipping take?", "Three to five working days in the country, one to two weeks elsewhere. You get a tracking link when the parcel leaves."),
+        ("How do I return something?", "Write to us with your order number. We send a label, and the refund follows within two days of the parcel arriving."),
+        ("Can I change an order?", "Yes, until it is packed. Reply to the confirmation email as soon as you can."),
+        ("Which ways to pay do you take?", "Cards, and the wallets on your phone. Everything is listed at checkout before you decide."),
+    ]
+    shop("help", "Shipping and Returns", "Three promises about shipping and returns above a list of questions that open to show their answers.",
+         "shipping, returns, faq, questions, delivery, help, shop",
+         section([
+             group([group([icon(i), group([h(3, t, size="base"), p(d, "is-style-muted")], layout=STACK, gap=sp("10"))], layout=STACK, gap=sp("30")) for i, t, d in promises],
+                   "is-style-hairline-grid", align="wide", layout=grid(3, "16rem"), gap="1px"),
+             columns([
+                 column([group([
+                     h(2, "Shipping and returns", size="display-sm"),
+                     p("If your question is not here, a person answers the email.", "is-style-lead", size="base"),
+                     buttons([button("Contact us", "is-style-outline")]),
+                 ], gap=sp("30"))], width="38%"),
+                 column([group([details(q, a, i == 0) for i, (q, a) in enumerate(questions)], gap="0")], width="62%"),
+             ], align="wide", gap=sp("70")),
+         ]))
+
+    home = ["product-hero", "category-band", "new-arrivals", "sale-banner", "best-sellers", "reviews", "help"]
+    add("shop-home", "Shop Home Page", "A whole front page for a store: one product, the categories, new arrivals, a sale, best sellers, reviews, and shipping and returns.",
+        ["base-layr-shop"], "shop, store, home, front page, landing, full page",
+        with_php("\n\n".join(shop_sections[s][0] for s in home)),
+        setup="\n\n".join(shop_sections[s][1] for s in home if shop_sections[s][1]), page=True)
 
     return out
 

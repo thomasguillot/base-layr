@@ -239,6 +239,26 @@ def radii(sm, md, lg, xl):
 QUIET = {"color": {"text": "currentColor"}, "typography": {"textDecoration": "none"}}
 QUIET_LINK = {"link": {**QUIET, ":hover": {"typography": {"textDecoration": "underline"}}}}
 
+# WooCommerce blocks. WordPress skips these while WooCommerce is not active.
+# What they have no theme.json support for is in assets/css/woocommerce.css.
+SHOP_MUTED = {"color": {"text": c("muted-foreground")}, "typography": {"fontSize": fs("sm")}}
+SHOP = {
+    "woocommerce/breadcrumbs": SHOP_MUTED,
+    "woocommerce/product-results-count": SHOP_MUTED,
+    "woocommerce/product-sku": SHOP_MUTED,
+    "woocommerce/product-review-date": SHOP_MUTED,
+    "woocommerce/product-stock-indicator": {"typography": {"fontSize": fs("sm"), "lineHeight": "1.25rem"}},
+    "woocommerce/product-price": {"typography": {"fontWeight": "500", "lineHeight": "1.5rem"}},
+    "woocommerce/product-image": {"border": {"radius": r("xl")}},
+    "woocommerce/product-rating": {"typography": {"fontSize": fs("sm")}},
+    "woocommerce/product-summary": {"color": {"text": c("muted-foreground")}, "typography": {"lineHeight": "1.6"}},
+    "woocommerce/product-review-author-name": {"typography": {"fontSize": fs("sm"), "fontWeight": "500"}, "elements": {"link": QUIET}},
+    "woocommerce/product-review-content": {"typography": {"fontSize": fs("sm"), "lineHeight": "1.6"}},
+    "woocommerce/product-specifications": {"typography": {"fontSize": fs("sm"), "lineHeight": "1.25rem"}},
+    "woocommerce/product-categories": {"typography": {"fontSize": fs("sm")}},
+    "woocommerce/category-description": SHOP_MUTED,
+}
+
 button_padding = {"top": "calc(0.5rem - 1px)", "bottom": "calc(0.5rem - 1px)",
                   "left": "calc(1rem - 1px)", "right": "calc(1rem - 1px)"}
 
@@ -485,6 +505,7 @@ theme = {
                 "typography": {"fontSize": fs("sm"), "lineHeight": "1.25rem"},
             },
             "core/term-description": {"color": {"text": c("muted-foreground")}},
+            **SHOP,
         },
     },
     "customTemplates": [
@@ -492,6 +513,7 @@ theme = {
     ],
     "templateParts": [
         {"area": "header", "name": "header", "title": "Header"},
+        {"area": "header", "name": "checkout-header", "title": "Checkout Header"},
         {"area": "footer", "name": "footer", "title": "Footer"},
         {"area": "navigation-overlay", "name": "navigation-overlay", "title": "Navigation Overlay"},
     ],

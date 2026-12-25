@@ -18,6 +18,24 @@ Three styles on the Group block give a page rhythm: **Section, Inverted** (dark 
 
 The patterns are in the **Base Layr** category of the inserter. The Header and Footer template parts each have a second design under Replace.
 
+## WooCommerce
+
+With WooCommerce active, the theme brings templates for the shop, its categories, tags, brands and attributes, product search, a product, the cart, the checkout, the order confirmation, the account and the coming soon page, and a pattern category of its own, **Base Layr Shop**. Both headers gain an account link and the cart, and the Page List block leaves out the cart, checkout and account pages. Tested with WooCommerce 11.4.1.
+
+Without WooCommerce none of this loads: no stylesheet, no shop patterns, and the shop templates stay out of the Site Editor.
+
+| File | What it holds |
+| --- | --- |
+| `inc/woocommerce.php` | Loaded with WooCommerce: theme support, the stylesheet, the account page's template and a few additions to the account pages |
+| `inc/no-woocommerce.php` | Loaded without it: takes the shop patterns and templates out |
+| `assets/css/woocommerce.css` | What `theme.json` cannot say about the cart, the checkout, the account and the shop blocks |
+| `patterns/shop-*.php` | The shop sections, written by `bin/build-patterns.py` |
+| `patterns/hidden-*.php` | The content of the templates, those of the shop included |
+
+`templates/single-product.html` names the header and the footer itself instead of leaving them to its pattern. WooCommerce wraps the rest of that template in a group, and the header has to stay outside it to stick to the top.
+
+In `patterns/hidden-single-product.php` the thumbnails come before the large picture. The other way around, the Tab key goes in circles between the two.
+
 ## Install
 
 Copy or symlink this folder into `wp-content/themes/base-layr` and activate **Base Layr**. Needs WordPress 7.2 or later.
@@ -26,7 +44,9 @@ Copy or symlink this folder into `wp-content/themes/base-layr` and activate **Ba
 
 [Open Base Layr in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/base-layr/main/blueprint.json). It runs in your browser with the demo content, and nothing is saved to a server.
 
-The link works once this repository is public and `demo/` and `blueprint.json` are on `main`.
+[Open it with the shop](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/base-layr/main/blueprint-shop.json) to see it with WooCommerce and twelve products. This one takes longer to start.
+
+The links work once this repository is public and `demo/` and the two blueprints are on `main`.
 
 ## Generated files
 
@@ -41,7 +61,7 @@ python3 bin/build-theme-json.py
 python3 bin/build-patterns.py
 ```
 
-They need Python 3 and nothing else. The first writes the JSON files, the second the patterns. Everything else in the theme (`style.css`, `functions.php`, templates, parts and the other patterns) is written by hand.
+They need Python 3 and nothing else. The first writes the JSON files, the second the patterns. Everything else in the theme (`style.css`, `assets/css/woocommerce.css`, `functions.php`, `inc/`, templates, parts and the other patterns) is written by hand.
 
 WordPress caches a theme's patterns by version. After changing one, set `WP_DEVELOPMENT_MODE` to `theme` or run `wp eval 'wp_get_theme()->delete_pattern_cache();'`.
 
@@ -53,7 +73,7 @@ WordPress caches a theme's patterns by version. After changing one, set `WP_DEVE
 
 ## Demo site
 
-`demo/` holds the content and seed script for a demo site, a fictional web agency. See [demo/README.md](demo/README.md).
+`demo/` holds the content and seed scripts for a demo site, a fictional web agency with an optional shop. See [demo/README.md](demo/README.md).
 
 ## Credits
 

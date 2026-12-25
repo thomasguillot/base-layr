@@ -1,0 +1,257 @@
+<?php
+/**
+ * WooCommerce support. Loaded only while WooCommerce is active.
+ *
+ * @package Base_Layr
+ * @since Base Layr 1.0.0
+ */
+
+if ( ! function_exists( 'base_layr_woocommerce_setup' ) ) :
+	/**
+	 * Declares WooCommerce support and loads the shop stylesheet in the editors.
+	 *
+	 * The image widths fill a card and half of the wide size on dense screens.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @return void
+	 */
+	function base_layr_woocommerce_setup() {
+		add_theme_support(
+			'woocommerce',
+			array(
+				'thumbnail_image_width' => 720,
+				'single_image_width'    => 1200,
+			)
+		);
+		add_editor_style( 'assets/css/woocommerce.css' );
+	}
+endif;
+add_action( 'after_setup_theme', 'base_layr_woocommerce_setup' );
+
+if ( ! function_exists( 'base_layr_enqueue_woocommerce_styles' ) ) :
+	/**
+	 * Enqueues the shop stylesheet.
+	 *
+	 * It loads on every page, because the header holds the cart and the account link.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @return void
+	 */
+	function base_layr_enqueue_woocommerce_styles() {
+		wp_enqueue_style(
+			'base-layr-woocommerce',
+			get_parent_theme_file_uri( 'assets/css/woocommerce.css' ),
+			array( 'base-layr-style' ),
+			wp_get_theme( get_template() )->get( 'Version' )
+		);
+	}
+endif;
+add_action( 'wp_enqueue_scripts', 'base_layr_enqueue_woocommerce_styles', 20 );
+
+if ( ! function_exists( 'base_layr_header_patterns_with_shop_links' ) ) :
+	/**
+	 * Keeps WooCommerce from adding a second account link to the headers.
+	 *
+	 * WooCommerce places the cart and the account link after the navigation of
+	 * any header. The theme's headers already hold both, in their own place.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @param string[] $patterns Slugs of the patterns WooCommerce leaves alone.
+	 * @return string[]
+	 */
+	function base_layr_header_patterns_with_shop_links( $patterns ) {
+		return array_merge( $patterns, array( 'base-layr/header', 'base-layr/header-action' ) );
+	}
+endif;
+add_filter( 'woocommerce_hooked_blocks_pattern_exclude_list', 'base_layr_header_patterns_with_shop_links' );
+
+if ( ! function_exists( 'base_layr_account_template' ) ) :
+	/**
+	 * Uses the My Account template for the account page, whatever its slug is.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @param string[] $templates Template candidates, the best match first.
+	 * @return string[]
+	 */
+	function base_layr_account_template( $templates ) {
+		if ( is_account_page() && ! get_page_template_slug() ) {
+			array_unshift( $templates, 'page-my-account.php' );
+		}
+		return $templates;
+	}
+endif;
+add_filter( 'page_template_hierarchy', 'base_layr_account_template' );
+
+// The Single Products template shows upsells as cards, so the plain list WooCommerce adds is left out.
+remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
+
+if ( ! function_exists( 'base_layr_order_status_badge' ) ) :
+	/**
+	 * Prints an order's status as a badge in the list of orders.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @param WC_Order $order The order of the row.
+	 * @return void
+	 */
+	function base_layr_order_status_badge( $order ) {
+		printf(
+			'<span class="base-layr-status is-%1$s">%2$s</span>',
+			esc_attr( sanitize_html_class( $order->get_status() ) ),
+			esc_html( wc_get_order_status_name( $order->get_status() ) )
+		);
+	}
+endif;
+add_action( 'woocommerce_my_account_my_orders_column_order-status', 'base_layr_order_status_badge' );
+
+if ( ! function_exists( 'base_layr_account_cards' ) ) :
+	/**
+	 * Shows the main account pages as cards on the account dashboard.
+	 *
+	 * Labels and order come from the account menu, so a page that a store or a
+	 * plugin takes out of the menu has no card either.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @return void
+	 */
+	function base_layr_account_cards() {
+		$notes = array(
+			'orders'       => __( 'See what you bought and where it is.', 'base-layr' ),
+			'edit-address' => __( 'Where we send orders and invoices.', 'base-layr' ),
+			'edit-account' => __( 'Your name, email and password.', 'base-layr' ),
+		);
+		$items = array_intersect_key( wc_get_account_menu_items(), $notes );
+		if ( ! $items ) {
+			return;
+		}
+
+		echo '<ul class="base-layr-account-cards">';
+		foreach ( $items as $endpoint => $label ) {
+			printf(
+				'<li><a href="%1$s">%2$s</a><span>%3$s</span></li>',
+				esc_url( wc_get_account_endpoint_url( $endpoint ) ),
+				esc_html( $label ),
+				esc_html( $notes[ $endpoint ] )
+			);
+		}
+		echo '</ul>';
+	}
+endif;
+add_action( 'woocommerce_account_dashboard', 'base_layr_account_cards' );
+
+if ( ! function_exists( 'base_layr_shop_utility_page_ids' ) ) :
+	/**
+	 * Returns the IDs of the pages a list of pages should leave out: the cart,
+	 * the checkout and the account, which the header already leads to.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @return int[]
+	 */
+	function base_layr_shop_utility_page_ids() {
+		return array_values(
+			array_filter(
+				array_map( 'wc_get_page_id', array( 'cart', 'checkout', 'myaccount' ) ),
+				static function ( $id ) {
+					return $id > 0;
+				}
+			)
+		);
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_without_shop_utility_pages' ) ) :
+	/**
+	 * Takes the cart, checkout and account pages out of a list of pages.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @param WP_Post[] $pages Pages.
+	 * @return WP_Post[]
+	 */
+	function base_layr_without_shop_utility_pages( $pages ) {
+		$hidden = base_layr_shop_utility_page_ids();
+
+		return array_values(
+			array_filter(
+				$pages,
+				static function ( $page ) use ( $hidden ) {
+					return ! in_array( $page->ID, $hidden, true );
+				}
+			)
+		);
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_filter_page_list_block' ) ) :
+	/**
+	 * Keeps those pages out of the Page List block, which a Navigation block
+	 * without a menu shows too.
+	 *
+	 * The render callback is wrapped because the Navigation block renders its
+	 * inner blocks without the filters that run before a block.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @param array  $args Block type arguments.
+	 * @param string $name Block name.
+	 * @return array
+	 */
+	function base_layr_filter_page_list_block( $args, $name ) {
+		if ( 'core/page-list' !== $name || empty( $args['render_callback'] ) ) {
+			return $args;
+		}
+
+		$render = $args['render_callback'];
+
+		$args['render_callback'] = static function ( ...$params ) use ( $render ) {
+			add_filter( 'get_pages', 'base_layr_without_shop_utility_pages' );
+			$output = call_user_func_array( $render, $params );
+			remove_filter( 'get_pages', 'base_layr_without_shop_utility_pages' );
+			return $output;
+		};
+
+		return $args;
+	}
+endif;
+add_filter( 'register_block_type_args', 'base_layr_filter_page_list_block', 10, 2 );
+
+if ( ! function_exists( 'base_layr_exclude_shop_utility_pages' ) ) :
+	/**
+	 * Keeps the same pages out of lists made with wp_list_pages().
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @param string[] $excluded Excluded page IDs.
+	 * @return array
+	 */
+	function base_layr_exclude_shop_utility_pages( $excluded ) {
+		return array_merge( $excluded, base_layr_shop_utility_page_ids() );
+	}
+endif;
+add_filter( 'wp_list_pages_excludes', 'base_layr_exclude_shop_utility_pages' );
+
+if ( ! function_exists( 'base_layr_register_shop_pattern_category' ) ) :
+	/**
+	 * Registers the pattern category of the shop patterns.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @return void
+	 */
+	function base_layr_register_shop_pattern_category() {
+		register_block_pattern_category(
+			'base-layr-shop',
+			array(
+				'label'       => _x( 'Base Layr Shop', 'Block pattern category', 'base-layr' ),
+				'description' => __( 'Sections for a store, filled with its own products, categories and reviews.', 'base-layr' ),
+			)
+		);
+	}
+endif;
+add_action( 'init', 'base_layr_register_shop_pattern_category' );

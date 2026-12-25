@@ -28,11 +28,25 @@ The Page, No Title template is for pages whose content brings its own heading. O
 
 The contact and newsletter patterns use links and buttons, not a form. Put a form block from a plugin in their place if you have one.
 
+== WooCommerce ==
+
+The theme works without WooCommerce. With it, the shop is designed in the same style, in every palette, in Light and Dark and with every corner option. Tested with WooCommerce 11.4.1.
+
+* Templates: product catalog, product categories, tags, brands and attributes, product search, single product, cart, checkout, order confirmation, my account and coming soon. The mini cart and the checkout header are template parts.
+* Patterns, in the Base Layr Shop category: a product hero, featured products, new arrivals, best sellers, a category grid, shop by category, a sale banner, customer reviews, shipping and returns, and a whole shop home page. They fill themselves with your products, categories and reviews.
+* Both headers show an account link and the cart.
+
+While WooCommerce is not active, its styles do not load and its templates and patterns do not show in the editor.
+
 == Frequently Asked Questions ==
 
 = I picked a palette and nothing changed. Why? =
 
 The palettes use modern CSS color functions. WordPress removes those when the person saving is not allowed to post unfiltered HTML, which is the case for site administrators on a multisite network. A network administrator can apply the palette.
+
+= My shop header has no search field on a tablet. Why? =
+
+Between 600 and 959 pixels wide, a header that also holds the account link and the cart has no room for the field next to the menu, so it is hidden there.
 
 = Which browsers does it need? =
 
@@ -47,9 +61,10 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * Section styles for the Group block: Inverted, Muted and Inset.
 * Sixteen section patterns, a component showcase, two headers and two footers.
 * Block styles for buttons, cards, badges, alerts, frames, grids, icons, lists, quotes, tables and search.
-* Eight templates, and Page, No Title for pages that bring their own heading.
+* Templates for posts, pages, archives, search and the not-found page, and Page, No Title for pages that bring their own heading.
 * Right-to-left support through logical CSS properties.
 * A themed small-screen menu: the Navigation Overlay template part, a sheet with the menu and the search field.
+* WooCommerce: templates for the whole shop, a mini cart, styles for its blocks and account pages, and ten shop patterns. Nothing of it loads while WooCommerce is not active.
 * Interaction states (hover, focus, active, placeholder) are set in theme.json, where the Styles panel can edit them.
 * Accessibility pass: see accessibility.txt for what was tested and what was not.
 

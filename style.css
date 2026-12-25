@@ -2,7 +2,7 @@
 Theme Name: Base Layr
 Author: Thomas Guillot
 Author URI: https://profiles.wordpress.org/thomasguillot/
-Description: A base layer to make your own. Pick a base color, an accent, light or dark, and square or round corners, and every block follows. Comes with sixteen designed sections, from heroes and bento grids to pricing and changelogs, and block styles for buttons, cards, badges, alerts, tables and forms.
+Description: A base layer to make your own. Pick a base color, an accent, light or dark, and square or round corners, and every block follows. Comes with sixteen designed sections, from heroes and bento grids to pricing and changelogs, and block styles for buttons, cards, badges, alerts, tables and forms. WooCommerce stores get templates, a mini cart, account pages and ten shop patterns in the same style.
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -10,7 +10,7 @@ Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: base-layr
-Tags: one-column, grid-layout, custom-colors, custom-menu, editor-style, featured-images, full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, threaded-comments, translation-ready, rtl-language-support, blog
+Tags: one-column, grid-layout, custom-colors, custom-menu, editor-style, featured-images, full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, threaded-comments, translation-ready, rtl-language-support, blog, e-commerce
 */
 
 /*
@@ -755,27 +755,29 @@ html {
 }
 
 @media (min-width: 600px) and (max-width: 959px) {
-	.base-layr-header-search,
-	.base-layr-header-search .wp-block-search__inside-wrapper {
-		max-width: 8rem;
+	.wp-site-blocks > header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
 	}
 
-	.wp-site-blocks > header .wp-block-navigation {
-		--wp--style--block-gap: var(--wp--preset--spacing--30);
+	.wp-site-blocks > header .wp-block-navigation__responsive-container-open:not(.always-shown) ~ .wp-block-navigation__responsive-container:not(.is-menu-open) {
+		display: none;
+	}
+}
+
+@media (max-width: 959px) {
+	.base-layr-header-menu {
+		justify-content: flex-end;
+	}
+
+	.base-layr-header-menu > .wp-block-navigation,
+	.wp-block-group:has(> .base-layr-header-search) > .wp-block-navigation {
+		order: 1;
 	}
 }
 
 @media (max-width: 599px) {
 	.base-layr-header-search {
 		display: none;
-	}
-
-	.base-layr-header-menu {
-		justify-content: flex-end;
-	}
-
-	.base-layr-header-menu > .wp-block-navigation {
-		order: 1;
 	}
 }
 

@@ -116,3 +116,9 @@ if ( ! function_exists( 'base_layr_make_table_scrollable_by_keyboard' ) ) :
 	}
 endif;
 add_filter( 'render_block_core/table', 'base_layr_make_table_scrollable_by_keyboard' );
+
+if ( class_exists( 'WooCommerce' ) ) {
+	require get_parent_theme_file_path( 'inc/woocommerce.php' );
+} else {
+	require get_parent_theme_file_path( 'inc/no-woocommerce.php' );
+}
