@@ -9,12 +9,12 @@
 	"styles": {
 		"color": {
 			"background": "transparent",
-			"text": "var(--wp--preset--color--primary)"
+			"text": "var(--wp--custom--color--primary-text)"
 		},
 		":hover": {
 			"color": {
 				"background": "transparent",
-				"text": "var(--wp--preset--color--primary)"
+				"text": "var(--wp--custom--color--primary-text)"
 			},
 			"typography": {
 				"textDecoration": "underline"
@@ -23,7 +23,7 @@
 		":active": {
 			"color": {
 				"background": "transparent",
-				"text": "var(--wp--preset--color--primary)"
+				"text": "var(--wp--custom--color--primary-text)"
 			}
 		},
 		"css": "& .wp-block-button__link{text-underline-offset:4px;}"

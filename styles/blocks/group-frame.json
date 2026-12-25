@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Frame",
+	"slug": "frame",
+	"blockTypes": [
+		"core/group",
+		"core/column"
+	],
+	"styles": {
+		"border": {
+			"color": "var(--wp--preset--color--border)",
+			"width": "1px",
+			"style": "solid",
+			"radius": "var(--wp--preset--border-radius--xl)"
+		},
+		"color": {
+			"background": "var(--wp--custom--color--band)",
+			"text": "var(--wp--preset--color--foreground)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "clamp(1rem, 4vw, 3rem)",
+				"bottom": "clamp(1rem, 4vw, 3rem)",
+				"left": "clamp(1rem, 4vw, 3rem)",
+				"right": "clamp(1rem, 4vw, 3rem)"
+			}
+		}
+	}
+}

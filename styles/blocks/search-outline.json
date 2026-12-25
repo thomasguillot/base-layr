@@ -7,6 +7,6 @@
 		"core/search"
 	],
 	"styles": {
-		"css": "& .wp-block-search__button{background-color:var(--wp--custom--outline-background);border-color:var(--wp--custom--outline-border);color:var(--wp--preset--color--foreground);box-shadow:var(--wp--preset--shadow--xs);} & .wp-block-search__button:hover{background-color:var(--wp--custom--outline-hover);color:var(--wp--preset--color--accent-foreground);} & .wp-block-search__button:focus-visible{border-color:var(--wp--custom--focus-ring);box-shadow:0 0 0 3px var(--wp--custom--focus-ring);}"
+		"css": "& .wp-block-search__button{background-color:var(--wp--custom--color--outline-background);border-color:var(--wp--custom--color--outline-border);color:var(--wp--preset--color--foreground);box-shadow:var(--wp--preset--shadow--xs);} & .wp-block-search__button:hover{background-color:var(--wp--custom--color--outline-hover);color:var(--wp--preset--color--accent-foreground);} & .wp-block-search__button:focus-visible{border-color:var(--wp--custom--color--focus-ring);box-shadow:0 0 0 3px var(--wp--custom--color--focus-ring);}"
 	}
 }

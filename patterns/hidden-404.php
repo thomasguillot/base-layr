@@ -7,7 +7,7 @@
  * Description: The page shown when nothing is found: a badge, a heading, a search field and a way home.
  *
  * @package Base_Layr
- * @since Base Layr 0.1.0
+ * @since Base Layr 1.0.0
  */
 
 ?>

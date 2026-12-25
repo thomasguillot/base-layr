@@ -8,13 +8,13 @@
 	],
 	"styles": {
 		"border": {
-			"radius": "var(--wp--preset--border-radius--full)",
+			"radius": "var(--wp--custom--badge-radius)",
 			"width": "1px",
 			"style": "solid",
 			"color": "transparent"
 		},
 		"color": {
-			"background": "var(--wp--custom--destructive-surface)",
+			"background": "var(--wp--custom--color--destructive-surface)",
 			"text": "#fff"
 		},
 		"spacing": {

@@ -7,7 +7,7 @@
  * Description: A page: its title, then its content.
  *
  * @package Base_Layr
- * @since Base Layr 0.1.0
+ * @since Base Layr 1.0.0
  */
 
 ?>

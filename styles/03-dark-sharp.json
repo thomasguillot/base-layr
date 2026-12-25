@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Dark, Sharp",
+	"settings": {
+		"border": {
+			"radiusSizes": [
+				{
+					"name": "Small",
+					"slug": "sm",
+					"size": "0"
+				},
+				{
+					"name": "Medium",
+					"slug": "md",
+					"size": "0"
+				},
+				{
+					"name": "Large",
+					"slug": "lg",
+					"size": "0"
+				},
+				{
+					"name": "X-Large",
+					"slug": "xl",
+					"size": "0"
+				},
+				{
+					"name": "Full",
+					"slug": "full",
+					"size": "9999px"
+				}
+			]
+		},
+		"custom": {
+			"colorScheme": "dark",
+			"colorSchemeInverse": "light",
+			"badgeRadius": "0"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "light-dark(oklch(0.145 0 0), var(--wp--preset--color--background, transparent))",
+			"text": "light-dark(oklch(0.985 0 0), var(--wp--preset--color--foreground, currentColor))"
+		}
+	}
+}

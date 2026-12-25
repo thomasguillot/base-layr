@@ -7,7 +7,7 @@
  * Description: Search title and field, then the results as a grid of cards.
  *
  * @package Base_Layr
- * @since Base Layr 0.1.0
+ * @since Base Layr 1.0.0
  */
 
 ?>

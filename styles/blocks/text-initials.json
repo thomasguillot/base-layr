@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Initials",
+	"slug": "initials",
+	"blockTypes": [
+		"core/paragraph"
+	],
+	"styles": {
+		"border": {
+			"radius": "var(--wp--preset--border-radius--full)",
+			"width": "1px",
+			"style": "solid",
+			"color": "var(--wp--preset--color--border)"
+		},
+		"color": {
+			"background": "var(--wp--preset--color--secondary)",
+			"text": "var(--wp--preset--color--secondary-foreground)"
+		},
+		"typography": {
+			"fontSize": "var(--wp--preset--font-size--xs)",
+			"fontWeight": "500",
+			"lineHeight": "1"
+		},
+		"css": "&{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;box-sizing:border-box;}"
+	}
+}

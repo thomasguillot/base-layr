@@ -1,36 +1,150 @@
-"""Writes theme.json and styles/dark.json from the shadcn/ui "neutral" tokens.
+"""Writes theme.json and every file in styles/ from shadcn/ui's own tokens.
 
-Token source: shadcn-ui/ui main, apps/v4/registry/themes.ts ("neutral" theme),
-identical to apps/v4/public/r/colors/neutral.json cssVarsV4.
+Token sources, all in the shadcn-ui/ui repository (main):
+- base colors: apps/v4/public/r/colors/{neutral,zinc,stone,slate}.json, cssVarsV4
+- accents: apps/v4/registry/themes.ts ("blue", "violet", "rose", "orange", "emerald")
 Run from the theme folder: python3 bin/build-theme-json.py
 (or pass another output folder as the first argument).
+
+How the choices split, so that they can be combined in the Site Editor:
+- a palette (styles/colors/) is a base color with or without an accent. Every
+  value holds its light and its dark side in light-dark(), so one palette serves
+  both modes. Everything in it sits under a "color" key, which is what makes
+  WordPress list it as a palette and leave the rest of the style alone.
+- a style (styles/*.json) sets the mode, through color-scheme, and the corners.
 """
 import json, sys, os
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-LIGHT = {
-    "background": "oklch(1 0 0)", "foreground": "oklch(0.145 0 0)",
-    "card": "oklch(1 0 0)", "card-foreground": "oklch(0.145 0 0)",
-    "popover": "oklch(1 0 0)", "popover-foreground": "oklch(0.145 0 0)",
-    "primary": "oklch(0.205 0 0)", "primary-foreground": "oklch(0.985 0 0)",
-    "secondary": "oklch(0.97 0 0)", "secondary-foreground": "oklch(0.205 0 0)",
-    "muted": "oklch(0.97 0 0)", "muted-foreground": "oklch(0.54 0 0)",
-    "accent": "oklch(0.97 0 0)", "accent-foreground": "oklch(0.205 0 0)",
-    "destructive": "oklch(0.577 0.245 27.325)",
-    "border": "oklch(0.922 0 0)", "input": "oklch(0.922 0 0)", "ring": "oklch(0.708 0 0)",
+def ld(light, dark):
+    return light if light == dark else f"light-dark({light}, {dark})"
+
+# Per base: shadcn's values by role, as (light, dark). "text" is foreground,
+# "ink" is primary and the text on secondary and accent, "paper" is the text on
+# primary, "soft" is secondary, muted and accent.
+# "quiet" is muted-foreground. shadcn's light value is kept in "ring", where it
+# colors the focus ring; as text it is darkened to L 0.54, because its own
+# lightness gives about 4.35:1 on the muted surface.
+# "edge" is the border of a text field: shadcn's ring hue at L 0.62 in light and
+# its muted-foreground in dark, because its own input color is about 1.3:1.
+BASES = {
+    "neutral": {
+        "title": "Neutral",
+        "text": ("oklch(0.145 0 0)", "oklch(0.985 0 0)"),
+        "ink": ("oklch(0.205 0 0)", "oklch(0.922 0 0)"),
+        "paper": ("oklch(0.985 0 0)", "oklch(0.205 0 0)"),
+        "soft": ("oklch(0.97 0 0)", "oklch(0.269 0 0)"),
+        "quiet": ("oklch(0.54 0 0)", "oklch(0.708 0 0)"),
+        "border": "oklch(0.922 0 0)",
+        "shadcn-ring": ("oklch(0.708 0 0)", "oklch(0.556 0 0)"),
+        "ring": ("oklch(0.556 0 0)", "oklch(0.708 0 0)"),
+        "edge": ("oklch(0.62 0 0)", "oklch(0.556 0 0)"),
+    },
+    "zinc": {
+        "title": "Zinc",
+        "text": ("oklch(0.141 0.005 285.823)", "oklch(0.985 0 0)"),
+        "ink": ("oklch(0.21 0.006 285.885)", "oklch(0.92 0.004 286.32)"),
+        "paper": ("oklch(0.985 0 0)", "oklch(0.21 0.006 285.885)"),
+        "soft": ("oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"),
+        "quiet": ("oklch(0.54 0.016 285.938)", "oklch(0.705 0.015 286.067)"),
+        "border": "oklch(0.92 0.004 286.32)",
+        "shadcn-ring": ("oklch(0.705 0.015 286.067)", "oklch(0.552 0.016 285.938)"),
+        "ring": ("oklch(0.552 0.016 285.938)", "oklch(0.705 0.015 286.067)"),
+        "edge": ("oklch(0.62 0.015 286.067)", "oklch(0.552 0.016 285.938)"),
+    },
+    "stone": {
+        "title": "Stone",
+        "text": ("oklch(0.147 0.004 49.25)", "oklch(0.985 0.001 106.423)"),
+        "ink": ("oklch(0.216 0.006 56.043)", "oklch(0.923 0.003 48.717)"),
+        "paper": ("oklch(0.985 0.001 106.423)", "oklch(0.216 0.006 56.043)"),
+        "soft": ("oklch(0.97 0.001 106.424)", "oklch(0.268 0.007 34.298)"),
+        "quiet": ("oklch(0.54 0.013 58.071)", "oklch(0.709 0.01 56.259)"),
+        "border": "oklch(0.923 0.003 48.717)",
+        "shadcn-ring": ("oklch(0.709 0.01 56.259)", "oklch(0.553 0.013 58.071)"),
+        "ring": ("oklch(0.553 0.013 58.071)", "oklch(0.709 0.01 56.259)"),
+        "edge": ("oklch(0.62 0.01 56.259)", "oklch(0.553 0.013 58.071)"),
+    },
+    "slate": {
+        "title": "Slate",
+        "text": ("oklch(0.129 0.042 264.695)", "oklch(0.984 0.003 247.858)"),
+        "ink": ("oklch(0.208 0.042 265.755)", "oklch(0.929 0.013 255.508)"),
+        "paper": ("oklch(0.984 0.003 247.858)", "oklch(0.208 0.042 265.755)"),
+        "soft": ("oklch(0.968 0.007 247.896)", "oklch(0.279 0.041 260.031)"),
+        "quiet": ("oklch(0.54 0.046 257.417)", "oklch(0.704 0.04 256.788)"),
+        "border": "oklch(0.929 0.013 255.508)",
+        "shadcn-ring": ("oklch(0.704 0.04 256.788)", "oklch(0.551 0.027 264.364)"),
+        "ring": ("oklch(0.554 0.046 257.417)", "oklch(0.704 0.04 256.788)"),
+        "edge": ("oklch(0.62 0.04 256.788)", "oklch(0.554 0.046 257.417)"),
+    },
 }
-DARK = {
-    "background": "oklch(0.145 0 0)", "foreground": "oklch(0.985 0 0)",
-    "card": "oklch(0.205 0 0)", "card-foreground": "oklch(0.985 0 0)",
-    "popover": "oklch(0.205 0 0)", "popover-foreground": "oklch(0.985 0 0)",
-    "primary": "oklch(0.922 0 0)", "primary-foreground": "oklch(0.205 0 0)",
-    "secondary": "oklch(0.269 0 0)", "secondary-foreground": "oklch(0.985 0 0)",
-    "muted": "oklch(0.269 0 0)", "muted-foreground": "oklch(0.708 0 0)",
-    "accent": "oklch(0.269 0 0)", "accent-foreground": "oklch(0.985 0 0)",
-    "destructive": "oklch(0.704 0.191 22.216)",
-    "border": "oklch(1 0 0 / 10%)", "input": "oklch(1 0 0 / 15%)", "ring": "oklch(0.556 0 0)",
+
+# Per accent: "primary" and "paper" are shadcn's in light. In dark shadcn uses the
+# theme's chart-5 as primary, which is 2.2:1 to 2.6:1 against the page, so a
+# lighter step of the same theme stands in: chart-3 for blue, chart-3 raised from
+# L 0.541 to 0.55 for violet, chart-4 for orange and emerald, and chart-4 raised
+# from L 0.514 to 0.53 for rose. That gives 3:1 or more on the page, on a band and
+# on cards, with the label at 4.5:1 or more.
+# "text" is the accent as link text: primary in light, chart-1 in dark.
+# "ring" is the focus ring: chart-3 in light, chart-2 in dark.
+ACCENTS = {
+    "blue": {
+        "title": "Blue", "paper": "oklch(0.97 0.014 254.604)",
+        "primary": ("oklch(0.488 0.243 264.376)", "oklch(0.546 0.245 262.881)"),
+        "text": ("oklch(0.488 0.243 264.376)", "oklch(0.809 0.105 251.813)"),
+        "ring": ("oklch(0.546 0.245 262.881)", "oklch(0.623 0.214 259.815)"),
+    },
+    "violet": {
+        "title": "Violet", "paper": "oklch(0.969 0.016 293.756)",
+        "primary": ("oklch(0.491 0.27 292.581)", "oklch(0.55 0.281 293.009)"),
+        "text": ("oklch(0.491 0.27 292.581)", "oklch(0.811 0.111 293.571)"),
+        "ring": ("oklch(0.541 0.281 293.009)", "oklch(0.606 0.25 292.717)"),
+    },
+    "rose": {
+        "title": "Rose", "paper": "oklch(0.969 0.015 12.422)",
+        "primary": ("oklch(0.514 0.222 16.935)", "oklch(0.53 0.222 16.935)"),
+        "text": ("oklch(0.514 0.222 16.935)", "oklch(0.81 0.117 11.638)"),
+        "ring": ("oklch(0.586 0.253 17.585)", "oklch(0.645 0.246 16.439)"),
+    },
+    "orange": {
+        "title": "Orange", "paper": "oklch(0.98 0.016 73.684)",
+        "primary": ("oklch(0.553 0.195 38.402)", "oklch(0.553 0.195 38.402)"),
+        "text": ("oklch(0.553 0.195 38.402)", "oklch(0.837 0.128 66.29)"),
+        "ring": ("oklch(0.646 0.222 41.116)", "oklch(0.705 0.213 47.604)"),
+    },
+    "emerald": {
+        "title": "Emerald", "paper": "oklch(0.979 0.021 166.113)",
+        "primary": ("oklch(0.508 0.118 165.612)", "oklch(0.508 0.118 165.612)"),
+        "text": ("oklch(0.508 0.118 165.612)", "oklch(0.845 0.143 164.978)"),
+        "ring": ("oklch(0.596 0.145 163.225)", "oklch(0.696 0.17 162.48)"),
+    },
 }
+
+def tokens(base, accent=None):
+    b = BASES[base]
+    a = ACCENTS[accent] if accent else None
+    card = ld("oklch(1 0 0)", b["paper"][1])
+    text = ld(*b["text"])
+    soft = ld(*b["soft"])
+    on_soft = ld(b["ink"][0], b["text"][1])
+    # The Styles panel draws a palette from its first four colors, so the ones that
+    # tell palettes apart come first.
+    return {
+        "primary": ld(*(a["primary"] if a else b["ink"])),
+        "muted-foreground": ld(*b["quiet"]),
+        "foreground": text, "background": ld("oklch(1 0 0)", b["text"][0]),
+        "card": card, "card-foreground": text,
+        "popover": card, "popover-foreground": text,
+        "primary-foreground": a["paper"] if a else ld(*b["paper"]),
+        "secondary": soft, "secondary-foreground": on_soft,
+        "muted": soft,
+        "accent": soft, "accent-foreground": on_soft,
+        "destructive": ld("oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"),
+        "border": ld(b["border"], "oklch(1 0 0 / 10%)"),
+        "input": ld(b["border"], "oklch(1 0 0 / 15%)"),
+        "ring": ld(*b["shadcn-ring"]),
+    }
+
 NAMES = {
     "background": "Background", "foreground": "Foreground", "card": "Card",
     "card-foreground": "Card Foreground", "popover": "Popover",
@@ -60,42 +174,48 @@ def fs(slug):
 def sp(slug):
     return f"var(--wp--preset--spacing--{slug})"
 
-# The focus ring and the edge of a text field are the two places where shadcn's
-# own values fall short of 3:1 against the surfaces they sit on, so they have
-# their own colours here (see CUSTOM_LIGHT and CUSTOM_DARK).
-FOCUS = "var(--wp--custom--focus-ring)"
-FIELD_EDGE = "var(--wp--custom--input-border)"
+# The focus ring and the edge of a text field have their own colors: shadcn's
+# values fall short of 3:1 against the surfaces they sit on (see BASES).
+FOCUS = "var(--wp--custom--color--focus-ring)"
+FIELD_EDGE = "var(--wp--custom--color--input-border)"
 RING = f"0 0 0 3px {FOCUS}"
 SHADOW_XS = "var(--wp--preset--shadow--xs)"
 SHADOW_SM = "var(--wp--preset--shadow--sm)"
 
+def custom_color(base, accent=None):
+    """The part of settings.custom that depends on the palette."""
+    b = BASES[base]
+    a = ACCENTS[accent] if accent else None
+    return {
+        "inputBorder": ld(*b["edge"]),
+        "focusRing": ld(*(a["ring"] if a else b["ring"])),
+        # Links in text. Without an accent they keep the color of their text.
+        "link": ld(*a["text"]) if a else "currentColor",
+        "primaryText": ld(*a["text"]) if a else c("primary"),
+        # A translucent hover lightens the fill on a light page. The neutral
+        # primary has contrast to spare for that; an accent does not.
+        "primaryHover": ld("color-mix(in oklab, var(--wp--preset--color--primary) 90%, black)", mix("primary", 90)) if a else mix("primary", 90),
+        "primaryActive": ld("color-mix(in oklab, var(--wp--preset--color--primary) 80%, black)", mix("primary", 80)) if a else mix("primary", 80),
+    }
+
 # Values that differ between light and dark beyond the palette itself.
 # They mirror the `dark:` utilities on shadcn's Button, Input and Badge.
-CUSTOM_LIGHT = {
+CUSTOM = {
     "colorScheme": "light",
-    "outlineBackground": c("background"),
-    "outlineHover": c("accent"),
-    "outlineBorder": c("border"),
-    "ghostHover": c("accent"),
-    "destructiveSurface": c("destructive"),
-    "destructiveHover": mix("destructive", 90),
-    "destructiveActive": "color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black)",
-    "inputBackground": "transparent",
-    "inputBorder": "oklch(0.62 0 0)",
-    "focusRing": "oklch(0.556 0 0)",
-}
-CUSTOM_DARK = {
-    "colorScheme": "dark",
-    "outlineBackground": mix("input", 30),
-    "outlineHover": mix("input", 50),
-    "outlineBorder": c("input"),
-    "ghostHover": mix("accent", 50),
-    "destructiveSurface": mix("destructive", 60),
-    "destructiveHover": mix("destructive", 70),
-    "destructiveActive": mix("destructive", 75),
-    "inputBackground": mix("input", 30),
-    "inputBorder": "oklch(0.556 0 0)",
-    "focusRing": "oklch(0.708 0 0)",
+    "colorSchemeInverse": "dark",
+    "badgeRadius": r("full"),
+    "color": {
+        **custom_color("neutral"),
+        "outlineBackground": ld(c("background"), mix("input", 30)),
+        "outlineHover": ld(c("accent"), mix("input", 50)),
+        "outlineBorder": ld(c("border"), c("input")),
+        "ghostHover": ld(c("accent"), mix("accent", 50)),
+        "destructiveSurface": ld(c("destructive"), mix("destructive", 60)),
+        "destructiveHover": ld(mix("destructive", 90), mix("destructive", 65)),
+        "destructiveActive": ld("color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black)", mix("destructive", 70)),
+        "inputBackground": ld("transparent", mix("input", 30)),
+        "band": ld(c("muted"), "color-mix(in oklab, var(--wp--preset--color--muted) 45%, var(--wp--preset--color--background))"),
+    },
 }
 
 GEIST_LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
@@ -105,6 +225,19 @@ def face(family, path, style, rng):
     return {"fontFamily": family, "fontStyle": style, "fontWeight": "100 900",
             "fontDisplay": "swap", "unicodeRange": rng,
             "src": [f"file:./assets/fonts/{path}"]}
+
+def radii(sm, md, lg, xl):
+    return [
+        {"name": "Small", "slug": "sm", "size": sm},
+        {"name": "Medium", "slug": "md", "size": md},
+        {"name": "Large", "slug": "lg", "size": lg},
+        {"name": "X-Large", "slug": "xl", "size": xl},
+        {"name": "Full", "slug": "full", "size": "9999px"},
+    ]
+
+# A link that is a title or a label rather than part of a sentence.
+QUIET = {"color": {"text": "currentColor"}, "typography": {"textDecoration": "none"}}
+QUIET_LINK = {"link": {**QUIET, ":hover": {"typography": {"textDecoration": "underline"}}}}
 
 button_padding = {"top": "calc(0.5rem - 1px)", "bottom": "calc(0.5rem - 1px)",
                   "left": "calc(1rem - 1px)", "right": "calc(1rem - 1px)"}
@@ -116,19 +249,13 @@ theme = {
         "appearanceTools": True,
         "useRootPaddingAwareAlignments": True,
         "border": {
-            "radiusSizes": [
-                {"name": "Small", "slug": "sm", "size": "0.375rem"},
-                {"name": "Medium", "slug": "md", "size": "0.5rem"},
-                {"name": "Large", "slug": "lg", "size": "0.625rem"},
-                {"name": "X-Large", "slug": "xl", "size": "0.875rem"},
-                {"name": "Full", "slug": "full", "size": "9999px"},
-            ]
+            "radiusSizes": radii("0.375rem", "0.5rem", "0.625rem", "0.875rem"),
         },
         "color": {
             "defaultDuotone": False, "defaultGradients": False, "defaultPalette": False,
-            "palette": palette(LIGHT),
+            "palette": palette(tokens("neutral")),
         },
-        "custom": CUSTOM_LIGHT,
+        "custom": CUSTOM,
         "layout": {"contentSize": "672px", "wideSize": "1152px"},
         "shadow": {
             "defaultPresets": False,
@@ -202,7 +329,7 @@ theme = {
         },
         "elements": {
             "link": {
-                "color": {"text": "currentColor"},
+                "color": {"text": "var(--wp--custom--color--link)"},
                 "typography": {"textDecoration": "underline"},
                 ":hover": {"typography": {"textDecoration": "none"}},
                 ":focus-visible": {
@@ -214,7 +341,7 @@ theme = {
                 "color": {"text": c("foreground")},
                 "typography": {"fontWeight": "600", "letterSpacing": "-0.025em", "lineHeight": "1.2"},
             },
-            "h1": {"typography": {"fontSize": fs("display-sm"), "fontWeight": "800", "lineHeight": "1.1"}},
+            "h1": {"typography": {"fontSize": fs("display-sm"), "lineHeight": "1.1"}},
             "h2": {"typography": {"fontSize": fs("xxxl")}},
             "h3": {"typography": {"fontSize": fs("xxl")}},
             "h4": {"typography": {"fontSize": fs("xl")}},
@@ -228,9 +355,9 @@ theme = {
                     "fontFamily": "inherit", "fontSize": fs("sm"), "fontWeight": "500",
                     "lineHeight": "1.25rem", "textDecoration": "none",
                 },
-                ":hover": {"color": {"background": mix("primary", 90), "text": c("primary-foreground")}},
+                ":hover": {"color": {"background": "var(--wp--custom--color--primary-hover)", "text": c("primary-foreground")}},
                 ":focus-visible": {"border": {"color": FOCUS}, "shadow": RING},
-                ":active": {"color": {"background": mix("primary", 80), "text": c("primary-foreground")}},
+                ":active": {"color": {"background": "var(--wp--custom--color--primary-active)", "text": c("primary-foreground")}},
             },
             "caption": {
                 "color": {"text": c("muted-foreground")},
@@ -243,7 +370,7 @@ theme = {
             "label": {"typography": {"fontSize": fs("sm"), "fontWeight": "500", "lineHeight": "1"}},
             "textInput": {
                 "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": FIELD_EDGE},
-                "color": {"background": "var(--wp--custom--input-background)", "text": c("foreground")},
+                "color": {"background": "var(--wp--custom--color--input-background)", "text": c("foreground")},
                 "shadow": SHADOW_XS,
                 "spacing": {"padding": {"top": "calc(0.5rem - 1px)", "bottom": "calc(0.5rem - 1px)", "left": "0.75rem", "right": "0.75rem"}},
                 "typography": {"fontFamily": "inherit", "fontSize": fs("sm"), "lineHeight": "1.25rem"},
@@ -252,7 +379,7 @@ theme = {
             },
             "select": {
                 "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": FIELD_EDGE},
-                "color": {"background": "var(--wp--custom--input-background)", "text": c("foreground")},
+                "color": {"background": "var(--wp--custom--color--input-background)", "text": c("foreground")},
                 "shadow": SHADOW_XS,
                 "spacing": {"padding": {"top": "calc(0.5rem - 1px)", "bottom": "calc(0.5rem - 1px)", "left": "0.75rem", "right": "0.75rem"}},
                 "typography": {"fontFamily": "inherit", "fontSize": fs("sm"), "lineHeight": "1.25rem"},
@@ -264,12 +391,12 @@ theme = {
             "core/button": {
                 "variations": {
                     "outline": {
-                        "border": {"color": "var(--wp--custom--outline-border)", "width": "1px", "style": "solid"},
-                        "color": {"background": "var(--wp--custom--outline-background)", "text": c("foreground")},
+                        "border": {"color": "var(--wp--custom--color--outline-border)", "width": "1px", "style": "solid"},
+                        "color": {"background": "var(--wp--custom--color--outline-background)", "text": c("foreground")},
                         "shadow": SHADOW_XS,
                         "spacing": {"padding": button_padding},
-                        ":hover": {"color": {"background": "var(--wp--custom--outline-hover)", "text": c("accent-foreground")}},
-                        ":active": {"color": {"background": "var(--wp--custom--outline-hover)", "text": c("accent-foreground")}},
+                        ":hover": {"color": {"background": "var(--wp--custom--color--outline-hover)", "text": c("accent-foreground")}},
+                        ":active": {"color": {"background": "var(--wp--custom--color--outline-hover)", "text": c("accent-foreground")}},
                         ":focus-visible": {"border": {"color": FOCUS}, "shadow": RING},
                     }
                 }
@@ -284,20 +411,19 @@ theme = {
             "core/columns": {"spacing": {"blockGap": sp("40")}},
             "core/comment-author-name": {
                 "typography": {"fontSize": fs("sm"), "fontWeight": "500"},
-                "elements": {"link": {"typography": {"textDecoration": "none"}}},
+                "elements": {"link": QUIET},
             },
             "core/comment-date": {
                 "color": {"text": c("muted-foreground")},
                 "typography": {"fontSize": fs("sm")},
-                "elements": {"link": {"typography": {"textDecoration": "none"}}},
+                "elements": {"link": QUIET},
             },
             "core/comment-edit-link": {"typography": {"fontSize": fs("sm")}},
             "core/comment-reply-link": {"typography": {"fontSize": fs("sm")}},
             "core/details": {
                 "border": {"bottom": {"color": c("border"), "width": "1px", "style": "solid"}},
                 "spacing": {"padding": {"top": sp("30"), "bottom": sp("30")}, "margin": {"top": "0", "bottom": "0"}},
-                "typography": {"fontSize": fs("sm")},
-                "css": "& summary{font-weight:500;cursor:pointer;} & summary:hover{text-decoration:underline;text-underline-offset:4px;} & > :not(summary){color:var(--wp--preset--color--muted-foreground);margin-block:0.5rem 0;}",
+                "typography": {"lineHeight": "1.5rem"},
             },
             "core/image": {"border": {"radius": r("lg")}},
             # The list indent and the quote rule are in style.css, as logical properties: theme.json sides are physical.
@@ -316,17 +442,17 @@ theme = {
             "core/post-date": {
                 "color": {"text": c("muted-foreground")},
                 "typography": {"fontSize": fs("sm")},
-                "elements": {"link": {"typography": {"textDecoration": "none"}, ":hover": {"typography": {"textDecoration": "underline"}}}},
+                "elements": QUIET_LINK,
             },
             "core/post-excerpt": {"color": {"text": c("muted-foreground")}, "typography": {"fontSize": fs("sm"), "lineHeight": "1.6"}},
             "core/post-featured-image": {"border": {"radius": r("xl")}},
             "core/post-terms": {
                 "typography": {"fontSize": fs("sm")},
                 "color": {"text": c("muted-foreground")},
-                "elements": {"link": {"typography": {"textDecoration": "none"}, ":hover": {"typography": {"textDecoration": "underline"}}}},
+                "elements": QUIET_LINK,
             },
             "core/post-title": {
-                "elements": {"link": {"typography": {"textDecoration": "none"}, ":hover": {"typography": {"textDecoration": "underline"}}}},
+                "elements": QUIET_LINK,
             },
             "core/post-navigation-link": {"typography": {"fontSize": fs("sm"), "fontWeight": "500"}},
             "core/pullquote": {
@@ -352,7 +478,7 @@ theme = {
             },
             "core/site-title": {
                 "typography": {"fontSize": fs("base"), "fontWeight": "600", "letterSpacing": "-0.025em", "lineHeight": "1.5"},
-                "elements": {"link": {"typography": {"textDecoration": "none"}, ":hover": {"typography": {"textDecoration": "none"}}}},
+                "elements": {"link": {**QUIET, ":hover": {"typography": {"textDecoration": "none"}}}},
             },
             "core/site-tagline": {"color": {"text": c("muted-foreground")}, "typography": {"fontSize": fs("sm")}},
             "core/table": {
@@ -361,18 +487,14 @@ theme = {
             "core/term-description": {"color": {"text": c("muted-foreground")}},
         },
     },
+    "customTemplates": [
+        {"name": "page-no-title", "title": "Page, No Title", "postTypes": ["page"]},
+    ],
     "templateParts": [
         {"area": "header", "name": "header", "title": "Header"},
         {"area": "footer", "name": "footer", "title": "Footer"},
         {"area": "navigation-overlay", "name": "navigation-overlay", "title": "Navigation Overlay"},
     ],
-}
-
-dark = {
-    "$schema": "https://schemas.wp.org/trunk/theme.json",
-    "version": 3,
-    "title": "Dark",
-    "settings": {"color": {"palette": palette(DARK)}, "custom": CUSTOM_DARK},
 }
 
 def write(path, data):
@@ -382,7 +504,51 @@ def write(path, data):
         f.write("\n")
 
 write(os.path.join(out, "theme.json"), theme)
-write(os.path.join(out, "styles", "dark.json"), dark)
+
+def style(fname, title, settings, styles=None):
+    write(os.path.join(out, "styles", fname), {
+        "$schema": "https://schemas.wp.org/trunk/theme.json",
+        "version": 3, "title": title, "settings": settings,
+        **({"styles": styles} if styles else {}),
+    })
+
+# The mode is one setting: style.css hands it to color-scheme, and light-dark()
+# does the rest. The Styles panel draws its preview cards on the light admin page,
+# where light-dark() gives the light side, so a dark style names its dark colors
+# there and the palette's own everywhere else.
+DARK = {"custom": {"colorScheme": "dark", "colorSchemeInverse": "light"}}
+DARK_CARD = {"color": {
+    "background": ld(BASES["neutral"]["text"][0], "var(--wp--preset--color--background, transparent)"),
+    "text": ld(BASES["neutral"]["text"][1], "var(--wp--preset--color--foreground, currentColor)"),
+}}
+# shadcn's radius options 0 and 1rem, on its scale of -4px, -2px, 0 and +4px.
+CORNERS = {
+    "sharp": ("Sharp", radii("0", "0", "0", "0"), {"badgeRadius": "0"}),
+    "round": ("Round", radii("0.75rem", "0.875rem", "1rem", "1.25rem"), {}),
+}
+
+style("01-dark.json", "Dark", DARK, DARK_CARD)
+for i, (slug, (title, sizes, custom)) in enumerate(CORNERS.items()):
+    border = {"border": {"radiusSizes": sizes}}
+    style(f"0{2 * i + 2}-{slug}.json", title, {**border, **({"custom": custom} if custom else {})})
+    style(f"0{2 * i + 3}-dark-{slug}.json", f"Dark, {title}", {**border, "custom": {**DARK["custom"], **custom}}, DARK_CARD)
+
+order = 0
+for base in BASES:
+    for accent in (None, *ACCENTS):
+        if (base, accent) == ("neutral", None):
+            continue
+        order += 1
+        name = f"{base}-{accent}" if accent else base
+        title = " ".join([BASES[base]["title"]] + ([ACCENTS[accent]["title"]] if accent else []))
+        write(os.path.join(out, "styles", "colors", f"{order:02d}-{name}.json"), {
+            "$schema": "https://schemas.wp.org/trunk/theme.json",
+            "version": 3, "title": title,
+            "settings": {
+                "color": {"palette": palette(tokens(base, accent))},
+                "custom": {"color": custom_color(base, accent)},
+            },
+        })
 
 # Block style variations, one file each, as registered partials in styles/blocks/.
 def variation(fname, title, slug, block_types, styles):
@@ -399,18 +565,18 @@ variation("button-secondary.json", "Secondary", "secondary", ["core/button"], {
 })
 variation("button-ghost.json", "Ghost", "ghost", ["core/button"], {
     "color": {"background": "transparent", "text": c("foreground")},
-    ":hover": {"color": {"background": "var(--wp--custom--ghost-hover)", "text": c("accent-foreground")}},
-    ":active": {"color": {"background": "var(--wp--custom--ghost-hover)", "text": c("accent-foreground")}},
+    ":hover": {"color": {"background": "var(--wp--custom--color--ghost-hover)", "text": c("accent-foreground")}},
+    ":active": {"color": {"background": "var(--wp--custom--color--ghost-hover)", "text": c("accent-foreground")}},
 })
 variation("button-destructive.json", "Destructive", "destructive", ["core/button"], {
-    "color": {"background": "var(--wp--custom--destructive-surface)", "text": "#fff"},
-    ":hover": {"color": {"background": "var(--wp--custom--destructive-hover)", "text": "#fff"}},
-    ":active": {"color": {"background": "var(--wp--custom--destructive-active)", "text": "#fff"}},
+    "color": {"background": "var(--wp--custom--color--destructive-surface)", "text": "#fff"},
+    ":hover": {"color": {"background": "var(--wp--custom--color--destructive-hover)", "text": "#fff"}},
+    ":active": {"color": {"background": "var(--wp--custom--color--destructive-active)", "text": "#fff"}},
 })
 variation("button-link.json", "Link", "link", ["core/button"], {
-    "color": {"background": "transparent", "text": c("primary")},
-    ":hover": {"color": {"background": "transparent", "text": c("primary")}, "typography": {"textDecoration": "underline"}},
-    ":active": {"color": {"background": "transparent", "text": c("primary")}},
+    "color": {"background": "transparent", "text": "var(--wp--custom--color--primary-text)"},
+    ":hover": {"color": {"background": "transparent", "text": "var(--wp--custom--color--primary-text)"}, "typography": {"textDecoration": "underline"}},
+    ":active": {"color": {"background": "transparent", "text": "var(--wp--custom--color--primary-text)"}},
     "css": "& .wp-block-button__link{text-underline-offset:4px;}",
 })
 
@@ -439,9 +605,49 @@ alert_d["color"]["text"] = c("destructive")
 alert_d["css"] = "& > :first-child{font-weight:500;letter-spacing:-0.025em;} & > :not(:first-child){color:var(--wp--preset--color--destructive);}"
 variation("group-alert-destructive.json", "Alert Destructive", "alert-destructive", ["core/group"], alert_d)
 
+# Section styles. Inverted flips color-scheme for everything inside it, so every
+# token in the section takes its other side and no block needs a rule of its own.
+# On a muted surface, secondary fills are the same gray as the surface, so they
+# move one step further from the background.
+def step(pct):
+    return f"color-mix(in oklab, {c('foreground')} {pct}%, {c('background')})"
+
+BAND_SOFT = ld(step(9), step(20))
+SECTION_PADDING = {"top": sp("80"), "bottom": sp("80"), "left": sp("40"), "right": sp("40")}
+SECTION = ["core/group"]
+variation("section-inverted.json", "Section, Inverted", "section-inverted", SECTION, {
+    "color": {"background": c("background"), "text": c("foreground")},
+    "spacing": {"padding": SECTION_PADDING},
+    "css": "&{color-scheme:var(--wp--custom--color-scheme-inverse);}",
+})
+variation("section-muted.json", "Section, Muted", "section-muted", SECTION, {
+    "color": {"background": "var(--wp--custom--color--band)", "text": c("foreground")},
+    "spacing": {"padding": SECTION_PADDING},
+    "css": "&{--wp--preset--color--secondary:" + BAND_SOFT + ";--wp--custom--color--ghost-hover:" + BAND_SOFT + ";}",
+})
+variation("section-inset.json", "Section, Inset", "section-inset", SECTION, {
+    "color": {"text": c("foreground")},
+    "spacing": {"padding": {"top": "calc(var(--wp--preset--spacing--70) + 2rem)", "bottom": "calc(var(--wp--preset--spacing--70) + 2rem)", "left": "clamp(1.25rem, 5vw, 4rem)", "right": "clamp(1.25rem, 5vw, 4rem)"}},
+})
+
+variation("group-card-highlighted.json", "Card, Highlighted", "card-highlighted", ["core/group", "core/column"], {
+    **card,
+    "border": {**card["border"], "color": c("primary")},
+    "shadow": f"0 0 0 1px {c('primary')}, var(--wp--preset--shadow--md)",
+})
+variation("group-frame.json", "Frame", "frame", ["core/group", "core/column"], {
+    "border": {"color": c("border"), "width": "1px", "style": "solid", "radius": r("xl")},
+    "color": {"background": "var(--wp--custom--color--band)", "text": c("foreground")},
+    "spacing": {"padding": {"top": "clamp(1rem, 4vw, 3rem)", "bottom": "clamp(1rem, 4vw, 3rem)", "left": "clamp(1rem, 4vw, 3rem)", "right": "clamp(1rem, 4vw, 3rem)"}},
+})
+variation("group-hairline-grid.json", "Hairline Grid", "hairline-grid", ["core/group"], {
+    "border": {"color": c("border"), "width": "1px", "style": "solid", "radius": r("xl")},
+    "spacing": {"blockGap": "1px"},
+})
+
 def badge(bg, text, border="transparent"):
     return {
-        "border": {"radius": r("full"), "width": "1px", "style": "solid", "color": border},
+        "border": {"radius": "var(--wp--custom--badge-radius)", "width": "1px", "style": "solid", "color": border},
         "color": {"background": bg, "text": text},
         "spacing": {"padding": {"top": "0.125rem", "bottom": "0.125rem", "left": "0.5rem", "right": "0.5rem"}},
         "typography": {"fontSize": fs("xs"), "fontWeight": "500", "lineHeight": "1rem"},
@@ -450,8 +656,25 @@ def badge(bg, text, border="transparent"):
 variation("badge.json", "Badge", "badge", ["core/paragraph"], badge(c("primary"), c("primary-foreground")))
 variation("badge-secondary.json", "Badge Secondary", "badge-secondary", ["core/paragraph"], badge(c("secondary"), c("secondary-foreground")))
 variation("badge-outline.json", "Badge Outline", "badge-outline", ["core/paragraph"], badge("transparent", c("foreground"), c("border")))
-variation("badge-destructive.json", "Badge Destructive", "badge-destructive", ["core/paragraph"], badge("var(--wp--custom--destructive-surface)", "#fff"))
+variation("badge-destructive.json", "Badge Destructive", "badge-destructive", ["core/paragraph"], badge("var(--wp--custom--color--destructive-surface)", "#fff"))
 
+variation("text-initials.json", "Initials", "initials", ["core/paragraph"], {
+    "border": {"radius": r("full"), "width": "1px", "style": "solid", "color": c("border")},
+    "color": {"background": c("secondary"), "text": c("secondary-foreground")},
+    "typography": {"fontSize": fs("xs"), "fontWeight": "500", "lineHeight": "1"},
+    "css": "&{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;box-sizing:border-box;}",
+})
+variation("quote-plain.json", "Plain", "plain", ["core/quote"], {
+    "typography": {"fontStyle": "normal"},
+})
+variation("list-check.json", "Check", "check", ["core/list"], {
+    "typography": {"fontSize": fs("sm"), "lineHeight": "1.25rem"},
+})
+variation("icon-tile.json", "Tile", "tile", ["core/icon"], {
+    "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": c("border")},
+    "color": {"background": c("background"), "text": c("foreground")},
+    "shadow": SHADOW_XS,
+})
 variation("text-lead.json", "Lead", "lead", ["core/paragraph"], {
     "color": {"text": c("muted-foreground")},
     "typography": {"fontSize": fs("xl"), "lineHeight": "1.6"},
@@ -479,8 +702,11 @@ variation("quote-card.json", "Card", "card", ["core/quote"], {
 variation("table-bordered.json", "Bordered", "bordered", ["core/table"], {
     "typography": {"fontSize": fs("sm")},
 })
+variation("table-comparison.json", "Comparison", "comparison", ["core/table"], {
+    "typography": {"fontSize": fs("sm")},
+})
 variation("search-outline.json", "Outline Button", "outline-button", ["core/search"], {
-    "css": "& .wp-block-search__button{background-color:var(--wp--custom--outline-background);border-color:var(--wp--custom--outline-border);color:var(--wp--preset--color--foreground);box-shadow:var(--wp--preset--shadow--xs);} & .wp-block-search__button:hover{background-color:var(--wp--custom--outline-hover);color:var(--wp--preset--color--accent-foreground);} & .wp-block-search__button:focus-visible{border-color:var(--wp--custom--focus-ring);box-shadow:0 0 0 3px var(--wp--custom--focus-ring);}",
+    "css": "& .wp-block-search__button{background-color:var(--wp--custom--color--outline-background);border-color:var(--wp--custom--color--outline-border);color:var(--wp--preset--color--foreground);box-shadow:var(--wp--preset--shadow--xs);} & .wp-block-search__button:hover{background-color:var(--wp--custom--color--outline-hover);color:var(--wp--preset--color--accent-foreground);} & .wp-block-search__button:focus-visible{border-color:var(--wp--custom--color--focus-ring);box-shadow:0 0 0 3px var(--wp--custom--color--focus-ring);}",
 })
 variation("image-bordered.json", "Bordered", "bordered", ["core/image", "core/post-featured-image"], {
     "css": "& img{border:1px solid var(--wp--preset--color--border);border-radius:var(--wp--preset--border-radius--xl);}",

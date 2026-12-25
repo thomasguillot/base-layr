@@ -8,18 +8,18 @@
 	],
 	"styles": {
 		"color": {
-			"background": "var(--wp--custom--destructive-surface)",
+			"background": "var(--wp--custom--color--destructive-surface)",
 			"text": "#fff"
 		},
 		":hover": {
 			"color": {
-				"background": "var(--wp--custom--destructive-hover)",
+				"background": "var(--wp--custom--color--destructive-hover)",
 				"text": "#fff"
 			}
 		},
 		":active": {
 			"color": {
-				"background": "var(--wp--custom--destructive-active)",
+				"background": "var(--wp--custom--color--destructive-active)",
 				"text": "#fff"
 			}
 		}

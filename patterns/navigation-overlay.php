@@ -7,7 +7,7 @@
  * Description: The small-screen menu as a sheet: the site title and a close button, the menu as a column of ghost items, and a search field.
  *
  * @package Base_Layr
- * @since Base Layr 0.1.0
+ * @since Base Layr 1.0.0
  */
 
 ?>

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Section, Inset",
+	"slug": "section-inset",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"color": {
+			"text": "var(--wp--preset--color--foreground)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "calc(var(--wp--preset--spacing--70) + 2rem)",
+				"bottom": "calc(var(--wp--preset--spacing--70) + 2rem)",
+				"left": "clamp(1.25rem, 5vw, 4rem)",
+				"right": "clamp(1.25rem, 5vw, 4rem)"
+			}
+		}
+	}
+}

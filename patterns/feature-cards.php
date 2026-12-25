@@ -1,60 +1,115 @@
 <?php
 /**
- * Title: Feature Cards
+ * Title: Feature Grid
  * Slug: base-layr/feature-cards
- * Categories: base-layr, featured, text
- * Keywords: features, cards, columns
+ * Categories: base-layr, featured, services
+ * Keywords: features, icons, grid, services, list
  * Viewport width: 1280
- * Description: A heading and three cards in a row, each with a badge, a title and a short description.
+ * Description: Six short features in a grid of hairlines, each with an icon, a title and a sentence.
  *
  * @package Base_Layr
- * @since Base Layr 0.1.0
+ * @since Base Layr 1.0.0
  */
 
-$base_layr_features = array(
-	array(
-		__( 'Tokens', 'base-layr' ),
-		__( 'One palette, everywhere', 'base-layr' ),
-		__( 'Background, foreground, muted, accent and border are presets, so every block draws from the same handful of colours.', 'base-layr' ),
-	),
-	array(
-		__( 'Blocks', 'base-layr' ),
-		__( 'Styles, not custom blocks', 'base-layr' ),
-		__( 'Cards, badges and alerts are block styles on Group and Paragraph. Your content stays portable.', 'base-layr' ),
-	),
-	array(
-		__( 'Modes', 'base-layr' ),
-		__( 'Light and dark', 'base-layr' ),
-		__( 'Switch the whole site to the dark style in one click. Every component follows.', 'base-layr' ),
-	),
-);
 ?>
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"constrained","contentSize":"40rem","justifyContent":"left"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Everything in its place', 'base-layr' ); ?></h2>
-<!-- /wp:heading -->
+<!-- wp:group {"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"verticalAlignment":"bottom","align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-bottom alignwide"><!-- wp:column {"verticalAlignment":"bottom","width":"58%"} -->
+<div class="wp-block-column is-vertically-aligned-bottom" style="flex-basis:58%"><!-- wp:heading {"fontSize":"display-sm"} -->
+<h2 class="wp-block-heading has-display-sm-font-size"><?php esc_html_e( 'The small things that save an afternoon', 'base-layr' ); ?></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:column -->
 
-<!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'A small set of decisions, applied consistently.', 'base-layr' ); ?></p>
+<!-- wp:column {"verticalAlignment":"bottom","width":"42%"} -->
+<div class="wp-block-column is-vertically-aligned-bottom" style="flex-basis:42%"><!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Included in every plan, with nothing to install.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group -->
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
 
-<!-- wp:columns -->
-<div class="wp-block-columns"><?php foreach ( $base_layr_features as $base_layr_feature ) : ?><!-- wp:column {"className":"is-style-card"} -->
-<div class="wp-block-column is-style-card"><!-- wp:paragraph {"className":"is-style-badge-secondary"} -->
-<p class="is-style-badge-secondary"><?php echo esc_html( $base_layr_feature[0] ); ?></p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"align":"wide","className":"is-style-hairline-grid","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
+<div class="wp-block-group alignwide is-style-hairline-grid"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"core/calendar","className":"is-style-tile"} /-->
 
-<!-- wp:heading {"level":3,"fontSize":"lg"} -->
-<h3 class="wp-block-heading has-lg-font-size"><?php echo esc_html( $base_layr_feature[1] ); ?></h3>
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
+<h3 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Shared calendar', 'base-layr' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php echo esc_html( $base_layr_feature[2] ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'Day, week and crew views, with travel time between jobs.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:column -->
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 
-<?php endforeach; ?></div>
-<!-- /wp:columns --></div>
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"core/receipt","className":"is-style-tile"} /-->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
+<h3 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Quotes and invoices', 'base-layr' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'Start from your price list. Deposits and part payments included.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"core/bell","className":"is-style-tile"} /-->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
+<h3 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Reminders', 'base-layr' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'Customers hear from you the day before and when you set off.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"core/map-marker","className":"is-style-tile"} /-->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
+<h3 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Route order', 'base-layr' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'Put the day in an order that cuts the driving.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"core/people","className":"is-style-tile"} /-->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
+<h3 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Crew access', 'base-layr' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'Give each person the jobs they are on, and nothing else.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"core/shield","className":"is-style-tile"} /-->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
+<h3 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Daily backups', 'base-layr' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'Your records are copied every night and kept for a year.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->

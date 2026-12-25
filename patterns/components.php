@@ -5,10 +5,10 @@
  * Categories: base-layr
  * Keywords: styles, kitchen sink, buttons, badges, cards, table
  * Viewport width: 1280
- * Description: Every block style the theme adds, side by side: buttons, badges, cards, alerts, text styles, quotes, separators, tables, search and details.
+ * Description: The theme's block styles, side by side: buttons, badges, cards, alerts, frames, icons, text styles, lists, quotes, separators, tables, search and details.
  *
  * @package Base_Layr
- * @since Base Layr 0.1.0
+ * @since Base Layr 1.0.0
  */
 
 $base_layr_buttons = array(
@@ -39,6 +39,8 @@ $base_layr_tables = array(
 	'is-style-stripes'  => __( 'Stripes.', 'base-layr' ),
 	'is-style-bordered' => __( 'Bordered.', 'base-layr' ),
 );
+
+$base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shield' );
 ?>
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"className":"is-style-section"} -->
@@ -116,6 +118,38 @@ $base_layr_tables = array(
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
+
+<!-- wp:heading {"className":"is-style-section"} -->
+<h2 class="wp-block-heading is-style-section"><?php esc_html_e( 'Frames, icons and lists', 'base-layr' ); ?></h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"is-style-frame","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-frame"><!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column {"className":"is-style-card"} -->
+<div class="wp-block-column is-style-card"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group"><?php foreach ( $base_layr_icons as $base_layr_icon ) : ?><!-- wp:icon {"icon":"core/<?php echo esc_attr( $base_layr_icon ); ?>","className":"is-style-tile"} /-->
+
+<?php endforeach; ?></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'Icon blocks with the Tile style, in a card, on a Group with the Frame style.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"className":"is-style-card-highlighted"} -->
+<div class="wp-block-column is-style-card-highlighted"><!-- wp:list {"className":"is-style-check"} -->
+<ul class="wp-block-list is-style-check"><!-- wp:list-item -->
+<li><?php esc_html_e( 'A List block with the Check style', 'base-layr' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'In a Column with the Card, Highlighted style', 'base-layr' ); ?></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
 
 <!-- wp:heading {"className":"is-style-section"} -->
 <h2 class="wp-block-heading is-style-section"><?php esc_html_e( 'Text', 'base-layr' ); ?></h2>

@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Dark",
+	"settings": {
+		"custom": {
+			"colorScheme": "dark",
+			"colorSchemeInverse": "light"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "light-dark(oklch(0.145 0 0), var(--wp--preset--color--background, transparent))",
+			"text": "light-dark(oklch(0.985 0 0), var(--wp--preset--color--foreground, currentColor))"
+		}
+	}
+}

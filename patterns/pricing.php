@@ -2,91 +2,186 @@
 /**
  * Title: Pricing Cards
  * Slug: base-layr/pricing
- * Categories: base-layr, call-to-action
- * Keywords: pricing, plans, cards
+ * Categories: base-layr, call-to-action, services
+ * Keywords: pricing, plans, cards, subscription, tiers
  * Viewport width: 1280
- * Description: Three plans as cards, each with a name, a price, a list of what is included and a button.
+ * Description: Three plans as cards with a price, a button and what is included. The middle plan is highlighted.
  *
  * @package Base_Layr
- * @since Base Layr 0.1.0
+ * @since Base Layr 1.0.0
  */
 
-$base_layr_plans = array(
-	array(
-		'name'   => __( 'Starter', 'base-layr' ),
-		'badge'  => '',
-		'price'  => __( '$0', 'base-layr' ),
-		'note'   => __( 'For trying things out.', 'base-layr' ),
-		'items'  => array( __( 'One site', 'base-layr' ), __( 'Core components', 'base-layr' ), __( 'Community support', 'base-layr' ) ),
-		'button' => __( 'Start for free', 'base-layr' ),
-		'style'  => 'is-style-outline',
-	),
-	array(
-		'name'   => __( 'Studio', 'base-layr' ),
-		'badge'  => __( 'Popular', 'base-layr' ),
-		'price'  => __( '$19', 'base-layr' ),
-		'note'   => __( 'For freelancers and small studios.', 'base-layr' ),
-		'items'  => array( __( 'Five sites', 'base-layr' ), __( 'All components and patterns', 'base-layr' ), __( 'Email support', 'base-layr' ) ),
-		'button' => __( 'Choose Studio', 'base-layr' ),
-		'style'  => '',
-	),
-	array(
-		'name'   => __( 'Agency', 'base-layr' ),
-		'badge'  => '',
-		'price'  => __( '$49', 'base-layr' ),
-		'note'   => __( 'For teams shipping every week.', 'base-layr' ),
-		'items'  => array( __( 'Unlimited sites', 'base-layr' ), __( 'Shared libraries', 'base-layr' ), __( 'Priority support', 'base-layr' ) ),
-		'button' => __( 'Contact sales', 'base-layr' ),
-		'style'  => 'is-style-secondary',
-	),
-);
 ?>
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}}} -->
-<h2 class="wp-block-heading has-text-align-center"><?php esc_html_e( 'Simple pricing', 'base-layr' ); ?></h2>
+<!-- wp:group {"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"constrained","contentSize":"40rem"}} -->
+<div class="wp-block-group alignwide"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}},"fontSize":"display-sm"} -->
+<h2 class="wp-block-heading has-text-align-center has-display-sm-font-size"><?php esc_html_e( 'Pay for the crew you have', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:columns -->
-<div class="wp-block-columns"><?php foreach ( $base_layr_plans as $base_layr_plan ) : ?><!-- wp:column {"className":"is-style-card"} -->
-<div class="wp-block-column is-style-card"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
-<h3 class="wp-block-heading has-base-font-size"><?php echo esc_html( $base_layr_plan['name'] ); ?></h3>
-<!-- /wp:heading --><?php if ( $base_layr_plan['badge'] ) : ?>
-
-<!-- wp:paragraph {"className":"is-style-badge"} -->
-<p class="is-style-badge"><?php echo esc_html( $base_layr_plan['badge'] ); ?></p>
-<!-- /wp:paragraph --><?php endif; ?></div>
+<!-- wp:paragraph {"className":"is-style-lead","style":{"typography":{"textAlign":"center"}},"fontSize":"lg"} -->
+<p class="has-text-align-center is-style-lead has-lg-font-size"><?php esc_html_e( 'Every plan starts with 30 free days. Change or cancel at any time.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"600","letterSpacing":"-0.025em","lineHeight":"1.1"}},"fontSize":"display-sm"} -->
-<p class="has-display-sm-font-size" style="font-weight:600;letter-spacing:-0.025em;line-height:1.1"><?php echo esc_html( $base_layr_plan['price'] ); ?> <span class="has-sm-font-size" style="font-weight:400;letter-spacing:0"><?php esc_html_e( '/ month', 'base-layr' ); ?></span></p>
+<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|30","left":"var:preset|spacing|30"}}}} -->
+<div class="wp-block-columns alignwide"><!-- wp:column {"className":"is-style-card"} -->
+<div class="wp-block-column is-style-card"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lg"} -->
+<h3 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Solo', 'base-layr' ); ?></h3>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"600"}},"fontSize":"display"} -->
+<p class="has-display-font-size" style="font-weight:600"><?php esc_html_e( '$0', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php echo esc_html( $base_layr_plan['note'] ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'per month', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'For one person and one van.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"width":100,"className":"is-style-outline"} -->
+<div class="wp-block-button has-custom-width wp-block-button__width-100 is-style-outline"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Start for free', 'base-layr' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
 
 <!-- wp:separator -->
 <hr class="wp-block-separator has-alpha-channel-opacity"/>
 <!-- /wp:separator -->
 
-<!-- wp:list {"fontSize":"sm"} -->
-<ul class="wp-block-list has-sm-font-size"><?php foreach ( $base_layr_plan['items'] as $base_layr_item ) : ?><!-- wp:list-item -->
-<li><?php echo esc_html( $base_layr_item ); ?></li>
+<!-- wp:list {"className":"is-style-check"} -->
+<ul class="wp-block-list is-style-check"><!-- wp:list-item -->
+<li><?php esc_html_e( '20 jobs a month', 'base-layr' ); ?></li>
 <!-- /wp:list-item -->
 
-<?php endforeach; ?></ul>
-<!-- /wp:list -->
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Quotes and invoices', 'base-layr' ); ?></li>
+<!-- /wp:list-item -->
 
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"width":100<?php echo $base_layr_plan['style'] ? ',"className":"' . esc_attr( $base_layr_plan['style'] ) . '"' : ''; ?>} -->
-<div class="wp-block-button has-custom-width wp-block-button__width-100<?php echo $base_layr_plan['style'] ? ' ' . esc_attr( $base_layr_plan['style'] ) : ''; ?>"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html( $base_layr_plan['button'] ); ?></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Email support', 'base-layr' ); ?></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
 <!-- /wp:column -->
 
-<?php endforeach; ?></div>
+<!-- wp:column {"className":"is-style-card-highlighted"} -->
+<div class="wp-block-column is-style-card-highlighted"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lg"} -->
+<h3 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Crew', 'base-layr' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"is-style-badge"} -->
+<p class="is-style-badge"><?php esc_html_e( 'Most popular', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"600"}},"fontSize":"display"} -->
+<p class="has-display-font-size" style="font-weight:600"><?php esc_html_e( '$39', 'base-layr' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'per month', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'For teams that share a calendar.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"width":100} -->
+<div class="wp-block-button has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Start a free trial', 'base-layr' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:list {"className":"is-style-check"} -->
+<ul class="wp-block-list is-style-check"><!-- wp:list-item -->
+<li><?php esc_html_e( 'Unlimited jobs', 'base-layr' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Up to 10 people', 'base-layr' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Text message reminders', 'base-layr' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Card payments', 'base-layr' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Phone support', 'base-layr' ); ?></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"className":"is-style-card"} -->
+<div class="wp-block-column is-style-card"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lg"} -->
+<h3 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Company', 'base-layr' ); ?></h3>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"600"}},"fontSize":"display"} -->
+<p class="has-display-font-size" style="font-weight:600"><?php esc_html_e( '$119', 'base-layr' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'per month', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'For several crews and an office.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"width":100,"className":"is-style-outline"} -->
+<div class="wp-block-button has-custom-width wp-block-button__width-100 is-style-outline"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Talk to sales', 'base-layr' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:list {"className":"is-style-check"} -->
+<ul class="wp-block-list is-style-check"><!-- wp:list-item -->
+<li><?php esc_html_e( 'Everything in Crew', 'base-layr' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Unlimited people', 'base-layr' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Accounting sync', 'base-layr' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'A named contact', 'base-layr' ); ?></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->

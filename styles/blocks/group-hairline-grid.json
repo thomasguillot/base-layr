@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Hairline Grid",
+	"slug": "hairline-grid",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"border": {
+			"color": "var(--wp--preset--color--border)",
+			"width": "1px",
+			"style": "solid",
+			"radius": "var(--wp--preset--border-radius--xl)"
+		},
+		"spacing": {
+			"blockGap": "1px"
+		}
+	}
+}

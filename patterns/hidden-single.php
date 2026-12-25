@@ -7,7 +7,7 @@
  * Description: A post: categories, title, date and author, featured image, content, tags, post navigation and comments.
  *
  * @package Base_Layr
- * @since Base Layr 0.1.0
+ * @since Base Layr 1.0.0
  */
 
 ?>

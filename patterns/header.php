@@ -7,7 +7,7 @@
  * Description: Site title on the left, navigation and a compact search field on the right.
  *
  * @package Base_Layr
- * @since Base Layr 0.1.0
+ * @since Base Layr 1.0.0
  */
 
 ?>

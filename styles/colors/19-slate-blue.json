@@ -1,0 +1,111 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Slate Blue",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "light-dark(oklch(0.488 0.243 264.376), oklch(0.546 0.245 262.881))",
+					"name": "Primary",
+					"slug": "primary"
+				},
+				{
+					"color": "light-dark(oklch(0.54 0.046 257.417), oklch(0.704 0.04 256.788))",
+					"name": "Muted Foreground",
+					"slug": "muted-foreground"
+				},
+				{
+					"color": "light-dark(oklch(0.129 0.042 264.695), oklch(0.984 0.003 247.858))",
+					"name": "Foreground",
+					"slug": "foreground"
+				},
+				{
+					"color": "light-dark(oklch(1 0 0), oklch(0.129 0.042 264.695))",
+					"name": "Background",
+					"slug": "background"
+				},
+				{
+					"color": "light-dark(oklch(1 0 0), oklch(0.208 0.042 265.755))",
+					"name": "Card",
+					"slug": "card"
+				},
+				{
+					"color": "light-dark(oklch(0.129 0.042 264.695), oklch(0.984 0.003 247.858))",
+					"name": "Card Foreground",
+					"slug": "card-foreground"
+				},
+				{
+					"color": "light-dark(oklch(1 0 0), oklch(0.208 0.042 265.755))",
+					"name": "Popover",
+					"slug": "popover"
+				},
+				{
+					"color": "light-dark(oklch(0.129 0.042 264.695), oklch(0.984 0.003 247.858))",
+					"name": "Popover Foreground",
+					"slug": "popover-foreground"
+				},
+				{
+					"color": "oklch(0.97 0.014 254.604)",
+					"name": "Primary Foreground",
+					"slug": "primary-foreground"
+				},
+				{
+					"color": "light-dark(oklch(0.968 0.007 247.896), oklch(0.279 0.041 260.031))",
+					"name": "Secondary",
+					"slug": "secondary"
+				},
+				{
+					"color": "light-dark(oklch(0.208 0.042 265.755), oklch(0.984 0.003 247.858))",
+					"name": "Secondary Foreground",
+					"slug": "secondary-foreground"
+				},
+				{
+					"color": "light-dark(oklch(0.968 0.007 247.896), oklch(0.279 0.041 260.031))",
+					"name": "Muted",
+					"slug": "muted"
+				},
+				{
+					"color": "light-dark(oklch(0.968 0.007 247.896), oklch(0.279 0.041 260.031))",
+					"name": "Accent",
+					"slug": "accent"
+				},
+				{
+					"color": "light-dark(oklch(0.208 0.042 265.755), oklch(0.984 0.003 247.858))",
+					"name": "Accent Foreground",
+					"slug": "accent-foreground"
+				},
+				{
+					"color": "light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216))",
+					"name": "Destructive",
+					"slug": "destructive"
+				},
+				{
+					"color": "light-dark(oklch(0.929 0.013 255.508), oklch(1 0 0 / 10%))",
+					"name": "Border",
+					"slug": "border"
+				},
+				{
+					"color": "light-dark(oklch(0.929 0.013 255.508), oklch(1 0 0 / 15%))",
+					"name": "Input",
+					"slug": "input"
+				},
+				{
+					"color": "light-dark(oklch(0.704 0.04 256.788), oklch(0.551 0.027 264.364))",
+					"name": "Ring",
+					"slug": "ring"
+				}
+			]
+		},
+		"custom": {
+			"color": {
+				"inputBorder": "light-dark(oklch(0.62 0.04 256.788), oklch(0.554 0.046 257.417))",
+				"focusRing": "light-dark(oklch(0.546 0.245 262.881), oklch(0.623 0.214 259.815))",
+				"link": "light-dark(oklch(0.488 0.243 264.376), oklch(0.809 0.105 251.813))",
+				"primaryText": "light-dark(oklch(0.488 0.243 264.376), oklch(0.809 0.105 251.813))",
+				"primaryHover": "light-dark(color-mix(in oklab, var(--wp--preset--color--primary) 90%, black), color-mix(in oklab, var(--wp--preset--color--primary) 90%, transparent))",
+				"primaryActive": "light-dark(color-mix(in oklab, var(--wp--preset--color--primary) 80%, black), color-mix(in oklab, var(--wp--preset--color--primary) 80%, transparent))"
+			}
+		}
+	}
+}

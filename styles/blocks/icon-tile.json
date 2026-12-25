@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Tile",
+	"slug": "tile",
+	"blockTypes": [
+		"core/icon"
+	],
+	"styles": {
+		"border": {
+			"radius": "var(--wp--preset--border-radius--md)",
+			"width": "1px",
+			"style": "solid",
+			"color": "var(--wp--preset--color--border)"
+		},
+		"color": {
+			"background": "var(--wp--preset--color--background)",
+			"text": "var(--wp--preset--color--foreground)"
+		},
+		"shadow": "var(--wp--preset--shadow--xs)"
+	}
+}

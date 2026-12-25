@@ -39,92 +39,92 @@
 			"defaultPalette": false,
 			"palette": [
 				{
-					"color": "oklch(1 0 0)",
-					"name": "Background",
-					"slug": "background"
-				},
-				{
-					"color": "oklch(0.145 0 0)",
-					"name": "Foreground",
-					"slug": "foreground"
-				},
-				{
-					"color": "oklch(1 0 0)",
-					"name": "Card",
-					"slug": "card"
-				},
-				{
-					"color": "oklch(0.145 0 0)",
-					"name": "Card Foreground",
-					"slug": "card-foreground"
-				},
-				{
-					"color": "oklch(1 0 0)",
-					"name": "Popover",
-					"slug": "popover"
-				},
-				{
-					"color": "oklch(0.145 0 0)",
-					"name": "Popover Foreground",
-					"slug": "popover-foreground"
-				},
-				{
-					"color": "oklch(0.205 0 0)",
+					"color": "light-dark(oklch(0.205 0 0), oklch(0.922 0 0))",
 					"name": "Primary",
 					"slug": "primary"
 				},
 				{
-					"color": "oklch(0.985 0 0)",
-					"name": "Primary Foreground",
-					"slug": "primary-foreground"
-				},
-				{
-					"color": "oklch(0.97 0 0)",
-					"name": "Secondary",
-					"slug": "secondary"
-				},
-				{
-					"color": "oklch(0.205 0 0)",
-					"name": "Secondary Foreground",
-					"slug": "secondary-foreground"
-				},
-				{
-					"color": "oklch(0.97 0 0)",
-					"name": "Muted",
-					"slug": "muted"
-				},
-				{
-					"color": "oklch(0.54 0 0)",
+					"color": "light-dark(oklch(0.54 0 0), oklch(0.708 0 0))",
 					"name": "Muted Foreground",
 					"slug": "muted-foreground"
 				},
 				{
-					"color": "oklch(0.97 0 0)",
+					"color": "light-dark(oklch(0.145 0 0), oklch(0.985 0 0))",
+					"name": "Foreground",
+					"slug": "foreground"
+				},
+				{
+					"color": "light-dark(oklch(1 0 0), oklch(0.145 0 0))",
+					"name": "Background",
+					"slug": "background"
+				},
+				{
+					"color": "light-dark(oklch(1 0 0), oklch(0.205 0 0))",
+					"name": "Card",
+					"slug": "card"
+				},
+				{
+					"color": "light-dark(oklch(0.145 0 0), oklch(0.985 0 0))",
+					"name": "Card Foreground",
+					"slug": "card-foreground"
+				},
+				{
+					"color": "light-dark(oklch(1 0 0), oklch(0.205 0 0))",
+					"name": "Popover",
+					"slug": "popover"
+				},
+				{
+					"color": "light-dark(oklch(0.145 0 0), oklch(0.985 0 0))",
+					"name": "Popover Foreground",
+					"slug": "popover-foreground"
+				},
+				{
+					"color": "light-dark(oklch(0.985 0 0), oklch(0.205 0 0))",
+					"name": "Primary Foreground",
+					"slug": "primary-foreground"
+				},
+				{
+					"color": "light-dark(oklch(0.97 0 0), oklch(0.269 0 0))",
+					"name": "Secondary",
+					"slug": "secondary"
+				},
+				{
+					"color": "light-dark(oklch(0.205 0 0), oklch(0.985 0 0))",
+					"name": "Secondary Foreground",
+					"slug": "secondary-foreground"
+				},
+				{
+					"color": "light-dark(oklch(0.97 0 0), oklch(0.269 0 0))",
+					"name": "Muted",
+					"slug": "muted"
+				},
+				{
+					"color": "light-dark(oklch(0.97 0 0), oklch(0.269 0 0))",
 					"name": "Accent",
 					"slug": "accent"
 				},
 				{
-					"color": "oklch(0.205 0 0)",
+					"color": "light-dark(oklch(0.205 0 0), oklch(0.985 0 0))",
 					"name": "Accent Foreground",
 					"slug": "accent-foreground"
 				},
 				{
-					"color": "oklch(0.577 0.245 27.325)",
+					"color": "light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216))",
 					"name": "Destructive",
 					"slug": "destructive"
 				},
 				{
-					"color": "oklch(0.922 0 0)",
+					"color": "light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%))",
 					"name": "Border",
 					"slug": "border"
 				},
 				{
-					"color": "oklch(0.922 0 0)",
+					"color": "light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%))",
 					"name": "Input",
 					"slug": "input"
 				},
 				{
-					"color": "oklch(0.708 0 0)",
+					"color": "light-dark(oklch(0.708 0 0), oklch(0.556 0 0))",
 					"name": "Ring",
 					"slug": "ring"
 				}
@@ -132,16 +132,25 @@
 		},
 		"custom": {
 			"colorScheme": "light",
-			"outlineBackground": "var(--wp--preset--color--background)",
-			"outlineHover": "var(--wp--preset--color--accent)",
-			"outlineBorder": "var(--wp--preset--color--border)",
-			"ghostHover": "var(--wp--preset--color--accent)",
-			"destructiveSurface": "var(--wp--preset--color--destructive)",
-			"destructiveHover": "color-mix(in oklab, var(--wp--preset--color--destructive) 90%, transparent)",
-			"destructiveActive": "color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black)",
-			"inputBackground": "transparent",
-			"inputBorder": "oklch(0.62 0 0)",
-			"focusRing": "oklch(0.556 0 0)"
+			"colorSchemeInverse": "dark",
+			"badgeRadius": "var(--wp--preset--border-radius--full)",
+			"color": {
+				"inputBorder": "light-dark(oklch(0.62 0 0), oklch(0.556 0 0))",
+				"focusRing": "light-dark(oklch(0.556 0 0), oklch(0.708 0 0))",
+				"link": "currentColor",
+				"primaryText": "var(--wp--preset--color--primary)",
+				"primaryHover": "color-mix(in oklab, var(--wp--preset--color--primary) 90%, transparent)",
+				"primaryActive": "color-mix(in oklab, var(--wp--preset--color--primary) 80%, transparent)",
+				"outlineBackground": "light-dark(var(--wp--preset--color--background), color-mix(in oklab, var(--wp--preset--color--input) 30%, transparent))",
+				"outlineHover": "light-dark(var(--wp--preset--color--accent), color-mix(in oklab, var(--wp--preset--color--input) 50%, transparent))",
+				"outlineBorder": "light-dark(var(--wp--preset--color--border), var(--wp--preset--color--input))",
+				"ghostHover": "light-dark(var(--wp--preset--color--accent), color-mix(in oklab, var(--wp--preset--color--accent) 50%, transparent))",
+				"destructiveSurface": "light-dark(var(--wp--preset--color--destructive), color-mix(in oklab, var(--wp--preset--color--destructive) 60%, transparent))",
+				"destructiveHover": "light-dark(color-mix(in oklab, var(--wp--preset--color--destructive) 90%, transparent), color-mix(in oklab, var(--wp--preset--color--destructive) 65%, transparent))",
+				"destructiveActive": "light-dark(color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black), color-mix(in oklab, var(--wp--preset--color--destructive) 70%, transparent))",
+				"inputBackground": "light-dark(transparent, color-mix(in oklab, var(--wp--preset--color--input) 30%, transparent))",
+				"band": "light-dark(var(--wp--preset--color--muted), color-mix(in oklab, var(--wp--preset--color--muted) 45%, var(--wp--preset--color--background)))"
+			}
 		},
 		"layout": {
 			"contentSize": "672px",
@@ -387,7 +396,7 @@
 		"elements": {
 			"link": {
 				"color": {
-					"text": "currentColor"
+					"text": "var(--wp--custom--color--link)"
 				},
 				"typography": {
 					"textDecoration": "underline"
@@ -399,7 +408,7 @@
 				},
 				":focus-visible": {
 					"outline": {
-						"color": "var(--wp--custom--focus-ring)",
+						"color": "var(--wp--custom--color--focus-ring)",
 						"style": "solid",
 						"width": "2px",
 						"offset": "2px"
@@ -422,7 +431,6 @@
 			"h1": {
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--display-sm)",
-					"fontWeight": "800",
 					"lineHeight": "1.1"
 				}
 			},
@@ -479,19 +487,19 @@
 				},
 				":hover": {
 					"color": {
-						"background": "color-mix(in oklab, var(--wp--preset--color--primary) 90%, transparent)",
+						"background": "var(--wp--custom--color--primary-hover)",
 						"text": "var(--wp--preset--color--primary-foreground)"
 					}
 				},
 				":focus-visible": {
 					"border": {
-						"color": "var(--wp--custom--focus-ring)"
+						"color": "var(--wp--custom--color--focus-ring)"
 					},
-					"shadow": "0 0 0 3px var(--wp--custom--focus-ring)"
+					"shadow": "0 0 0 3px var(--wp--custom--color--focus-ring)"
 				},
 				":active": {
 					"color": {
-						"background": "color-mix(in oklab, var(--wp--preset--color--primary) 80%, transparent)",
+						"background": "var(--wp--custom--color--primary-active)",
 						"text": "var(--wp--preset--color--primary-foreground)"
 					}
 				}
@@ -526,10 +534,10 @@
 					"radius": "var(--wp--preset--border-radius--md)",
 					"width": "1px",
 					"style": "solid",
-					"color": "var(--wp--custom--input-border)"
+					"color": "var(--wp--custom--color--input-border)"
 				},
 				"color": {
-					"background": "var(--wp--custom--input-background)",
+					"background": "var(--wp--custom--color--input-background)",
 					"text": "var(--wp--preset--color--foreground)"
 				},
 				"shadow": "var(--wp--preset--shadow--xs)",
@@ -553,9 +561,9 @@
 				},
 				":focus-visible": {
 					"border": {
-						"color": "var(--wp--custom--focus-ring)"
+						"color": "var(--wp--custom--color--focus-ring)"
 					},
-					"shadow": "0 0 0 3px var(--wp--custom--focus-ring)"
+					"shadow": "0 0 0 3px var(--wp--custom--color--focus-ring)"
 				}
 			},
 			"select": {
@@ -563,10 +571,10 @@
 					"radius": "var(--wp--preset--border-radius--md)",
 					"width": "1px",
 					"style": "solid",
-					"color": "var(--wp--custom--input-border)"
+					"color": "var(--wp--custom--color--input-border)"
 				},
 				"color": {
-					"background": "var(--wp--custom--input-background)",
+					"background": "var(--wp--custom--color--input-background)",
 					"text": "var(--wp--preset--color--foreground)"
 				},
 				"shadow": "var(--wp--preset--shadow--xs)",
@@ -585,9 +593,9 @@
 				},
 				":focus-visible": {
 					"border": {
-						"color": "var(--wp--custom--focus-ring)"
+						"color": "var(--wp--custom--color--focus-ring)"
 					},
-					"shadow": "0 0 0 3px var(--wp--custom--focus-ring)"
+					"shadow": "0 0 0 3px var(--wp--custom--color--focus-ring)"
 				}
 			}
 		},
@@ -601,12 +609,12 @@
 				"variations": {
 					"outline": {
 						"border": {
-							"color": "var(--wp--custom--outline-border)",
+							"color": "var(--wp--custom--color--outline-border)",
 							"width": "1px",
 							"style": "solid"
 						},
 						"color": {
-							"background": "var(--wp--custom--outline-background)",
+							"background": "var(--wp--custom--color--outline-background)",
 							"text": "var(--wp--preset--color--foreground)"
 						},
 						"shadow": "var(--wp--preset--shadow--xs)",
@@ -620,21 +628,21 @@
 						},
 						":hover": {
 							"color": {
-								"background": "var(--wp--custom--outline-hover)",
+								"background": "var(--wp--custom--color--outline-hover)",
 								"text": "var(--wp--preset--color--accent-foreground)"
 							}
 						},
 						":active": {
 							"color": {
-								"background": "var(--wp--custom--outline-hover)",
+								"background": "var(--wp--custom--color--outline-hover)",
 								"text": "var(--wp--preset--color--accent-foreground)"
 							}
 						},
 						":focus-visible": {
 							"border": {
-								"color": "var(--wp--custom--focus-ring)"
+								"color": "var(--wp--custom--color--focus-ring)"
 							},
-							"shadow": "0 0 0 3px var(--wp--custom--focus-ring)"
+							"shadow": "0 0 0 3px var(--wp--custom--color--focus-ring)"
 						}
 					}
 				}
@@ -679,6 +687,9 @@
 				},
 				"elements": {
 					"link": {
+						"color": {
+							"text": "currentColor"
+						},
 						"typography": {
 							"textDecoration": "none"
 						}
@@ -694,6 +705,9 @@
 				},
 				"elements": {
 					"link": {
+						"color": {
+							"text": "currentColor"
+						},
 						"typography": {
 							"textDecoration": "none"
 						}
@@ -729,9 +743,8 @@
 					}
 				},
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--sm)"
-				},
-				"css": "& summary{font-weight:500;cursor:pointer;} & summary:hover{text-decoration:underline;text-underline-offset:4px;} & > :not(summary){color:var(--wp--preset--color--muted-foreground);margin-block:0.5rem 0;}"
+					"lineHeight": "1.5rem"
+				}
 			},
 			"core/image": {
 				"border": {
@@ -782,6 +795,9 @@
 				},
 				"elements": {
 					"link": {
+						"color": {
+							"text": "currentColor"
+						},
 						"typography": {
 							"textDecoration": "none"
 						},
@@ -816,6 +832,9 @@
 				},
 				"elements": {
 					"link": {
+						"color": {
+							"text": "currentColor"
+						},
 						"typography": {
 							"textDecoration": "none"
 						},
@@ -830,6 +849,9 @@
 			"core/post-title": {
 				"elements": {
 					"link": {
+						"color": {
+							"text": "currentColor"
+						},
 						"typography": {
 							"textDecoration": "none"
 						},
@@ -908,6 +930,9 @@
 				},
 				"elements": {
 					"link": {
+						"color": {
+							"text": "currentColor"
+						},
 						"typography": {
 							"textDecoration": "none"
 						},
@@ -940,6 +965,15 @@
 			}
 		}
 	},
+	"customTemplates": [
+		{
+			"name": "page-no-title",
+			"title": "Page, No Title",
+			"postTypes": [
+				"page"
+			]
+		}
+	],
 	"templateParts": [
 		{
 			"area": "header",

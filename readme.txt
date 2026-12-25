@@ -3,21 +3,51 @@ Contributors: thomasguillot
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A block theme in a neutral, component-driven visual language.
+A base layer to make your own: pick a base color, an accent, a mode and the corners.
 
 == Description ==
 
-Base Layr is a block theme with a quiet grayscale palette, hairline borders, soft radii and compact controls. It ships a light and a dark style, and block styles for buttons, cards, badges, alerts, quotes, tables and search. On small screens the menu opens as a sheet, which is the Navigation Overlay template part and can be edited in the Site Editor. It has no build step and adds no front-end JavaScript of its own.
+Base Layr is a block theme you theme. Pick a base color, an accent, light or dark, and square or round corners, and every block follows. The starting point is quiet: grayscale, hairline borders, soft corners and compact controls.
+
+Under Appearance, Editor, Styles:
+
+* Styles: Light (the default) and Dark, each with default, sharp or round corners.
+* Palettes: four base colors (Neutral, Zinc, Stone, Slate), each alone or with one of five accents (Blue, Violet, Rose, Orange, Emerald). Every palette works in Light and Dark.
+
+Pick the style first, then the palette. A style replaces the palette; a palette leaves the style alone.
+
+Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testimonial wall and a large testimonial, questions and answers, pricing cards, a comparison table, a changelog, a team grid, contact, a newsletter band, a call to action, and a showcase of the block styles. There are two headers and two footers.
+
+Section styles for the Group block, Inverted, Muted and Inset, give a page rhythm. Other block styles cover buttons, cards, badges, alerts, frames, icons, lists, quotes, tables and search.
+
+The Page, No Title template is for pages whose content brings its own heading. On small screens the menu opens as a sheet, which is the Navigation Overlay template part and can be edited in the Site Editor.
+
+The contact and newsletter patterns use links and buttons, not a form. Put a form block from a plugin in their place if you have one.
+
+== Frequently Asked Questions ==
+
+= I picked a palette and nothing changed. Why? =
+
+The palettes use modern CSS color functions. WordPress removes those when the person saving is not allowed to post unfiltered HTML, which is the case for site administrators on a multisite network. A network administrator can apply the palette.
+
+= Which browsers does it need? =
+
+Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120 and Safari 17.5 and later support.
 
 == Changelog ==
 
-= 0.1.0 =
+= 1.0.0 =
 * First version.
-* Light and Dark styles, block styles, six templates, four patterns.
+* Styles: Light and Dark, each with default, sharp or round corners.
+* Palettes: four base colors, each alone or with one of five accents, working in Light and Dark.
+* Section styles for the Group block: Inverted, Muted and Inset.
+* Sixteen section patterns, a component showcase, two headers and two footers.
+* Block styles for buttons, cards, badges, alerts, frames, grids, icons, lists, quotes, tables and search.
+* Eight templates, and Page, No Title for pages that bring their own heading.
 * Right-to-left support through logical CSS properties.
 * A themed small-screen menu: the Navigation Overlay template part, a sheet with the menu and the search field.
 * Interaction states (hover, focus, active, placeholder) are set in theme.json, where the Styles panel can edit them.
@@ -45,7 +75,7 @@ Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 License: SIL Open Font License, Version 1.1 (see assets/fonts/geist/OFL.txt and assets/fonts/geist-mono/OFL.txt)
 Source: https://www.npmjs.com/package/@fontsource-variable/geist and https://www.npmjs.com/package/@fontsource-variable/geist-mono (version 5.3.1)
 
-shadcn/ui: the "neutral" theme's colour, radius and shadow token values, rewritten in theme.json. No code from the project is included. This theme is not affiliated with or endorsed by shadcn/ui.
+shadcn/ui: color, radius and shadow token values of its neutral, zinc, stone and slate base colors and its blue, violet, rose, orange and emerald themes, rewritten in theme.json and styles/, some of them changed for contrast. No code from the project is included. This theme is not affiliated with or endorsed by shadcn/ui.
 Copyright (c) 2023 shadcn
 License: MIT License
 Source: https://github.com/shadcn-ui/ui
@@ -55,4 +85,4 @@ Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
 
-The picture in screenshot.png is a capture of the theme's own patterns and holds no third-party image.
+The picture in screenshot.png is a capture of the theme's demo home page. The interface pictured in it was made for the demo, and it holds no third-party image.

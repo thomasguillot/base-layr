@@ -3,14 +3,14 @@
  * Base Layr functions and definitions.
  *
  * @package Base_Layr
- * @since Base Layr 0.1.0
+ * @since Base Layr 1.0.0
  */
 
 if ( ! function_exists( 'base_layr_setup' ) ) :
 	/**
 	 * Loads the theme stylesheet in the editors too.
 	 *
-	 * @since Base Layr 0.1.0
+	 * @since Base Layr 1.0.0
 	 *
 	 * @return void
 	 */
@@ -24,7 +24,7 @@ if ( ! function_exists( 'base_layr_enqueue_styles' ) ) :
 	/**
 	 * Enqueues the theme stylesheet.
 	 *
-	 * @since Base Layr 0.1.0
+	 * @since Base Layr 1.0.0
 	 *
 	 * @return void
 	 */
@@ -48,7 +48,7 @@ if ( ! function_exists( 'base_layr_register_pattern_categories' ) ) :
 	/**
 	 * Registers the pattern category the theme's patterns share.
 	 *
-	 * @since Base Layr 0.1.0
+	 * @since Base Layr 1.0.0
 	 *
 	 * @return void
 	 */
@@ -72,7 +72,7 @@ if ( ! function_exists( 'base_layr_name_search_landmark' ) ) :
 	 * another in the content. Each is a landmark, and landmarks of one kind
 	 * need names to be told apart by people who move between them.
 	 *
-	 * @since Base Layr 0.1.0
+	 * @since Base Layr 1.0.0
 	 *
 	 * @param string $block_content Markup of the Search block.
 	 * @param array  $block         The parsed block.
@@ -101,7 +101,7 @@ if ( ! function_exists( 'base_layr_make_table_scrollable_by_keyboard' ) ) :
 	 * On a narrow screen a wide table scrolls inside its figure. Without a
 	 * tab stop there, some browsers give keyboard users no way to scroll it.
 	 *
-	 * @since Base Layr 0.1.0
+	 * @since Base Layr 1.0.0
 	 *
 	 * @param string $block_content Markup of the Table block.
 	 * @return string Markup with the figure focusable.

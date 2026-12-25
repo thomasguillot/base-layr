@@ -13,13 +13,13 @@
 		},
 		":hover": {
 			"color": {
-				"background": "var(--wp--custom--ghost-hover)",
+				"background": "var(--wp--custom--color--ghost-hover)",
 				"text": "var(--wp--preset--color--accent-foreground)"
 			}
 		},
 		":active": {
 			"color": {
-				"background": "var(--wp--custom--ghost-hover)",
+				"background": "var(--wp--custom--color--ghost-hover)",
 				"text": "var(--wp--preset--color--accent-foreground)"
 			}
 		}

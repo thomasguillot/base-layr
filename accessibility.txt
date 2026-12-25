@@ -8,45 +8,51 @@ Accessibility audit completed: No
 
 == Testing Tools and Methodology ==
 
-The checks below were run by the theme's author with automated tools and a scripted keyboard, on a local WordPress 7.2 install with the default "Hello world!" post, its one comment, five pages, a showcase of every pattern and block style of the theme, and no navigation menu assigned (so the Navigation block showed its page list). It is self-testing. It is not an audit by an accessibility specialist, no screen reader was used, and nobody with a disability tested the theme. The WordPress accessibility theme unit test content was not used.
+The checks below were run by the theme's author with automated tools and a scripted keyboard, on a local WordPress 7.2 install. It is self-testing. It is not an audit by an accessibility specialist, no screen reader was used, and nobody with a disability tested the theme. The WordPress accessibility theme unit test content was not used.
 
-Tools: axe-core 4.14.1 (rule tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa and best-practice) driven by Playwright 1.63.0 in headless Chromium 159; Playwright's keyboard, reduced-motion and forced-colours emulation; contrast ratios computed from the rendered pixels with the WCAG 2 formula.
+There were two rounds. The first covered every template, before the palettes, the corner styles, the section styles and most of the patterns existed. The second covered those. A template was tested again in the second round only where this file says so.
 
-What was tested:
+Round one. Tools: axe-core 4.14.1 (rule tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa and best-practice) driven by Playwright 1.63.0 in headless Chromium 159, and Playwright's keyboard and reduced-motion emulation.
 
-* axe-core on every template (blog list, single post with a comment and the comment form, page, category archive, search with results, search with none, 404), on the showcase of every pattern and block style, and on the open small-screen menu: in the Light and Dark styles, at 1440 and 390 CSS pixels wide, left to right, plus a right-to-left spot check at 390.
-* Contrast of every piece of text against the pixels behind it, in both styles, at rest; of links, buttons and fields while hovered, focused and pressed; of every focus indicator against the surface it is drawn on; and of the edge of every text field.
-* Tabbing forwards through every template and the showcase at 1440 and 390 wide, and backwards through the showcase, the single post and the blog list: that the skip link comes first and lands on the main region, that every stop has a visible focus indicator and is not covered by anything, and that focus is never trapped.
-* The small-screen menu with the keyboard at 390 and 320 wide, right to left, and with reduced motion: opening with Enter and with Space, where focus goes, the tab order inside, Escape, the close button, and where focus returns.
-* Heading levels, landmarks and their names, accessible names of controls, alternative text, link text, and header cells of tables, in every template and the showcase.
-* Reflow at 640 and 320 CSS pixels wide (200% and 400% zoom of a 1280 pixel window): horizontal scrolling and content leaving the viewport. Text spacing (WCAG 1.4.12) at 390 and 320 wide: clipped or overflowing text.
-* Target sizes (WCAG 2.5.8) with axe-core's rule.
-* Reduced motion: which transitions and animations remain.
-* Forced colours: that every control and panel keeps an edge and that focus stays visible, by emulation in Chromium, not on Windows.
+* axe-core on every template (blog list, single post with a comment and the comment form, page, category archive, search with results, search with none, 404) and on the open small-screen menu, in the Light and Dark styles, at 1440 and 390 CSS pixels wide, with a right-to-left spot check at 390.
+* Tabbing forwards through every template at 1440 and 390 wide, and backwards through the single post and the blog list.
+* The small-screen menu with the keyboard at 390 and 320 wide, right to left, and with reduced motion.
+* Reflow at 640 and 320 wide, text spacing (WCAG 1.4.12) at 390 and 320 wide, target sizes, and which transitions remain with reduced motion.
+
+Round two. Tools: axe-core 4.11.3 with the same rule tags, driven by Playwright in headless Chromium; contrast ratios computed from the colors the browser resolved, with the WCAG 2 formula. The pages were one that holds every section pattern and the component showcase, and six pages built from the patterns, with a navigation menu assigned.
+
+* axe-core on those seven pages at 1280 and 390 wide, in Light, Dark, Light with Zinc Blue and Dark with Slate Orange: 56 runs.
+* Contrast in all 24 palettes, in Light and in Dark, on the front page and on a page of patterns: every piece of text at rest; buttons at rest, hovered and pressed; focus rings; the edges of text fields; and each of these on the page, on cards, on muted panels and in each of the three section styles.
+* Tabbing forwards through every pattern at 1280 and 390 wide, in Light and in Dark with Zinc Blue.
+* Reflow at 640 and 320 wide, and text spacing at the same widths.
+* Right to left at 1280 and 390 wide, by eye and for horizontal scrolling, on five patterns.
 
 Results:
 
-* axe-core: one rule fails, "list", on the Navigation block when no menu is assigned. WordPress then prints a page list inside the menu's list, which is WordPress's markup, not the theme's; a site with a menu assigned does not have it. No other rule fails in any of the 74 runs. axe-core could not decide the contrast of three elements; they are covered by the pixel measurements.
-* Text contrast: every pair is 4.5:1 or more (3:1 for large text) in both styles. The lowest are muted text on the muted surface in the Light style (4.62:1), white on the Destructive button in the Light style (4.77:1, and 4.54:1 while hovered; 4.67:1 while pressed in the Dark style) and muted text on white (5.04:1).
-* Focus indicators: 4.74:1 or more on the background and on cards, and 4.35:1 on the muted surface, in the Light style; 5.86:1 or more in the Dark style.
-* Edges of text fields: 3.64:1 in the Light style and 3.78:1 or more in the Dark style, on the background and on cards.
-* Keyboard: the skip link is the first stop and lands on the main region in every template. Every stop has a visible indicator. Nothing is covered by the sticky header, forwards or backwards. No trap, other than the open menu, which holds focus until it is closed, as a modal dialog should.
-* Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Tab cycles through the site title, the close button, the menu links and the search field; Escape and the close button close it and return focus to the button that opened it.
-* One h1 per view and no skipped heading level in the templates and patterns. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
-* No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard. No clipped text with the text spacing overrides.
-* axe-core reports no target smaller than 24 by 24 CSS pixels that is not excused by its spacing.
+* axe-core: in round one, one rule failed, "list", on the Navigation block when no menu is assigned. WordPress then prints a page list inside the menu's list, which is WordPress's markup, not the theme's; a site with a menu assigned does not have it. In round two no rule failed on the six pages. The page of patterns has no h1, because the patterns start at h2. axe-core could not decide the contrast of some elements; the contrast measurements cover them.
+* Text contrast: 4.5:1 or more in every palette, in Light and Dark. The lowest are white on the hovered Destructive button (4.53:1), muted text on a muted surface in Light (4.61:1) and the label of the primary button with the Blue accent in Dark (4.82:1).
+* Focus rings: 3:1 or more on every surface. The lowest are the Orange accent on a muted surface in Light (3.26:1) and the Violet accent on a muted panel in Dark (3.32:1).
+* Edges of text fields: 3:1 or more on every surface. The lowest is on a muted panel in Dark (3.07:1).
+* The fill of the primary button is 3:1 or more against the page, cards and section styles in every palette.
+* Keyboard: the skip link is the first stop. Every stop has a visible indicator, nothing is covered by the sticky header, and there is no trap other than the open menu, which holds focus until it is closed, as a modal dialog should.
+* Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Escape and the close button close it and return focus to the button that opened it.
+* No skipped heading level in the templates and patterns. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
+* No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard.
 * With reduced motion, no transition or animation remains.
-* In forced colours every control, card and panel has an edge and focus is drawn as an outline.
 
 == Known Limitations ==
 
+* The Front Page template on a static front page and the Page, No Title template print no title, so the page's content has to supply the h1. The patterns start at h2: change the first heading to h1 on such a page.
+* With an accent in Dark, the fill of the primary button is as low as 2.53:1 against a muted panel. The button is identified by its label.
+* Forced colors has styles of its own, but how it looks was last checked before the patterns were added, by emulation in Chromium. The check marks, chevrons and timeline dots in that mode were not seen.
+* The Initials style holds letters that stand in for a photo. The patterns hide them from screen readers with aria-hidden; letters typed in the editor are not hidden.
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
-* Tested in Chromium only. Forced colours was emulated, not tested on Windows High Contrast.
+* Tested in Chromium only, and never on Windows High Contrast.
 * Submenus, inline or inside the small-screen menu, were not tested: the test site had none.
-* The edge of the Outline button and the borders of cards, separators and tables are decorative hairlines of about 1.3:1; the button is identified by its label, and nothing is conveyed by those lines alone.
+* The edge of the Outline button and the borders of cards, separators and tables are decorative hairlines of about 1.3:1. The button is identified by its label, and nothing is conveyed by those lines alone.
 * The comment form's "Leave a Reply" heading is an h3 printed by WordPress. On a post with no comments it follows the h1 directly.
 * The checkbox of the comment form is the browser's own 13 pixel control.
-* Content written in the editor can break any of the above: heading levels, link text, alternative text and colours chosen per block are the author's.
+* Content written in the editor can break any of the above: heading levels, link text, alternative text and colors chosen per block are the author's.
 
 == Screen Reader Text Class ==
 
@@ -57,11 +63,11 @@ WordPress provides the styles for this class to block themes. Enter `screen-read
 == Accessibility Features ==
 
 * A skip link to the main content.
-* A visible focus indicator on every focusable element: a ring on buttons and fields and an outline on links, both 3:1 or more against every surface of the theme, and an outline in forced-colours mode.
+* A visible focus indicator on every focusable element: a ring on buttons and fields and an outline on links, both 3:1 or more against every surface of the theme, and an outline in forced-colors mode.
 * The sticky header never covers a focused element: the page scrolls it clear.
 * Links in text are underlined.
-* Named landmarks for the two navigation regions and for every search form.
-* Text contrast of 4.5:1 or more in both styles, and field edges of 3:1 or more.
+* Named landmarks for every navigation region and every search form.
+* Text contrast of 4.5:1 or more in every palette, in Light and Dark, and field edges of 3:1 or more.
 * Transitions only run when the visitor has not asked for reduced motion.
 * A table that is wider than the screen scrolls inside its own box, which the keyboard can reach.
 
