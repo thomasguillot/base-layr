@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800, height=800">
+<title>Dashboard blocks: revenue, a chart and a table of orders</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<link rel="stylesheet" href="shop-parts.css">
+<style>
+body { background: linear-gradient(150deg, #20242c, #0f1115); }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 160px; padding-top: 14px; }
+.bars i { flex: 1; border-radius: 5px 5px 2px 2px; background: oklch(0.45 0 0); }
+</style>
+</head>
+<body class="dark">
+<div class="at panel stack" style="--x:48;--y:56;--w:220;padding:22px;--g:4px"><span class="muted sm">Revenue</span><span class="num" style="font-size:32px;line-height:40px">$18,240</span><span class="good sm">Up 12%</span></div>
+<div class="at panel stack" style="--x:290;--y:56;--w:220;padding:22px;--g:4px"><span class="muted sm">Orders</span><span class="num" style="font-size:32px;line-height:40px">326</span><span class="good sm">Up 4%</span></div>
+<div class="at panel stack" style="--x:532;--y:56;--w:220;padding:22px;--g:4px"><span class="muted sm">Refunds</span><span class="num" style="font-size:32px;line-height:40px">7</span><span class="muted sm">Same as May</span></div>
+<div class="at panel" style="--x:48;--y:206;--w:704;padding:26px;height:270px"><div class="row between"><span class="title">Orders by day</span><span class="tabs"><span>Week</span><span class="on">Month</span></span></div><div class="bars"><i style="height:38%;"></i><i style="height:52%;"></i><i style="height:44%;"></i><i style="height:70%;"></i><i style="height:58%;"></i><i style="height:30%;"></i><i style="height:26%;"></i><i style="height:48%;"></i><i style="height:66%;"></i><i style="height:59%;"></i><i style="height:82%;"></i><i style="height:74%;"></i><i style="height:40%;"></i><i style="height:34%;"></i><i style="height:61%;"></i><i style="height:78%;"></i><i style="height:69%;"></i><i style="height:92%;background:var(--primary)"></i><i style="height:86%;"></i><i style="height:52%;"></i><i style="height:45%;"></i></div></div>
+<div class="at panel" style="--x:48;--y:500;--w:704;padding:10px 14px"><table><tr><th>Order</th><th>Customer</th><th>Status</th><th style="text-align:right">Total</th></tr><tr><td class="mono">2046</td><td class="med">Tillman Orchard</td><td><span class="badge ok">Paid</span></td><td style="text-align:right">$214.00</td></tr><tr><td class="mono">2045</td><td class="med">Ruth Alvarado</td><td><span class="badge wait">Waiting</span></td><td style="text-align:right">$89.00</td></tr><tr><td class="mono">2044</td><td class="med">Oxbow Theater</td><td><span class="badge ok">Paid</span></td><td style="text-align:right">$1,120.00</td></tr><tr><td class="mono">2043</td><td class="med">Sam Whitlock</td><td><span class="badge no">Refunded</span></td><td style="text-align:right">$36.00</td></tr></table></div>
+</body>
+</html>

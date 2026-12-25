@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800, height=800">
+<title>Five color ramps with contrast ratios</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<link rel="stylesheet" href="shop-parts.css">
+<style>
+.ramps { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); }
+.ramps span { padding: 14px 16px; font: 500 14px "Geist Mono", monospace; }
+</style>
+</head>
+<body>
+<div class="ramps"><span style="background:#eef2ff;color:#18181b">50</span><span style="background:#c7d2fe;color:#18181b">200</span><span style="background:#818cf8;color:#18181b">400</span><span style="background:#4f46e5;color:#fff">700</span><span style="background:#312e81;color:#fff">900</span><span style="background:#ecfdf5;color:#18181b">50</span><span style="background:#a7f3d0;color:#18181b">200</span><span style="background:#34d399;color:#18181b">400</span><span style="background:#047857;color:#fff">700</span><span style="background:#064e3b;color:#fff">900</span><span style="background:#fff7ed;color:#18181b">50</span><span style="background:#fed7aa;color:#18181b">200</span><span style="background:#fb923c;color:#18181b">400</span><span style="background:#c2410c;color:#fff">700</span><span style="background:#7c2d12;color:#fff">900</span><span style="background:#fff1f2;color:#18181b">50</span><span style="background:#fecdd3;color:#18181b">200</span><span style="background:#fb7185;color:#18181b">400</span><span style="background:#be123c;color:#fff">700</span><span style="background:#881337;color:#fff">900</span><span style="background:#fafafa;color:#18181b">50</span><span style="background:#e4e4e7;color:#18181b">200</span><span style="background:#a1a1aa;color:#18181b">400</span><span style="background:#52525b;color:#fff">700</span><span style="background:#18181b;color:#fff">900</span></div>
+<div class="at panel stack" style="--x:456;--y:520;--w:276;padding:22px;--g:12px"><div class="row between"><span class="title">Indigo 700</span><span class="badge ok">Passes AA</span></div><div class="row between"><span class="muted">On white</span><span class="mono">6.3:1</span></div><div class="row between"><span class="muted">On Indigo 50</span><span class="mono">5.6:1</span></div></div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/**
+ * Product images are square. Everything else comes from base-layr-parts.css.
+ */
+
+html,
+body {
+	height: 800px;
+}

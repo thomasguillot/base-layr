@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800, height=800">
+<title>Site audit report with scores and a list of findings</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<link rel="stylesheet" href="shop-parts.css">
+<style>
+body { background: linear-gradient(160deg, #e9e4f1, #cbbfe0); }
+.sheet { border-radius: 6px; }
+.scores { display: flex; justify-content: space-between; }
+.ring { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; }
+.ring b { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: var(--card); font-size: 27px; font-weight: 600; letter-spacing: -0.03em; }
+</style>
+</head>
+<body>
+<div class="at panel sheet" style="--x:150;--y:70;--w:560;height:760px;transform:rotate(3deg);opacity:.75"></div>
+<div class="at panel sheet stack" style="--x:110;--y:60;--w:580;height:800px;padding:44px;--g:22px;border-radius:6px"><div class="row between sm"><span class="semi">Base Layr</span><span class="muted">Site audit, 14 pages</span></div><div class="h1" style="font-size:42px;line-height:45px">What to fix,<br>in what order</div>
+<div class="scores"><div class="stack" style="--g:10px;justify-items:center"><div class="ring" style="background:conic-gradient(#d97706 62%, var(--muted) 0)"><b>62</b></div><span class="sm med">Speed</span></div><div class="stack" style="--g:10px;justify-items:center"><div class="ring" style="background:conic-gradient(#047857 84%, var(--muted) 0)"><b>84</b></div><span class="sm med">Access</span></div><div class="stack" style="--g:10px;justify-items:center"><div class="ring" style="background:conic-gradient(#d97706 71%, var(--muted) 0)"><b>71</b></div><span class="sm med">Content</span></div><div class="stack" style="--g:10px;justify-items:center"><div class="ring" style="background:conic-gradient(#047857 93%, var(--muted) 0)"><b>93</b></div><span class="sm med">Safety</span></div></div>
+<div class="rule"></div>
+<div class="row between" style="font-size:16px"><span class="row" style="--g:14px"><span class="mono muted">1</span><span class="med">Home page image is 4 MB</span></span><span class="badge no">An hour</span></div><div class="row between" style="font-size:16px"><span class="row" style="--g:14px"><span class="mono muted">2</span><span class="med">Form fields have no labels</span></span><span class="badge no">Half a day</span></div><div class="row between" style="font-size:16px"><span class="row" style="--g:14px"><span class="mono muted">3</span><span class="med">Nine old links lead nowhere</span></span><span class="badge wait">An hour</span></div><div class="row between" style="font-size:16px"><span class="row" style="--g:14px"><span class="mono muted">4</span><span class="med">Two plugins do the same job</span></span><span class="badge outline">A day</span></div><div class="row between" style="font-size:16px"><span class="row" style="--g:14px"><span class="mono muted">5</span><span class="med">Hours differ on two pages</span></span><span class="badge outline">Minutes</span></div></div>
+</body>
+</html>

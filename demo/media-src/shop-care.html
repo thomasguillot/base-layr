@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800, height=800">
+<title>Care plan month at a glance with finished tasks</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<link rel="stylesheet" href="shop-parts.css">
+<style>
+body { background: linear-gradient(150deg, #dfe9f3, #b9cde0); }
+.task { height: 58px; border-top: 1px solid var(--border); }
+.ticks { display: flex; gap: 4px; height: 26px; }
+.ticks i { flex: 1; border-radius: 2px; background: #10936b; }
+.ticks .low { background: #e0a33a; }
+.ticks.one i { background: var(--primary); border-radius: 6px; }
+.ticks.one .off { background: var(--muted); }
+</style>
+</head>
+<body>
+<div class="at panel stack" style="--x:80;--y:84;--w:640;padding:34px;--g:22px"><div class="row between"><div><div class="h2" style="font-size:28px">February care</div><div class="muted">Cedar Row Dental</div></div><span class="badge ok" style="height:28px;font-size:13px">All done</span></div>
+<div class="stack" style="--g:0"><div class="row between task"><span class="row" style="--g:14px"><span class="check on" style="width:22px;height:22px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="med" style="font-size:16px">Updates applied and checked</span></span><span class="muted">Feb 2</span></div><div class="row between task"><span class="row" style="--g:14px"><span class="check on" style="width:22px;height:22px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="med" style="font-size:16px">Contact form sent a test message</span></span><span class="muted">Feb 9</span></div><div class="row between task"><span class="row" style="--g:14px"><span class="check on" style="width:22px;height:22px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="med" style="font-size:16px">Backup restored to a spare copy</span></span><span class="muted">Feb 16</span></div><div class="row between task"><span class="row" style="--g:14px"><span class="check on" style="width:22px;height:22px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="med" style="font-size:16px">Broken links fixed: 2</span></span><span class="muted">Feb 23</span></div><div class="row between task"><span class="row" style="--g:14px"><span class="check on" style="width:22px;height:22px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="med" style="font-size:16px">Holiday hours added</span></span><span class="muted">Feb 25</span></div></div></div>
+<div class="at panel stack" style="--x:80;--y:548;--w:308;padding:26px;--g:12px"><span class="muted">Time online</span><span class="num" style="font-size:40px;line-height:44px">99.98%</span><div class="ticks"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="low"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+<div class="at panel stack" style="--x:412;--y:548;--w:308;padding:26px;--g:12px"><span class="muted">Edits left this month</span><span class="num" style="font-size:40px;line-height:44px">1 of 2 hours</span><div class="ticks one"><i></i><i class="off"></i></div></div>
+</body>
+</html>

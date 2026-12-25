@@ -11,7 +11,24 @@ docker exec <container> sh -c "cd /var/www/html && wp plugin deactivate --all --
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/base-layr/demo/seed.php --allow-root"
 ```
 
+The first command is for setting the site up. To seed again, run only the second: on a site with the shop, the first would deactivate WooCommerce.
+
 Running the seed again restores the demo content and creates no duplicates. It overwrites edits made in wp-admin to the items it created, so make lasting changes in the files here.
+
+## Add the shop
+
+The shop needs WooCommerce, and it goes on top of the site: run `seed.php` first.
+
+```sh
+docker exec <container> sh -c "cd /var/www/html && wp plugin install woocommerce --activate --allow-root"
+docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/base-layr/demo/seed-shop.php --allow-root"
+```
+
+It creates 12 products in 4 categories, 13 reviews, shipping rates, two ways to pay that need no account (bank transfer and pay on delivery), the coupon `WELCOME10` and the shop pages, and puts Shop in the menu before Contact. One product has variations, one is out of stock and one, a book, has to be shipped. Running it again restores the products and creates no duplicates. Orders are left alone.
+
+Once the shop is seeded, `seed.php` keeps Shop in the menu, so the two can be run again in either order. To go back to the site without a shop, deactivate WooCommerce and run `seed.php`.
+
+## Screenshots
 
 To take screenshots in another style, pick it under Appearance, Editor, Styles. Pick the palette after the style.
 
@@ -24,6 +41,8 @@ npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mou
 ```
 
 Open the address it prints. The mount is writable, so changes made to theme files inside Playground change your checkout. A change to the steps in `../blueprint.json` needs the same change here.
+
+The shop has blueprints of its own, [`blueprint-shop-local.json`](blueprint-shop-local.json) and `../blueprint-shop.json`, because WooCommerce and its products make Playground slower to start.
 
 ## Author photos
 
@@ -50,11 +69,13 @@ The seed activates it, imports the photos and assigns them. Without the plugin, 
 | Path | What it holds |
 | --- | --- |
 | `seed.php` | Creates and updates the site. |
+| `seed-shop.php` | Adds the shop. Runs after `seed.php`. |
 | `content/data.php` | Titles, authors, dates, categories, tags, excerpts, comments and menu. |
 | `content/pages/`, `content/posts/` | Block markup, one file per page or post, named by slug. |
+| `content/shop/` | The shop: `data.php` holds products, categories, attributes, reviews and the coupon, and each `.html` file a product's long description or the shop terms. |
 | `media/` | The images. |
 | `media/avatars/` | Author photos. These are photographs, not rendered from `media-src/`. |
-| `media-src/` | HTML sources of the images, one file each, and the stylesheet they share. |
+| `media-src/` | HTML sources of the images, one file each, and the stylesheets they share. Product images start with `shop-`. |
 | `render-media.sh` | Renders the sources to `media/`. |
 
 In the block markup, `{{url:slug}}` is replaced by a page's address, and `{{image_url:name}}` and `{{image_id:name}}` by the matching image from `media/`.
@@ -63,7 +84,7 @@ Every page but Home and Blog uses the theme's "Page, No Title" template, because
 
 ## Images
 
-The images are HTML and CSS rendered at 1600 x 900, with the theme's tokens and bundled fonts. After changing a source, render the images again from the theme folder on your computer, then run the seed. Rendering needs Google Chrome or Chromium; seeding does not.
+The images are HTML and CSS rendered at 1600 x 900, or 1600 x 1600 for products, with the theme's tokens and bundled fonts. A source sets its size in its viewport tag. After changing a source, render the images again from the theme folder on your computer, then run the seed. Rendering needs Google Chrome or Chromium; seeding does not.
 
 ```sh
 demo/render-media.sh
@@ -95,6 +116,8 @@ demo/export-static.py https://base-layr.test https://base-layr-wp.space.fast
 ```
 
 The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. To use another folder, give it as a third argument. The folder is emptied first, and the script refuses to empty one it did not make. It prints a summary and exits with an error if a URL fails or the demo's address is still in the output.
+
+Make the copy from the site without the shop. A cart and a checkout need a server, and the script does not handle them.
 
 The copy shows the style the site has saved. These are left out or changed:
 

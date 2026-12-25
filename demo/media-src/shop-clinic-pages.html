@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800, height=800">
+<title>The five pages of the clinic template</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<link rel="stylesheet" href="shop-parts.css">
+<style>
+body { background: linear-gradient(150deg, #e3ecea, #c3d5d1); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #4d8076; }
+.bar { height: 12px; border-radius: 4px; background: var(--foreground); }
+.bar.soft { height: 8px; background: var(--border); }
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; justify-items: center; padding-top: 10px; }
+.fieldlet { height: 26px; border: 1px solid var(--border); border-radius: 6px; }
+.fieldlet.tall { height: 60px; }
+.map { display: grid; place-items: center; height: 116px; border-radius: 10px; background: repeating-linear-gradient(45deg, #e8efed 0 14px, #dfe8e5 14px 28px); color: #356258; }
+.map.tone { background: linear-gradient(160deg, #a9c4bd, #5f8f85); }
+</style>
+</head>
+<body>
+<div class="at window stack" style="--x:60;--y:64;--w:200;height:300px;padding:16px;--g:10px;align-content:start"><div class="row between"><span class="xs semi">Home</span><span class="dot"></span></div><div class="bar" style="width:90%"></div><div class="bar soft" style="width:100%"></div><div class="bar soft" style="width:70%"></div><div class="map tone"></div><span class="btn small">Request a visit</span></div><div class="at window stack" style="--x:300;--y:120;--w:200;height:300px;padding:16px;--g:10px;align-content:start"><div class="row between"><span class="xs semi">Doctors</span><span class="dot"></span></div><div class="bar" style="width:62%"></div><div class="bar soft" style="width:100%"></div><div class="bar soft" style="width:84%"></div><div class="four"><span class="avatar" style="--s:44px">IW</span><span class="avatar" style="--s:44px">TR</span><span class="avatar" style="--s:44px">JO</span><span class="avatar" style="--s:44px">PM</span></div></div><div class="at window stack" style="--x:540;--y:64;--w:200;height:300px;padding:16px;--g:10px;align-content:start"><div class="row between"><span class="xs semi">Hours</span><span class="dot"></span></div><div class="bar" style="width:74%"></div><div class="bar soft" style="width:100%"></div><div class="bar soft" style="width:60%"></div><div class="stack xs" style="--g:7px;padding-top:4px"><div class="row between"><span>Mon</span><span class="muted">8 to 6</span></div><div class="row between"><span>Tue</span><span class="muted">8 to 6</span></div><div class="row between"><span>Wed</span><span class="muted">8 to 12</span></div><div class="row between"><span>Thu</span><span class="muted">8 to 6</span></div><div class="row between"><span>Fri</span><span class="muted">8 to 6</span></div></div></div><div class="at window stack" style="--x:180;--y:420;--w:200;height:300px;padding:16px;--g:10px;align-content:start"><div class="row between"><span class="xs semi">Forms</span><span class="dot"></span></div><div class="bar" style="width:58%"></div><div class="bar soft" style="width:100%"></div><div class="bar soft" style="width:92%"></div><div class="fieldlet"></div><div class="fieldlet"></div><div class="fieldlet tall"></div><span class="btn small">Send</span></div><div class="at window stack" style="--x:420;--y:476;--w:200;height:300px;padding:16px;--g:10px;align-content:start"><div class="row between"><span class="xs semi">Contact</span><span class="dot"></span></div><div class="bar" style="width:80%"></div><div class="bar soft" style="width:100%"></div><div class="bar soft" style="width:66%"></div><div class="map"><svg class="i" viewBox="0 0 24 24" style="width:26px;height:26px;"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><span class="btn small outline">Directions</span></div>
+</body>
+</html>

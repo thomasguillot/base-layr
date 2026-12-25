@@ -358,14 +358,37 @@ foreach ( $data['comments'] as $key => list( $slug, $parent, $name, $date, $text
 	}
 }
 
-$links = array();
+$entries = array();
 foreach ( $data['menu'] as $slug ) {
+	$entries[ $slug ] = array( $data['pages'][ $slug ], $pages[ $slug ] );
+}
+
+// The shop seed leaves its terms page behind, which tells a seeded shop from a bare WooCommerce.
+$shop_seeded = class_exists( 'WooCommerce' ) && get_posts(
+	array(
+		'post_type'  => 'page',
+		'meta_key'   => BASE_LAYR_DEMO_META,
+		'meta_value' => 'page-shop-terms',
+		'fields'     => 'ids',
+	)
+);
+if ( $shop_seeded && 'publish' === get_post_status( wc_get_page_id( 'shop' ) ) ) {
+	$position = array_search( 'contact', array_keys( $entries ), true );
+	$entries  = array_merge(
+		array_slice( $entries, 0, $position, true ),
+		array( 'shop' => array( 'Shop', wc_get_page_id( 'shop' ) ) ),
+		array_slice( $entries, $position, null, true )
+	);
+}
+
+$links = array();
+foreach ( $entries as list( $label, $page_id ) ) {
 	$links[] = '<!-- wp:navigation-link ' . wp_json_encode(
 		array(
-			'label' => $data['pages'][ $slug ],
+			'label' => $label,
 			'type'  => 'page',
-			'id'    => $pages[ $slug ],
-			'url'   => get_permalink( $pages[ $slug ] ),
+			'id'    => $page_id,
+			'url'   => get_permalink( $page_id ),
 			'kind'  => 'post-type',
 		),
 		JSON_UNESCAPED_SLASHES

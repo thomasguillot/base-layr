@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
 # Renders media-src/*.html to media/ with headless Chrome, at twice the size.
+# An image is 800 by 450 unless its viewport tag gives another width and height.
 #
 # Usage: demo/render-media.sh [name ...]
 #
@@ -32,7 +33,7 @@ trap 'rm -rf "$work"' EXIT
 run_chrome() {
 	"$chrome" --headless=new --disable-gpu --hide-scrollbars --no-first-run \
 		--allow-file-access-from-files --user-data-dir="$work/profile" \
-		--virtual-time-budget=3000 "$@" 2> /dev/null
+		--run-all-compositor-stages-before-draw --virtual-time-budget=3000 "$@" 2> /dev/null
 }
 
 if [ "$#" -eq 0 ]; then
@@ -48,7 +49,8 @@ for name in "$@"; do
 		exit 1
 	fi
 
-	run_chrome --force-device-scale-factor=2 --window-size=800,450 \
+	size="$(sed -n 's/.*name="viewport" content="width=\([0-9]*\), height=\([0-9]*\)".*/\1,\2/p' "$source")"
+	run_chrome --force-device-scale-factor=2 --window-size="${size:-800,450}" \
 		--screenshot="$work/shot.png" "file://$source"
 
 	cat > "$work/encode.html" <<- HTML
