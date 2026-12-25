@@ -1,6 +1,6 @@
 # Demo site
 
-Northfield Studio is a fictional web design and development agency in the fictional town of Marlow Falls. The content here fills a WordPress site with it, so the theme can be checked and screenshots retaken after a change. All people, clients and contact details are made up. `demo/` is listed in `.distignore` and is not part of a release.
+Base Layr, the agency, is a fictional web design and development agency in the fictional town of Marlow Falls. The content here fills a WordPress site with it, so the theme can be checked and screenshots retaken after a change. All people, clients and contact details are made up. `demo/` is listed in `.distignore` and is not part of a release.
 
 ## Seed an env
 

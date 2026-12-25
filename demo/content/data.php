@@ -7,11 +7,11 @@
 
 return array(
 	'site'     => array(
-		'blogname'        => 'Northfield Studio',
+		'blogname'        => 'Base Layr',
 		'blogdescription' => 'Web design and development in Marlow Falls',
 	),
 	'images'   => array(
-		'studio-hero'       => 'Website dashboard for Cedar Row Dental with visitor numbers and holiday hours, beside the same hours on a phone',
+		'studio-hero'       => 'Cedar Row Dental website dashboard with visitor numbers, holiday hours and recent changes',
 		'work-orchard'      => 'Tillman Orchard order page with three apple varieties and a panel of pickup slots',
 		'work-transit'      => 'Transit route map beside a phone showing the timetable and next bus for Route 4',
 		'work-theater'      => 'Oxbow Community Theater season posters behind a list of performances with ticket buttons',
@@ -32,9 +32,9 @@ return array(
 		'avatars/lena-ortiz'    => 'Lena Ortiz',
 	),
 	'authors'  => array(
-		'dana'  => array( 'Dana', 'Okafor', 'Founder and design lead at Northfield Studio.' ),
-		'miles' => array( 'Miles', 'Harding', 'Lead developer at Northfield Studio.' ),
-		'lena'  => array( 'Lena', 'Ortiz', 'Content strategist at Northfield Studio.' ),
+		'dana'  => array( 'Dana', 'Okafor', 'Founder and design lead at Base Layr.' ),
+		'miles' => array( 'Miles', 'Harding', 'Lead developer at Base Layr.' ),
+		'lena'  => array( 'Lena', 'Ortiz', 'Content strategist at Base Layr.' ),
 	),
 	'pages'    => array(
 		'home'     => 'Home',

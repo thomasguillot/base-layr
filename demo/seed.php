@@ -279,6 +279,7 @@ foreach ( $data['pages'] as $slug => $title ) {
 			'post_title'     => $title,
 			'post_name'      => $slug,
 			'comment_status' => 'closed',
+			'post_author'    => $authors['dana'],
 		)
 	);
 	$urls[ $slug ]  = wp_make_link_relative( home_url( '/' . ( 'home' === $slug ? '' : $slug . '/' ) ) );
