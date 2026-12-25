@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Website dashboard</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<style>
+.side { width: 204px; padding: 14px 12px; border-right: 1px solid var(--border); background: oklch(0.985 0 0); }
+.nav { height: 34px; padding: 0 10px; border-radius: 8px; --g: 10px; }
+.nav.on { background: oklch(0.945 0 0); font-weight: 500; }
+.bar { height: 56px; padding: 0 20px; border-bottom: 1px solid var(--border); }
+.main { padding: 20px; --g: 16px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.two { display: grid; grid-template-columns: 232px 1fr; gap: 16px; }
+.card { padding: 16px; }
+.day { height: 30px; }
+.axis { font: 500 11px "Geist Mono", monospace; fill: var(--muted-foreground); }
+</style>
+</head>
+<body>
+<div class="stage" style="--z:0.7">
+<div class="at window row" style="--x:46;--y:46;--w:932;--g:0;height:680px;align-items:stretch">
+<div class="side stack" style="--g:4px">
+<div class="row" style="padding:0 4px 14px;--g:10px"><span class="logo semi">C</span><div class="grow"><div class="sm semi nowrap">Cedar Row Dental</div><div class="xs muted">Studio care plan</div></div></div>
+<div class="nav row on"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.5 21v-7h5v7"/></svg>Overview</div>
+<div class="nav row muted"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Pages</div>
+<div class="nav row muted"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hours</div>
+<div class="nav row muted"><svg class="i" viewBox="0 0 24 24"><path d="M4 13 6.5 5h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h4.5l1.5 2.5h4l1.5-2.5H20"/></svg><span class="grow">Requests</span><span class="badge solid" style="height:18px;padding:0 6px;font-size:11px">6</span></div>
+<div class="nav row muted"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-4 3 2 4-4 5 4"/></svg>Media</div>
+<div class="nav row muted"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Redirects</div>
+<div class="xs muted med" style="padding:18px 10px 6px">Help</div>
+<div class="nav row muted"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Editing guide</div>
+<div class="nav row muted"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Ask the studio</div>
+</div>
+<div class="grow">
+<div class="bar row between"><div class="row med">Overview<span class="badge ok">Site is up</span></div><div class="row"><span class="field muted sm" style="width:190px;min-height:32px;padding:0 10px"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="grow">Find a page</span></span><span class="btn small"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New page</span></div></div>
+<div class="main stack">
+<div class="three">
+<div class="card stack" style="--g:4px"><div class="sm muted">Visitors this week</div><div class="num">2,918</div><div class="xs"><span class="good med">+12%</span> <span class="muted">from last week</span></div></div>
+<div class="card stack" style="--g:4px"><div class="sm muted">Appointment requests</div><div class="num">37</div><div class="xs"><span class="med">6 new</span> <span class="muted">since yesterday</span></div></div>
+<div class="card stack" style="--g:4px"><div class="sm muted">Average page load</div><div class="num">0.9 s</div><div class="xs"><span class="good med">0.4 s faster</span> <span class="muted">than May</span></div></div>
+</div>
+<div class="two">
+<div class="card stack" style="--g:3px">
+<div class="title" style="padding-bottom:6px">Holiday hours</div>
+<div class="day row between sm"><span class="med">Wed 23</span><span class="muted">8 AM to 5 PM</span></div>
+<div class="day row between sm"><span class="med">Thu 24</span><span class="badge">Closed</span></div>
+<div class="day row between sm"><span class="med">Fri 25</span><span class="badge">Closed</span></div>
+<div class="day row between sm"><span class="med">Mon 28</span><span class="muted">8 AM to 5 PM</span></div>
+<div class="day row between sm"><span class="med">Tue 29</span><span class="muted">8 AM to 2 PM</span></div>
+</div>
+<div class="card stack" style="--g:12px">
+<div class="row between"><div><div class="title">Visitors</div><div class="sm muted">This month, and the same weeks last year</div></div></div>
+<svg viewBox="0 0 410 176" style="display:block;width:100%">
+<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#171717" stop-opacity=".2"/><stop offset="1" stop-color="#171717" stop-opacity="0"/></linearGradient></defs>
+<g stroke="#ebebeb"><path d="M34 14.500H410M34 58.500H410M34 102.500H410M34 146.500H410"/></g>
+<g class="axis"><text x="0" y="18">600</text><text x="0" y="62">400</text><text x="0" y="106">200</text><text x="0" y="150">0</text><text x="34" y="170">Nov 26</text><text x="142" y="170">Dec 3</text><text x="246" y="170">Dec 10</text><text x="350" y="170">Dec 17</text></g>
+<path d="M34 108C52 106 62 84 80 82S108 104 126 112 150 80 172 74 202 96 220 102 246 66 266 60 296 82 314 86 340 44 360 38 392 48 410 40V146H34z" fill="url(#fade)"/>
+<path d="M34 108C52 106 62 84 80 82S108 104 126 112 150 80 172 74 202 96 220 102 246 66 266 60 296 82 314 86 340 44 360 38 392 48 410 40" fill="none" stroke="#171717" stroke-width="2"/>
+<path d="M34 122C60 120 70 104 92 104S130 124 150 122 180 98 204 98 236 118 256 114 286 90 308 90 340 104 360 96 394 84 410 86" fill="none" stroke="#b4b4b4" stroke-width="1.500" stroke-dasharray="4 4"/>
+</svg>
+</div>
+</div>
+<div class="card" style="padding:8px 4px">
+<table><tr><th>Recent changes</th><th>Edited by</th><th>Status</th></tr>
+<tr><td class="med">Holiday hours</td><td class="muted">Ruth Alvarado</td><td><span class="badge ok">Published</span></td></tr>
+<tr><td class="med">New patient forms</td><td class="muted">Ruth Alvarado</td><td><span class="badge">Draft</span></td></tr></table>
+</div>
+</div>
+</div>
+</div>
+<div class="at phone" style="--x:886;--y:206;--w:222;height:470px">
+<div class="status">9:41</div>
+<div class="row between" style="padding:8px 16px 12px"><span class="row semi sm"><span class="logo" style="width:24px;height:24px;border-radius:6px;font-size:12px">C</span>Cedar Row</span><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>
+<div class="rule"></div>
+<div class="stack" style="padding:16px;--g:12px">
+<div class="h2" style="font-size:22px;line-height:25px">A dentist who runs on time</div>
+<div class="sm muted">New patients welcome, most plans accepted.</div>
+<span class="btn">Request a visit</span>
+<div class="card stack" style="padding:14px;--g:8px;box-shadow:none">
+<div class="row sm med"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open until 5 PM</div>
+<div class="rule"></div>
+<div class="row between xs"><span class="muted">Thu, Dec 24</span><span class="med">Closed</span></div>
+<div class="row between xs"><span class="muted">Fri, Dec 25</span><span class="med">Closed</span></div>
+<div class="row between xs"><span class="muted">Mon, Dec 28</span><span class="med">8 to 5</span></div>
+</div>
+<div class="row sm med"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l1.500 5-2.500 1.500a12 12 0 0 0 5.500 5.500L15 13.500l5 1.500v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>(555) 010-0176</div>
+</div>
+</div>
+</div>
+</body>
+</html>

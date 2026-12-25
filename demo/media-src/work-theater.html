@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Theater season page</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<style>
+.board { rotate: -8deg; display: grid; grid-template-columns: repeat(4, 214px); gap: 26px 24px; }
+.show:nth-child(even) { translate: 0 -46px; }
+.poster { overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 18px 30px -12px rgb(0 0 0 / 0.6); }
+.poster svg { display: block; width: 100%; font-family: Geist, sans-serif; }
+.perf { padding: 12px 0; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body class="dark">
+<div class="stage" style="--z:0.84">
+<div class="at board" style="--x:-70;--y:-150;--w:940">
+<div class="show"><div class="poster"><svg viewBox="0 0 200 280"><rect width="200" height="280" fill="#4b3a5c"/><circle cx="100" cy="164" r="76" fill="#e58f6c"/><path d="M0 184h200v96H0z" fill="#33263f"/><path d="M0 184h200v10H0zM34 184v-66h8v66zM158 184v-66h8v66z" fill="#f3dccb"/><path d="M0 166Q20 146 38 120 100 210 162 120 180 146 200 166" fill="none" stroke="#f3dccb" stroke-width="4"/><text x="16" y="40" fill="#f3dccb" font-size="25" font-weight="700" letter-spacing="-1">The Bridge</text><text x="16" y="64" fill="#f3dccb" font-size="25" font-weight="700" letter-spacing="-1">Tender</text><text x="16" y="262" fill="#f3dccb" font-size="11">Oxbow Theater</text></svg></div><div class="row between" style="padding-top:10px"><span class="semi">The Bridge Tender</span></div><div class="sm muted">May 14 to 23</div></div>
+<div class="show"><div class="poster"><svg viewBox="0 0 200 280"><rect width="200" height="280" fill="#e6e2d8"/><path d="M0 190 60 110l36 48 34-62 70 94v90H0z" fill="#40564c"/><path d="m60 110-18 24 14-4 8 9 12-8zM130 96l-15 27 12-4 10 9 13-6z" fill="#fff"/><path d="M0 214q50-22 100 0t100 0v66H0z" fill="#fff"/><text x="16" y="38" fill="#26352e" font-size="25" font-weight="700" letter-spacing="-1">A Long</text><text x="16" y="62" fill="#26352e" font-size="25" font-weight="700" letter-spacing="-1">Winter</text><text x="16" y="262" fill="#26352e" font-size="11">Oxbow Theater</text></svg></div><div class="row between" style="padding-top:10px"><span class="semi">A Long Winter</span></div><div class="sm muted">January 15 to 24</div></div>
+<div class="show"><div class="poster"><svg viewBox="0 0 200 280"><rect width="200" height="280" fill="#a8402e"/><g fill="#efd9c4"><path d="M100 78l16 22 26-8 2 27 26 8-13 24 13 24-26 8-2 27-26-8-16 22-16-22-26 8-2-27-26-8 13-24-13-24 26-8 2-27 26 8z"/></g><circle cx="100" cy="151" r="38" fill="#a8402e"/><path d="M84 144h.1M116 144h.1" stroke="#efd9c4" stroke-width="9" stroke-linecap="round"/><path d="M92 160h16l-8 9zM100 168v8" fill="#efd9c4" stroke="#efd9c4" stroke-width="3"/><text x="16" y="38" fill="#efd9c4" font-size="27" font-weight="700" letter-spacing="-1">Paper Lions</text><text x="16" y="262" fill="#efd9c4" font-size="11">Oxbow Theater</text></svg></div><div class="row between" style="padding-top:10px"><span class="semi">Paper Lions</span></div><div class="sm muted">April 16 to 25</div></div>
+<div class="show"><div class="poster"><svg viewBox="0 0 200 280"><rect width="200" height="280" fill="#2f6b63"/><circle cx="100" cy="142" r="70" fill="#eadfc6"/><path d="M100 142V94M100 142l34 20" stroke="#2f6b63" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="142" r="7" fill="#c9553c"/><text x="16" y="40" fill="#eadfc6" font-size="25" font-weight="700" letter-spacing="-1">Small Hours</text></svg></div><div class="row between" style="padding-top:10px"><span class="semi">Small Hours</span></div><div class="sm muted">February 12 to 21</div></div>
+<div class="show"><div class="poster"><svg viewBox="0 0 200 280"><rect width="200" height="280" fill="#d8b7ae"/><g fill="#7c2f3e"><circle cx="150" cy="70" r="34"/></g><path d="M0 160h200v120H0z" fill="#7c2f3e"/><path d="M-10 190 210 170M-10 220l220-20M-10 250l220-20M-10 280l220-20" stroke="#d8b7ae" stroke-width="5"/><path d="M150 162V84M150 128l20-22M150 112l-14-16" stroke="#3a1820" stroke-width="7" stroke-linecap="round"/><text x="16" y="40" fill="#3a1820" font-size="25" font-weight="700" letter-spacing="-1">Field</text><text x="16" y="64" fill="#3a1820" font-size="25" font-weight="700" letter-spacing="-1">Day</text></svg></div><div class="row between" style="padding-top:10px"><span class="semi">Field Day</span></div><div class="sm muted">July 9 to 18</div></div>
+<div class="show"><div class="poster"><svg viewBox="0 0 200 280"><rect width="200" height="280" fill="#1f3350"/><circle cx="132" cy="92" r="42" fill="#f1e3bd"/><g fill="none" stroke="#7fa0c4" stroke-width="5"><path d="M-10 172q15-12 30 0t30 0 30 0 30 0 30 0 30 0 30 0"/><path d="M-25 190q15-12 30 0t30 0 30 0 30 0 30 0 30 0 30 0"/><path d="M-10 208q15-12 30 0t30 0 30 0 30 0 30 0 30 0"/></g><path d="M46 158h84l-14 16H60zM72 142h34v16H72z" fill="#f1e3bd"/><text x="16" y="36" fill="#f1e3bd" font-size="25" font-weight="700" letter-spacing="-1">Night</text><text x="16" y="60" fill="#f1e3bd" font-size="25" font-weight="700" letter-spacing="-1">Ferry</text><text x="16" y="262" fill="#f1e3bd" font-size="11">Oxbow Theater</text></svg></div><div class="row between" style="padding-top:10px"><span class="semi">Night Ferry</span></div><div class="sm muted">March 12 to 21</div></div>
+<div class="show"><div class="poster"><svg viewBox="0 0 200 280"><rect width="200" height="280" fill="#d99a3b"/><path d="M100 82 10 290H190z" fill="#f0c577"/><path d="M78 82h44l-8-26H86z" fill="#2c211a"/><path d="M96 20h8v36h-8z" fill="#2c211a"/><circle cx="100" cy="92" r="13" fill="#fff4d6"/><circle cx="78" cy="196" r="8" fill="#2c211a"/><path d="M68 236c0-20 3-28 10-28s10 8 10 28zM112 236c0-24 4-32 12-32s12 8 12 32z" fill="#2c211a"/><circle cx="124" cy="192" r="9" fill="#2c211a"/><text x="16" y="262" fill="#2c211a" font-size="21" font-weight="700" letter-spacing="-.8">The Lamplighters</text></svg></div><div class="row between" style="padding-top:10px"><span class="semi">The Lamplighters</span></div><div class="sm muted">June 11 to 20</div></div>
+</div>
+<div class="at panel stack" style="--x:566;--y:62;--w:326;--g:14px;padding:22px 22px 12px">
+<div class="stack" style="--g:4px"><span class="sm muted">Oxbow Community Theater</span><span class="h2">Night Ferry</span><span class="sm muted">A new play in two acts. 95 minutes, one intermission.</span></div>
+<div>
+<div class="perf row between"><div><div class="med">Friday, March 12</div><div class="sm muted">7:30 PM, opening night</div></div><span class="badge no">Sold out</span></div>
+<div class="perf row between"><div><div class="med">Saturday, March 13</div><div class="sm muted">7:30 PM</div></div><span class="btn small">Tickets</span></div>
+<div class="perf row between"><div><div class="med">Sunday, March 14</div><div class="sm muted">2:00 PM, audio described</div></div><span class="btn small">Tickets</span></div>
+<div class="perf row between"><div><div class="med">Friday, March 19</div><div class="sm muted">7:30 PM</div></div><span class="btn small">Tickets</span></div>
+</div>
+</div>
+</div>
+</body>
+</html>

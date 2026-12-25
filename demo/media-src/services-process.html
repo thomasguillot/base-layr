@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project timeline</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<style>
+.grid { display: grid; grid-template-columns: 168px repeat(10, 1fr); }
+.wk { padding: 10px 0; text-align: center; border-left: 1px solid var(--border); font: 500 12px/16px "Geist Mono", monospace; color: var(--muted-foreground); }
+.lane { height: 68px; grid-template-rows: 100%; border-top: 1px solid var(--border); position: relative; align-items: center; }
+.lane > * { grid-row: 1; }
+.lane > i { height: 100%; border-left: 1px solid var(--border); }
+.barx { grid-row: 1; height: 44px; margin: 0 5px 0 6px; padding: 0 12px; border-radius: 9px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.done { background: var(--primary); color: var(--primary-foreground); }
+.now { background: linear-gradient(90deg, var(--primary) 45%, transparent 45%) 0 100% / 100% 4px no-repeat, var(--border); }
+.next { background: var(--background); border: 1px dashed var(--ring); }
+</style>
+</head>
+<body>
+<div class="stage" style="--z:1">
+<div class="at panel" style="--x:44;--y:42;--w:712">
+<div class="row between" style="padding:18px 22px"><div><div class="title">New site, Friends of the Larkspur Library</div><div class="sm muted">January 13 to March 21, 2025</div></div><span class="badge outline" style="height:26px">Week 4 of 10</span></div>
+<div class="grid" style="border-top:1px solid var(--border)"><span class="sm med" style="padding:9px 22px">Stage</span><span class="wk">1</span><span class="wk">2</span><span class="wk">3</span><span class="wk" style="color:var(--foreground)">4</span><span class="wk">5</span><span class="wk">6</span><span class="wk">7</span><span class="wk">8</span><span class="wk">9</span><span class="wk">10</span></div>
+<div class="grid lane"><div style="padding-left:22px"><div class="med">Discovery</div><div class="xs muted">2 weeks</div></div><i style="grid-column:2"></i><i style="grid-column:3"></i><i style="grid-column:4"></i><i style="grid-column:5"></i><i style="grid-column:6"></i><i style="grid-column:7"></i><i style="grid-column:8"></i><i style="grid-column:9"></i><i style="grid-column:10"></i><i style="grid-column:11"></i><div class="barx done" style="grid-column:2/4"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Site map</div></div>
+<div class="grid lane"><div style="padding-left:22px"><div class="med">Design</div><div class="xs muted">3 weeks</div></div><i style="grid-column:2"></i><i style="grid-column:3"></i><i style="grid-column:4"></i><i style="grid-column:5"></i><i style="grid-column:6"></i><i style="grid-column:7"></i><i style="grid-column:8"></i><i style="grid-column:9"></i><i style="grid-column:10"></i><i style="grid-column:11"></i><div class="barx now" style="grid-column:4/7"><img class="avatar" style="--s:24px" src="../media/avatars/dana-okafor.jpg" alt="">Key pages</div></div>
+<div class="grid lane"><div style="padding-left:22px"><div class="med">Build</div><div class="xs muted">4 weeks</div></div><i style="grid-column:2"></i><i style="grid-column:3"></i><i style="grid-column:4"></i><i style="grid-column:5"></i><i style="grid-column:6"></i><i style="grid-column:7"></i><i style="grid-column:8"></i><i style="grid-column:9"></i><i style="grid-column:10"></i><i style="grid-column:11"></i><div class="barx next" style="grid-column:7/11"><img class="avatar" style="--s:24px" src="../media/avatars/miles-harding.jpg" alt="">Staging site you can edit</div></div>
+<div class="grid lane"><div style="padding-left:22px"><div class="med">Launch</div><div class="xs muted">1 week</div></div><i style="grid-column:2"></i><i style="grid-column:3"></i><i style="grid-column:4"></i><i style="grid-column:5"></i><i style="grid-column:6"></i><i style="grid-column:7"></i><i style="grid-column:8"></i><i style="grid-column:9"></i><i style="grid-column:10"></i><i style="grid-column:11"></i><div class="barx next" style="grid-column:11/12;padding:0;justify-content:center"><svg class="i" viewBox="0 0 24 24"><path d="m12 4 2.500 5.200 5.500.8-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.8z"/></svg></div></div>
+</div>
+</div>
+</body>
+</html>

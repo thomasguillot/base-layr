@@ -3,3 +3,5 @@
 .distignore
 bin
 README.md
+demo
+blueprint.json

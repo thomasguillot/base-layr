@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dental clinic booking panel</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<style>
+.time { height: 38px; border: 1px solid var(--border); border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 500; }
+.time.on { background: var(--primary); color: var(--primary-foreground); }
+.day { height: 38px; border-top: 1px solid var(--border); }
+.day.on { margin: 0 -10px; padding: 0 10px; border-radius: 8px; background: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="stage" style="--z:0.95">
+<div class="at panel stack" style="--x:30;--y:88;--w:372;--g:0;padding:24px 72px 24px 24px;height:420px">
+<div class="row between" style="padding-bottom:14px"><span class="title">Office hours</span><span class="badge ok">Open now</span></div>
+<div class="day row between"><span>Monday</span><span class="muted">8 AM to 5 PM</span></div>
+<div class="day row between on"><span>Tuesday</span><span>8 AM to 5 PM</span></div>
+<div class="day row between" style="border:0"><span>Wednesday</span><span class="muted">10 AM to 7 PM</span></div>
+<div class="day row between"><span>Thursday</span><span class="muted">8 AM to 5 PM</span></div>
+<div class="day row between"><span>Friday</span><span class="muted">8 AM to 2 PM</span></div>
+<div class="day row between"><span>Weekends</span><span class="muted">Closed</span></div>
+<div class="row sm muted" style="padding-top:16px;border-top:1px solid var(--border)"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l1.500 5-2.500 1.500a12 12 0 0 0 5.500 5.500L15 13.500l5 1.500v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>After hours, call (555) 010-0176</div>
+</div>
+<div class="at panel stack" style="--x:350;--y:32;--w:452;--g:18px;padding:24px;height:500px">
+<div class="stack" style="--g:4px"><span class="h2">Request a visit</span><span class="muted">Cedar Row Dental. New patients welcome.</span></div>
+<div class="row" style="--g:22px;align-items:flex-start">
+<div style="width:252px"><div class="row between med" style="padding:0 6px 6px"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>February 2027<svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div><div class="month"><span class="d">S</span><span class="d">M</span><span class="d">T</span><span class="d">W</span><span class="d">T</span><span class="d">F</span><span class="d">S</span><span class="off">31</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="on">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div></div>
+<div class="stack grow"><span class="label" style="padding-bottom:2px">Tue, Feb 9</span><span class="time">8:30 AM</span><span class="time on">10:15 AM</span><span class="time">1:00 PM</span><span class="time">3:45 PM</span></div>
+</div>
+<div class="stack" style="--g:6px"><span class="label">Insurance</span><div class="field row between"><span>Harbor Mutual Dental</span><span class="badge ok"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="m5 12.5 4.5 4.5L19 7"/></svg>We accept it</span></div></div>
+</div>
+</div>
+</body>
+</html>

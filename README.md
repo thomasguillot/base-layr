@@ -1,35 +1,64 @@
 # Base Layr
 
-A WordPress block theme in a neutral, component-driven style. Light by default, with a Dark style, and block styles for buttons, cards, badges, alerts, tables and forms. No front-end JavaScript of its own and no build step: the folder is the theme.
+A WordPress block theme that gives you a base layer to make your own. Pick a base color, an accent, light or dark, and the corners; every block and every pattern follows. No build step: the folder is the theme.
+
+## Make it yours
+
+Everything is under Appearance, Editor, Styles. Pick a style first, then a palette: a style replaces the palette, and a palette leaves the style alone.
+
+| Choice | Options | Where |
+| --- | --- | --- |
+| Mode and corners | Light (the default) or Dark, each with default, sharp or round corners | Browse styles |
+| Base color | Neutral (the default), Zinc, Stone, Slate | Palettes |
+| Accent | None (the default), Blue, Violet, Rose, Orange, Emerald | Palettes, combined with each base color |
+
+A palette holds a light and a dark value for each color in one CSS `light-dark()` function, so the same palette works in both modes.
+
+Three styles on the Group block give a page rhythm: **Section, Inverted** (dark on a light site, light on a dark one), **Section, Muted** and **Section, Inset**. Everything inside follows.
+
+The patterns are in the **Base Layr** category of the inserter. The Header and Footer template parts each have a second design under Replace.
 
 ## Install
 
 Copy or symlink this folder into `wp-content/themes/base-layr` and activate **Base Layr**. Needs WordPress 7.2 or later.
 
+## Try it in Playground
+
+[Open Base Layr in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/base-layr/main/blueprint.json). It runs in your browser with the demo content, and nothing is saved to a server.
+
+The link works once this repository is public and `demo/` and `blueprint.json` are on `main`.
+
 ## Generated files
 
-These files are written by a script, so edit the script and run it again instead of editing them by hand:
+These files are written by two scripts, so edit the script and run it again instead of editing them by hand:
 
 - `theme.json`
-- `styles/dark.json`
-- `styles/blocks/*.json`
+- `styles/*.json`, `styles/colors/*.json` and `styles/blocks/*.json`
+- the section patterns in `patterns/`: every pattern except the headers, the footers, the navigation overlay, the component showcase and the `hidden-*` ones
 
 ```sh
 python3 bin/build-theme-json.py
+python3 bin/build-patterns.py
 ```
 
-It needs Python 3 and nothing else. Everything else in the theme (`style.css`, `functions.php`, templates, parts and patterns) is written by hand.
+They need Python 3 and nothing else. The first writes the JSON files, the second the patterns. Everything else in the theme (`style.css`, `functions.php`, templates, parts and the other patterns) is written by hand.
 
-`accessibility.txt` says what was tested for accessibility, with which tools, and what still needs a person with a screen reader. Update it when a template, a pattern or a colour changes.
+WordPress caches a theme's patterns by version. After changing one, set `WP_DEVELOPMENT_MODE` to `theme` or run `wp eval 'wp_get_theme()->delete_pattern_cache();'`.
 
-`bin/` and this file are for development; `.distignore` lists what to leave out of a release zip.
+`accessibility.txt` says what was tested for accessibility, with which tools, and what still needs a person with a screen reader. Update it when a template, a pattern or a color changes.
 
-`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It is a capture of the theme's own patterns in its default style; retake it when the design changes.
+`bin/`, `demo/` and this file are for development; `.distignore` lists what to leave out of a release zip.
+
+`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It is a capture of the demo site's home page in the default style, signed out; retake it when the design changes.
+
+## Demo site
+
+`demo/` holds the content and seed script for a demo site, a fictional web agency. See [demo/README.md](demo/README.md).
 
 ## Credits
 
-Colour, radius and shadow tokens follow the "neutral" theme of [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT). Geist and Geist Mono are bundled under the SIL Open Font License. See `readme.txt`.
+Color, radius and shadow tokens follow [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): its neutral, zinc, stone and slate base colors, and its blue, violet, rose, orange and emerald themes. A few values are changed for contrast; `bin/build-theme-json.py` says which and why. Geist and Geist Mono are bundled under the SIL Open Font License. See `readme.txt`.
 
-## Licence
+## License
 
 GNU General Public License, version 2 or later, the same as WordPress. See `LICENSE`.

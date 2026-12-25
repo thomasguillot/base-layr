@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orchard order page</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<style>
+.top { height: 56px; padding: 0 28px; border-bottom: 1px solid var(--border); }
+.body { padding: 24px 28px; }
+.crates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.crate { padding: 0; overflow: hidden; }
+.crate.on { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.art { display: grid; place-items: center; height: 112px; background: var(--muted); }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.slot { height: 40px; border: 1px solid var(--border); border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 500; }
+.slot.on { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.slot.full { background: var(--muted); color: var(--muted-foreground); text-decoration: line-through; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="stage" style="--z:0.84">
+<div class="at window" style="--x:44;--y:40;--w:700;height:560px">
+<div class="browser"><span><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>yourgroovydomain.com/order</span></div>
+<div class="top row" style="--g:32px"><span class="title">Tillman Orchard</span><span class="row sm" style="--g:20px"><span class="med">Order</span><span class="muted">Varieties</span><span class="muted">Visit</span></span></div>
+<div class="body stack" style="--g:16px;width:560px">
+<div class="stack" style="--g:4px"><div class="h2">Pick your apples</div><div class="muted">Picked the morning you collect them.</div></div>
+<div class="crates">
+<div class="card crate on"><div class="art"><svg viewBox="0 0 80 80" style="width:74px;height:74px;display:block"><path d="M40 24C31 16 12 18 10 38c-2 19 11 35 22 35 4 0 5-2 8-2s4 2 8 2c11 0 24-16 22-35C68 18 49 16 40 24z" fill="#c8453b"/><path d="M40 24c9-8 28-6 30 14 2 19-11 35-22 35-4 0-5-2-8-2 14-4 22-28 0-47z" fill="#b13a32"/><path d="M40 27c0-8 1-14 5-20" fill="none" stroke="#5b4636" stroke-width="3" stroke-linecap="round"/><path d="M45 15c5-8 13-9 19-7-2 7-10 11-19 7z" fill="#5f7f4e"/><path d="M19 37c1-6 4-9 9-10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.500" stroke-linecap="round"/></svg></div><div style="padding:12px 14px"><div class="row between med">Honeycrisp<span class="check on"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></div><div class="sm muted">Half bushel, $34</div></div></div>
+<div class="card crate"><div class="art"><svg viewBox="0 0 80 80" style="width:74px;height:74px;display:block"><path d="M40 24C31 16 12 18 10 38c-2 19 11 35 22 35 4 0 5-2 8-2s4 2 8 2c11 0 24-16 22-35C68 18 49 16 40 24z" fill="#a9b950"/><path d="M40 24c9-8 28-6 30 14 2 19-11 35-22 35-4 0-5-2-8-2 14-4 22-28 0-47z" fill="#97a843"/><path d="M40 27c0-8 1-14 5-20" fill="none" stroke="#5b4636" stroke-width="3" stroke-linecap="round"/><path d="M45 15c5-8 13-9 19-7-2 7-10 11-19 7z" fill="#5f7f4e"/><path d="M19 37c1-6 4-9 9-10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.500" stroke-linecap="round"/></svg></div><div style="padding:12px 14px"><div class="row between med">Goldrush<span class="check"></span></div><div class="sm muted">Half bushel, $28</div></div></div>
+<div class="card crate"><div class="art"><svg viewBox="0 0 80 80" style="width:74px;height:74px;display:block"><path d="M40 24C31 16 12 18 10 38c-2 19 11 35 22 35 4 0 5-2 8-2s4 2 8 2c11 0 24-16 22-35C68 18 49 16 40 24z" fill="#8d2f3a"/><path d="M40 24c9-8 28-6 30 14 2 19-11 35-22 35-4 0-5-2-8-2 14-4 22-28 0-47z" fill="#782731"/><path d="M40 27c0-8 1-14 5-20" fill="none" stroke="#5b4636" stroke-width="3" stroke-linecap="round"/><path d="M45 15c5-8 13-9 19-7-2 7-10 11-19 7z" fill="#5f7f4e"/><path d="M19 37c1-6 4-9 9-10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.500" stroke-linecap="round"/></svg></div><div style="padding:12px 14px"><div class="row between med">Winesap<span class="check"></span></div><div class="sm muted">Half bushel, $30</div></div></div>
+</div>
+<div class="card row between" style="padding:14px 16px"><div><div class="med">Fresh cider</div><div class="sm muted">Half gallon, $7</div></div><div class="row" style="--g:14px"><span class="btn outline small" style="width:32px;padding:0"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span><span class="med">2</span><span class="btn outline small" style="width:32px;padding:0"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+<div class="row muted sm"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Pickup at the barn, 88 Tillman Road</div>
+</div>
+</div>
+<div class="at panel stack" style="--x:586;--y:118;--w:322;--g:16px;padding:22px">
+<div class="row between"><span class="title">Pickup slot</span><span class="badge outline"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Sat, Sep 26</span></div>
+<div class="slots"><span class="slot full">9:00</span><span class="slot full">9:30</span><span class="slot">10:00</span><span class="slot on">10:30</span><span class="slot">11:00</span><span class="slot full">11:30</span></div>
+<div class="xs muted">Slots close when twelve orders are in.</div>
+<div class="rule"></div>
+<div class="stack" style="--g:10px">
+<div class="row between"><span>Honeycrisp, half bushel</span><span>$34</span></div>
+<div class="row between"><span>Cider, two half gallons</span><span>$14</span></div>
+<div class="row between semi"><span>Pay at pickup</span><span>$48</span></div>
+</div>
+<span class="btn" style="height:40px">Reserve 10:30 AM</span>
+</div>
+</div>
+</body>
+</html>

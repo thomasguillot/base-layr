@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alt text field</title>
+<link rel="stylesheet" href="base-layr-parts.css">
+<style>
+.pic { display: block; width: 330px; height: 330px; object-fit: cover; border-radius: 10px; outline: 2px solid var(--primary); outline-offset: 4px; }
+.caret { display: inline-block; width: 1.500px; height: 17px; background: currentColor; vertical-align: -3px; margin-left: 1px; }
+</style>
+</head>
+<body>
+<div class="stage" style="--z:1.12">
+<img class="at pic" style="--x:44;--y:36;--w:330" src="../media/avatars/dana-okafor.jpg" alt="">
+<div class="at panel stack" style="--x:338;--y:78;--w:334;--g:16px;padding:22px">
+<div class="row between"><span class="title">Image</span><svg class="i" viewBox="0 0 24 24" style="color:var(--muted-foreground)"><path d="m6 6 12 12M18 6 6 18"/></svg></div>
+<div class="stack"><span class="label">Alternative text</span><div class="field focus" style="min-height:62px;align-items:flex-start"><span>Dana Okafor, design lead<span class="caret"></span></span></div><span class="sm muted">Say what the image is there to say. Leave it empty if the image is decorative.</span></div>
+<div class="rule"></div>
+<div class="row between"><span class="muted" style="text-decoration:line-through">Image of a woman</span><span class="badge no">Weak</span></div>
+<div class="row between"><span>Dana Okafor, design lead</span><span class="badge ok">Better</span></div>
+</div>
+</div>
+</body>
+</html>
