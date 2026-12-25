@@ -4,7 +4,7 @@ A WordPress block theme in a neutral, component-driven style. Light by default, 
 
 ## Install
 
-Copy or symlink this folder into `wp-content/themes/base-layr` and activate **Base Layr**. Needs WordPress 6.9 or later.
+Copy or symlink this folder into `wp-content/themes/base-layr` and activate **Base Layr**. Needs WordPress 7.2 or later.
 
 ## Generated files
 
