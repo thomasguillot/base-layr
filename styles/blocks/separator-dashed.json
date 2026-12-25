@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Dashed",
+	"slug": "dashed",
+	"blockTypes": [
+		"core/separator"
+	],
+	"styles": {
+		"css": "&{border-top-style:dashed;}"
+	}
+}

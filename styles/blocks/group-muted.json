@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Muted",
+	"slug": "muted",
+	"blockTypes": [
+		"core/group",
+		"core/column"
+	],
+	"styles": {
+		"border": {
+			"radius": "var(--wp--preset--border-radius--xl)"
+		},
+		"color": {
+			"background": "var(--wp--preset--color--muted)",
+			"text": "var(--wp--preset--color--foreground)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--preset--spacing--40)",
+				"bottom": "var(--wp--preset--spacing--40)",
+				"left": "var(--wp--preset--spacing--40)",
+				"right": "var(--wp--preset--spacing--40)"
+			}
+		}
+	}
+}

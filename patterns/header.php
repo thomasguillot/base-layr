@@ -1,0 +1,24 @@
+<?php
+/**
+ * Title: Header
+ * Slug: base-layr/header
+ * Categories: header
+ * Block Types: core/template-part/header
+ * Description: Site title on the left, navigation and a compact search field on the right.
+ *
+ * @package Base_Layr
+ * @since Base Layr 0.1.0
+ */
+
+?>
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"0.625rem","bottom":"0.625rem"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-top:0.625rem;padding-bottom:0.625rem"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group alignwide"><!-- wp:site-title {"level":0} /-->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group"><!-- wp:navigation {"icon":"menu","layout":{"type":"flex","justifyContent":"right"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'base-layr' ); ?>"} /-->
+
+<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search…', 'base-layr' ); ?>","width":220,"widthUnit":"px","buttonText":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>","buttonPosition":"no-button","className":"base-layr-header-search"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->

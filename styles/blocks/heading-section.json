@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Section",
+	"slug": "section",
+	"blockTypes": [
+		"core/heading"
+	],
+	"styles": {
+		"border": {
+			"bottom": {
+				"color": "var(--wp--preset--color--border)",
+				"width": "1px",
+				"style": "solid"
+			}
+		},
+		"spacing": {
+			"padding": {
+				"bottom": "var(--wp--preset--spacing--20)"
+			},
+			"margin": {
+				"top": "var(--wp--preset--spacing--60)"
+			}
+		}
+	}
+}

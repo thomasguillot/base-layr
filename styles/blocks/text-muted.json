@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Muted",
+	"slug": "muted",
+	"blockTypes": [
+		"core/paragraph",
+		"core/list"
+	],
+	"styles": {
+		"color": {
+			"text": "var(--wp--preset--color--muted-foreground)"
+		},
+		"typography": {
+			"fontSize": "var(--wp--preset--font-size--sm)",
+			"lineHeight": "1.5"
+		}
+	}
+}

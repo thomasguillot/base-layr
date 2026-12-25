@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Link",
+	"slug": "link",
+	"blockTypes": [
+		"core/button"
+	],
+	"styles": {
+		"color": {
+			"background": "transparent",
+			"text": "var(--wp--preset--color--primary)"
+		},
+		":hover": {
+			"color": {
+				"background": "transparent",
+				"text": "var(--wp--preset--color--primary)"
+			},
+			"typography": {
+				"textDecoration": "underline"
+			}
+		},
+		":active": {
+			"color": {
+				"background": "transparent",
+				"text": "var(--wp--preset--color--primary)"
+			}
+		},
+		"css": "& .wp-block-button__link{text-underline-offset:4px;}"
+	}
+}

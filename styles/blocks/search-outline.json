@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Outline Button",
+	"slug": "outline-button",
+	"blockTypes": [
+		"core/search"
+	],
+	"styles": {
+		"css": "& .wp-block-search__button{background-color:var(--wp--custom--outline-background);border-color:var(--wp--custom--outline-border);color:var(--wp--preset--color--foreground);box-shadow:var(--wp--preset--shadow--xs);} & .wp-block-search__button:hover{background-color:var(--wp--custom--outline-hover);color:var(--wp--preset--color--accent-foreground);}"
+	}
+}
