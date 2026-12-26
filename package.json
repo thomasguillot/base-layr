@@ -20,20 +20,28 @@
 		"lint:js": "wp-scripts lint-js bin tests",
 		"lint:php": "composer lint",
 		"lint:py": "ruff check bin demo",
-		"lint:sh": "shellcheck bin/*.sh demo/*.sh",
-		"test": "npm run test:generated && npm run test:schemas && npm run test:contrast && npm run test:php && npm run test:theme-check && npm run test:blocks",
+		"lint:sh": "shellcheck bin/*.sh demo/*.sh .github/scripts/*.sh",
+		"test": "npm run test:js && npm run test:generated && npm run test:schemas && npm run test:contrast && npm run test:php && npm run test:theme-check && npm run test:blocks",
 		"test:generated": "bin/check-generated.sh",
 		"test:schemas": "node tests/schemas.mjs",
 		"test:contrast": "node tests/contrast.mjs",
 		"test:php": "composer test && WITH_WOOCOMMERCE=1 composer test",
 		"test:theme-check": "wp --path=/tmp/base-layr-tests/wordpress theme-check run base-layr",
 		"test:blocks": "node tests/blocks.mjs",
-		"release:archive": "node bin/build-archive.js"
+		"release:archive": "node bin/build-archive.js",
+		"test:js": "node --test tests/release.mjs",
+		"semantic-release": "semantic-release"
 	},
 	"prettier": "@wordpress/prettier-config",
 	"devDependencies": {
+		"@semantic-release/changelog": "^8.0.0",
+		"@semantic-release/exec": "^8.0.1",
+		"@semantic-release/git": "^12.0.0",
+		"@semantic-release/release-notes-generator": "^15.0.1",
 		"@wordpress/scripts": "^38.0.1",
 		"ajv": "^8.20.0",
-		"playwright": "^1.66.1"
+		"conventional-changelog-conventionalcommits": "^10.4.3",
+		"playwright": "^1.66.1",
+		"semantic-release": "^26.0.3"
 	}
 }
