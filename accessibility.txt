@@ -57,11 +57,11 @@ Results:
 * In the single product template, keep the thumbnails before the large picture. In the other order, the Tab key moves in circles between them and cannot leave the gallery.
 * The Front Page template on a static front page and the Page, No Title template print no title, so the page's content has to supply the h1. The patterns start at h2: change the first heading to h1 on such a page.
 * With an accent in Dark, the fill of the primary button is as low as 2.53:1 against a muted panel. The button is identified by its label.
-* Forced colors has styles of its own, but how it looks was last checked before the patterns were added, by emulation in Chromium. On shop pages, the chevrons, the show-password icon, the list arrows, the verified review tick and selected product options were checked again by emulation in Chromium, some of them on elements added to the page for the test. The check marks and timeline dots of the patterns, and the chevron of the Details block, were not seen.
+* Forced colors has styles of its own, checked by eye with emulation in Chromium, not on every pattern. Seen: the header, the open small-screen menu, buttons, a focused button, cards, the Comparison and Bordered tables, check marks, timeline dots and the chevron of the Details block; on shop pages, the chevrons, the show-password icon, the list arrows, the verified review tick and selected product options, some of them on elements added to the page for the test.
 * The Initials style holds letters that stand in for a photo. The patterns hide them from screen readers with aria-hidden; letters typed in the editor are not hidden.
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
 * Tested in Chromium only, and never on Windows High Contrast.
-* Submenus, inline or inside the small-screen menu, were not tested: the test site had none.
+* Submenus were checked by eye only, inline and inside the small-screen menu, in Light and Dark. They were not tested with axe-core or the keyboard.
 * The edge of the Outline button and the borders of cards, separators and tables are decorative hairlines of about 1.3:1. The button is identified by its label, and nothing is conveyed by those lines alone.
 * The comment form's "Leave a Reply" heading is an h3 printed by WordPress. On a post with no comments it follows the h1 directly.
 * The checkbox of the comment form is the browser's own 13 pixel control.
