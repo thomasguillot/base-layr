@@ -281,6 +281,9 @@ if ( ! function_exists( 'base_layr_without_shop_utility_pages' ) ) :
 	/**
 	 * Takes the cart, checkout and account pages out of a list of pages.
 	 *
+	 * The pages below them move up a level, because a list leaves out a page whose
+	 * parent is not in it.
+	 *
 	 * @since Base Layr 1.0.0
 	 *
 	 * @param WP_Post[] $pages Pages.
@@ -288,15 +291,20 @@ if ( ! function_exists( 'base_layr_without_shop_utility_pages' ) ) :
 	 */
 	function base_layr_without_shop_utility_pages( $pages ) {
 		$hidden = base_layr_shop_utility_page_ids();
+		$listed = array();
 
-		return array_values(
-			array_filter(
-				$pages,
-				static function ( $page ) use ( $hidden ) {
-					return ! in_array( $page->ID, $hidden, true );
-				}
-			)
-		);
+		foreach ( $pages as $page ) {
+			if ( in_array( $page->ID, $hidden, true ) ) {
+				continue;
+			}
+			while ( in_array( $page->post_parent, $hidden, true ) ) {
+				$page              = clone $page;
+				$page->post_parent = (int) get_post_field( 'post_parent', $page->post_parent );
+			}
+			$listed[] = $page;
+		}
+
+		return $listed;
 	}
 endif;
 
@@ -306,7 +314,8 @@ if ( ! function_exists( 'base_layr_filter_page_list_block' ) ) :
 	 * without a menu shows too.
 	 *
 	 * The render callback is wrapped because the Navigation block renders its
-	 * inner blocks without the filters that run before a block.
+	 * inner blocks without the filters that run before a block. A list of the
+	 * pages below one of those pages stays as it is.
 	 *
 	 * @since Base Layr 1.0.0
 	 *
@@ -322,6 +331,11 @@ if ( ! function_exists( 'base_layr_filter_page_list_block' ) ) :
 		$render = $args['render_callback'];
 
 		$args['render_callback'] = static function ( ...$params ) use ( $render ) {
+			$parent_id = isset( $params[0]['parentPageID'] ) ? (int) $params[0]['parentPageID'] : 0;
+			if ( in_array( $parent_id, base_layr_shop_utility_page_ids(), true ) ) {
+				return call_user_func_array( $render, $params );
+			}
+
 			add_filter( 'get_pages', 'base_layr_without_shop_utility_pages' );
 			$output = call_user_func_array( $render, $params );
 			remove_filter( 'get_pages', 'base_layr_without_shop_utility_pages' );
