@@ -680,7 +680,7 @@ def badge(bg, text, border="transparent"):
         "spacing": {"padding": {"top": "0.125rem", "bottom": "0.125rem", "left": "0.5rem", "right": "0.5rem"}},
         "typography": {"fontSize": fs("xs"), "fontWeight": "500", "lineHeight": "1rem"},
         "elements": {"link": {"color": {"text": "currentColor"}}},
-        "css": "&{width:fit-content;white-space:nowrap;}",
+        "css": "&{width:fit-content;flex-shrink:0;}",
     }
 variation("badge.json", "Badge", "badge", ["core/paragraph"], badge(c("primary"), c("primary-foreground")))
 variation("badge-secondary.json", "Badge Secondary", "badge-secondary", ["core/paragraph"], badge(c("secondary"), c("secondary-foreground")))

@@ -562,6 +562,11 @@
 	font-weight: 600;
 }
 
+:root td.wc-block-order-confirmation-totals__product,
+:root .wc-block-order-confirmation-downloads td.download-product {
+	overflow-wrap: anywhere;
+}
+
 :root .wc-block-order-confirmation-totals__product a {
 	color: var(--wp--preset--color--foreground);
 	font-weight: 500;

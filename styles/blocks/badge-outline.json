@@ -37,6 +37,6 @@
 				}
 			}
 		},
-		"css": "&{width:fit-content;white-space:nowrap;}"
+		"css": "&{width:fit-content;flex-shrink:0;}"
 	}
 }

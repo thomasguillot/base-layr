@@ -513,6 +513,10 @@
 	text-decoration: underline;
 }
 
+:root .woocommerce table.shop_table td:is(.product-name, .download-product) {
+	overflow-wrap: anywhere;
+}
+
 :root .woocommerce table.shop_table strong.product-quantity {
 	color: var(--wp--preset--color--muted-foreground);
 	font-weight: 400;
@@ -743,6 +747,10 @@
 }
 
 @media (max-width: 781px) {
+
+	:root .woocommerce table.shop_table td:is(.product-name, .download-product) {
+		min-width: 5rem;
+	}
 
 	:root .woocommerce-account.logged-in .wp-block-post-content > .woocommerce {
 		grid-template-columns: minmax(0, 1fr);

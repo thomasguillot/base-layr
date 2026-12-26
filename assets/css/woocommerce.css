@@ -1255,6 +1255,10 @@
 	outline-offset: 2px;
 }
 
+:root .wc-block-components-notice-banner > .wc-block-components-notice-banner__content {
+	overflow-wrap: anywhere;
+}
+
 :root .wc-block-components-notice-banner > .wc-block-components-notice-banner__content:has(> .wc-forward) {
 	display: flex;
 	flex-wrap: wrap;
