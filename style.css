@@ -675,7 +675,8 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	width: 2.25rem;
 	height: 2.25rem;
 	flex: none;
-	place-items: center;
+	align-items: center;
+	justify-content: center;
 	border-radius: var(--wp--preset--border-radius--md);
 }
 
