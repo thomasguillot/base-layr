@@ -100,27 +100,6 @@ if ( ! function_exists( 'base_layr_is_shop_front_page' ) ) :
 	}
 endif;
 
-if ( ! function_exists( 'base_layr_shop_front_page_template' ) ) :
-	/**
-	 * Uses the Product Catalog template when the shop page is the homepage.
-	 *
-	 * A Front Page template the site owner has edited comes first, as it does in
-	 * the Site Editor.
-	 *
-	 * @since Base Layr 1.0.0
-	 *
-	 * @param string[] $templates Template candidates, the best match first.
-	 * @return string[]
-	 */
-	function base_layr_shop_front_page_template( $templates ) {
-		if ( base_layr_is_shop_front_page() ) {
-			array_splice( $templates, 1, 0, 'archive-product.php' );
-		}
-		return $templates;
-	}
-endif;
-add_filter( 'frontpage_template_hierarchy', 'base_layr_shop_front_page_template' );
-
 if ( ! function_exists( 'base_layr_shop_front_page_editor_template' ) ) :
 	/**
 	 * Opens the Product Catalog template in the Site Editor when the shop page is
@@ -146,8 +125,9 @@ if ( ! function_exists( 'base_layr_hide_front_page_template' ) ) :
 	/**
 	 * Leaves the theme's Front Page template out while the shop page is the homepage.
 	 *
-	 * It shows the content of a page, not the products, and the Site Editor opens
-	 * a front page template whenever one is listed. One the site owner has edited is kept.
+	 * It shows the content of a page, not the products, and WordPress and the Site
+	 * Editor both use a front page template whenever one is listed. Without it,
+	 * visitors get the catalog. One the site owner has edited is kept.
 	 *
 	 * @since Base Layr 1.0.0
 	 *
