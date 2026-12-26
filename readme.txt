@@ -34,6 +34,7 @@ The theme works without WooCommerce. With it, the shop is designed in the same s
 
 * Templates: product catalog, product categories, tags, brands and attributes, product search, single product, cart, checkout, order confirmation, my account and coming soon. The mini cart and the checkout header are template parts.
 * Patterns, in the Base Layr Shop category: a product hero, featured products, new arrivals, best sellers, a category grid, shop by category, a sale banner, customer reviews, shipping and returns, and a whole shop home page. They fill themselves with your products, categories and reviews.
+* The shop page has filters for the first three product attributes. You can add more in the Site Editor.
 * Both headers show an account link and the cart.
 
 While WooCommerce is not active, its styles do not load and its templates and patterns do not show in the editor.

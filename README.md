@@ -20,7 +20,7 @@ The patterns are in the **Base Layr** category of the inserter. The Header and F
 
 ## WooCommerce
 
-With WooCommerce active, the theme brings templates for the shop, its categories, tags, brands and attributes, product search, a product, the cart, the checkout, the order confirmation, the account and the coming soon page, and a pattern category of its own, **Base Layr Shop**. Both headers gain an account link and the cart, and the Page List block leaves out the cart, checkout and account pages. Tested with WooCommerce 11.4.1.
+With WooCommerce active, the theme brings templates for the shop, its categories, tags, brands and attributes, product search, a product, the cart, the checkout, the order confirmation, the account and the coming soon page, and a pattern category of its own, **Base Layr Shop**. The shop page has filters for the first three product attributes; add more in the Site Editor. Both headers gain an account link and the cart, and the Page List block leaves out the cart, checkout and account pages. Tested with WooCommerce 11.4.1.
 
 Without WooCommerce none of this loads: no stylesheet, no shop patterns, and the shop templates stay out of the Site Editor.
 
