@@ -49,17 +49,12 @@ if ( ! function_exists( 'base_layr_enqueue_styles' ) ) :
 	 * @return void
 	 */
 	function base_layr_enqueue_styles() {
-		wp_register_style(
+		wp_enqueue_style(
 			'base-layr-style',
 			get_parent_theme_file_uri( 'style.css' ),
 			array(),
 			base_layr_asset_version( 'style.css' )
 		);
-
-		// Let WordPress inline the stylesheet, so it is not a render-blocking request.
-		wp_style_add_data( 'base-layr-style', 'path', get_parent_theme_file_path( 'style.css' ) );
-
-		wp_enqueue_style( 'base-layr-style' );
 	}
 endif;
 add_action( 'wp_enqueue_scripts', 'base_layr_enqueue_styles' );
