@@ -259,6 +259,10 @@
 	overflow: hidden;
 }
 
+.base-layr-product .wc-block-components-product-image a:focus-visible {
+	outline-offset: -2px;
+}
+
 :root .base-layr-product.base-layr-product .wc-block-components-product-image,
 :root .base-layr-product.base-layr-product .wc-block-components-product-image :is(a, img, .wc-block-components-product-image__inner-container) {
 	margin: 0;
