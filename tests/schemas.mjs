@@ -8,6 +8,7 @@
 /* eslint-disable no-console -- command-line script. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 import Ajv from 'ajv';
 
 const THEME_JSON = 'https://schemas.wp.org/wp/7.2/theme.json';
@@ -25,17 +26,30 @@ const blueprints = [ '', 'demo' ].flatMap( ( dir ) =>
 		.map( ( file ) => path.join( dir, file ) )
 );
 
+// Tries again after a failure, so a dropped connection does not fail the check.
+async function download( url, tries = 3 ) {
+	try {
+		const response = await fetch( url );
+		if ( ! response.ok ) {
+			throw new Error( `${ url } answered ${ response.status }` );
+		}
+		return await response.json();
+	} catch ( error ) {
+		if ( tries === 1 ) {
+			throw error;
+		}
+		await setTimeout( 2000 );
+		return download( url, tries - 1 );
+	}
+}
+
 let failed = 0;
 for ( const [ url, files ] of [
 	[ THEME_JSON, [ 'theme.json', ...styles ] ],
 	[ BLUEPRINT, blueprints ],
 ] ) {
-	const response = await fetch( url );
-	if ( ! response.ok ) {
-		throw new Error( `${ url } answered ${ response.status }` );
-	}
 	const ajv = new Ajv( { strict: false, validateFormats: false } );
-	const validate = ajv.compile( await response.json() );
+	const validate = ajv.compile( await download( url ) );
 
 	for ( const file of files ) {
 		const data = JSON.parse(
