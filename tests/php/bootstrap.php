@@ -5,12 +5,10 @@
  * @package Base_Layr
  */
 
-$base_layr_tests_dir = getenv( 'WP_TESTS_DIR' );
-if ( ! $base_layr_tests_dir ) {
-	$base_layr_tests_dir = '/tmp/base-layr-tests/wordpress-develop/tests/phpunit';
-}
+$base_layr_tests_dir  = getenv( 'BASE_LAYR_TESTS_DIR' ) ? getenv( 'BASE_LAYR_TESTS_DIR' ) : '/tmp/base-layr-tests';
+$base_layr_tests_dir .= '/wordpress-develop/tests/phpunit';
 if ( ! file_exists( $base_layr_tests_dir . '/includes/functions.php' ) ) {
-	echo 'WordPress test library not found. Run bin/install-wordpress.sh, or set WP_TESTS_DIR.' . PHP_EOL;
+	echo 'WordPress test library not found. Run bin/install-wordpress.sh.' . PHP_EOL;
 	exit( 1 );
 }
 
