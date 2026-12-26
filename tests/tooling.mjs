@@ -73,6 +73,21 @@ describe( 'bin/check-generated.sh', () => {
 			assert.match( stdout, new RegExp( path.basename( stale ) ) );
 		} );
 	}
+
+	it( 'finds a product card changed by hand in a template', () => {
+		const copy = copyTheme( 'card' );
+		const file = path.join( copy, 'patterns/hidden-single-product.php' );
+		fs.writeFileSync(
+			file,
+			fs
+				.readFileSync( file, 'utf8' )
+				.replace( /(product-template -->[^]*?)is-style-card /, '$1' )
+		);
+
+		const { status, stdout } = check( copy );
+		assert.equal( status, 1 );
+		assert.match( stdout, /hidden-single-product/ );
+	} );
 } );
 
 describe( 'bin/install-wordpress.sh', () => {

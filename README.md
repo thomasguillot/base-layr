@@ -57,12 +57,25 @@ These files are written by two scripts, so edit the script and run it again inst
 - `theme.json`
 - `styles/*.json`, `styles/colors/*.json` and `styles/blocks/*.json`
 - the section patterns in `patterns/`: every pattern except the headers, the footers, the navigation overlay, the component showcase and the `hidden-*` ones
+- the product cards in `patterns/hidden-shop-products.php` and `patterns/hidden-single-product.php`; the rest of both files is written by hand
 
 ```sh
 npm run build   # or: python3 bin/build-theme-json.py && python3 bin/build-patterns.py
 ```
 
 They need Python 3 and nothing else. The first writes the JSON files, the second the patterns. Everything else in the theme (`style.css`, `assets/css/`, `functions.php`, `inc/`, templates, parts and the other patterns) is written by hand.
+
+### Add a pattern or a palette
+
+A section pattern is one function in `bin/build-patterns.py`. Write it with the blocks of `bin/block_markup.py`, return `section_pattern()`, or `shop_pattern()` when it needs WooCommerce, and add the function to `PATTERNS`. To write a pattern by hand instead, give it a name that starts with `hidden-`, `header` or `footer`, or add its name to the list in `bin/check-generated.sh`.
+
+A palette is a base color with an accent. Add a base color to `BASES` or an accent to `ACCENTS` in `bin/build-theme-json.py`; each is combined with all of the other kind, and the files are numbered in that order.
+
+Then:
+
+1. Run `npm run build`. When you removed or renamed something, or the numbers of the palettes moved, delete the old files; `npm run test:generated` names them.
+2. Run `npm run test:contrast` for a palette, and `npm run test:blocks` and `npm run test:layout` for a pattern.
+3. Update the texts that count or name them: the description in `style.css` ("sixteen designed sections", "ten shop patterns"), the lists in `readme.txt`, the table at the top of this file for a palette, and `accessibility.txt` once it is tested.
 
 WordPress caches a theme's patterns by version. After changing one, set `WP_DEVELOPMENT_MODE` to `theme` or run `wp eval 'wp_get_theme()->delete_pattern_cache();'`.
 

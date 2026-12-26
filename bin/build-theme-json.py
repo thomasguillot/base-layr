@@ -19,7 +19,7 @@ import os
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-def ld(light, dark):
+def light_dark(light, dark):
     return light if light == dark else f"light-dark({light}, {dark})"
 
 # Per base: shadcn's values by role, as (light, dark). "text" is foreground,
@@ -125,27 +125,27 @@ ACCENTS = {
 def tokens(base, accent=None):
     b = BASES[base]
     a = ACCENTS[accent] if accent else None
-    card = ld("oklch(1 0 0)", b["paper"][1])
-    text = ld(*b["text"])
-    soft = ld(*b["soft"])
-    on_soft = ld(b["ink"][0], b["text"][1])
+    card = light_dark("oklch(1 0 0)", b["paper"][1])
+    text = light_dark(*b["text"])
+    soft = light_dark(*b["soft"])
+    on_soft = light_dark(b["ink"][0], b["text"][1])
     # The Styles panel draws a palette from its first four colors, so the ones that
     # tell palettes apart come first.
     return {
-        "primary": ld(*(a["primary"] if a else b["ink"])),
-        "muted-foreground": ld(*b["quiet"]),
-        "foreground": text, "background": ld("oklch(1 0 0)", b["text"][0]),
+        "primary": light_dark(*(a["primary"] if a else b["ink"])),
+        "muted-foreground": light_dark(*b["quiet"]),
+        "foreground": text, "background": light_dark("oklch(1 0 0)", b["text"][0]),
         "card": card, "card-foreground": text,
         "popover": card, "popover-foreground": text,
-        "primary-foreground": a["paper"] if a else ld(*b["paper"]),
+        "primary-foreground": a["paper"] if a else light_dark(*b["paper"]),
         "secondary": soft, "secondary-foreground": on_soft,
         "muted": soft,
         "accent": soft, "accent-foreground": on_soft,
         # shadcn's light value is L 0.577, which is 4.35:1 as text on the muted surface.
-        "destructive": ld("oklch(0.56 0.245 27.325)", "oklch(0.704 0.191 22.216)"),
-        "border": ld(b["border"], "oklch(1 0 0 / 10%)"),
-        "input": ld(b["border"], "oklch(1 0 0 / 15%)"),
-        "ring": ld(*b["shadcn-ring"]),
+        "destructive": light_dark("oklch(0.56 0.245 27.325)", "oklch(0.704 0.191 22.216)"),
+        "border": light_dark(b["border"], "oklch(1 0 0 / 10%)"),
+        "input": light_dark(b["border"], "oklch(1 0 0 / 15%)"),
+        "ring": light_dark(*b["shadcn-ring"]),
     }
 
 NAMES = {
@@ -162,19 +162,19 @@ NAMES = {
 def palette(tokens):
     return [{"color": v, "name": NAMES[k], "slug": k} for k, v in tokens.items()]
 
-def c(slug):
+def color(slug):
     return f"var(--wp--preset--color--{slug})"
 
 def mix(slug, pct):
-    return f"color-mix(in oklab, {c(slug)} {pct}%, transparent)"
+    return f"color-mix(in oklab, {color(slug)} {pct}%, transparent)"
 
-def r(slug):
+def radius(slug):
     return f"var(--wp--preset--border-radius--{slug})"
 
-def fs(slug):
+def font_size(slug):
     return f"var(--wp--preset--font-size--{slug})"
 
-def sp(slug):
+def spacing(slug):
     return f"var(--wp--preset--spacing--{slug})"
 
 # The focus ring and the edge of a text field have their own colors: shadcn's
@@ -190,15 +190,15 @@ def custom_color(base, accent=None):
     b = BASES[base]
     a = ACCENTS[accent] if accent else None
     return {
-        "inputBorder": ld(*b["edge"]),
-        "focusRing": ld(*(a["ring"] if a else b["ring"])),
+        "inputBorder": light_dark(*b["edge"]),
+        "focusRing": light_dark(*(a["ring"] if a else b["ring"])),
         # Links in text. Without an accent they keep the color of their text.
-        "link": ld(*a["text"]) if a else "currentColor",
-        "primaryText": ld(*a["text"]) if a else c("primary"),
+        "link": light_dark(*a["text"]) if a else "currentColor",
+        "primaryText": light_dark(*a["text"]) if a else color("primary"),
         # A translucent hover lightens the fill on a light page. The neutral
         # primary has contrast to spare for that; an accent does not.
-        "primaryHover": ld("color-mix(in oklab, var(--wp--preset--color--primary) 90%, black)", mix("primary", 90)) if a else mix("primary", 90),
-        "primaryActive": ld("color-mix(in oklab, var(--wp--preset--color--primary) 80%, black)", mix("primary", 80)) if a else mix("primary", 80),
+        "primaryHover": light_dark("color-mix(in oklab, var(--wp--preset--color--primary) 90%, black)", mix("primary", 90)) if a else mix("primary", 90),
+        "primaryActive": light_dark("color-mix(in oklab, var(--wp--preset--color--primary) 80%, black)", mix("primary", 80)) if a else mix("primary", 80),
     }
 
 # Values that differ between light and dark beyond the palette itself.
@@ -206,20 +206,20 @@ def custom_color(base, accent=None):
 CUSTOM = {
     "colorScheme": "light",
     "colorSchemeInverse": "dark",
-    "badgeRadius": r("full"),
+    "badgeRadius": radius("full"),
     "color": {
         **custom_color("neutral"),
-        "outlineBackground": ld(c("background"), mix("input", 30)),
-        "outlineHover": ld(c("accent"), mix("input", 50)),
-        "outlineBorder": ld(c("border"), c("input")),
-        "ghostHover": ld(c("accent"), mix("accent", 50)),
+        "outlineBackground": light_dark(color("background"), mix("input", 30)),
+        "outlineHover": light_dark(color("accent"), mix("input", 50)),
+        "outlineBorder": light_dark(color("border"), color("input")),
+        "ghostHover": light_dark(color("accent"), mix("accent", 50)),
         # Mixed into the page color, not see-through: white text would not be
         # readable once a pale primary group showed through.
-        "destructiveSurface": ld(c("destructive"), "color-mix(in oklab, var(--wp--preset--color--destructive) 60%, var(--wp--preset--color--background))"),
-        "destructiveHover": ld(mix("destructive", 90), "color-mix(in oklab, var(--wp--preset--color--destructive) 65%, var(--wp--preset--color--background))"),
-        "destructiveActive": ld("color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black)", "color-mix(in oklab, var(--wp--preset--color--destructive) 70%, var(--wp--preset--color--background))"),
-        "inputBackground": ld("transparent", mix("input", 30)),
-        "band": ld(c("muted"), "color-mix(in oklab, var(--wp--preset--color--muted) 45%, var(--wp--preset--color--background))"),
+        "destructiveSurface": light_dark(color("destructive"), "color-mix(in oklab, var(--wp--preset--color--destructive) 60%, var(--wp--preset--color--background))"),
+        "destructiveHover": light_dark(mix("destructive", 90), "color-mix(in oklab, var(--wp--preset--color--destructive) 65%, var(--wp--preset--color--background))"),
+        "destructiveActive": light_dark("color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black)", "color-mix(in oklab, var(--wp--preset--color--destructive) 70%, var(--wp--preset--color--background))"),
+        "inputBackground": light_dark("transparent", mix("input", 30)),
+        "band": light_dark(color("muted"), "color-mix(in oklab, var(--wp--preset--color--muted) 45%, var(--wp--preset--color--background))"),
     },
 }
 
@@ -246,21 +246,21 @@ QUIET_LINK = {"link": {**QUIET, ":hover": {"typography": {"textDecoration": "und
 
 # WooCommerce blocks. WordPress skips these while WooCommerce is not active.
 # What they have no theme.json support for is in assets/css/.
-SHOP_MUTED = {"color": {"text": c("muted-foreground")}, "typography": {"fontSize": fs("sm")}}
+SHOP_MUTED = {"color": {"text": color("muted-foreground")}, "typography": {"fontSize": font_size("sm")}}
 SHOP = {
     "woocommerce/breadcrumbs": SHOP_MUTED,
     "woocommerce/product-results-count": SHOP_MUTED,
     "woocommerce/product-sku": SHOP_MUTED,
     "woocommerce/product-review-date": SHOP_MUTED,
-    "woocommerce/product-stock-indicator": {"typography": {"fontSize": fs("sm"), "lineHeight": "1.25rem"}},
+    "woocommerce/product-stock-indicator": {"typography": {"fontSize": font_size("sm"), "lineHeight": "1.25rem"}},
     "woocommerce/product-price": {"typography": {"fontWeight": "500", "lineHeight": "1.5rem"}},
-    "woocommerce/product-image": {"border": {"radius": r("xl")}},
-    "woocommerce/product-rating": {"typography": {"fontSize": fs("sm")}},
-    "woocommerce/product-summary": {"color": {"text": c("muted-foreground")}, "typography": {"lineHeight": "1.6"}},
-    "woocommerce/product-review-author-name": {"typography": {"fontSize": fs("sm"), "fontWeight": "500"}, "elements": {"link": QUIET}},
-    "woocommerce/product-review-content": {"typography": {"fontSize": fs("sm"), "lineHeight": "1.6"}},
-    "woocommerce/product-specifications": {"typography": {"fontSize": fs("sm"), "lineHeight": "1.25rem"}},
-    "woocommerce/product-categories": {"typography": {"fontSize": fs("sm")}},
+    "woocommerce/product-image": {"border": {"radius": radius("xl")}},
+    "woocommerce/product-rating": {"typography": {"fontSize": font_size("sm")}},
+    "woocommerce/product-summary": {"color": {"text": color("muted-foreground")}, "typography": {"lineHeight": "1.6"}},
+    "woocommerce/product-review-author-name": {"typography": {"fontSize": font_size("sm"), "fontWeight": "500"}, "elements": {"link": QUIET}},
+    "woocommerce/product-review-content": {"typography": {"fontSize": font_size("sm"), "lineHeight": "1.6"}},
+    "woocommerce/product-specifications": {"typography": {"fontSize": font_size("sm"), "lineHeight": "1.25rem"}},
+    "woocommerce/product-categories": {"typography": {"fontSize": font_size("sm")}},
     "woocommerce/category-description": SHOP_MUTED,
 }
 
@@ -342,14 +342,14 @@ theme = {
         },
     },
     "styles": {
-        "color": {"background": c("background"), "text": c("foreground")},
+        "color": {"background": color("background"), "text": color("foreground")},
         "spacing": {
-            "blockGap": sp("40"),
-            "padding": {"top": "0px", "bottom": "0px", "left": sp("40"), "right": sp("40")},
+            "blockGap": spacing("40"),
+            "padding": {"top": "0px", "bottom": "0px", "left": spacing("40"), "right": spacing("40")},
         },
         "typography": {
             "fontFamily": "var(--wp--preset--font-family--sans)",
-            "fontSize": fs("base"),
+            "fontSize": font_size("base"),
             "lineHeight": "1.75",
         },
         "elements": {
@@ -359,138 +359,138 @@ theme = {
                 ":hover": {"typography": {"textDecoration": "none"}},
                 ":focus-visible": {
                     "outline": {"color": FOCUS, "style": "solid", "width": "2px", "offset": "2px"},
-                    "border": {"radius": r("sm")},
+                    "border": {"radius": radius("sm")},
                 },
             },
             "heading": {
-                "color": {"text": c("foreground")},
+                "color": {"text": color("foreground")},
                 "typography": {"fontWeight": "600", "letterSpacing": "-0.025em", "lineHeight": "1.2"},
             },
-            "h1": {"typography": {"fontSize": fs("display-sm"), "lineHeight": "1.1"}},
-            "h2": {"typography": {"fontSize": fs("xxxl")}},
-            "h3": {"typography": {"fontSize": fs("xxl")}},
-            "h4": {"typography": {"fontSize": fs("xl")}},
-            "h5": {"typography": {"fontSize": fs("lg")}},
-            "h6": {"typography": {"fontSize": fs("base")}},
+            "h1": {"typography": {"fontSize": font_size("display-sm"), "lineHeight": "1.1"}},
+            "h2": {"typography": {"fontSize": font_size("xxxl")}},
+            "h3": {"typography": {"fontSize": font_size("xxl")}},
+            "h4": {"typography": {"fontSize": font_size("xl")}},
+            "h5": {"typography": {"fontSize": font_size("lg")}},
+            "h6": {"typography": {"fontSize": font_size("base")}},
             "button": {
-                "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": "transparent"},
-                "color": {"background": c("primary"), "text": c("primary-foreground")},
+                "border": {"radius": radius("md"), "width": "1px", "style": "solid", "color": "transparent"},
+                "color": {"background": color("primary"), "text": color("primary-foreground")},
                 "spacing": {"padding": button_padding},
                 "typography": {
-                    "fontFamily": "inherit", "fontSize": fs("sm"), "fontWeight": "500",
+                    "fontFamily": "inherit", "fontSize": font_size("sm"), "fontWeight": "500",
                     "lineHeight": "1.25rem", "textDecoration": "none",
                 },
-                ":hover": {"color": {"background": "var(--wp--custom--color--primary-hover)", "text": c("primary-foreground")}},
+                ":hover": {"color": {"background": "var(--wp--custom--color--primary-hover)", "text": color("primary-foreground")}},
                 ":focus-visible": {"border": {"color": FOCUS}, "shadow": RING},
-                ":active": {"color": {"background": "var(--wp--custom--color--primary-active)", "text": c("primary-foreground")}},
+                ":active": {"color": {"background": "var(--wp--custom--color--primary-active)", "text": color("primary-foreground")}},
             },
             "caption": {
-                "color": {"text": c("muted-foreground")},
-                "typography": {"fontSize": fs("sm"), "lineHeight": "1.5"},
+                "color": {"text": color("muted-foreground")},
+                "typography": {"fontSize": font_size("sm"), "lineHeight": "1.5"},
             },
             "cite": {
-                "color": {"text": c("muted-foreground")},
-                "typography": {"fontSize": fs("sm"), "fontStyle": "normal"},
+                "color": {"text": color("muted-foreground")},
+                "typography": {"fontSize": font_size("sm"), "fontStyle": "normal"},
             },
-            "label": {"typography": {"fontSize": fs("sm"), "fontWeight": "500", "lineHeight": "1"}},
+            "label": {"typography": {"fontSize": font_size("sm"), "fontWeight": "500", "lineHeight": "1"}},
             "textInput": {
-                "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": FIELD_EDGE},
-                "color": {"background": "var(--wp--custom--color--input-background)", "text": c("foreground")},
+                "border": {"radius": radius("md"), "width": "1px", "style": "solid", "color": FIELD_EDGE},
+                "color": {"background": "var(--wp--custom--color--input-background)", "text": color("foreground")},
                 "shadow": SHADOW_XS,
                 "spacing": {"padding": {"top": "calc(0.5rem - 1px)", "bottom": "calc(0.5rem - 1px)", "left": "0.75rem", "right": "0.75rem"}},
-                "typography": {"fontFamily": "inherit", "fontSize": fs("sm"), "lineHeight": "1.25rem"},
-                "::placeholder": {"color": {"text": c("muted-foreground")}},
+                "typography": {"fontFamily": "inherit", "fontSize": font_size("sm"), "lineHeight": "1.25rem"},
+                "::placeholder": {"color": {"text": color("muted-foreground")}},
                 ":focus-visible": {"border": {"color": FOCUS}, "shadow": RING},
             },
             "select": {
-                "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": FIELD_EDGE},
-                "color": {"background": "var(--wp--custom--color--input-background)", "text": c("foreground")},
+                "border": {"radius": radius("md"), "width": "1px", "style": "solid", "color": FIELD_EDGE},
+                "color": {"background": "var(--wp--custom--color--input-background)", "text": color("foreground")},
                 "shadow": SHADOW_XS,
                 "spacing": {"padding": {"top": "calc(0.5rem - 1px)", "bottom": "calc(0.5rem - 1px)", "left": "0.75rem", "right": "0.75rem"}},
-                "typography": {"fontFamily": "inherit", "fontSize": fs("sm"), "lineHeight": "1.25rem"},
+                "typography": {"fontFamily": "inherit", "fontSize": font_size("sm"), "lineHeight": "1.25rem"},
                 ":focus-visible": {"border": {"color": FOCUS}, "shadow": RING},
             },
         },
         "blocks": {
-            "core/avatar": {"border": {"radius": r("full")}},
+            "core/avatar": {"border": {"radius": radius("full")}},
             "core/button": {
                 "variations": {
                     "outline": {
                         "border": {"color": "var(--wp--custom--color--outline-border)", "width": "1px", "style": "solid"},
-                        "color": {"background": "var(--wp--custom--color--outline-background)", "text": c("foreground")},
+                        "color": {"background": "var(--wp--custom--color--outline-background)", "text": color("foreground")},
                         "shadow": SHADOW_XS,
                         "spacing": {"padding": button_padding},
-                        ":hover": {"color": {"background": "var(--wp--custom--color--outline-hover)", "text": c("accent-foreground")}},
-                        ":active": {"color": {"background": "var(--wp--custom--color--outline-hover)", "text": c("accent-foreground")}},
+                        ":hover": {"color": {"background": "var(--wp--custom--color--outline-hover)", "text": color("accent-foreground")}},
+                        ":active": {"color": {"background": "var(--wp--custom--color--outline-hover)", "text": color("accent-foreground")}},
                         ":focus-visible": {"border": {"color": FOCUS}, "shadow": RING},
                     }
                 }
             },
-            "core/buttons": {"spacing": {"blockGap": sp("20")}},
+            "core/buttons": {"spacing": {"blockGap": spacing("20")}},
             "core/code": {
-                "border": {"radius": r("lg"), "width": "0"},
-                "color": {"background": c("muted"), "text": c("foreground")},
-                "spacing": {"padding": {"top": sp("30"), "bottom": sp("30"), "left": sp("30"), "right": sp("30")}},
-                "typography": {"fontFamily": "var(--wp--preset--font-family--mono)", "fontSize": fs("sm"), "lineHeight": "1.6"},
+                "border": {"radius": radius("lg"), "width": "0"},
+                "color": {"background": color("muted"), "text": color("foreground")},
+                "spacing": {"padding": {"top": spacing("30"), "bottom": spacing("30"), "left": spacing("30"), "right": spacing("30")}},
+                "typography": {"fontFamily": "var(--wp--preset--font-family--mono)", "fontSize": font_size("sm"), "lineHeight": "1.6"},
             },
-            "core/columns": {"spacing": {"blockGap": sp("40")}},
+            "core/columns": {"spacing": {"blockGap": spacing("40")}},
             "core/comment-author-name": {
-                "typography": {"fontSize": fs("sm"), "fontWeight": "500"},
+                "typography": {"fontSize": font_size("sm"), "fontWeight": "500"},
                 "elements": {"link": QUIET},
             },
             "core/comment-date": {
-                "color": {"text": c("muted-foreground")},
-                "typography": {"fontSize": fs("sm")},
+                "color": {"text": color("muted-foreground")},
+                "typography": {"fontSize": font_size("sm")},
                 "elements": {"link": QUIET},
             },
-            "core/comment-edit-link": {"typography": {"fontSize": fs("sm")}},
-            "core/comment-reply-link": {"typography": {"fontSize": fs("sm")}},
+            "core/comment-edit-link": {"typography": {"fontSize": font_size("sm")}},
+            "core/comment-reply-link": {"typography": {"fontSize": font_size("sm")}},
             "core/details": {
-                "border": {"bottom": {"color": c("border"), "width": "1px", "style": "solid"}},
-                "spacing": {"padding": {"top": sp("30"), "bottom": sp("30")}, "margin": {"top": "0", "bottom": "0"}},
+                "border": {"bottom": {"color": color("border"), "width": "1px", "style": "solid"}},
+                "spacing": {"padding": {"top": spacing("30"), "bottom": spacing("30")}, "margin": {"top": "0", "bottom": "0"}},
                 "typography": {"lineHeight": "1.5rem"},
             },
-            "core/image": {"border": {"radius": r("lg")}},
+            "core/image": {"border": {"radius": radius("lg")}},
             # The list indent and the quote rule are in style.css, as logical properties: theme.json sides are physical.
             "core/list": {"css": "& li{margin-top:0.5rem;}"},
             "core/navigation": {
-                "color": {"text": c("muted-foreground")},
-                "typography": {"fontSize": fs("sm"), "fontWeight": "500"},
+                "color": {"text": color("muted-foreground")},
+                "typography": {"fontSize": font_size("sm"), "fontWeight": "500"},
                 "elements": {
                     "link": {
-                        "color": {"text": c("muted-foreground")},
+                        "color": {"text": color("muted-foreground")},
                         "typography": {"textDecoration": "none"},
-                        ":hover": {"color": {"text": c("foreground")}, "typography": {"textDecoration": "none"}},
+                        ":hover": {"color": {"text": color("foreground")}, "typography": {"textDecoration": "none"}},
                     }
                 },
             },
-            "core/post-author-name": {"color": {"text": c("muted-foreground")}, "typography": {"fontSize": fs("sm")}},
+            "core/post-author-name": {"color": {"text": color("muted-foreground")}, "typography": {"fontSize": font_size("sm")}},
             "core/post-date": {
-                "color": {"text": c("muted-foreground")},
-                "typography": {"fontSize": fs("sm")},
+                "color": {"text": color("muted-foreground")},
+                "typography": {"fontSize": font_size("sm")},
                 "elements": QUIET_LINK,
             },
-            "core/post-excerpt": {"color": {"text": c("muted-foreground")}, "typography": {"fontSize": fs("sm"), "lineHeight": "1.6"}},
-            "core/post-featured-image": {"border": {"radius": r("xl")}},
+            "core/post-excerpt": {"color": {"text": color("muted-foreground")}, "typography": {"fontSize": font_size("sm"), "lineHeight": "1.6"}},
+            "core/post-featured-image": {"border": {"radius": radius("xl")}},
             "core/post-terms": {
-                "typography": {"fontSize": fs("sm")},
-                "color": {"text": c("muted-foreground")},
+                "typography": {"fontSize": font_size("sm")},
+                "color": {"text": color("muted-foreground")},
                 "elements": QUIET_LINK,
             },
             "core/post-title": {
                 "elements": QUIET_LINK,
             },
-            "core/post-navigation-link": {"typography": {"fontSize": fs("sm"), "fontWeight": "500"}},
+            "core/post-navigation-link": {"typography": {"fontSize": font_size("sm"), "fontWeight": "500"}},
             "core/pullquote": {
                 "border": {
-                    "top": {"color": c("border"), "width": "1px", "style": "solid"},
-                    "bottom": {"color": c("border"), "width": "1px", "style": "solid"},
+                    "top": {"color": color("border"), "width": "1px", "style": "solid"},
+                    "bottom": {"color": color("border"), "width": "1px", "style": "solid"},
                 },
-                "spacing": {"padding": {"top": sp("50"), "bottom": sp("50")}},
-                "typography": {"fontSize": fs("xxl"), "fontWeight": "600", "letterSpacing": "-0.025em", "lineHeight": "1.3"},
+                "spacing": {"padding": {"top": spacing("50"), "bottom": spacing("50")}},
+                "typography": {"fontSize": font_size("xxl"), "fontWeight": "600", "letterSpacing": "-0.025em", "lineHeight": "1.3"},
             },
-            "core/query-pagination": {"typography": {"fontSize": fs("sm"), "fontWeight": "500"}},
-            "core/query-title": {"typography": {"fontSize": fs("xxxl")}},
+            "core/query-pagination": {"typography": {"fontSize": font_size("sm"), "fontWeight": "500"}},
+            "core/query-title": {"typography": {"fontSize": font_size("xxxl")}},
             "core/quote": {
                 "typography": {"fontStyle": "italic"},
                 "css": "& cite{display:block;margin-top:0.75rem;}",
@@ -499,18 +499,18 @@ theme = {
                 "css": "& .wp-block-search__inside-wrapper{gap:0.5rem;} & .wp-block-search__input{flex:1 1 auto;min-width:0;height:2.25rem;appearance:none;} & .wp-block-search__button{margin:0;flex-shrink:0;} & .wp-block-search__label{display:block;margin-bottom:0.5rem;}",
             },
             "core/separator": {
-                "color": {"text": c("border")},
+                "color": {"text": color("border")},
                 "css": "&{border:0;border-top:1px solid currentColor;height:0;opacity:1;} &:not(.is-style-dots){width:100%;}",
             },
             "core/site-title": {
-                "typography": {"fontSize": fs("base"), "fontWeight": "600", "letterSpacing": "-0.025em", "lineHeight": "1.5"},
+                "typography": {"fontSize": font_size("base"), "fontWeight": "600", "letterSpacing": "-0.025em", "lineHeight": "1.5"},
                 "elements": {"link": {**QUIET, ":hover": {"typography": {"textDecoration": "none"}}}},
             },
-            "core/site-tagline": {"color": {"text": c("muted-foreground")}, "typography": {"fontSize": fs("sm")}},
+            "core/site-tagline": {"color": {"text": color("muted-foreground")}, "typography": {"fontSize": font_size("sm")}},
             "core/table": {
-                "typography": {"fontSize": fs("sm"), "lineHeight": "1.25rem"},
+                "typography": {"fontSize": font_size("sm"), "lineHeight": "1.25rem"},
             },
-            "core/term-description": {"color": {"text": c("muted-foreground")}},
+            "core/term-description": {"color": {"text": color("muted-foreground")}},
             **SHOP,
         },
     },
@@ -546,8 +546,8 @@ def style(fname, title, settings, styles=None):
 # there and the palette's own everywhere else.
 DARK = {"custom": {"colorScheme": "dark", "colorSchemeInverse": "light"}}
 DARK_CARD = {"color": {
-    "background": ld(BASES["neutral"]["text"][0], "var(--wp--preset--color--background, transparent)"),
-    "text": ld(BASES["neutral"]["text"][1], "var(--wp--preset--color--foreground, currentColor)"),
+    "background": light_dark(BASES["neutral"]["text"][0], "var(--wp--preset--color--background, transparent)"),
+    "text": light_dark(BASES["neutral"]["text"][1], "var(--wp--preset--color--foreground, currentColor)"),
 }}
 # shadcn's radius options 0 and 1rem, on its scale of -4px, -2px, 0 and +4px.
 CORNERS = {
@@ -587,14 +587,14 @@ def variation(fname, title, slug, block_types, styles):
     })
 
 variation("button-secondary.json", "Secondary", "secondary", ["core/button"], {
-    "color": {"background": c("secondary"), "text": c("secondary-foreground")},
-    ":hover": {"color": {"background": mix("secondary", 80), "text": c("secondary-foreground")}},
-    ":active": {"color": {"background": mix("secondary", 70), "text": c("secondary-foreground")}},
+    "color": {"background": color("secondary"), "text": color("secondary-foreground")},
+    ":hover": {"color": {"background": mix("secondary", 80), "text": color("secondary-foreground")}},
+    ":active": {"color": {"background": mix("secondary", 70), "text": color("secondary-foreground")}},
 })
 variation("button-ghost.json", "Ghost", "ghost", ["core/button"], {
-    "color": {"background": "transparent", "text": c("foreground")},
-    ":hover": {"color": {"background": "var(--wp--custom--color--ghost-hover)", "text": c("accent-foreground")}},
-    ":active": {"color": {"background": "var(--wp--custom--color--ghost-hover)", "text": c("accent-foreground")}},
+    "color": {"background": "transparent", "text": color("foreground")},
+    ":hover": {"color": {"background": "var(--wp--custom--color--ghost-hover)", "text": color("accent-foreground")}},
+    ":active": {"color": {"background": "var(--wp--custom--color--ghost-hover)", "text": color("accent-foreground")}},
 })
 variation("button-destructive.json", "Destructive", "destructive", ["core/button"], {
     "color": {"background": "var(--wp--custom--color--destructive-surface)", "text": "#fff"},
@@ -609,27 +609,27 @@ variation("button-link.json", "Link", "link", ["core/button"], {
 })
 
 card = {
-    "border": {"color": c("border"), "width": "1px", "style": "solid", "radius": r("xl")},
-    "color": {"background": c("card"), "text": c("card-foreground")},
+    "border": {"color": color("border"), "width": "1px", "style": "solid", "radius": radius("xl")},
+    "color": {"background": color("card"), "text": color("card-foreground")},
     "shadow": SHADOW_SM,
-    "spacing": {"padding": {"top": sp("40"), "bottom": sp("40"), "left": sp("40"), "right": sp("40")}, "blockGap": sp("30")},
+    "spacing": {"padding": {"top": spacing("40"), "bottom": spacing("40"), "left": spacing("40"), "right": spacing("40")}, "blockGap": spacing("30")},
 }
 variation("group-card.json", "Card", "card", ["core/group", "core/column"], card)
 variation("group-muted.json", "Muted", "muted", ["core/group", "core/column"], {
-    "border": {"radius": r("xl")},
-    "color": {"background": c("muted"), "text": c("foreground")},
-    "spacing": {"padding": {"top": sp("40"), "bottom": sp("40"), "left": sp("40"), "right": sp("40")}},
+    "border": {"radius": radius("xl")},
+    "color": {"background": color("muted"), "text": color("foreground")},
+    "spacing": {"padding": {"top": spacing("40"), "bottom": spacing("40"), "left": spacing("40"), "right": spacing("40")}},
 })
 alert = {
-    "border": {"color": c("border"), "width": "1px", "style": "solid", "radius": r("lg")},
-    "color": {"background": c("card"), "text": c("card-foreground")},
-    "spacing": {"padding": {"top": "0.75rem", "bottom": "0.75rem", "left": sp("30"), "right": sp("30")}, "blockGap": "0.125rem"},
-    "typography": {"fontSize": fs("sm"), "lineHeight": "1.5"},
+    "border": {"color": color("border"), "width": "1px", "style": "solid", "radius": radius("lg")},
+    "color": {"background": color("card"), "text": color("card-foreground")},
+    "spacing": {"padding": {"top": "0.75rem", "bottom": "0.75rem", "left": spacing("30"), "right": spacing("30")}, "blockGap": "0.125rem"},
+    "typography": {"fontSize": font_size("sm"), "lineHeight": "1.5"},
     "css": "& > :first-child{font-weight:500;letter-spacing:-0.025em;} & > :not(:first-child){color:var(--wp--preset--color--muted-foreground);}",
 }
 variation("group-alert.json", "Alert", "alert", ["core/group"], alert)
 alert_d = json.loads(json.dumps(alert))
-alert_d["color"]["text"] = c("destructive")
+alert_d["color"]["text"] = color("destructive")
 alert_d["css"] = "& > :first-child{font-weight:500;letter-spacing:-0.025em;} & > :not(:first-child){color:var(--wp--preset--color--destructive);}"
 variation("group-alert-destructive.json", "Alert Destructive", "alert-destructive", ["core/group"], alert_d)
 
@@ -638,38 +638,38 @@ variation("group-alert-destructive.json", "Alert Destructive", "alert-destructiv
 # On a muted surface, secondary fills are the same gray as the surface, so they
 # move one step further from the background.
 def step(pct):
-    return f"color-mix(in oklab, {c('foreground')} {pct}%, {c('background')})"
+    return f"color-mix(in oklab, {color('foreground')} {pct}%, {color('background')})"
 
-BAND_SOFT = ld(step(9), step(20))
-SECTION_PADDING = {"top": sp("80"), "bottom": sp("80"), "left": sp("40"), "right": sp("40")}
+BAND_SOFT = light_dark(step(9), step(20))
+SECTION_PADDING = {"top": spacing("80"), "bottom": spacing("80"), "left": spacing("40"), "right": spacing("40")}
 SECTION = ["core/group"]
 variation("section-inverted.json", "Section, Inverted", "section-inverted", SECTION, {
-    "color": {"background": c("background"), "text": c("foreground")},
+    "color": {"background": color("background"), "text": color("foreground")},
     "spacing": {"padding": SECTION_PADDING},
     "css": "&{color-scheme:var(--wp--custom--color-scheme-inverse);}",
 })
 variation("section-muted.json", "Section, Muted", "section-muted", SECTION, {
-    "color": {"background": "var(--wp--custom--color--band)", "text": c("foreground")},
+    "color": {"background": "var(--wp--custom--color--band)", "text": color("foreground")},
     "spacing": {"padding": SECTION_PADDING},
     "css": "&{--wp--preset--color--secondary:" + BAND_SOFT + ";--wp--custom--color--ghost-hover:" + BAND_SOFT + ";}",
 })
 variation("section-inset.json", "Section, Inset", "section-inset", SECTION, {
-    "color": {"text": c("foreground")},
+    "color": {"text": color("foreground")},
     "spacing": {"padding": {"top": "calc(var(--wp--preset--spacing--70) + 2rem)", "bottom": "calc(var(--wp--preset--spacing--70) + 2rem)", "left": "clamp(1.25rem, 5vw, 4rem)", "right": "clamp(1.25rem, 5vw, 4rem)"}},
 })
 
 variation("group-card-highlighted.json", "Card, Highlighted", "card-highlighted", ["core/group", "core/column"], {
     **card,
-    "border": {**card["border"], "color": c("primary")},
-    "shadow": f"0 0 0 1px {c('primary')}, var(--wp--preset--shadow--md)",
+    "border": {**card["border"], "color": color("primary")},
+    "shadow": f"0 0 0 1px {color('primary')}, var(--wp--preset--shadow--md)",
 })
 variation("group-frame.json", "Frame", "frame", ["core/group", "core/column"], {
-    "border": {"color": c("border"), "width": "1px", "style": "solid", "radius": r("xl")},
-    "color": {"background": "var(--wp--custom--color--band)", "text": c("foreground")},
+    "border": {"color": color("border"), "width": "1px", "style": "solid", "radius": radius("xl")},
+    "color": {"background": "var(--wp--custom--color--band)", "text": color("foreground")},
     "spacing": {"padding": {"top": "clamp(1rem, 4vw, 3rem)", "bottom": "clamp(1rem, 4vw, 3rem)", "left": "clamp(1rem, 4vw, 3rem)", "right": "clamp(1rem, 4vw, 3rem)"}},
 })
 variation("group-hairline-grid.json", "Hairline Grid", "hairline-grid", ["core/group"], {
-    "border": {"color": c("border"), "width": "1px", "style": "solid", "radius": r("xl")},
+    "border": {"color": color("border"), "width": "1px", "style": "solid", "radius": radius("xl")},
     "spacing": {"blockGap": "1px"},
 })
 
@@ -678,61 +678,61 @@ def badge(bg, text, border="transparent"):
         "border": {"radius": "var(--wp--custom--badge-radius)", "width": "1px", "style": "solid", "color": border},
         "color": {"background": bg, "text": text},
         "spacing": {"padding": {"top": "0.125rem", "bottom": "0.125rem", "left": "0.5rem", "right": "0.5rem"}},
-        "typography": {"fontSize": fs("xs"), "fontWeight": "500", "lineHeight": "1rem"},
+        "typography": {"fontSize": font_size("xs"), "fontWeight": "500", "lineHeight": "1rem"},
         "elements": {"link": {"color": {"text": "currentColor"}}},
         "css": "&{width:fit-content;flex-shrink:0;}",
     }
-variation("badge.json", "Badge", "badge", ["core/paragraph"], badge(c("primary"), c("primary-foreground")))
-variation("badge-secondary.json", "Badge Secondary", "badge-secondary", ["core/paragraph"], badge(c("secondary"), c("secondary-foreground")))
-variation("badge-outline.json", "Badge Outline", "badge-outline", ["core/paragraph"], badge("transparent", f"var(--base-layr-badge-outline, {c('foreground')})", c("border")))
+variation("badge.json", "Badge", "badge", ["core/paragraph"], badge(color("primary"), color("primary-foreground")))
+variation("badge-secondary.json", "Badge Secondary", "badge-secondary", ["core/paragraph"], badge(color("secondary"), color("secondary-foreground")))
+variation("badge-outline.json", "Badge Outline", "badge-outline", ["core/paragraph"], badge("transparent", f"var(--base-layr-badge-outline, {color('foreground')})", color("border")))
 variation("badge-destructive.json", "Badge Destructive", "badge-destructive", ["core/paragraph"], badge("var(--wp--custom--color--destructive-surface)", "#fff"))
 
 variation("text-initials.json", "Initials", "initials", ["core/paragraph"], {
-    "border": {"radius": r("full"), "width": "1px", "style": "solid", "color": c("border")},
-    "color": {"background": c("secondary"), "text": c("secondary-foreground")},
-    "typography": {"fontSize": fs("xs"), "fontWeight": "500", "lineHeight": "1"},
+    "border": {"radius": radius("full"), "width": "1px", "style": "solid", "color": color("border")},
+    "color": {"background": color("secondary"), "text": color("secondary-foreground")},
+    "typography": {"fontSize": font_size("xs"), "fontWeight": "500", "lineHeight": "1"},
     "css": "&{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;box-sizing:border-box;}",
 })
 variation("quote-plain.json", "Plain", "plain", ["core/quote"], {
     "typography": {"fontStyle": "normal"},
 })
 variation("list-check.json", "Check", "check", ["core/list"], {
-    "typography": {"fontSize": fs("sm"), "lineHeight": "1.25rem"},
+    "typography": {"fontSize": font_size("sm"), "lineHeight": "1.25rem"},
 })
 variation("icon-tile.json", "Tile", "tile", ["core/icon"], {
-    "border": {"radius": r("md"), "width": "1px", "style": "solid", "color": c("border")},
-    "color": {"background": c("background"), "text": c("foreground")},
+    "border": {"radius": radius("md"), "width": "1px", "style": "solid", "color": color("border")},
+    "color": {"background": color("background"), "text": color("foreground")},
     "shadow": SHADOW_XS,
 })
 variation("text-lead.json", "Lead", "lead", ["core/paragraph"], {
-    "color": {"text": c("muted-foreground")},
-    "typography": {"fontSize": fs("xl"), "lineHeight": "1.6"},
+    "color": {"text": color("muted-foreground")},
+    "typography": {"fontSize": font_size("xl"), "lineHeight": "1.6"},
 })
 variation("text-muted.json", "Muted", "muted", ["core/paragraph", "core/list"], {
-    "color": {"text": c("muted-foreground")},
-    "typography": {"fontSize": fs("sm"), "lineHeight": "1.5"},
+    "color": {"text": color("muted-foreground")},
+    "typography": {"fontSize": font_size("sm"), "lineHeight": "1.5"},
 })
 variation("heading-section.json", "Section", "section", ["core/heading"], {
-    "border": {"bottom": {"color": c("border"), "width": "1px", "style": "solid"}},
-    "spacing": {"padding": {"bottom": sp("20")}, "margin": {"top": sp("60")}},
+    "border": {"bottom": {"color": color("border"), "width": "1px", "style": "solid"}},
+    "spacing": {"padding": {"bottom": spacing("20")}, "margin": {"top": spacing("60")}},
 })
 variation("separator-dashed.json", "Dashed", "dashed", ["core/separator"], {
     "css": "&{border-top-style:dashed;}",
 })
 variation("quote-card.json", "Card", "card", ["core/quote"], {
-    "border": {"color": c("border"), "width": "1px", "style": "solid", "radius": r("xl")},
-    "color": {"background": c("card"), "text": c("card-foreground")},
+    "border": {"color": color("border"), "width": "1px", "style": "solid", "radius": radius("xl")},
+    "color": {"background": color("card"), "text": color("card-foreground")},
     "shadow": SHADOW_SM,
-    "spacing": {"padding": {"top": sp("40"), "bottom": sp("40"), "left": sp("40"), "right": sp("40")}},
+    "spacing": {"padding": {"top": spacing("40"), "bottom": spacing("40"), "left": spacing("40"), "right": spacing("40")}},
     "typography": {"fontStyle": "normal"},
 })
 # The table internals live in style.css: the block's root selector is the inner
 # table, and a theme.json css string cannot hold selector lists.
 variation("table-bordered.json", "Bordered", "bordered", ["core/table"], {
-    "typography": {"fontSize": fs("sm")},
+    "typography": {"fontSize": font_size("sm")},
 })
 variation("table-comparison.json", "Comparison", "comparison", ["core/table"], {
-    "typography": {"fontSize": fs("sm")},
+    "typography": {"fontSize": font_size("sm")},
 })
 variation("search-outline.json", "Outline Button", "outline-button", ["core/search"], {
     "css": "& .wp-block-search__button{background-color:var(--wp--custom--color--outline-background);border-color:var(--wp--custom--color--outline-border);color:var(--wp--preset--color--foreground);box-shadow:var(--wp--preset--shadow--xs);} & .wp-block-search__button:hover{background-color:var(--wp--custom--color--outline-hover);color:var(--wp--preset--color--accent-foreground);} & .wp-block-search__button:focus-visible{border-color:var(--wp--custom--color--focus-ring);box-shadow:0 0 0 3px var(--wp--custom--color--focus-ring);}",
