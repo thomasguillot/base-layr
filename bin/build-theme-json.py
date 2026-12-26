@@ -210,9 +210,11 @@ CUSTOM = {
         "outlineHover": ld(c("accent"), mix("input", 50)),
         "outlineBorder": ld(c("border"), c("input")),
         "ghostHover": ld(c("accent"), mix("accent", 50)),
-        "destructiveSurface": ld(c("destructive"), mix("destructive", 60)),
-        "destructiveHover": ld(mix("destructive", 90), mix("destructive", 65)),
-        "destructiveActive": ld("color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black)", mix("destructive", 70)),
+        # Mixed into the page color, not see-through: white text would not be
+        # readable once a pale primary group showed through.
+        "destructiveSurface": ld(c("destructive"), "color-mix(in oklab, var(--wp--preset--color--destructive) 60%, var(--wp--preset--color--background))"),
+        "destructiveHover": ld(mix("destructive", 90), "color-mix(in oklab, var(--wp--preset--color--destructive) 65%, var(--wp--preset--color--background))"),
+        "destructiveActive": ld("color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black)", "color-mix(in oklab, var(--wp--preset--color--destructive) 70%, var(--wp--preset--color--background))"),
         "inputBackground": ld("transparent", mix("input", 30)),
         "band": ld(c("muted"), "color-mix(in oklab, var(--wp--preset--color--muted) 45%, var(--wp--preset--color--background))"),
     },

@@ -145,9 +145,9 @@
 				"outlineHover": "light-dark(var(--wp--preset--color--accent), color-mix(in oklab, var(--wp--preset--color--input) 50%, transparent))",
 				"outlineBorder": "light-dark(var(--wp--preset--color--border), var(--wp--preset--color--input))",
 				"ghostHover": "light-dark(var(--wp--preset--color--accent), color-mix(in oklab, var(--wp--preset--color--accent) 50%, transparent))",
-				"destructiveSurface": "light-dark(var(--wp--preset--color--destructive), color-mix(in oklab, var(--wp--preset--color--destructive) 60%, transparent))",
-				"destructiveHover": "light-dark(color-mix(in oklab, var(--wp--preset--color--destructive) 90%, transparent), color-mix(in oklab, var(--wp--preset--color--destructive) 65%, transparent))",
-				"destructiveActive": "light-dark(color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black), color-mix(in oklab, var(--wp--preset--color--destructive) 70%, transparent))",
+				"destructiveSurface": "light-dark(var(--wp--preset--color--destructive), color-mix(in oklab, var(--wp--preset--color--destructive) 60%, var(--wp--preset--color--background)))",
+				"destructiveHover": "light-dark(color-mix(in oklab, var(--wp--preset--color--destructive) 90%, transparent), color-mix(in oklab, var(--wp--preset--color--destructive) 65%, var(--wp--preset--color--background)))",
+				"destructiveActive": "light-dark(color-mix(in oklab, var(--wp--preset--color--destructive) 90%, black), color-mix(in oklab, var(--wp--preset--color--destructive) 70%, var(--wp--preset--color--background)))",
 				"inputBackground": "light-dark(transparent, color-mix(in oklab, var(--wp--preset--color--input) 30%, transparent))",
 				"band": "light-dark(var(--wp--preset--color--muted), color-mix(in oklab, var(--wp--preset--color--muted) 45%, var(--wp--preset--color--background)))"
 			}
