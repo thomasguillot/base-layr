@@ -99,7 +99,7 @@ if ( ! function_exists( 'base_layr_name_search_landmark' ) ) :
 	 * @return string Markup with the form named.
 	 */
 	function base_layr_name_search_landmark( $block_content, $block ) {
-		$label = isset( $block['attrs']['label'] ) ? wp_strip_all_tags( $block['attrs']['label'] ) : '';
+		$label = isset( $block['attrs']['label'] ) ? html_entity_decode( wp_strip_all_tags( $block['attrs']['label'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
 		if ( '' === $label ) {
 			$label = __( 'Search', 'base-layr' );
 		}
