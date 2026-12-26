@@ -69,6 +69,10 @@ a {
 	border-radius: var(--wp--preset--border-radius--sm);
 }
 
+.has-primary-background-color :is(.is-style-card, .is-style-card-highlighted) {
+	--wp--custom--color--focus-ring: var(--wp--preset--color--card-foreground);
+}
+
 .has-primary-background-color:not(.wp-element-button, .wp-block-button__link) {
 	--wp--custom--color--focus-ring: var(--wp--preset--color--primary-foreground);
 }
