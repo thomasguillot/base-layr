@@ -10,6 +10,15 @@
  */
 
 $base_layr_attributes = function_exists( 'wc_get_attribute_taxonomies' ) ? array_slice( wc_get_attribute_taxonomies(), 0, 3 ) : array();
+
+$base_layr_no_results = sprintf(
+	/* translators: %1$s and %2$s open and close the link that clears the filters, %3$s and %4$s the link to the shop. Keep the links in this order: WooCommerce sets the address of the first one first. */
+	esc_html__( '%1$sClear the filters%2$s or %3$ssee everything in the shop%4$s', 'base-layr' ),
+	'<a class="wc-link-clear-any-filters" href="#">',
+	'</a>',
+	'<a class="wc-link-stores-home" href="#">',
+	'</a>'
+);
 ?>
 <!-- wp:columns {"align":"wide","className":"base-layr-shop","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns alignwide base-layr-shop"><!-- wp:column {"width":"14rem"} -->
@@ -129,7 +138,7 @@ $base_layr_attributes = function_exists( 'wc_get_attribute_taxonomies' ) ? array
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a class="wc-link-clear-any-filters" href="#"><?php esc_html_e( 'Clear the filters', 'base-layr' ); ?></a> <?php echo esc_html_x( 'or', 'Between two links: Clear the filters or see everything in the shop', 'base-layr' ); ?> <a class="wc-link-stores-home" href="#"><?php esc_html_e( 'see everything in the shop', 'base-layr' ); ?></a></p>
+<p><?php echo wp_kses_post( $base_layr_no_results ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- /wp:woocommerce/product-collection-no-results --></div>
