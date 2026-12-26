@@ -89,10 +89,6 @@ a {
 	--wp--custom--color--link: currentColor;
 }
 
-.has-primary-background-color:not(.has-text-color) :is(.is-style-badge, .is-style-badge-secondary) {
-	--wp--custom--color--link: currentColor;
-}
-
 .wp-element-button:focus-visible,
 .wp-block-button__link:focus-visible,
 textarea:focus-visible,

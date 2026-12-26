@@ -30,6 +30,13 @@
 			"fontWeight": "500",
 			"lineHeight": "1rem"
 		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "currentColor"
+				}
+			}
+		},
 		"css": "&{width:fit-content;white-space:nowrap;}"
 	}
 }
