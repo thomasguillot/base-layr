@@ -41,7 +41,9 @@ async function check( { slug, store } ) {
 			)
 			.map( ( { name, content } ) => [ `Pattern ${ name }`, content ] ),
 		...[ ...templates, ...parts ]
-			.filter( ( { theme } ) => theme === slug )
+			.filter(
+				( { theme, source } ) => theme === slug && source === 'theme'
+			)
 			.map( ( { type, id, content } ) => [
 				`${ type } ${ id }`,
 				content.raw,

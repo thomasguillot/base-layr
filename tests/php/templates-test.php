@@ -28,15 +28,26 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	/**
 	 * Visit a page and name the template WordPress shows it with.
 	 *
-	 * @param string $url    Address.
-	 * @param string $getter WordPress function that picks the template.
+	 * @param string $url Address.
 	 * @return string Slug of the template.
 	 */
-	private function visited_template( $url, $getter ) {
+	private function visited_template( $url ) {
 		global $_wp_current_template_id;
 
 		$this->go_to( $url );
-		$getter();
+		$_wp_current_template_id = null;
+
+		// The order of wp-includes/template-loader.php, for the pages of these tests.
+		$getters = array(
+			'is_front_page'        => 'get_front_page_template',
+			'is_post_type_archive' => 'get_post_type_archive_template',
+			'is_page'              => 'get_page_template',
+		);
+		foreach ( $getters as $is_shown => $get_template ) {
+			if ( $is_shown() && $get_template() ) {
+				break;
+			}
+		}
 		return preg_replace( '#^.*//#', '', (string) $_wp_current_template_id );
 	}
 
@@ -104,7 +115,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	public function test_an_ordinary_homepage_uses_the_front_page_template() {
 		$this->set_home( $this->create_page( 'welcome' ) );
 
-		$this->assertSame( 'front-page', $this->visited_template( home_url( '/' ), 'get_front_page_template' ) );
+		$this->assertSame( 'front-page', $this->visited_template( home_url( '/' ) ) );
 		$this->assertSame( 'front-page', $this->edited_home_template() );
 	}
 
@@ -118,7 +129,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		update_option( 'woocommerce_shop_page_id', $shop );
 		$this->set_home( $shop );
 
-		$this->assertSame( 'archive-product', $this->visited_template( home_url( '/' ), 'get_front_page_template' ) );
+		$this->assertSame( 'archive-product', $this->visited_template( home_url( '/' ) ) );
 		$this->assertSame( 'archive-product', $this->edited_home_template() );
 	}
 
@@ -133,7 +144,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		$this->set_home( $shop );
 		$this->save_template( 'front-page' );
 
-		$this->assertSame( 'front-page', $this->visited_template( home_url( '/' ), 'get_front_page_template' ) );
+		$this->assertSame( 'front-page', $this->visited_template( home_url( '/' ) ) );
 		$this->assertSame( 'front-page', $this->edited_home_template() );
 	}
 
@@ -146,7 +157,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		$account = $this->create_page( 'mein-konto' );
 		update_option( 'woocommerce_myaccount_page_id', $account );
 
-		$this->assertSame( 'page-my-account', $this->visited_template( get_permalink( $account ), 'get_page_template' ) );
+		$this->assertSame( 'page-my-account', $this->visited_template( get_permalink( $account ) ) );
 	}
 
 	/**
@@ -155,7 +166,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	 * @group no-shop
 	 */
 	public function test_a_page_called_cart_is_an_ordinary_page_without_a_shop() {
-		$this->assertSame( 'page', $this->visited_template( get_permalink( $this->create_page( 'cart' ) ), 'get_page_template' ) );
+		$this->assertSame( 'page', $this->visited_template( get_permalink( $this->create_page( 'cart' ) ) ) );
 	}
 
 	/**
