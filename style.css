@@ -60,13 +60,13 @@ p[class*="is-style-badge"] {
 }
 
 .wp-block-group.is-nowrap:not(.is-vertical) > .wp-block-icon + p,
-.wp-block-group.is-nowrap:not(.is-vertical) > .wp-block-heading:has(+ [class*="is-style-badge"]),
+.wp-block-group.is-nowrap:not(.is-vertical) > :is(.wp-block-heading, p):has(+ [class*="is-style-badge"]),
 .wp-block-group.is-nowrap:not(.is-vertical) > [class*="is-style-badge"] + p:not([class*="is-style-badge"]),
-.wp-block-group.is-nowrap:not(.is-vertical) > p:not([class*="is-style-badge"]):first-child:has(+ p:last-child) {
+.wp-block-group.base-layr-name-value > p:first-child {
 	min-width: 0;
 }
 
-.wp-block-group.is-nowrap:not(.is-vertical) > p:not([class*="is-style-badge"]):first-child + p:last-child {
+.wp-block-group.base-layr-name-value > p:last-child {
 	flex-shrink: 0;
 	max-width: 65%;
 }

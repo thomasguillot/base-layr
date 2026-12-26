@@ -22,6 +22,8 @@ const NAMES = [
 ];
 const HEADERS = [ 'header', 'header-action' ];
 
+const SENTENCE =
+	'<!-- wp:paragraph --><p>Two texts of the same length share the row in equal parts, whatever the width of the screen.</p><!-- /wp:paragraph -->';
 const CONTENT = `
 <!-- wp:heading --><h2 class="wp-block-heading">${ LONG_WORD }</h2><!-- /wp:heading -->
 <!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>https://example.test/${ LONG_WORD }</li><!-- /wp:list-item --></ul><!-- /wp:list -->
@@ -29,7 +31,8 @@ const CONTENT = `
 <!-- wp:preformatted --><pre class="wp-block-preformatted">${ LONG_WORD }</pre><!-- /wp:preformatted -->
 <!-- wp:paragraph {"className":"is-style-badge"} --><p class="is-style-badge">${ LONG_WORD }</p><!-- /wp:paragraph -->
 <!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">${ LONG_WORD }</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
-<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">${ LONG_WORD }</h3><!-- /wp:heading --><!-- wp:paragraph {"className":"is-style-badge"} --><p class="is-style-badge">Most popular</p><!-- /wp:paragraph --></div><!-- /wp:group -->`;
+<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">${ LONG_WORD }</h3><!-- /wp:heading --><!-- wp:paragraph {"className":"is-style-badge"} --><p class="is-style-badge">Most popular</p><!-- /wp:paragraph --></div><!-- /wp:group -->
+<!-- wp:group {"className":"even","layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group even">${ SENTENCE.repeat( 2 ) }</div><!-- /wp:group -->`;
 
 // An order of a file with a long name. Prints its address and the IDs to delete.
 const ORDER = `
@@ -80,6 +83,28 @@ const outOfReach = () => {
 	return scrollWidth > clientWidth
 		? [ ...found, `the page, ${ scrollWidth }px wide` ]
 		: found;
+};
+
+// Runs in the page. Names what is not even: two equal texts in a row, or the space around the menu icon.
+const uneven = () => {
+	const box = ( selector ) =>
+		document.querySelector( selector ).getBoundingClientRect();
+	const [ first, last ] = [ 'first', 'last' ].map( ( place ) =>
+		box( `.even > p:${ place }-child` )
+	);
+	const menu = '.wp-block-navigation__responsive-container-open';
+	const button = box( menu );
+	const icon = box( `${ menu } svg` );
+	const pairs = {
+		'the widths of two equal texts': [ first.width, last.width ],
+		'the sides of the menu icon': [
+			icon.left - button.left,
+			button.right - icon.right,
+		],
+	};
+	return Object.entries( pairs )
+		.filter( ( [ , [ a, b ] ] ) => Math.abs( a - b ) > 1 )
+		.map( ( [ name, values ] ) => `${ name }: ${ values.join( ', ' ) }` );
 };
 
 const stop = await serve();
@@ -149,6 +174,7 @@ try {
 			// Below 960 pixels the menu button is last on the screen, but not in the markup.
 			await visitor.setViewportSize( { width: 700, height: 800 } );
 			await visitor.goto( page.link );
+			problems.push( ...( await visitor.evaluate( uneven ) ) );
 			await visitor
 				.locator( '.wp-site-blocks > header .wp-block-site-title a' )
 				.first()

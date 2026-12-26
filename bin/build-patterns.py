@@ -122,7 +122,7 @@ def shot_invoice():
     return group([
         group([label("Invoice 1042", "Kitchen wiring, Hale Street"), paragraph("Paid", "is-style-badge")], layout=BETWEEN),
         large_number("$1,840.00"),
-        group([group([paragraph(item, "is-style-muted"), strong_line(amount)], layout=BETWEEN) for item, amount in lines], layout=STACK, gap=spacing("20")),
+        group([group([paragraph(item, "is-style-muted"), strong_line(amount)], "base-layr-name-value", layout=BETWEEN) for item, amount in lines], layout=STACK, gap=spacing("20")),
         buttons([button("Send receipt", "is-style-outline", full=True)]),
     ], "is-style-card", layout=STACK, gap=spacing("30"))
 
