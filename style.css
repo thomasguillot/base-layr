@@ -826,7 +826,11 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 @media (max-width: 959px) {
 
 	.base-layr-brand > .wp-block-site-logo {
-		max-width: 50%;
+		max-width: 60%;
+	}
+
+	.base-layr-brand > .wp-block-site-logo:only-child {
+		max-width: 100%;
 	}
 
 	.base-layr-header-menu {
@@ -856,6 +860,24 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 
 	.wp-block-group:has(> .base-layr-header-menu) > .base-layr-brand {
 		flex: 1 1 min-content;
+	}
+
+	.wp-block-group:has(> .base-layr-brand > .wp-block-site-logo) {
+		flex-wrap: wrap;
+		row-gap: 0.625rem;
+	}
+
+	.wp-site-blocks > header .base-layr-brand:has(> .wp-block-site-logo) {
+		flex: 1 1 16rem;
+		max-width: max-content;
+	}
+
+	.wp-site-blocks > header .base-layr-brand:has(> .wp-block-site-logo:only-child) {
+		flex-basis: 10rem;
+	}
+
+	.base-layr-brand:has(> .wp-block-site-logo) ~ * {
+		margin-inline-start: auto;
 	}
 
 	.base-layr-header-search {

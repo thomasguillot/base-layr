@@ -1,7 +1,8 @@
 /**
  * Checks in a browser that names and words of any length fit on the screen, next to
- * a logo as well: the search field, the account, the cart and the menu of both headers stay in reach,
- * with and without WooCommerce, and no page scrolls sideways.
+ * a logo as well: the search field, the account, the cart and the menu of both
+ * headers stay in reach, with and without WooCommerce, and no page scrolls
+ * sideways. A logo of any shape stays large enough to read.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -24,6 +25,19 @@ const NAMES = [
 	LONG_WORD.slice( 0, 60 ),
 ];
 const HEADERS = [ 'header', 'header-action' ];
+
+// The logo is 36 pixels high at most. A wide one may take less, so that the rest of the header fits.
+const LOGO_HEIGHT = 36;
+const LOGOS = {
+	wide: { width: 600, height: 80, alone: 20, titled: 15 },
+	square: {
+		width: 400,
+		height: 400,
+		alone: LOGO_HEIGHT,
+		titled: LOGO_HEIGHT,
+	},
+	tall: { width: 80, height: 400, alone: LOGO_HEIGHT, titled: LOGO_HEIGHT },
+};
 
 const SENTENCE =
 	'<!-- wp:paragraph --><p>Two texts of the same length share the row in equal parts, whatever the width of the screen.</p><!-- /wp:paragraph -->';
@@ -111,12 +125,11 @@ const uneven = () => {
 		.map( ( [ name, values ] ) => `${ name }: ${ values.join( ', ' ) }` );
 };
 
-// A wide picture, the shape that takes most of the row.
-const importLogo = async ( page ) => {
+const importLogo = async ( page, { width, height } ) => {
 	const file = path.join( os.tmpdir(), `${ SLUG }-logo.png` );
 	await page.screenshot( {
 		path: file,
-		clip: { x: 0, y: 0, width: 600, height: 80 },
+		clip: { x: 0, y: 0, width, height },
 	} );
 	const id = wp( 'media', 'import', file, '--porcelain' ).trim();
 	fs.rmSync( file );
@@ -130,7 +143,34 @@ try {
 	const request = ( options ) =>
 		admin.evaluate( ( args ) => window.wp.apiFetch( args ), options );
 	const visitor = await ( await browser.newContext() ).newPage();
-	const logo = await importLogo( admin );
+	const logos = {};
+	for ( const [ shape, size ] of Object.entries( LOGOS ) ) {
+		logos[ shape ] = await importLogo( admin, size );
+	}
+	const checkLogo = async ( name, url, shape, isAlone ) => {
+		const { width: naturalWidth, height: naturalHeight } = LOGOS[ shape ];
+		const lowest = LOGOS[ shape ][ isAlone ? 'alone' : 'titled' ];
+		await visitor.goto( url );
+		for ( const width of WIDTHS ) {
+			await visitor.setViewportSize( { width, height: 800 } );
+			const logo = await visitor
+				.locator( '.wp-site-blocks > header .wp-block-site-logo img' )
+				.first()
+				.boundingBox();
+			const expected = width < 960 ? lowest : LOGO_HEIGHT;
+			if (
+				logo.height < expected - 0.5 ||
+				logo.height > LOGO_HEIGHT + 0.5 ||
+				Math.abs(
+					logo.width / logo.height - naturalWidth / naturalHeight
+				) > 0.2
+			) {
+				problems.push(
+					`${ name } at ${ width }: a ${ shape } logo of ${ logo.width } by ${ logo.height }`
+				);
+			}
+		}
+	};
 	const check = async ( name, url, page = visitor ) => {
 		await page.goto( url );
 		for ( const width of WIDTHS ) {
@@ -176,7 +216,7 @@ try {
 					content: `<!-- wp:pattern {"slug":"${ SLUG }/${ header }"} /-->`,
 				},
 			} );
-			for ( const siteLogo of [ 0, Number( logo ) ] ) {
+			for ( const siteLogo of [ 0, Number( logos.wide ) ] ) {
 				for ( const name of NAMES ) {
 					await request( {
 						path: '/wp/v2/settings',
@@ -189,10 +229,39 @@ try {
 					);
 				}
 			}
+			const { content } = (
+				await request( { path: '/wp/v2/block-patterns/patterns' } )
+			).find( ( { name } ) => name === `${ SLUG }/${ header }` );
+			for ( const isAlone of [ false, true ] ) {
+				await request( {
+					path: part,
+					method: 'POST',
+					data: {
+						content: isAlone
+							? content.replace( /<!-- wp:site-title .*?-->/, '' )
+							: content,
+					},
+				} );
+				for ( const [ shape, logo ] of Object.entries( logos ) ) {
+					await request( {
+						path: '/wp/v2/settings',
+						method: 'POST',
+						data: { title: NAMES[ 0 ], site_logo: Number( logo ) },
+					} );
+					const name = `${ header }, ${ isAlone ? 'without' : 'with' } a title, ${ store ? 'with' : 'without' } a store,`;
+					await checkLogo( name, page.link, shape, isAlone );
+					await check( `${ name } a ${ shape } logo`, page.link );
+				}
+			}
 			await request( {
 				path: '/wp/v2/settings',
 				method: 'POST',
 				data: { site_logo: 0 },
+			} );
+			await request( {
+				path: part,
+				method: 'POST',
+				data: { content },
 			} );
 
 			// Below 960 pixels the menu button is last on the screen, but not in the markup.
@@ -234,7 +303,7 @@ try {
 			);
 		}
 	}
-	wp( 'post', 'delete', logo, '--force' );
+	wp( 'post', 'delete', ...Object.values( logos ), '--force' );
 } finally {
 	await browser.close();
 	stop();
