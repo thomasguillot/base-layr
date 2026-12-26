@@ -104,7 +104,19 @@ select:focus-visible {
 .wp-element-button,
 .wp-block-button__link {
 	cursor: pointer;
+	overflow-wrap: break-word;
+}
+
+.wp-site-blocks > header :is(.wp-element-button, .wp-block-button__link),
+.wp-block-search__button,
+.wc-block-components-product-button__button,
+.base-layr-shop-heading .wp-block-button__link {
 	white-space: nowrap;
+}
+
+.wp-block-group.is-nowrap > .wp-block-buttons:not(.wp-site-blocks > header *) {
+	flex-shrink: 0;
+	max-width: 65%;
 }
 
 .wp-block-button.is-style-link .wp-block-button__link {
