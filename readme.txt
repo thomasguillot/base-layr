@@ -3,7 +3,7 @@ Contributors: thomasguillot
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,17 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 == Changelog ==
 
+= 1.0.1 =
+* The headers and the checkout header show your logo, once you set one.
+* Shop Home Page now holds one product, your categories and your newest products. It no longer announces a sale, reviews or shipping terms. Those sections are still there as patterns of their own.
+* Shop sections about a sale, featured products, best sellers, categories or reviews show only when your shop has them. An empty shop says that there are no products yet.
+* Product Hero shows your newest product if you add the pattern before your first product.
+* The two heroes, Product Hero and Shop Home Page start with the main heading of the page.
+* Clearer messages when a search or a filter finds nothing.
+* Block styles are listed with the basic one first, then its variants. The Muted style of the Group block is now called Panel, Muted.
+* The gray called Accent in the list of colors is now called Hover.
+* A new screenshot, which shows a pattern of the theme, and a new description.
+
 = 1.0.0 =
 * First version.
 * Styles: Light and Dark, each with default, sharp or round corners.
@@ -76,6 +87,11 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * WooCommerce: templates for the whole shop, a mini cart, styles for its blocks and account pages, and ten shop patterns. Nothing of it loads while WooCommerce is not active.
 * Interaction states (hover, focus, active, placeholder) are set in theme.json, where the Styles panel can edit them.
 * Accessibility pass: see accessibility.txt for what was tested and what was not.
+
+== Upgrade Notice ==
+
+= 1.0.1 =
+Shows your logo in the header, and leaves out shop sections your shop has nothing for.
 
 == Copyright ==
 
