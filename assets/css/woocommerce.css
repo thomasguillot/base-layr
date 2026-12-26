@@ -976,7 +976,7 @@
 	line-height: 1.25rem;
 }
 
-:root .wp-block-woocommerce-product-filter-chips .wc-block-product-filter-chips__item:not(:disabled):hover {
+:root .wp-block-woocommerce-product-filter-chips .wc-block-product-filter-chips__item:not(:disabled, [aria-checked="true"]):hover {
 	background-color: var(--wp--custom--color--ghost-hover);
 }
 
