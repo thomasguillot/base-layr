@@ -15,7 +15,7 @@
 ?>
 <!-- wp:group {"align":"full","className":"base-layr-announcement","style":{"spacing":{"padding":{"top":"0.5rem","bottom":"0.5rem"}}},"backgroundColor":"primary","textColor":"primary-foreground","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull base-layr-announcement has-primary-foreground-color has-primary-background-color has-text-color has-background" style="padding-top:0.5rem;padding-bottom:0.5rem"><!-- wp:paragraph {"align":"wide","style":{"typography":{"textAlign":"center","lineHeight":"1.4"},"elements":{"link":{"color":{"text":"var:preset|color|primary-foreground"}}}},"fontSize":"sm"} -->
-<p class="has-text-align-center has-link-color has-sm-font-size" style="line-height:1.4"><?php echo wp_kses_post( __( 'Spring booking is open. <a href="#">See the free dates</a>', 'base-layr' ) ); ?></p>
+<p class="has-text-align-center alignwide has-link-color has-sm-font-size" style="line-height:1.4"><?php echo wp_kses_post( __( 'Spring booking is open. <a href="#">See the free dates</a>', 'base-layr' ) ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
