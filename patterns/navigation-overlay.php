@@ -11,14 +11,14 @@
  */
 
 ?>
-<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Navigation Overlay', 'Name of the navigation overlay group', 'base-layr' ); ?>"},"className":"base-layr-sheet","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"backgroundColor":"background","textColor":"foreground","layout":{"type":"default"}} -->
+<!-- wp:group {"metadata":{"name":<?php echo serialize_block_attributes( _x( 'Navigation Overlay', 'Name of the navigation overlay group', 'base-layr' ) ); ?>},"className":"base-layr-sheet","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"backgroundColor":"background","textColor":"foreground","layout":{"type":"default"}} -->
 <div class="wp-block-group base-layr-sheet has-foreground-color has-background-background-color has-text-color has-background"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:site-title {"level":0} /-->
 
 <!-- wp:navigation-overlay-close /--></div>
 <!-- /wp:group -->
 
-<!-- wp:navigation {"overlayMenu":"never","showSubmenuIcon":false,"submenuVisibility":"always","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"0.125rem"}},"ariaLabel":"<?php echo esc_attr_x( 'Menu', 'Accessible name of the navigation inside the small-screen menu', 'base-layr' ); ?>"} /-->
+<!-- wp:navigation {"overlayMenu":"never","showSubmenuIcon":false,"submenuVisibility":"always","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"0.125rem"}},"ariaLabel":<?php echo serialize_block_attributes( _x( 'Menu', 'Accessible name of the navigation inside the small-screen menu', 'base-layr' ) ); ?>} /-->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Site search', 'base-layr' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search…', 'base-layr' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>","buttonPosition":"no-button"} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'base-layr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>,"buttonPosition":"no-button"} /--></div>
 <!-- /wp:group -->

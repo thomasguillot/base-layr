@@ -18,7 +18,7 @@
 <!-- wp:query-title {"type":"search","level":1,"align":"wide"} /-->
 
 <!-- wp:group {"align":"wide","layout":{"type":"constrained","contentSize":"28rem","justifyContent":"left"}} -->
-<div class="wp-block-group alignwide"><!-- wp:search {"label":"<?php esc_attr_e( 'Search again', 'base-layr' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search…', 'base-layr' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>"} /--></div>
+<div class="wp-block-group alignwide"><!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search again', 'base-layr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"base-layr/hidden-posts-grid"} /-->

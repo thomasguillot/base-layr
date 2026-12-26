@@ -24,7 +24,7 @@
 <div class="wp-block-group alignwide"><!-- wp:site-title {"level":0} /-->
 
 <!-- wp:group {"className":"base-layr-header-menu","style":{"spacing":{"blockGap":"var:preset|spacing|30"},"layout":{"selfStretch":"fill","flexSize":null}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group base-layr-header-menu"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'base-layr' ); ?>","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","justifyContent":"left"}} /-->
+<div class="wp-block-group base-layr-header-menu"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","ariaLabel":<?php echo serialize_block_attributes( _x( 'Primary', 'Accessible name of the main site navigation', 'base-layr' ) ); ?>,"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","justifyContent":"left"}} /-->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->

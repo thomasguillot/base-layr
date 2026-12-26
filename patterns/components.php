@@ -86,9 +86,9 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Keyword', 'base-layr' ); ?>","placeholder":"<?php esc_attr_e( 'Type a word…', 'base-layr' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>"} /-->
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Keyword', 'base-layr' ) ); ?>,"placeholder":<?php echo serialize_block_attributes( __( 'Type a word…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>} /-->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Keyword, with the Outline Button style', 'base-layr' ); ?>","placeholder":"<?php esc_attr_e( 'Type a word…', 'base-layr' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>","className":"is-style-outline-button"} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Keyword, with the Outline Button style', 'base-layr' ) ); ?>,"placeholder":<?php echo serialize_block_attributes( __( 'Type a word…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>,"className":"is-style-outline-button"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->
 

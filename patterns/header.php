@@ -16,9 +16,9 @@
 <div class="wp-block-group alignwide"><!-- wp:site-title {"level":0} /-->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","layout":{"type":"flex","justifyContent":"right"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'base-layr' ); ?>"} /-->
+<div class="wp-block-group"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","layout":{"type":"flex","justifyContent":"right"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"ariaLabel":<?php echo serialize_block_attributes( _x( 'Primary', 'Accessible name of the main site navigation', 'base-layr' ) ); ?>} /-->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Site search', 'base-layr' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search…', 'base-layr' ); ?>","width":220,"widthUnit":"px","buttonText":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>","buttonPosition":"no-button","className":"base-layr-header-search"} /-->
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'base-layr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search…', 'base-layr' ) ); ?>,"width":220,"widthUnit":"px","buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>,"buttonPosition":"no-button","className":"base-layr-header-search"} /-->
 
 <?php if ( class_exists( 'WooCommerce' ) ) : ?>
 <!-- wp:group {"className":"base-layr-header-shop","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->

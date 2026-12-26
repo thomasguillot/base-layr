@@ -14,6 +14,6 @@
 <div class="wp-block-group alignfull" style="padding-top:0.625rem;padding-bottom:0.625rem"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide"><!-- wp:site-title {"level":0} /-->
 
-<!-- wp:woocommerce/cart-link {"cartIcon":"bag","content":"<?php esc_attr_e( 'Back to cart', 'base-layr' ); ?>"} /--></div>
+<!-- wp:woocommerce/cart-link {"cartIcon":"bag","content":<?php echo serialize_block_attributes( __( 'Back to cart', 'base-layr' ) ); ?>} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

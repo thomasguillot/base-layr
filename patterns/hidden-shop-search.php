@@ -22,7 +22,7 @@
 <!-- wp:query-title {"type":"search","level":1,"align":"wide"} /-->
 
 <!-- wp:group {"align":"wide","className":"base-layr-shop-intro","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide base-layr-shop-intro"><!-- wp:search {"label":"<?php esc_attr_e( 'Search products', 'base-layr' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search products…', 'base-layr' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>","query":{"post_type":"product"}} /--></div>
+<div class="wp-block-group alignwide base-layr-shop-intro"><!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search products', 'base-layr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search products…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>,"query":{"post_type":"product"}} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"base-layr/hidden-shop-products"} /-->

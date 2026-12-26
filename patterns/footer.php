@@ -26,7 +26,7 @@
 <h2 class="wp-block-heading has-sm-font-size"><?php esc_html_e( 'Menu', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:navigation {"overlayMenu":"never","ariaLabel":"<?php echo esc_attr_x( 'Footer', 'Accessible name of the navigation in the footer', 'base-layr' ); ?>","style":{"spacing":{"blockGap":"0.625rem"}},"layout":{"type":"flex","orientation":"vertical"}} /--></div>
+<!-- wp:navigation {"overlayMenu":"never","ariaLabel":<?php echo serialize_block_attributes( _x( 'Footer', 'Accessible name of the navigation in the footer', 'base-layr' ) ); ?>,"style":{"spacing":{"blockGap":"0.625rem"}},"layout":{"type":"flex","orientation":"vertical"}} /--></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"18%","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->

@@ -28,7 +28,7 @@
 <p class="has-text-align-center is-style-lead has-base-font-size"><?php esc_html_e( 'The page you are looking for has moved or never existed. Try a search instead.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search…', 'base-layr' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'base-layr' ); ?>"} /-->
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>} /-->
 
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-ghost"} -->

@@ -50,9 +50,9 @@
 <div class="wp-block-woocommerce-product-meta"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:woocommerce/product-sku /-->
 
-<!-- wp:post-terms {"term":"product_cat","prefix":"<?php esc_attr_e( 'Category:', 'base-layr' ); ?> "} /-->
+<!-- wp:post-terms {"term":"product_cat","prefix":<?php echo serialize_block_attributes( __( 'Category:', 'base-layr' ) . ' ' ); ?>} /-->
 
-<!-- wp:post-terms {"term":"product_tag","prefix":"<?php esc_attr_e( 'Tags:', 'base-layr' ); ?> "} /--></div>
+<!-- wp:post-terms {"term":"product_tag","prefix":<?php echo serialize_block_attributes( __( 'Tags:', 'base-layr' ) . ' ' ); ?>} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:woocommerce/product-meta --></div>
 <!-- /wp:group --></div>
