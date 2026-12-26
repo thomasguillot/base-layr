@@ -7,16 +7,18 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A base layer to make your own: pick a base color, an accent, a mode and the corners.
+A quiet, neutral theme for product sites and small shops, with sections, shop pages and a checkout that match.
 
 == Description ==
 
-Base Layr is a block theme you theme. Pick a base color, an accent, light or dark, and square or round corners, and every block follows. The starting point is quiet: grayscale, hairline borders, soft corners and compact controls.
+Base Layr is a quiet, neutral block theme for small software products and small shops. It has the parts of a product site, such as heroes, a bento grid, pricing, a comparison table and a changelog. With WooCommerce, the shop, the cart, the checkout and the account pages match them.
+
+The starting point is grayscale, with hairline borders, soft corners and compact controls. Choose light or dark and the corners, then a palette if you want color, and every block follows.
 
 Under Appearance, Editor, Styles:
 
 * Styles: Light (the default) and Dark, each with default, sharp or round corners.
-* Palettes: four base colors (Neutral, Zinc, Stone, Slate), each alone or with one of five accents (Blue, Violet, Rose, Orange, Emerald). Every palette works in Light and Dark.
+* Palettes: four grays (Neutral, Zinc, Stone, Slate), each alone or with one of five accents (Blue, Violet, Rose, Orange, Emerald). Every palette works in Light and Dark.
 
 Pick the style first, then the palette. A style replaces the palette; a palette leaves the style alone.
 
@@ -42,6 +44,10 @@ The theme works without WooCommerce. With it, the shop is designed in the same s
 While WooCommerce is not active, its styles do not load and its templates and patterns do not show in the editor, apart from any templates you have edited.
 
 == Frequently Asked Questions ==
+
+= My page shows its title above a pattern. How do I hide it? =
+
+Open the page settings and choose the Page, No Title template. The two heroes, Product Hero and Shop Home Page bring the title of the page themselves. A page set as the homepage never shows its title.
 
 = I picked a palette and nothing changed. Why? =
 
@@ -85,6 +91,8 @@ This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
+
+== Resources ==
 
 This theme bundles the following third-party resources:
 

@@ -1,6 +1,6 @@
 # Base Layr
 
-A WordPress block theme that gives you a base layer to make your own. Pick a base color, an accent, light or dark, and the corners; every block and every pattern follows. No build step: the folder is the theme.
+A quiet, neutral WordPress block theme for small software products and small shops. It has the parts of a product site, from heroes to pricing and changelogs, and WooCommerce pages that match them. Choose light or dark and the corners, then a gray and an accent; every block and every pattern follows. No build step: the folder is the theme.
 
 ## Make it yours
 
@@ -9,8 +9,8 @@ Everything is under Appearance, Editor, Styles. Pick a style first, then a palet
 | Choice | Options | Where |
 | --- | --- | --- |
 | Mode and corners | Light (the default) or Dark, each with default, sharp or round corners | Browse styles |
-| Base color | Neutral (the default), Zinc, Stone, Slate | Palettes |
-| Accent | None (the default), Blue, Violet, Rose, Orange, Emerald | Palettes, combined with each base color |
+| Gray | Neutral (the default), Zinc, Stone, Slate | Palettes |
+| Accent | None (the default), Blue, Violet, Rose, Orange, Emerald | Palettes, combined with each gray |
 
 A palette holds a light and a dark value for each color in one CSS `light-dark()` function, so the same palette works in both modes.
 
@@ -71,13 +71,13 @@ They need Python 3 and nothing else. The first writes the JSON files, the second
 
 A section pattern is one function in `bin/build-patterns.py`. Write it with the blocks of `bin/block_markup.py`, return `section_pattern()`, or `shop_pattern()` when it needs WooCommerce, and add the function to `PATTERNS`. To write a pattern by hand instead, give it a name that starts with `hidden-`, `header` or `footer`, or add its name to the list in `bin/check-generated.sh`.
 
-A palette is a base color with an accent. Add a base color to `BASES` or an accent to `ACCENTS` in `bin/build-theme-json.py`; each is combined with all of the other kind, and the files are numbered in that order.
+A palette is a gray with an accent. Add a gray to `BASES` or an accent to `ACCENTS` in `bin/build-theme-json.py`; each is combined with all of the other kind, and the files are numbered in that order.
 
 Then:
 
 1. Run `npm run build`. When you removed or renamed something, or the numbers of the palettes or block styles moved, delete the old files; `npm run test:generated` names them.
 2. Run `npm run test:contrast` for a palette, and `npm run test:blocks` and `npm run test:layout` for a pattern.
-3. Update the texts that count or name them: the description in `style.css` ("sixteen designed sections", "ten shop patterns"), the lists in `readme.txt`, the table at the top of this file for a palette, and `accessibility.txt` once it is tested.
+3. Update the texts that count or name them: the description in `style.css` ("sixteen section patterns", "ten shop patterns"), the lists in `readme.txt`, the table at the top of this file for a palette, and `accessibility.txt` once it is tested.
 
 WordPress caches a theme's patterns by version. After changing one, set `WP_DEVELOPMENT_MODE` to `theme` or run `wp eval 'wp_get_theme()->delete_pattern_cache();'`.
 
