@@ -1625,13 +1625,6 @@
 	font-size: var(--wp--preset--font-size--xxl);
 }
 
-:root .wc-block-cart__empty-cart__title.with-empty-cart-icon::before {
-	width: 3rem;
-	height: 3rem;
-	margin-block-end: var(--wp--preset--spacing--30);
-	background-color: var(--wp--preset--color--muted-foreground);
-}
-
 /* Checkout form: labels sit above their fields, as in the rest of the theme. */
 
 :root .wc-block-components-checkout-step {
@@ -1650,7 +1643,7 @@
 	line-height: 1.5rem;
 }
 
-:root :is(.wc-block-components-text-input, .wc-blocks-components-select .wc-blocks-components-select__container, .wc-block-components-combobox) {
+:root :is(.wc-block-components-text-input, .wc-blocks-components-select .wc-blocks-components-select__container) {
 	display: flex;
 	flex-direction: column;
 	height: auto;
@@ -1937,7 +1930,6 @@
 	font-size: var(--wp--preset--font-size--sm);
 }
 
-.wc-block-components-checkout-policies__item,
 :root :is(.wc-block-checkout__terms, .wc-block-checkout__guest-checkout-notice) {
 	color: var(--wp--preset--color--muted-foreground);
 	font-size: var(--wp--preset--font-size--sm);
