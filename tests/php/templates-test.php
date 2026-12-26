@@ -1,0 +1,186 @@
+<?php
+/**
+ * Tests which template a page gets, for visitors and in the Site Editor.
+ *
+ * @package Base_Layr
+ */
+
+/**
+ * Template tests.
+ */
+class Base_Layr_Templates_Test extends WP_UnitTestCase {
+
+	/**
+	 * Leave out the tests for the other setup.
+	 */
+	public function set_up() {
+		parent::set_up();
+		$groups = $this->getGroups();
+		if ( in_array( 'shop', $groups, true ) && ! class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs WooCommerce.' );
+		}
+		if ( in_array( 'no-shop', $groups, true ) && class_exists( 'WooCommerce' ) ) {
+			$this->markTestSkipped( 'Needs a site without WooCommerce.' );
+		}
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+	}
+
+	/**
+	 * Visit a page and name the template WordPress shows it with.
+	 *
+	 * @param string $url    Address.
+	 * @param string $getter WordPress function that picks the template.
+	 * @return string Slug of the template.
+	 */
+	private function visited_template( $url, $getter ) {
+		global $_wp_current_template_id;
+
+		$this->go_to( $url );
+		$getter();
+		return preg_replace( '#^.*//#', '', (string) $_wp_current_template_id );
+	}
+
+	/**
+	 * Name the template the Site Editor opens for the homepage: a listed front
+	 * page template, or else the one of the page.
+	 *
+	 * @return string Slug of the template.
+	 */
+	private function edited_home_template() {
+		$listed = rest_do_request( '/wp/v2/templates' )->get_data();
+		if ( in_array( 'front-page', wp_list_pluck( $listed, 'slug' ), true ) ) {
+			return 'front-page';
+		}
+
+		$request = new WP_REST_Request( 'GET', '/wp/v2/templates/lookup' );
+		$request->set_param( 'slug', 'page-' . get_post_field( 'post_name', get_option( 'page_on_front' ) ) );
+		return rest_do_request( $request )->get_data()['slug'];
+	}
+
+	/**
+	 * Create a page.
+	 *
+	 * @param string $slug Slug.
+	 * @return int
+	 */
+	private function create_page( $slug ) {
+		return self::factory()->post->create(
+			array(
+				'post_type' => 'page',
+				'post_name' => $slug,
+			)
+		);
+	}
+
+	/**
+	 * Save a template the way the Site Editor does.
+	 *
+	 * @param string $slug Slug.
+	 */
+	private function save_template( $slug ) {
+		$id = self::factory()->post->create(
+			array(
+				'post_type'    => 'wp_template',
+				'post_name'    => $slug,
+				'post_content' => '<!-- wp:paragraph --><p>Edited</p><!-- /wp:paragraph -->',
+			)
+		);
+		wp_set_object_terms( $id, get_stylesheet(), 'wp_theme' );
+	}
+
+	/**
+	 * Make a page the homepage.
+	 *
+	 * @param int $page_id Page ID.
+	 */
+	private function set_home( $page_id ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $page_id );
+	}
+
+	/**
+	 * Any page but the shop keeps the front page template.
+	 */
+	public function test_an_ordinary_homepage_uses_the_front_page_template() {
+		$this->set_home( $this->create_page( 'welcome' ) );
+
+		$this->assertSame( 'front-page', $this->visited_template( home_url( '/' ), 'get_front_page_template' ) );
+		$this->assertSame( 'front-page', $this->edited_home_template() );
+	}
+
+	/**
+	 * The front page template does not show products, so the catalog takes its place.
+	 *
+	 * @group shop
+	 */
+	public function test_the_shop_as_homepage_shows_the_catalog_to_visitors_and_in_the_editor() {
+		$shop = $this->create_page( 'store' );
+		update_option( 'woocommerce_shop_page_id', $shop );
+		$this->set_home( $shop );
+
+		$this->assertSame( 'archive-product', $this->visited_template( home_url( '/' ), 'get_front_page_template' ) );
+		$this->assertSame( 'archive-product', $this->edited_home_template() );
+	}
+
+	/**
+	 * A front page template the site owner edited wins over the catalog.
+	 *
+	 * @group shop
+	 */
+	public function test_an_edited_front_page_template_wins_when_the_shop_is_the_homepage() {
+		$shop = $this->create_page( 'store' );
+		update_option( 'woocommerce_shop_page_id', $shop );
+		$this->set_home( $shop );
+		$this->save_template( 'front-page' );
+
+		$this->assertSame( 'front-page', $this->visited_template( home_url( '/' ), 'get_front_page_template' ) );
+		$this->assertSame( 'front-page', $this->edited_home_template() );
+	}
+
+	/**
+	 * The template is named after the default slug, which a store can change.
+	 *
+	 * @group shop
+	 */
+	public function test_the_account_page_gets_its_template_whatever_its_slug() {
+		$account = $this->create_page( 'mein-konto' );
+		update_option( 'woocommerce_myaccount_page_id', $account );
+
+		$this->assertSame( 'page-my-account', $this->visited_template( get_permalink( $account ), 'get_page_template' ) );
+	}
+
+	/**
+	 * Without WooCommerce the cart template would show an empty page.
+	 *
+	 * @group no-shop
+	 */
+	public function test_a_page_called_cart_is_an_ordinary_page_without_a_shop() {
+		$this->assertSame( 'page', $this->visited_template( get_permalink( $this->create_page( 'cart' ) ), 'get_page_template' ) );
+	}
+
+	/**
+	 * What the site owner edited stays, also after WooCommerce is gone.
+	 *
+	 * @group no-shop
+	 */
+	public function test_only_edited_shop_templates_are_listed_without_a_shop() {
+		$this->save_template( 'page-cart' );
+
+		$listed = wp_list_pluck( get_block_templates(), 'slug' );
+		$this->assertContains( 'page-cart', $listed );
+		$this->assertNotContains( 'page-checkout', $listed );
+		$this->assertNotContains( 'single-product', $listed );
+	}
+
+	/**
+	 * Shop patterns are made of blocks that only WooCommerce has.
+	 *
+	 * @group no-shop
+	 */
+	public function test_shop_patterns_are_not_offered_without_a_shop() {
+		$names = wp_list_pluck( WP_Block_Patterns_Registry::get_instance()->get_all_registered(), 'name' );
+
+		$this->assertContains( 'base-layr/hero', $names );
+		$this->assertSame( array(), preg_grep( '#^base-layr/shop-#', $names ) );
+	}
+}
