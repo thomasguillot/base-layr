@@ -126,6 +126,113 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Create a product.
+	 *
+	 * @param array $props Properties besides the name and the price.
+	 * @return int Product ID.
+	 */
+	private function create_product( $props = array() ) {
+		$product = new WC_Product_Simple();
+		$product->set_props(
+			array_merge(
+				array(
+					'name'          => 'Brass holder',
+					'regular_price' => 32,
+				),
+				$props
+			)
+		);
+		$product->save();
+		delete_transient( 'wc_products_onsale' );
+
+		return $product->get_id();
+	}
+
+	/**
+	 * Show a shop pattern the way it was saved, or as it is inserted now.
+	 *
+	 * @param string $slug  Slug of the pattern, without the prefix.
+	 * @param string $saved Saved markup, when there is some.
+	 * @return string
+	 */
+	private function shown_pattern( $slug, $saved = '' ) {
+		return trim( do_blocks( $saved ? $saved : $this->inserted_pattern( $slug ) ) );
+	}
+
+	/**
+	 * Read the markup a shop pattern has when it is inserted.
+	 *
+	 * @param string $slug Slug of the pattern, without the prefix.
+	 * @return string
+	 */
+	private function inserted_pattern( $slug ) {
+		ob_start();
+		include get_theme_file_path( "patterns/shop-$slug.php" );
+		return ob_get_clean();
+	}
+
+	/**
+	 * Data for test_sections_wait_until_the_shop_has_something_for_them().
+	 *
+	 * @return array[]
+	 */
+	public function data_sections_and_what_they_need() {
+		return array(
+			'a featured product'   => array( 'featured', array( 'featured' => true ) ),
+			'a sold product'       => array( 'best-sellers', array( 'total_sales' => 3 ) ),
+			'a product on sale'    => array( 'sale-banner', array( 'sale_price' => 20 ) ),
+			'a category grid'      => array( 'categories', array( 'category_ids' => 'Candles' ) ),
+			'a category to choose' => array( 'category-band', array( 'category_ids' => 'Candles' ) ),
+			'a review'             => array( 'reviews', array( 'review' => true ) ),
+		);
+	}
+
+	/**
+	 * A heading such as "On sale" over nothing is a promise the shop does not keep.
+	 *
+	 * @dataProvider data_sections_and_what_they_need
+	 *
+	 * @param string $slug  Slug of the pattern, without the prefix.
+	 * @param array  $props What the product needs.
+	 */
+	public function test_sections_wait_until_the_shop_has_something_for_them( $slug, $props ) {
+		$this->create_product();
+		$this->assertSame( '', $this->shown_pattern( $slug ) );
+
+		if ( isset( $props['category_ids'] ) ) {
+			$props['category_ids'] = array( self::factory()->term->create( array( 'taxonomy' => 'product_cat' ) ) );
+		}
+		$product = $this->create_product( array_diff_key( $props, array( 'review' => true ) ) );
+		if ( isset( $props['review'] ) ) {
+			self::factory()->comment->create(
+				array(
+					'comment_post_ID' => $product,
+					'comment_type'    => 'review',
+				)
+			);
+		}
+
+		$this->assertStringContainsString( '<h2', $this->shown_pattern( $slug ) );
+	}
+
+	/**
+	 * A home page is often made before the first product, and is saved without one.
+	 */
+	public function test_a_home_page_made_in_an_empty_shop_fills_up_later() {
+		$saved = $this->inserted_pattern( 'home' );
+		$empty = $this->shown_pattern( 'home', $saved );
+		$this->assertStringContainsString( 'No products yet', $empty );
+		$this->assertStringNotContainsString( 'Shop by category', $empty );
+
+		$this->create_product();
+
+		$filled = $this->shown_pattern( 'home', $saved );
+		preg_match( '#<h1.*?</h1>#s', $filled, $title );
+		$this->assertStringContainsString( 'Brass holder', $title[0] ?? '' );
+		$this->assertStringNotContainsString( 'No products yet', $filled );
+	}
+
+	/**
 	 * A page a store takes out of the account menu must not come back as a card.
 	 */
 	public function test_account_cards_follow_the_account_menu() {

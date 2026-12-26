@@ -5,34 +5,17 @@
  * Categories: base-layr, base-layr-shop
  * Keywords: product, hero, single product, buy, featured
  * Viewport width: 1280
- * Description: One product at full size: a large picture beside its name, price, summary and add to cart. Shows your newest featured product until you pick another.
+ * Description: One product at full size: a large picture beside its name, price, summary and add to cart. Starts with your newest featured product; pick another in the block's settings. Its name is the title of the page.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
  */
 
-$base_layr_product = wc_get_products(
-	array(
-		'limit'    => 1,
-		'status'   => 'publish',
-		'featured' => true,
-		'return'   => 'ids',
-	)
-);
-if ( ! $base_layr_product ) {
-	$base_layr_product = wc_get_products(
-		array(
-			'limit'  => 1,
-			'status' => 'publish',
-			'return' => 'ids',
-		)
-	);
-}
-$base_layr_product = $base_layr_product ? $base_layr_product[0] : 0;
+$base_layr_product = base_layr_newest_product_id();
 
 ?>
-<!-- wp:group {"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:woocommerce/single-product {"productId":<?php echo (int) $base_layr_product; ?>,"align":"wide"} -->
+<!-- wp:group {"align":"full","className":"base-layr-shop-section","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull base-layr-shop-section" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:woocommerce/single-product {"productId":<?php echo (int) $base_layr_product; ?>,"align":"wide"} -->
 <div class="wp-block-woocommerce-single-product woocommerce alignwide"><!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"base-layr-product-main","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|70","left":"var:preset|spacing|70"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-center alignwide base-layr-product-main"><!-- wp:column {"verticalAlignment":"center","width":"54%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:54%"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"aspectRatio":"1"} -->

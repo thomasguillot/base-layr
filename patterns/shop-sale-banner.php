@@ -5,26 +5,26 @@
  * Categories: base-layr, base-layr-shop
  * Keywords: sale, discount, offer, banner, promotion, shop
  * Viewport width: 1280
- * Description: An inverted section that announces a sale, beside two products with a reduced price.
+ * Description: An inverted section for the products on sale, beside two of them. Shows only while something is on sale.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"full","className":"is-style-section-inverted","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull is-style-section-inverted" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)"><!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
+<!-- wp:group {"align":"full","className":"is-style-section-inverted base-layr-shop-section","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull is-style-section-inverted base-layr-shop-section" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)"><!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-center alignwide"><!-- wp:column {"verticalAlignment":"center","width":"42%","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%"><!-- wp:paragraph {"className":"is-style-badge"} -->
-<p class="is-style-badge"><?php esc_html_e( 'Until Sunday', 'base-layr' ); ?></p>
+<p class="is-style-badge"><?php esc_html_e( 'On sale', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"fontSize":"display"} -->
-<h2 class="wp-block-heading has-display-font-size"><?php esc_html_e( 'The spring sale is on', 'base-layr' ); ?></h2>
+<h2 class="wp-block-heading has-display-font-size"><?php esc_html_e( 'Some prices are down', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Prices are already reduced. No code to remember, and returns work as they always do.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'The price you see is already the lower one. No code to remember.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

@@ -362,6 +362,134 @@ if ( ! function_exists( 'base_layr_exclude_shop_utility_pages' ) ) :
 endif;
 add_filter( 'wp_list_pages_excludes', 'base_layr_exclude_shop_utility_pages' );
 
+if ( ! function_exists( 'base_layr_newest_product_id' ) ) :
+	/**
+	 * Returns the newest featured product, or the newest one when none is featured.
+	 *
+	 * @since Base Layr 1.0.1
+	 *
+	 * @return int Product ID, or 0 in a shop without products.
+	 */
+	function base_layr_newest_product_id() {
+		$newest = array(
+			'limit'  => 1,
+			'status' => 'publish',
+			'return' => 'ids',
+		);
+		$found  = wc_get_products( array_merge( $newest, array( 'featured' => true ) ) );
+		if ( ! $found ) {
+			$found = wc_get_products( $newest );
+		}
+
+		return $found ? (int) $found[0] : 0;
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_fill_product_hero' ) ) :
+	/**
+	 * Gives a product hero that was added before the first product one to show.
+	 *
+	 * @since Base Layr 1.0.1
+	 *
+	 * @param array $block The parsed block.
+	 * @return array
+	 */
+	function base_layr_fill_product_hero( $block ) {
+		if ( 'woocommerce/single-product' === $block['blockName'] && isset( $block['attrs']['productId'] ) && 0 === $block['attrs']['productId'] ) {
+			$block['attrs']['productId'] = base_layr_newest_product_id();
+		}
+
+		return $block;
+	}
+endif;
+add_filter( 'render_block_data', 'base_layr_fill_product_hero' );
+
+if ( ! function_exists( 'base_layr_shop_has_sales' ) ) :
+	/**
+	 * Says whether a product was ever sold.
+	 *
+	 * @since Base Layr 1.0.1
+	 *
+	 * @return bool
+	 */
+	function base_layr_shop_has_sales() {
+		$sold = new WP_Query(
+			array(
+				'post_type'      => 'product',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					array(
+						'key'     => 'total_sales',
+						'value'   => 0,
+						'compare' => '>',
+						'type'    => 'NUMERIC',
+					),
+				),
+			)
+		);
+
+		return $sold->have_posts();
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_shop_has_reviews' ) ) :
+	/**
+	 * Says whether a product has an approved review.
+	 *
+	 * @since Base Layr 1.0.1
+	 *
+	 * @return bool
+	 */
+	function base_layr_shop_has_reviews() {
+		return (bool) get_comments(
+			array(
+				'post_type' => 'product',
+				'type'      => 'review',
+				'status'    => 'approve',
+				'number'    => 1,
+				'fields'    => 'ids',
+			)
+		);
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_hide_empty_shop_section' ) ) :
+	/**
+	 * Leaves out a section of a shop pattern while the shop has nothing for it.
+	 *
+	 * Without a product on sale, a review or a sold product, all that is left of
+	 * the section is a heading that is not true. The category of products without
+	 * one does not count as something to choose from.
+	 *
+	 * @since Base Layr 1.0.1
+	 *
+	 * @param string $block_content Markup of the Group block.
+	 * @param array  $block         The parsed block.
+	 * @return string The markup, or nothing.
+	 */
+	function base_layr_hide_empty_shop_section( $block_content, $block ) {
+		$class_name = isset( $block['attrs']['className'] ) && is_string( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+		if ( ! in_array( 'base-layr-shop-section', explode( ' ', $class_name ), true ) ) {
+			return $block_content;
+		}
+
+		if ( str_contains( $block_content, 'data-block-name="woocommerce/all-reviews"' ) ) {
+			$has_something = base_layr_shop_has_reviews();
+		} elseif ( str_contains( $block_content, 'data-collection="woocommerce/product-collection/best-sellers"' ) ) {
+			$has_something = base_layr_shop_has_sales();
+		} elseif ( preg_match_all( '#class="wp-block-term term-(\d+) #', $block_content, $terms ) ) {
+			$has_something = array( (int) get_option( 'default_product_cat' ) ) !== array_map( 'intval', $terms[1] );
+		} else {
+			$has_something = 1 === preg_match( '#data-block-name="woocommerce/(single-product|product-collection|featured-category)"#', $block_content );
+		}
+
+		return $has_something ? $block_content : '';
+	}
+endif;
+add_filter( 'render_block_core/group', 'base_layr_hide_empty_shop_section', 10, 2 );
+
 if ( ! function_exists( 'base_layr_register_shop_pattern_category' ) ) :
 	/**
 	 * Registers the pattern category of the shop patterns.

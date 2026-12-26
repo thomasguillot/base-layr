@@ -44,6 +44,18 @@
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
-<!-- /wp:woocommerce/product-template --></div>
+<!-- /wp:woocommerce/product-template -->
+
+<!-- wp:woocommerce/product-collection-no-results -->
+<!-- wp:group {"className":"is-style-alert","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-alert"><!-- wp:paragraph -->
+<p><?php esc_html_e( 'No products yet', 'base-layr' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'The first ones will show here.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+<!-- /wp:woocommerce/product-collection-no-results --></div>
 <!-- /wp:woocommerce/product-collection --></div>
 <!-- /wp:group -->

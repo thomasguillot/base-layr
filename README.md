@@ -36,6 +36,8 @@ Without WooCommerce none of this loads: no stylesheet, no shop patterns, and the
 
 `templates/single-product.html` names the header and the footer itself instead of leaving them to its pattern. WooCommerce wraps the rest of that template in a group, and the header has to stay outside it to stick to the top.
 
+The sections of the shop patterns that need something from the shop carry the class `base-layr-shop-section`. `inc/woocommerce.php` leaves such a section out while there is nothing for it: no product on sale, none featured, none sold, no review, no category. The editor always shows it.
+
 In `patterns/hidden-single-product.php` the thumbnails come before the large picture. The other way around, the Tab key goes in circles between the two.
 
 ## Install
