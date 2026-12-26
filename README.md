@@ -22,11 +22,11 @@ The patterns are in the **Base Layr** category of the inserter. The Header and F
 
 With WooCommerce active, the theme brings templates for the shop, its categories, tags, brands and attributes, product search, a product, the cart, the checkout, the order confirmation, the account and the coming soon page, and a pattern category of its own, **Base Layr Shop**. The shop page has filters for the first three product attributes; add more in the Site Editor. Both headers gain an account link and the cart, and the Page List block leaves out the cart, checkout and account pages. Tested with WooCommerce 11.4.1.
 
-Without WooCommerce none of this loads: no stylesheet, no shop patterns, and the shop templates stay out of the Site Editor.
+Without WooCommerce none of this loads: no stylesheet, no shop patterns, and the shop templates stay out of the Site Editor, apart from any you have edited.
 
 | File | What it holds |
 | --- | --- |
-| `inc/woocommerce.php` | Loaded with WooCommerce: theme support, the stylesheet, the account page's template and a few additions to the account pages |
+| `inc/woocommerce.php` | Loaded with WooCommerce: theme support, the stylesheet, the templates for the account page and for a shop used as the homepage, and a few additions to the account pages |
 | `inc/no-woocommerce.php` | Loaded without it: takes the shop patterns and templates out |
 | `assets/css/woocommerce.css` | What `theme.json` cannot say about the cart, the checkout, the account and the shop blocks |
 | `patterns/shop-*.php` | The shop sections, written by `bin/build-patterns.py` |
@@ -70,6 +70,16 @@ WordPress caches a theme's patterns by version. After changing one, set `WP_DEVE
 `bin/`, `demo/` and this file are for development; `.distignore` lists what to leave out of a release zip.
 
 `screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It is a capture of the demo site's home page in the default style, signed out; retake it when the design changes.
+
+## Stylesheets
+
+`style.css` and `assets/css/woocommerce.css` have no comments. These are the reasons a rule does not show:
+
+- Shop selectors start with `:root` where they have to outrank a WooCommerce rule, whatever order the stylesheets load in.
+- Core makes menu links inherit the color of the Navigation block. The color rules for hovered, focused and current links repeat `.wp-block-navigation-item__content` to outrank it; every other link inherits, so the block's color settings work.
+- Buttons and fields show focus with a shadow and keep a transparent outline. Forced-colors mode drops the shadow and paints the outline.
+- The header has no backdrop filter while the small-screen menu is open. A filter would confine the fixed sheet to the header's box.
+- The indent of lists and the line of quotes are set here because `theme.json` can only say left or right, not the side reading starts from.
 
 ## Demo site
 
