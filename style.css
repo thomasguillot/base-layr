@@ -119,10 +119,6 @@ select:focus-visible {
 	max-width: 65%;
 }
 
-.wp-block-button.is-style-link .wp-block-button__link {
-	text-underline-offset: 4px;
-}
-
 input[type="checkbox"],
 input[type="radio"] {
 	accent-color: var(--wp--preset--color--primary);
@@ -432,15 +428,6 @@ mark {
  * Tables: hairline rows, medium-weight headers, no outer frame. These rules
  * are here because they need selector lists and must outrank core's defaults.
  */
-
-.wp-block-table {
-	overflow-x: auto;
-}
-
-.wp-block-table table {
-	border-collapse: collapse;
-	width: 100%;
-}
 
 .wp-block-table table th,
 .wp-block-table table td {
