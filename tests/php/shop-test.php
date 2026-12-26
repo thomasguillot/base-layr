@@ -216,6 +216,69 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Data for test_a_section_with_content_of_the_owner_always_shows().
+	 *
+	 * @return array[]
+	 */
+	public function data_changed_sections() {
+		$slugs = array( 'shop-product-hero', 'shop-featured', 'shop-best-sellers', 'shop-sale-banner', 'shop-categories', 'shop-category-band', 'shop-reviews' );
+		$cases = array();
+		foreach ( $slugs as $slug ) {
+			$cases[ "$slug, text instead" ]      = array( $slug, '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->' );
+			$cases[ "$slug, shortcode instead" ] = array( $slug, "<!-- wp:shortcode -->\nOwner [products]\n<!-- /wp:shortcode -->" );
+			$cases[ "$slug, text beside" ]       = array( $slug, '$0<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph --><!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->' );
+			$cases[ "$slug, picture beside" ]    = array( $slug, '$0<!-- wp:image --><figure class="wp-block-image"><img src="a.jpg" alt="Owner"/></figure><!-- /wp:image -->' );
+			$cases[ "$slug, classic beside" ]    = array( $slug, '$0<p>Owner</p>' );
+			$cases[ "$slug, synced beside" ]     = array( $slug, '$0<!-- wp:block {"ref":%d} /-->' );
+			$cases[ "$slug, products beside" ]   = array( $slug, '$0<!-- wp:woocommerce/product-collection {"query":{"perPage":1,"postType":"product","inherit":false,"isProductCollectionBlock":true}} --><div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template --><!-- wp:post-title /--><!-- /wp:woocommerce/product-template --></div><!-- /wp:woocommerce/product-collection -->' );
+		}
+		return $cases;
+	}
+
+	/**
+	 * The editor shows the section either way, so an owner would not notice that it is gone.
+	 *
+	 * @dataProvider data_changed_sections
+	 *
+	 * @param string $slug   Slug of the pattern, without the name of the theme.
+	 * @param string $change Replacement for the shop block of the pattern, which is $0.
+	 */
+	public function test_a_section_with_content_of_the_owner_always_shows( $slug, $change ) {
+		$pattern = $this->inserted_pattern( $slug );
+		$this->create_product( array( 'name' => 'Owner' ) );
+		$synced = self::factory()->post->create(
+			array(
+				'post_type'    => 'wp_block',
+				'post_content' => 'Owner',
+			)
+		);
+
+		$saved = preg_replace( '#<!-- wp:(woocommerce/(?:product-collection|single-product|all-reviews|featured-category)|terms-query) .*<!-- /wp:\1 -->#s', str_replace( '%d', $synced, $change ), $pattern, 1, $changed );
+		$this->assertSame( 1, $changed );
+		$this->assertStringContainsString( 'Owner', $this->shown_pattern( $slug, $saved ) );
+	}
+
+	/**
+	 * Only the section goes, not what the owner put around it.
+	 */
+	public function test_an_empty_section_in_a_group_or_a_synced_pattern_stays_out() {
+		$this->create_product();
+		$group  = '<!-- wp:group --><div class="wp-block-group"><!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->' . $this->inserted_pattern( 'shop-sale-banner' ) . '</div><!-- /wp:group -->';
+		$synced = self::factory()->post->create(
+			array(
+				'post_type'    => 'wp_block',
+				'post_content' => wp_slash( $group ),
+			)
+		);
+
+		foreach ( array( $group, '<!-- wp:block {"ref":' . $synced . '} /-->' ) as $saved ) {
+			$shown = do_blocks( $saved );
+			$this->assertStringContainsString( 'Owner', $shown );
+			$this->assertStringNotContainsString( 'On sale', $shown );
+		}
+	}
+
+	/**
 	 * A home page is often made before the first product, and is saved without one.
 	 */
 	public function test_a_home_page_made_in_an_empty_shop_fills_up_later() {
