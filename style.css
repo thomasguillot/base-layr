@@ -711,6 +711,10 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	color: var(--wp--preset--color--muted-foreground);
 }
 
+.wp-block-navigation.has-text-color:not(.has-background) .wp-block-navigation__submenu-container:not(.has-text-color, .has-background, .base-layr-sheet *) :is(.wp-block-navigation-item__content, .wp-block-navigation__submenu-icon) {
+	color: var(--wp--preset--color--popover-foreground);
+}
+
 .wp-block-navigation__submenu-container {
 	border: 1px solid var(--wp--preset--color--border) !important;
 	border-radius: var(--wp--preset--border-radius--md);

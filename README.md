@@ -76,7 +76,7 @@ WordPress caches a theme's patterns by version. After changing one, set `WP_DEVE
 `style.css` and `assets/css/woocommerce.css` have no comments. These are the reasons a rule does not show:
 
 - Shop selectors start with `:root` where they have to outrank a WooCommerce rule, whatever order the stylesheets load in.
-- Core makes menu links inherit the color of the Navigation block. The color rules for hovered, focused and current links repeat `.wp-block-navigation-item__content` to outrank it; every other link inherits, so the block's color settings work.
+- Core makes menu links inherit the color of the Navigation block. The color rules for hovered, focused and current links repeat `.wp-block-navigation-item__content` to outrank it; other links inherit, so the block's color settings work. Submenus are the exception: they have their own background, so when only the menu's text color is set, their links use the `popover-foreground` color.
 - Buttons and fields show focus with a shadow and keep a transparent outline. Forced-colors mode drops the shadow and paints the outline.
 - The header has no backdrop filter while the small-screen menu is open. A filter would confine the fixed sheet to the header's box.
 - The indent of lists and the line of quotes are set here because `theme.json` can only say left or right, not the side reading starts from.
