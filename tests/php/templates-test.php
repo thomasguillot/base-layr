@@ -196,6 +196,48 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Write a template out with the patterns and template parts it names, the way
+	 * WordPress reads them on this site.
+	 *
+	 * @param string $markup Block markup.
+	 * @return string
+	 */
+	private function with_patterns_and_parts( $markup ) {
+		return preg_replace_callback(
+			'#<!-- wp:(pattern|template-part) (\{.*?\}) /-->#',
+			function ( $found ) {
+				$slug = basename( json_decode( $found[2], true )['slug'] );
+				ob_start();
+				include get_theme_file_path( 'pattern' === $found[1] ? "patterns/$slug.php" : "parts/$slug.html" );
+				return $this->with_patterns_and_parts( ob_get_clean() );
+			},
+			$markup
+		);
+	}
+
+	/**
+	 * The shop templates are listed by name, so a new one is easy to forget. Only the
+	 * account template has no block of WooCommerce: its content is the page's.
+	 *
+	 * @group no-shop
+	 */
+	public function test_every_template_made_for_a_shop_is_left_out_without_one() {
+		$listed          = wp_list_pluck( array_merge( get_block_templates(), get_block_templates( array(), 'wp_template_part' ) ), 'slug' );
+		$made_for_a_shop = array( 'page-my-account' );
+		$left_out        = array();
+		foreach ( array_merge( glob( get_theme_file_path( 'templates/*.html' ) ), glob( get_theme_file_path( 'parts/*.html' ) ) ) as $file ) {
+			$slug = basename( $file, '.html' );
+			if ( str_contains( $this->with_patterns_and_parts( implode( '', file( $file ) ) ), '<!-- wp:woocommerce/' ) ) {
+				$made_for_a_shop[] = $slug;
+			}
+			if ( ! in_array( $slug, $listed, true ) ) {
+				$left_out[] = $slug;
+			}
+		}
+		$this->assertEqualsCanonicalizing( $made_for_a_shop, $left_out );
+	}
+
+	/**
 	 * A post needs no title, and then its date is the only way in.
 	 */
 	public function test_a_post_without_a_title_can_be_opened_from_a_list() {
