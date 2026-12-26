@@ -26,10 +26,10 @@
 		"test:schemas": "node tests/schemas.mjs",
 		"test:contrast": "node tests/contrast.mjs",
 		"test:php": "composer test && WITH_WOOCOMMERCE=1 composer test",
-		"test:theme-check": "wp --path=/tmp/base-layr-tests/wordpress theme-check run base-layr",
+		"test:theme-check": "wp --path=\"${BASE_LAYR_TESTS_DIR:-/tmp/base-layr-tests}/wordpress\" theme-check run base-layr",
 		"test:blocks": "node tests/blocks.mjs",
 		"release:archive": "node bin/build-archive.js",
-		"test:js": "node --test tests/release.mjs",
+		"test:js": "node --test tests/release.mjs tests/tooling.mjs",
 		"semantic-release": "semantic-release"
 	},
 	"prettier": "@wordpress/prettier-config",
