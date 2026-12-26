@@ -28,10 +28,10 @@ $base_layr_badges = array(
 );
 
 $base_layr_rows = array(
-	array( 'INV001', __( 'Paid', 'base-layr' ), __( 'Credit card', 'base-layr' ), '$250.00' ),
-	array( 'INV002', __( 'Pending', 'base-layr' ), __( 'PayPal', 'base-layr' ), '$150.00' ),
-	array( 'INV003', __( 'Unpaid', 'base-layr' ), __( 'Bank transfer', 'base-layr' ), '$350.00' ),
-	array( 'INV004', __( 'Paid', 'base-layr' ), __( 'Credit card', 'base-layr' ), '$450.00' ),
+	array( 'A-108', __( 'Paid', 'base-layr' ), __( 'Card', 'base-layr' ), '$84.00' ),
+	array( 'A-109', __( 'Sent', 'base-layr' ), __( 'Bank transfer', 'base-layr' ), '$126.50' ),
+	array( 'A-110', __( 'Overdue', 'base-layr' ), __( 'Check', 'base-layr' ), '$310.00' ),
+	array( 'A-111', __( 'Paid', 'base-layr' ), __( 'Cash', 'base-layr' ), '$59.50' ),
 );
 
 $base_layr_tables = array(
@@ -171,7 +171,7 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:quote -->
 <blockquote class="wp-block-quote"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'After all, everyone enjoys a good joke, so it’s only fair that they should pay for the privilege.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'The van was packed by seven, and the kettle was the last thing in and the first thing out.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --><cite><?php esc_html_e( 'Default quote', 'base-layr' ); ?></cite></blockquote>
 <!-- /wp:quote --></div>
 <!-- /wp:column -->
@@ -207,7 +207,7 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 
 <?php foreach ( $base_layr_tables as $base_layr_class => $base_layr_caption ) : ?>
 <!-- wp:table<?php echo $base_layr_class ? ' {"className":"' . esc_attr( $base_layr_class ) . '"}' : ''; ?> -->
-<figure class="wp-block-table<?php echo $base_layr_class ? ' ' . esc_attr( $base_layr_class ) : ''; ?>"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Invoice', 'base-layr' ); ?></th><th><?php esc_html_e( 'Status', 'base-layr' ); ?></th><th><?php esc_html_e( 'Method', 'base-layr' ); ?></th><th><?php esc_html_e( 'Amount', 'base-layr' ); ?></th></tr></thead><tbody><?php foreach ( $base_layr_rows as $base_layr_row ) : ?><tr><?php foreach ( $base_layr_row as $base_layr_cell ) : ?><td><?php echo esc_html( $base_layr_cell ); ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody><tfoot><tr><td><?php esc_html_e( 'Total', 'base-layr' ); ?></td><td></td><td></td><td><?php echo esc_html_x( '$1,200.00', 'Sample table total', 'base-layr' ); ?></td></tr></tfoot></table><figcaption class="wp-element-caption"><?php echo esc_html( $base_layr_caption ); ?></figcaption></figure>
+<figure class="wp-block-table<?php echo $base_layr_class ? ' ' . esc_attr( $base_layr_class ) : ''; ?>"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Invoice', 'base-layr' ); ?></th><th><?php esc_html_e( 'Status', 'base-layr' ); ?></th><th><?php esc_html_e( 'Method', 'base-layr' ); ?></th><th><?php esc_html_e( 'Amount', 'base-layr' ); ?></th></tr></thead><tbody><?php foreach ( $base_layr_rows as $base_layr_row ) : ?><tr><?php foreach ( $base_layr_row as $base_layr_cell ) : ?><td><?php echo esc_html( $base_layr_cell ); ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody><tfoot><tr><td><?php esc_html_e( 'Total', 'base-layr' ); ?></td><td></td><td></td><td><?php echo esc_html_x( '$580.00', 'Sample table total', 'base-layr' ); ?></td></tr></tfoot></table><figcaption class="wp-element-caption"><?php echo esc_html( $base_layr_caption ); ?></figcaption></figure>
 <!-- /wp:table -->
 
 <?php endforeach; ?>
@@ -217,14 +217,14 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:details -->
-<details class="wp-block-details"><summary><?php esc_html_e( 'Is it accessible?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Yes. It is a native details element, so it works with a keyboard and without scripts.', 'base-layr' ); ?></p>
+<details class="wp-block-details"><summary><?php esc_html_e( 'Can a keyboard open this?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'Yes. Press Enter or Space on the question. It needs no script.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary><?php esc_html_e( 'Is it styled?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Yes. It follows the same borders and type as everything else.', 'base-layr' ); ?></p>
+<details class="wp-block-details"><summary><?php esc_html_e( 'Can more than one answer be open?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'Yes. Each Details block opens and closes on its own.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group -->
