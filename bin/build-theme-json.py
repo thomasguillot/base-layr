@@ -13,6 +13,7 @@ How the choices split, so that they can be combined in the Site Editor:
   WordPress list it as a palette and leave the rest of the style alone.
 - a style (styles/*.json) sets the mode, through color-scheme, and the corners.
 """
+import itertools
 import json
 import sys
 import os
@@ -581,8 +582,12 @@ for base in BASES:
         })
 
 # Block style variations, one file each, as registered partials in styles/blocks/.
+# The editor lists them by file name, so the files are numbered in the order of the
+# calls: a style first, then its variants.
+block_style_numbers = itertools.count(1)
+
 def variation(fname, title, slug, block_types, styles):
-    write(os.path.join(out, "styles", "blocks", fname), {
+    write(os.path.join(out, "styles", "blocks", f"{next(block_style_numbers):02d}-{fname}"), {
         "$schema": "https://schemas.wp.org/trunk/theme.json",
         "version": 3, "title": title, "slug": slug,
         "blockTypes": block_types, "styles": styles,
@@ -617,7 +622,21 @@ card = {
     "spacing": {"padding": {"top": spacing("40"), "bottom": spacing("40"), "left": spacing("40"), "right": spacing("40")}, "blockGap": spacing("30")},
 }
 variation("group-card.json", "Card", "card", ["core/group", "core/column"], card)
-variation("group-muted.json", "Muted", "muted", ["core/group", "core/column"], {
+variation("group-card-highlighted.json", "Card, Highlighted", "card-highlighted", ["core/group", "core/column"], {
+    **card,
+    "border": {**card["border"], "color": color("primary")},
+    "shadow": f"0 0 0 1px {color('primary')}, var(--wp--preset--shadow--md)",
+})
+variation("group-frame.json", "Frame", "frame", ["core/group", "core/column"], {
+    "border": {"color": color("border"), "width": "1px", "style": "solid", "radius": radius("xl")},
+    "color": {"background": "var(--wp--custom--color--band)", "text": color("foreground")},
+    "spacing": {"padding": {"top": "clamp(1rem, 4vw, 3rem)", "bottom": "clamp(1rem, 4vw, 3rem)", "left": "clamp(1rem, 4vw, 3rem)", "right": "clamp(1rem, 4vw, 3rem)"}},
+})
+variation("group-hairline-grid.json", "Hairline Grid", "hairline-grid", ["core/group"], {
+    "border": {"color": color("border"), "width": "1px", "style": "solid", "radius": radius("xl")},
+    "spacing": {"blockGap": "1px"},
+})
+variation("group-muted.json", "Panel, Muted", "muted", ["core/group", "core/column"], {
     "border": {"radius": radius("xl")},
     "color": {"background": color("muted"), "text": color("foreground")},
     "spacing": {"padding": {"top": spacing("40"), "bottom": spacing("40"), "left": spacing("40"), "right": spacing("40")}},
@@ -633,7 +652,7 @@ variation("group-alert.json", "Alert", "alert", ["core/group"], alert)
 alert_d = json.loads(json.dumps(alert))
 alert_d["color"]["text"] = color("destructive")
 alert_d["css"] = "& > :first-child{font-weight:500;letter-spacing:-0.025em;} & > :not(:first-child){color:var(--wp--preset--color--destructive);}"
-variation("group-alert-destructive.json", "Alert Destructive", "alert-destructive", ["core/group"], alert_d)
+variation("group-alert-destructive.json", "Alert, Destructive", "alert-destructive", ["core/group"], alert_d)
 
 # Section styles. Inverted flips color-scheme for everything inside it, so every
 # token in the section takes its other side and no block needs a rule of its own.
@@ -660,21 +679,6 @@ variation("section-inset.json", "Section, Inset", "section-inset", SECTION, {
     "spacing": {"padding": {"top": "calc(var(--wp--preset--spacing--70) + 2rem)", "bottom": "calc(var(--wp--preset--spacing--70) + 2rem)", "left": "clamp(1.25rem, 5vw, 4rem)", "right": "clamp(1.25rem, 5vw, 4rem)"}},
 })
 
-variation("group-card-highlighted.json", "Card, Highlighted", "card-highlighted", ["core/group", "core/column"], {
-    **card,
-    "border": {**card["border"], "color": color("primary")},
-    "shadow": f"0 0 0 1px {color('primary')}, var(--wp--preset--shadow--md)",
-})
-variation("group-frame.json", "Frame", "frame", ["core/group", "core/column"], {
-    "border": {"color": color("border"), "width": "1px", "style": "solid", "radius": radius("xl")},
-    "color": {"background": "var(--wp--custom--color--band)", "text": color("foreground")},
-    "spacing": {"padding": {"top": "clamp(1rem, 4vw, 3rem)", "bottom": "clamp(1rem, 4vw, 3rem)", "left": "clamp(1rem, 4vw, 3rem)", "right": "clamp(1rem, 4vw, 3rem)"}},
-})
-variation("group-hairline-grid.json", "Hairline Grid", "hairline-grid", ["core/group"], {
-    "border": {"color": color("border"), "width": "1px", "style": "solid", "radius": radius("xl")},
-    "spacing": {"blockGap": "1px"},
-})
-
 def badge(bg, text, border="transparent"):
     return {
         "border": {"radius": "var(--wp--custom--badge-radius)", "width": "1px", "style": "solid", "color": border},
@@ -685,9 +689,9 @@ def badge(bg, text, border="transparent"):
         "css": "&{width:fit-content;flex-shrink:0;}",
     }
 variation("badge.json", "Badge", "badge", ["core/paragraph"], badge(color("primary"), color("primary-foreground")))
-variation("badge-secondary.json", "Badge Secondary", "badge-secondary", ["core/paragraph"], badge(color("secondary"), color("secondary-foreground")))
-variation("badge-outline.json", "Badge Outline", "badge-outline", ["core/paragraph"], badge("transparent", f"var(--base-layr-badge-outline, {color('foreground')})", color("border")))
-variation("badge-destructive.json", "Badge Destructive", "badge-destructive", ["core/paragraph"], badge("var(--wp--custom--color--destructive-surface)", "#fff"))
+variation("badge-secondary.json", "Badge, Secondary", "badge-secondary", ["core/paragraph"], badge(color("secondary"), color("secondary-foreground")))
+variation("badge-outline.json", "Badge, Outline", "badge-outline", ["core/paragraph"], badge("transparent", f"var(--base-layr-badge-outline, {color('foreground')})", color("border")))
+variation("badge-destructive.json", "Badge, Destructive", "badge-destructive", ["core/paragraph"], badge("var(--wp--custom--color--destructive-surface)", "#fff"))
 
 variation("text-initials.json", "Initials", "initials", ["core/paragraph"], {
     "border": {"radius": radius("full"), "width": "1px", "style": "solid", "color": color("border")},

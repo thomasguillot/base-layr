@@ -105,6 +105,28 @@ class Base_Layr_Blocks_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The editor lists the styles of a block in the order of the files.
+	 */
+	public function test_a_block_style_is_listed_before_its_variants() {
+		$styles = WP_Theme_JSON_Resolver::get_style_variations( 'block' );
+		foreach ( array(
+			'Card'  => 'core/group',
+			'Alert' => 'core/group',
+			'Badge' => 'core/paragraph',
+		) as $base => $block ) {
+			$labels = array();
+			foreach ( $styles as $style ) {
+				if ( in_array( $block, $style['blockTypes'], true ) ) {
+					$labels[] = $style['title'];
+				}
+			}
+			$variants = array_keys( preg_grep( "/^$base, /", $labels ) );
+			$this->assertNotEmpty( $variants );
+			$this->assertLessThan( min( $variants ), array_search( $base, $labels, true ), $base );
+		}
+	}
+
+	/**
 	 * Data for test_attributes_of_the_wrong_type_do_not_break_a_block().
 	 *
 	 * @return array[]

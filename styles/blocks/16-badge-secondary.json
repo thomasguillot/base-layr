@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"title": "Badge Outline",
-	"slug": "badge-outline",
+	"title": "Badge, Secondary",
+	"slug": "badge-secondary",
 	"blockTypes": [
 		"core/paragraph"
 	],
@@ -11,11 +11,11 @@
 			"radius": "var(--wp--custom--badge-radius)",
 			"width": "1px",
 			"style": "solid",
-			"color": "var(--wp--preset--color--border)"
+			"color": "transparent"
 		},
 		"color": {
-			"background": "transparent",
-			"text": "var(--base-layr-badge-outline, var(--wp--preset--color--foreground))"
+			"background": "var(--wp--preset--color--secondary)",
+			"text": "var(--wp--preset--color--secondary-foreground)"
 		},
 		"spacing": {
 			"padding": {

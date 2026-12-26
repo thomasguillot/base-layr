@@ -75,7 +75,7 @@ A palette is a base color with an accent. Add a base color to `BASES` or an acce
 
 Then:
 
-1. Run `npm run build`. When you removed or renamed something, or the numbers of the palettes moved, delete the old files; `npm run test:generated` names them.
+1. Run `npm run build`. When you removed or renamed something, or the numbers of the palettes or block styles moved, delete the old files; `npm run test:generated` names them.
 2. Run `npm run test:contrast` for a palette, and `npm run test:blocks` and `npm run test:layout` for a pattern.
 3. Update the texts that count or name them: the description in `style.css` ("sixteen designed sections", "ten shop patterns"), the lists in `readme.txt`, the table at the top of this file for a palette, and `accessibility.txt` once it is tested.
 

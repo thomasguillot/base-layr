@@ -109,13 +109,13 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'The Alert Destructive style, for errors and warnings.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'The Alert, Destructive style, for errors and warnings.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"is-style-muted","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-muted"><!-- wp:paragraph {"fontSize":"sm"} -->
-<p class="has-sm-font-size"><?php esc_html_e( 'A Group block with the Muted style: a soft panel without a border.', 'base-layr' ); ?></p>
+<p class="has-sm-font-size"><?php esc_html_e( 'A Group block with the Panel, Muted style: a soft panel without a border.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
