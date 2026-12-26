@@ -143,13 +143,22 @@ git push
 
 Pushing to `alpha` publishes a pre-release on GitHub only. It works once the `release` branch exists.
 
-For the first release, create the branch: `git push origin origin/main:refs/heads/release`. Without an earlier tag it is always 1.0.0, whatever the commits say. Its notes are the `= 1.0.0 =` entry in `readme.txt`, so edit that entry first.
+Versions 1.0.0 and 1.0.1 were uploaded by hand, before the `release` branch existed. semantic-release counts from the last tag, so both need their tag, on the commit their zip was built from, before the branch is pushed. Without them it would publish 1.0.0 or 1.0.1 a second time.
+
+```sh
+git tag -m 1.0.0 1.0.0 7da11b3
+git tag -m 1.0.1 1.0.1 "$(git log -1 --format=%h --grep='^chore(release): 1.0.1')"
+git push origin main 1.0.0 1.0.1
+git push origin 1.0.1:refs/heads/release
+```
+
+That first push of `release` publishes nothing. The next `fix:` or `feat:` merged into it does, as 1.0.2 or 1.1.0.
 
 If a release fails, re-run the workflow: the deploy and the merge into `main` run after every successful run on `release`. If the tag was pushed but the GitHub release is missing, the re-run does not create it, so create it by hand and attach the zip.
 
 ### WordPress.org
 
-Upload the first version by hand: run `npm run release:archive` and send `release/base-layr.zip` at <https://wordpress.org/themes/upload/>. After it is approved, new versions can go [through SVN](https://developer.wordpress.org/themes/releasing-your-theme/updating-your-theme/), which is what the "Deploy to WordPress.org" workflow does. It is off until, in the repository settings, you:
+Until the theme is approved, upload each version by hand. Write its entry in the changelog of `readme.txt`, run `node bin/set-version.js <version>` and commit that as `chore(release): <version>`. Then run `npm run release:archive`, send `release/base-layr.zip` at <https://wordpress.org/themes/upload/> and tag the commit. After it is approved, new versions can go [through SVN](https://developer.wordpress.org/themes/releasing-your-theme/updating-your-theme/), which is what the "Deploy to WordPress.org" workflow does. It is off until, in the repository settings, you:
 
 - add the secrets `WP_ORG_USERNAME` and `WP_ORG_PASSWORD`;
 - add the variable `WP_ORG_DEPLOY` with the value `true`.
