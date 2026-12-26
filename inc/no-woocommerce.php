@@ -34,6 +34,8 @@ if ( ! function_exists( 'base_layr_hide_shop_templates' ) ) :
 	 * Leaves the shop templates and template parts out of the Site Editor and of
 	 * the template hierarchy, so a page called Cart is an ordinary page.
 	 *
+	 * Templates the site owner has created or edited are kept.
+	 *
 	 * @since Base Layr 1.0.0
 	 *
 	 * @param WP_Block_Template[] $templates Templates or template parts.
@@ -61,7 +63,7 @@ if ( ! function_exists( 'base_layr_hide_shop_templates' ) ) :
 			array_filter(
 				$templates,
 				static function ( $template ) use ( $shop ) {
-					return ! in_array( $template->slug, $shop, true );
+					return 'theme' !== $template->source || ! in_array( $template->slug, $shop, true );
 				}
 			)
 		);
