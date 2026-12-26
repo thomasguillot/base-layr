@@ -20,72 +20,7 @@ if ( ! class_exists( 'WooCommerce' ) ) {
 	WP_CLI::error( 'Install and activate WooCommerce first: wp plugin install woocommerce --activate' );
 }
 
-const BASE_LAYR_SHOP_META = '_base_layr_demo_key';
-
-/**
- * Finds a post the demo seeds created.
- *
- * @param string $type Post type.
- * @param string $key  Demo key.
- * @return int Post ID, or 0.
- */
-function base_layr_shop_find( $type, $key ) {
-	$found = get_posts(
-		array(
-			'post_type'        => $type,
-			'post_status'      => 'any',
-			'meta_key'         => BASE_LAYR_SHOP_META,
-			'meta_value'       => $key,
-			'fields'           => 'ids',
-			'numberposts'      => 1,
-			'suppress_filters' => true,
-		)
-	);
-	return $found ? $found[0] : 0;
-}
-
-/**
- * Adds an image from demo/media/ to the library, or refreshes its file.
- *
- * @param string $name File name without extension.
- * @param string $alt  Alternative text.
- * @return int Attachment ID.
- */
-function base_layr_shop_image( $name, $alt ) {
-	$source = __DIR__ . '/media/' . $name . '.jpg';
-	if ( ! is_readable( $source ) ) {
-		WP_CLI::error( 'Missing image: ' . $source );
-	}
-
-	$id   = base_layr_shop_find( 'attachment', 'image-' . $name );
-	$file = $id ? get_attached_file( $id ) : '';
-	$hash = md5_file( $source );
-	if ( ! $id ) {
-		$upload = wp_upload_bits( 'base-layr-' . $name . '.jpg', null, file_get_contents( $source ) );
-		if ( $upload['error'] ) {
-			WP_CLI::error( $upload['error'] );
-		}
-		$file = $upload['file'];
-		$id   = wp_insert_attachment(
-			array(
-				'post_title'     => $alt,
-				'post_mime_type' => 'image/jpeg',
-				'post_status'    => 'inherit',
-			),
-			$file
-		);
-		update_post_meta( $id, BASE_LAYR_SHOP_META, 'image-' . $name );
-	}
-	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
-
-	if ( get_post_meta( $id, '_base_layr_demo_hash', true ) !== $hash ) {
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-		copy( $source, $file );
-		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
-		update_post_meta( $id, '_base_layr_demo_hash', $hash );
-	}
-	return $id;
-}
+require_once __DIR__ . '/helpers.php';
 
 /**
  * Makes sure a term exists and returns its ID.
@@ -204,7 +139,7 @@ foreach ( array( 'shop', 'cart', 'checkout', 'myaccount' ) as $name ) {
 $terms_page = wp_insert_post(
 	wp_slash(
 		array(
-			'ID'             => base_layr_shop_find( 'page', 'page-shop-terms' ),
+			'ID'             => base_layr_demo_find( 'page', 'page-shop-terms' ),
 			'post_type'      => 'page',
 			'post_status'    => 'publish',
 			'post_title'     => 'Shop terms',
@@ -215,7 +150,7 @@ $terms_page = wp_insert_post(
 		)
 	)
 );
-update_post_meta( $terms_page, BASE_LAYR_SHOP_META, 'page-shop-terms' );
+update_post_meta( $terms_page, BASE_LAYR_DEMO_META, 'page-shop-terms' );
 update_option( 'woocommerce_terms_page_id', $terms_page );
 
 update_option(
@@ -275,7 +210,7 @@ if ( ! isset( $zones['United States'] ) ) {
 
 $images = array();
 foreach ( $data['images'] as $name => $alt ) {
-	$images[ $name ] = base_layr_shop_image( $name, $alt );
+	$images[ $name ] = base_layr_demo_image( $name, $alt );
 }
 
 $categories = array();
@@ -319,7 +254,7 @@ foreach ( $data['attributes'] as $slug => list( $name, $terms ) ) {
 
 $products = array();
 foreach ( $data['products'] as $slug => $item ) {
-	$id      = base_layr_shop_find( 'product', 'product-' . $slug );
+	$id      = base_layr_demo_find( 'product', 'product-' . $slug );
 	$class   = isset( $item['variations'] ) ? 'WC_Product_Variable' : 'WC_Product_Simple';
 	$product = new $class( $id );
 
@@ -384,7 +319,7 @@ foreach ( $data['products'] as $slug => $item ) {
 	}
 
 	$products[ $slug ] = $product->save();
-	update_post_meta( $products[ $slug ], BASE_LAYR_SHOP_META, 'product-' . $slug );
+	update_post_meta( $products[ $slug ], BASE_LAYR_DEMO_META, 'product-' . $slug );
 	update_post_meta( $products[ $slug ], 'total_sales', $item['sales'] );
 	wp_update_post(
 		array(
@@ -395,7 +330,7 @@ foreach ( $data['products'] as $slug => $item ) {
 
 	foreach ( isset( $item['variations'] ) ? $item['variations'] : array() as $license => list( $price, $sale, $note ) ) {
 		$key       = 'variation-' . $slug . '-' . sanitize_title( $license );
-		$variation = new WC_Product_Variation( base_layr_shop_find( 'product_variation', $key ) );
+		$variation = new WC_Product_Variation( base_layr_demo_find( 'product_variation', $key ) );
 		$variation->set_parent_id( $products[ $slug ] );
 		$variation->set_attributes( array( wc_attribute_taxonomy_name( 'license' ) => sanitize_title( $license ) ) );
 		$variation->set_regular_price( $price );
@@ -403,7 +338,7 @@ foreach ( $data['products'] as $slug => $item ) {
 		$variation->set_description( $note );
 		$variation->set_virtual( true );
 		$variation->set_status( 'publish' );
-		update_post_meta( $variation->save(), BASE_LAYR_SHOP_META, $key );
+		update_post_meta( $variation->save(), BASE_LAYR_DEMO_META, $key );
 	}
 	if ( isset( $item['variations'] ) ) {
 		WC_Product_Variable::sync( $products[ $slug ] );
@@ -432,7 +367,7 @@ foreach ( $data['reviews'] as $index => list( $slug, $name, $rating, $date, $tex
 	$key   = 'review-' . $index;
 	$found = get_comments(
 		array(
-			'meta_key'   => BASE_LAYR_SHOP_META,
+			'meta_key'   => BASE_LAYR_DEMO_META,
 			'meta_value' => $key,
 			'fields'     => 'ids',
 			'status'     => 'all',
@@ -455,7 +390,7 @@ foreach ( $data['reviews'] as $index => list( $slug, $name, $rating, $date, $tex
 	} else {
 		$review = wp_insert_comment( wp_slash( $args ) );
 	}
-	update_comment_meta( $review, BASE_LAYR_SHOP_META, $key );
+	update_comment_meta( $review, BASE_LAYR_DEMO_META, $key );
 	update_comment_meta( $review, 'rating', $rating );
 	update_comment_meta( $review, 'verified', 1 );
 }
@@ -475,12 +410,12 @@ $coupon->set_discount_type( 'percent' );
 $coupon->set_amount( $amount );
 $coupon->save();
 
-$menu = base_layr_shop_find( 'wp_navigation', 'menu-primary' );
+$menu = base_layr_demo_find( 'wp_navigation', 'menu-primary' );
 $shop = wc_get_page_id( 'shop' );
 if ( ! $menu ) {
 	WP_CLI::warning( 'No demo menu found. Run seed.php first, then this again.' );
 } else {
-	$contact = base_layr_shop_find( 'page', 'page-contact' );
+	$contact = base_layr_demo_find( 'page', 'page-contact' );
 	$links   = array_values(
 		array_filter(
 			explode( "\n", get_post( $menu )->post_content ),

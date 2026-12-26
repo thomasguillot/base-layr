@@ -17,6 +17,8 @@ The seed also puts [`static-export-switch.php`](static-export-switch.php) in `wp
 
 Running the seed again restores the demo content and creates no duplicates. It overwrites edits made in wp-admin to the items it created, so make lasting changes in the files here.
 
+The two seed scripts share `helpers.php`.
+
 ## Add the shop
 
 The shop needs WooCommerce, and it goes on top of the site: run `seed.php` first.

@@ -16,7 +16,7 @@ if ( 'base-layr' !== get_stylesheet() ) {
 	WP_CLI::error( 'Activate the base-layr theme first.' );
 }
 
-const BASE_LAYR_DEMO_META = '_base_layr_demo_key';
+require_once __DIR__ . '/helpers.php';
 
 /**
  * Creates or updates a post identified by a demo key.
@@ -26,19 +26,7 @@ const BASE_LAYR_DEMO_META = '_base_layr_demo_key';
  * @return int Post ID.
  */
 function base_layr_demo_post( $key, $args ) {
-	$found = get_posts(
-		array(
-			'post_type'        => $args['post_type'],
-			'post_status'      => 'any',
-			'meta_key'         => BASE_LAYR_DEMO_META,
-			'meta_value'       => $key,
-			'fields'           => 'ids',
-			'numberposts'      => 1,
-			'suppress_filters' => true,
-		)
-	);
-
-	$args['ID']          = $found ? $found[0] : 0;
+	$args['ID']          = base_layr_demo_find( $args['post_type'], $key );
 	$args['post_status'] = isset( $args['post_status'] ) ? $args['post_status'] : 'publish';
 
 	if ( isset( $args['post_date'] ) ) {
@@ -51,77 +39,6 @@ function base_layr_demo_post( $key, $args ) {
 		WP_CLI::error( $key . ': ' . $id->get_error_message() );
 	}
 	update_post_meta( $id, BASE_LAYR_DEMO_META, $key );
-
-	return $id;
-}
-
-/**
- * Adds an image from demo/media/ to the library, or refreshes its file.
- *
- * @param string $name  File name without extension.
- * @param string $title Attachment title.
- * @return int Attachment ID.
- */
-function base_layr_demo_image( $name, $title ) {
-	$source = __DIR__ . '/media/' . $name . '.jpg';
-	if ( ! is_readable( $source ) ) {
-		WP_CLI::error( 'Missing image: ' . $source );
-	}
-
-	require_once ABSPATH . 'wp-admin/includes/image.php';
-
-	$found = get_posts(
-		array(
-			'post_type'   => 'attachment',
-			'post_status' => 'inherit',
-			'meta_key'    => BASE_LAYR_DEMO_META,
-			'meta_value'  => 'image-' . $name,
-			'fields'      => 'ids',
-			'numberposts' => 1,
-		)
-	);
-	$hash  = md5_file( $source );
-
-	if ( $found ) {
-		$id   = $found[0];
-		$file = get_attached_file( $id );
-		wp_update_post(
-			array(
-				'ID'         => $id,
-				'post_title' => $title,
-			)
-		);
-		update_post_meta( $id, '_wp_attachment_image_alt', $title );
-		if ( get_post_meta( $id, '_base_layr_demo_hash', true ) === $hash && file_exists( $file ) ) {
-			return $id;
-		}
-		wp_mkdir_p( dirname( $file ) );
-		copy( $source, $file );
-	} else {
-		$upload = wp_upload_bits( 'base-layr-' . basename( $name ) . '.jpg', null, file_get_contents( $source ) );
-		if ( $upload['error'] ) {
-			WP_CLI::error( $upload['error'] );
-		}
-		$file = $upload['file'];
-		$id   = wp_insert_attachment(
-			array(
-				'post_title'     => $title,
-				'post_mime_type' => 'image/jpeg',
-				'post_status'    => 'inherit',
-			),
-			$file,
-			0,
-			true
-		);
-		if ( is_wp_error( $id ) ) {
-			WP_CLI::error( $id->get_error_message() );
-		}
-		update_post_meta( $id, BASE_LAYR_DEMO_META, 'image-' . $name );
-		update_post_meta( $id, '_wp_attachment_image_alt', $title );
-	}
-
-	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
-	update_post_meta( $id, '_base_layr_demo_hash', $hash );
 
 	return $id;
 }
