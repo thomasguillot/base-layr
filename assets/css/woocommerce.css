@@ -2965,7 +2965,7 @@
 }
 
 @media (max-width: 599px) {
-	.base-layr-shop-heading .wp-block-button__link {
+	.base-layr-shop-heading > .wp-block-buttons {
 		margin-inline-start: -1rem;
 	}
 }

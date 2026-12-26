@@ -90,8 +90,7 @@ select:focus-visible {
 
 .wp-site-blocks > header :is(.wp-element-button, .wp-block-button__link),
 .wp-block-search__button,
-.wc-block-components-product-button__button,
-.base-layr-shop-heading .wp-block-button__link {
+.wc-block-components-product-button__button {
 	white-space: nowrap;
 }
 
