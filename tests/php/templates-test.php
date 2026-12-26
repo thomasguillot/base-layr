@@ -196,6 +196,16 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A post needs no title, and then its date is the only way in.
+	 */
+	public function test_a_post_without_a_title_can_be_opened_from_a_list() {
+		$untitled = self::factory()->post->create( array( 'post_title' => '' ) );
+		$this->go_to( home_url( '/' ) );
+
+		$this->assertStringContainsString( 'href="' . get_permalink( $untitled ) . '"', do_blocks( '<!-- wp:pattern {"slug":"base-layr/hidden-posts-grid"} /-->' ) );
+	}
+
+	/**
 	 * Shop patterns are made of blocks that only WooCommerce has.
 	 *
 	 * @group no-shop
