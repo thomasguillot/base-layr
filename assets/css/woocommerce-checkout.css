@@ -584,3 +584,22 @@
 :root :is(.wp-block-woocommerce-order-confirmation-totals-wrapper, .wp-block-woocommerce-order-confirmation-downloads-wrapper, .wp-block-woocommerce-order-confirmation-shipping-wrapper, .wp-block-woocommerce-order-confirmation-billing-wrapper) .wp-block-heading {
 	margin-block: 0 var(--wp--preset--spacing--30);
 }
+
+@media (max-width: 781px) {
+
+	:root td.wc-block-order-confirmation-totals__product,
+	:root .wc-block-order-confirmation-downloads td.download-product {
+		min-width: 5rem;
+	}
+}
+
+@media (max-width: 599px) {
+
+	:root .wc-block-order-confirmation-downloads {
+		overflow-x: auto;
+	}
+
+	:root .wc-block-order-confirmation-downloads table :is(th, td) {
+		padding-inline: 0.5rem;
+	}
+}
