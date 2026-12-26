@@ -1666,6 +1666,10 @@
 	line-height: 1.25rem;
 }
 
+:root .wc-block-checkout :is(.wc-block-components-text-input input, .wc-blocks-components-select__select) {
+	scroll-margin-block-start: calc(1rem + var(--wp--preset--spacing--20));
+}
+
 :root .wc-block-components-textarea {
 	height: auto;
 	min-height: 5rem;
