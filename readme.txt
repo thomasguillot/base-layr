@@ -101,4 +101,4 @@ Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
 
-The picture in screenshot.png is a capture of the theme's demo home page. The interface pictured in it was made for the demo, and it holds no third-party image.
+The picture in screenshot.png is a capture of the theme's Hero, Centered pattern. It holds no image.

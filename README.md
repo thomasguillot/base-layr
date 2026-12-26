@@ -85,7 +85,7 @@ WordPress caches a theme's patterns by version. After changing one, set `WP_DEVE
 
 `bin/`, `demo/`, `tests/`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
-`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It is a capture of the demo site's home page in the default style, signed out; retake it when the design changes.
+`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It shows only what the theme holds: a page with the Hero, Centered pattern and nothing else, set as the homepage of a site with WooCommerce and four links in its menu, in the default style, signed out. Retake it when the design changes.
 
 ## Development
 
