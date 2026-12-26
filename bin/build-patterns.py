@@ -6,7 +6,10 @@ showcase and the hidden-* template patterns are written by hand.
 Run from the theme folder: python3 bin/build-patterns.py
 (or pass another output folder as the first argument).
 """
-import json, os, re, sys
+import json
+import os
+import re
+import sys
 
 
 def T(s):
@@ -378,7 +381,9 @@ def shop_button(text, c=""):
 
 def build():
     out = []
-    add = lambda *a, **k: out.append(pattern(*a, **k))
+
+    def add(*a, **k):
+        out.append(pattern(*a, **k))
 
     add("hero", "Hero, Centered", "A centered introduction with a badge, a large heading, a lead paragraph and two buttons, above a wide frame of example cards.",
         ["banner", "featured"], "hero, intro, landing, call to action, product",
@@ -462,7 +467,7 @@ def build():
         ["about", "featured"], "stats, numbers, metrics, results",
         section([
             intro("Six years of early mornings", "Numbers from the past twelve months, updated each quarter."),
-            group([group([figure(n, "display"), label(l, d, "base")], layout=STACK, gap=sp("30")) for n, l, d in stats],
+            group([group([figure(n, "display"), label(title, d, "base")], layout=STACK, gap=sp("30")) for n, title, d in stats],
                   "is-style-hairline-grid", align="wide", layout=grid(4, "13rem")),
         ], "is-style-section-muted"))
 
@@ -578,7 +583,7 @@ def build():
         ["team", "about"], "team, people, staff, about us",
         section([
             intro("The people who pick up the phone", "Twelve of us work on this. These four will probably be the ones you talk to."),
-            group([group([initials(l), group([h(3, n, size="base"), p(r, "is-style-muted")], layout=STACK, gap="0"), p(d, size="sm")], "is-style-card", layout=STACK, gap=sp("30")) for l, n, r, d in team],
+            group([group([initials(letters), group([h(3, n, size="base"), p(r, "is-style-muted")], layout=STACK, gap="0"), p(d, size="sm")], "is-style-card", layout=STACK, gap=sp("30")) for letters, n, r, d in team],
                   align="wide", layout=grid(4, "14rem"), gap=sp("30")),
         ]))
 

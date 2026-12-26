@@ -25,7 +25,7 @@ body {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	font-synthesis-weight: none;
-	text-rendering: optimizeLegibility;
+	text-rendering: optimizelegibility;
 }
 
 ::selection {
@@ -79,7 +79,7 @@ a {
 
 .has-primary-background-color:not(.wp-element-button, .wp-block-button__link) {
 	--wp--custom--color--focus-ring: var(--wp--preset--color--primary-foreground);
-	--wp--custom--color--link: currentColor;
+	--wp--custom--color--link: currentcolor;
 	--base-layr-badge-outline: var(--wp--preset--color--primary-foreground);
 }
 
@@ -88,7 +88,7 @@ a {
 }
 
 .has-primary-background-color:not(.has-text-color) .has-text-color {
-	--wp--custom--color--link: currentColor;
+	--wp--custom--color--link: currentcolor;
 }
 
 .wp-element-button:focus-visible,
@@ -139,6 +139,7 @@ textarea {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+
 	.wp-element-button,
 	.wp-block-button__link,
 	.wp-block-navigation a,
@@ -391,6 +392,7 @@ mark {
 }
 
 @media (min-width: 782px) {
+
 	.base-layr-sticky {
 		position: sticky;
 		top: calc(var(--wp-admin--admin-bar--height, 0px) + 6rem);
@@ -438,6 +440,7 @@ mark {
 }
 
 @media (max-width: 599px) {
+
 	.wp-block-table table,
 	.wp-block-table table.has-fixed-layout {
 		table-layout: auto;
@@ -737,12 +740,14 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 }
 
 @media (min-width: 600px) {
+
 	.wp-site-blocks > header .wp-block-site-title {
 		white-space: nowrap;
 	}
 }
 
 @media (min-width: 600px) and (max-width: 959px) {
+
 	.wp-site-blocks > header .wp-block-navigation__responsive-container-open:not(.always-shown) {
 		display: flex;
 	}
@@ -753,6 +758,7 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 }
 
 @media (max-width: 959px) {
+
 	.base-layr-header-menu {
 		justify-content: flex-end;
 	}
@@ -764,6 +770,7 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 }
 
 @media (max-width: 599px) {
+
 	.base-layr-header-search {
 		display: none;
 	}
@@ -790,6 +797,7 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 }
 
 @media (forced-colors: active) {
+
 	.wp-block-code,
 	.wp-block-group:is(.is-style-muted, .is-style-section-muted, .is-style-section-inverted),
 	.base-layr-sheet,

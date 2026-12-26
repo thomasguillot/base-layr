@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) || ! isset( $_COOKIE['wp_static_export'] ) ) {
 	}
 
 	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-		define( 'DONOTCACHEPAGE', true );
+		define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Page cache plugins read it.
 	}
 	if ( ! headers_sent() ) {
 		header( 'X-Static-Export: ' . implode( '.', $wanted ) );

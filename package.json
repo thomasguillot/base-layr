@@ -1,0 +1,39 @@
+{
+	"name": "base-layr",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Development tools for the Base Layr theme.",
+	"author": "Thomas Guillot",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://github.com/thomasguillot/base-layr",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thomasguillot/base-layr.git"
+	},
+	"engines": {
+		"node": ">=22.22"
+	},
+	"scripts": {
+		"build": "python3 bin/build-theme-json.py && python3 bin/build-patterns.py",
+		"lint": "npm run lint:css && npm run lint:js && npm run lint:php && npm run lint:py && npm run lint:sh",
+		"lint:css": "wp-scripts lint-style style.css 'assets/css/*.css'",
+		"lint:js": "wp-scripts lint-js bin tests",
+		"lint:php": "composer lint",
+		"lint:py": "ruff check bin demo",
+		"lint:sh": "shellcheck bin/*.sh demo/*.sh",
+		"test": "npm run test:generated && npm run test:schemas && npm run test:contrast && npm run test:php && npm run test:theme-check && npm run test:blocks",
+		"test:generated": "bin/check-generated.sh",
+		"test:schemas": "node tests/schemas.mjs",
+		"test:contrast": "node tests/contrast.mjs",
+		"test:php": "composer test && WITH_WOOCOMMERCE=1 composer test",
+		"test:theme-check": "wp --path=/tmp/base-layr-tests/wordpress theme-check run base-layr",
+		"test:blocks": "node tests/blocks.mjs",
+		"release:archive": "node bin/build-archive.js"
+	},
+	"prettier": "@wordpress/prettier-config",
+	"devDependencies": {
+		"@wordpress/scripts": "^38.0.1",
+		"ajv": "^8.20.0",
+		"playwright": "^1.66.1"
+	}
+}

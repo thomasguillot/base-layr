@@ -13,7 +13,9 @@ How the choices split, so that they can be combined in the Site Editor:
   WordPress list it as a palette and leave the rest of the style alone.
 - a style (styles/*.json) sets the mode, through color-scheme, and the corners.
 """
-import json, sys, os
+import json
+import sys
+import os
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
