@@ -74,11 +74,13 @@ a {
 .has-primary-background-color :where(.is-style-card, .is-style-card-highlighted, .is-style-alert, .is-style-alert-destructive, .is-style-frame, :is(.wp-block-group, .wp-block-column).is-style-muted, .is-style-section-muted, .is-style-section-inverted, .is-style-section-inset, .is-style-hairline-grid > *, .has-background:not(.wp-element-button, .wp-block-button__link), .wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container, .wp-block-navigation__responsive-container.is-menu-open, .base-layr-sheet) {
 	--wp--custom--color--focus-ring: var(--base-layr-focus-ring);
 	--wp--custom--color--link: var(--base-layr-link);
+	--base-layr-badge-outline: initial;
 }
 
 .has-primary-background-color:not(.wp-element-button, .wp-block-button__link) {
 	--wp--custom--color--focus-ring: var(--wp--preset--color--primary-foreground);
 	--wp--custom--color--link: currentColor;
+	--base-layr-badge-outline: var(--wp--preset--color--primary-foreground);
 }
 
 .has-primary-background-color:not(.has-text-color) {

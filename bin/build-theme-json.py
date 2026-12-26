@@ -681,7 +681,7 @@ def badge(bg, text, border="transparent"):
     }
 variation("badge.json", "Badge", "badge", ["core/paragraph"], badge(c("primary"), c("primary-foreground")))
 variation("badge-secondary.json", "Badge Secondary", "badge-secondary", ["core/paragraph"], badge(c("secondary"), c("secondary-foreground")))
-variation("badge-outline.json", "Badge Outline", "badge-outline", ["core/paragraph"], badge("transparent", c("foreground"), c("border")))
+variation("badge-outline.json", "Badge Outline", "badge-outline", ["core/paragraph"], badge("transparent", f"var(--base-layr-badge-outline, {c('foreground')})", c("border")))
 variation("badge-destructive.json", "Badge Destructive", "badge-destructive", ["core/paragraph"], badge("var(--wp--custom--color--destructive-surface)", "#fff"))
 
 variation("text-initials.json", "Initials", "initials", ["core/paragraph"], {

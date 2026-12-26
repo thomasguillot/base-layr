@@ -15,7 +15,7 @@
 		},
 		"color": {
 			"background": "transparent",
-			"text": "var(--wp--preset--color--foreground)"
+			"text": "var(--base-layr-badge-outline, var(--wp--preset--color--foreground))"
 		},
 		"spacing": {
 			"padding": {
