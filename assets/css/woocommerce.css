@@ -3243,7 +3243,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	:root :is(.wc-block-components-drawer, .wc-block-components-drawer__screen-overlay, .wc-block-product-filters__overlay, .wc-block-product-filters__overlay-dialog, .wc-block-components-skeleton__element, .wc-block-components-skeleton__element::after, .wc-block-components-spinner::after) {
+	:root :is(.wc-block-components-drawer, .wc-block-components-drawer__screen-overlay, .wc-block-product-filters__overlay, .wc-block-product-filters__overlay-dialog, .wc-block-components-skeleton__element, .wc-block-components-skeleton__element::after, .wc-block-components-spinner::after, .wc-block-components-button, .wc-block-components-notice-banner .wc-forward, .wc-block-woocommerce-product-gallery-large-image__image) {
 		animation-duration: 0.01ms !important;
 		transition-duration: 0.01ms !important;
 	}
