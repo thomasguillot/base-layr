@@ -658,7 +658,11 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	width: calc(100% + 1.5rem);
 }
 
-.base-layr-sheet .wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content {
+.base-layr-sheet .wp-block-navigation .has-child {
+	--wp--style--block-gap: 0.125rem;
+}
+
+.wp-block-group.base-layr-sheet .wp-block-navigation .wp-block-navigation-item .wp-block-navigation-item__content.wp-block-navigation-item__content {
 	display: flex;
 	align-items: center;
 	min-height: 2.25rem;
@@ -682,7 +686,7 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	color: var(--wp--preset--color--accent-foreground);
 }
 
-.base-layr-sheet nav.wp-block-navigation .wp-block-navigation__submenu-container {
+.wp-block-group.base-layr-sheet .wp-block-navigation .has-child .wp-block-navigation__submenu-container {
 	position: static;
 	width: auto;
 	padding: 0;
