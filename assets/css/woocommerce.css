@@ -3303,13 +3303,27 @@
 	:root .wc-block-components-product-sale-badge,
 	.base-layr-status,
 	:root .wc-block-mini-cart__badge,
-	:root .woocommerce-MyAccount-navigation li.is-active a,
-	:root .wc-block-product-filter-chips__item[aria-checked="true"] {
+	:root .woocommerce-MyAccount-navigation li.is-active a {
 		border: 1px solid CanvasText;
 	}
 
-	.wp-block-woocommerce-product-details .wp-block-accordion-heading__toggle-icon,
-	:root .woocommerce-ordering::after {
+	:root .wp-block-woocommerce-product-details .wp-block-accordion-heading__toggle-icon,
+	:root .woocommerce-ordering::after,
+	:root .woocommerce form .show-password-input.show-password-input::before,
+	:root .woocommerce .select2-container .select2-selection--single .select2-selection__arrow,
+	:root .wc-block-components-review-list-item__verified::after {
 		background-color: CanvasText;
+	}
+
+	:root .wp-block-woocommerce-product-filter-chips .wc-block-product-filter-chips__item[aria-checked="true"] {
+		forced-color-adjust: none;
+		border-color: Highlight;
+		background-color: Highlight;
+		color: HighlightText;
+		box-shadow: none;
+	}
+
+	:root .wp-block-woocommerce-product-filter-chips .wc-block-product-filter-chips__item[aria-checked="true"]:focus-visible {
+		outline-color: CanvasText;
 	}
 }

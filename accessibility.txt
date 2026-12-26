@@ -57,7 +57,7 @@ Results:
 * In the single product template, keep the thumbnails before the large picture. In the other order, the Tab key moves in circles between them and cannot leave the gallery.
 * The Front Page template on a static front page and the Page, No Title template print no title, so the page's content has to supply the h1. The patterns start at h2: change the first heading to h1 on such a page.
 * With an accent in Dark, the fill of the primary button is as low as 2.53:1 against a muted panel. The button is identified by its label.
-* Forced colors has styles of its own, but how it looks was last checked before the patterns were added, by emulation in Chromium. The check marks, chevrons and timeline dots in that mode were not seen.
+* Forced colors has styles of its own, but how it looks was last checked before the patterns were added, by emulation in Chromium. On shop pages, the chevrons, the show-password icon, the list arrows, the verified review tick and selected product options were checked again by emulation in Chromium, some of them on elements added to the page for the test. The check marks and timeline dots of the patterns, and the chevron of the Details block, were not seen.
 * The Initials style holds letters that stand in for a photo. The patterns hide them from screen readers with aria-hidden; letters typed in the editor are not hidden.
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
 * Tested in Chromium only, and never on Windows High Contrast.
