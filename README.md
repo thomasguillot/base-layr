@@ -82,6 +82,7 @@ npx playwright install chromium
 
 npm run build                         # write the generated files again
 npm run lint                          # CSS, JavaScript, PHP, Python and shell scripts
+npm run test:js                       # the release scripts
 npm run test:generated                # generated files match the scripts in bin/
 npm run test:schemas                  # theme.json, styles and blueprints are valid
 npm run test:contrast                 # text and focus colors of every style, in light and in dark
@@ -107,6 +108,35 @@ Rules that differ from the standards, and why:
 
 - Stylelint: `no-descending-specificity` is off, because the stylesheets are ordered by component and the rule compares selectors that never meet. `selector-id-pattern` is off and `selector-class-pattern` looks at classes of the theme only, because the others belong to WordPress and WooCommerce. Line heights may be in `rem`, like the text sizes they belong to. `comment-pattern` allows no comment but the theme header.
 - PHPCS: the checks for global variables, slow queries and file functions skip `demo/`, whose scripts run once on a throwaway site.
+
+## Releasing
+
+Work lands on `main`. Merging `main` into `release` runs the CI checks and, when they pass, publishes a version:
+
+```sh
+git switch release && git pull
+git merge origin/main
+git push
+```
+
+1. [semantic-release](https://semantic-release.gitbook.io/) picks the version from the commit messages since the last tag: `fix:` is a patch, `feat:` a minor, and `feat!:` or a `BREAKING CHANGE:` footer a major. Commits scoped `demo` or `site` do not ship with the theme, so they release nothing and stay out of the changelog in `readme.txt`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+2. It writes the version into `style.css`, `readme.txt` and `package.json`, updates `CHANGELOG.md` and the changelog in `readme.txt`, tags the commit and attaches the theme zip to a GitHub release.
+3. The release is merged back into `main`. Once it is switched on, the deploy to WordPress.org runs as well.
+
+Pushing to `alpha` publishes a pre-release on GitHub only.
+
+For the first release, create the branch: `git push origin origin/main:refs/heads/release`. Without an earlier tag it is always 1.0.0, whatever the commits say. Its notes are the `= 1.0.0 =` entry in `readme.txt`, so edit that entry first.
+
+If a release fails, re-run the workflow: the deploy and the merge into `main` run after every successful run on `release`. If the tag was pushed but the GitHub release is missing, the re-run does not create it, so create it by hand and attach the zip.
+
+### WordPress.org
+
+Upload the first version by hand: run `npm run release:archive` and send `release/base-layr.zip` at <https://wordpress.org/themes/upload/>. After it is approved, new versions can go [through SVN](https://developer.wordpress.org/themes/releasing-your-theme/updating-your-theme/), which is what the "Deploy to WordPress.org" workflow does. It is off until, in the repository settings, you:
+
+- add the secrets `WP_ORG_USERNAME` and `WP_ORG_PASSWORD`;
+- add the variable `WP_ORG_DEPLOY` with the value `true`.
+
+A version on WordPress.org can never be changed, only followed by a higher one. The workflow can also be run by hand, as a dry run by default, to preview what would be committed.
 
 ## Stylesheets
 
