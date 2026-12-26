@@ -6,7 +6,7 @@
  * Block Types: core/template-part/header
  * Keywords: header, menu, button, call to action, announcement
  * Viewport width: 1280
- * Description: A line of news above the site title, the menu next to it and a button at the far end.
+ * Description: A line of news above the site logo and title, the menu next to it and a button at the far end.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -21,7 +21,11 @@
 
 <!-- wp:group {"align":"full","style":{"spacing":{"margin":{"top":"0"},"padding":{"top":"0.625rem","bottom":"0.625rem"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="margin-top:0;padding-top:0.625rem;padding-bottom:0.625rem"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group alignwide"><!-- wp:site-title {"level":0} /-->
+<div class="wp-block-group alignwide"><!-- wp:group {"className":"base-layr-brand","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group base-layr-brand"><!-- wp:site-logo /-->
+
+<!-- wp:site-title {"level":0} /--></div>
+<!-- /wp:group -->
 
 <!-- wp:group {"className":"base-layr-header-menu","style":{"spacing":{"blockGap":"var:preset|spacing|30"},"layout":{"selfStretch":"fill","flexSize":null}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group base-layr-header-menu"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","ariaLabel":<?php echo serialize_block_attributes( _x( 'Primary', 'Accessible name of the main site navigation', 'base-layr' ) ); ?>,"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","justifyContent":"left"}} /-->

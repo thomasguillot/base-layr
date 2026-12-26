@@ -163,7 +163,7 @@ A version on WordPress.org can never be changed, only followed by a higher one. 
 - Shop selectors start with `:root` where they have to outrank a WooCommerce rule, whatever order the stylesheets load in.
 - Core makes menu links inherit the color of the Navigation block. The color rules for hovered, focused and current links repeat `.wp-block-navigation-item__content` to outrank it; other links inherit, so the block's color settings work. Submenus are the exception: they have their own background, so when only the menu's text color is set, their links use the `popover-foreground` color.
 - Buttons and fields show focus with a shadow and keep a transparent outline. Forced-colors mode drops the shadow and paints the outline.
-- The site title in the header takes at most 40% of the row from 600px, and shows three lines at most, so that a long name leaves the search, the account, the cart and the menu in reach.
+- The logo and the site title in the header take at most 40% of the row from 600px, and the title shows three lines at most, so that a long name leaves the search, the account, the cart and the menu in reach.
 - Below 960px the menu button comes last in the header, by `order`. `reading-flow` makes the Tab key follow, in the browsers that have it.
 - The header has no backdrop filter while the small-screen menu is open. A filter would confine the fixed sheet to the header's box.
 - The indent of lists and the line of quotes are set here because `theme.json` can only say left or right, not the side reading starts from.

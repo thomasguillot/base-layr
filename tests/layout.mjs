@@ -1,6 +1,6 @@
 /**
- * Checks in a browser that names and words of any length fit on the screen: the
- * search field, the account, the cart and the menu of both headers stay in reach,
+ * Checks in a browser that names and words of any length fit on the screen, next to
+ * a logo as well: the search field, the account, the cart and the menu of both headers stay in reach,
  * with and without WooCommerce, and no page scrolls sideways.
  *
  * Run bin/install-wordpress.sh first.
@@ -9,6 +9,9 @@
  */
 
 /* eslint-disable no-console -- command-line script. */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { chromium } from 'playwright';
 import { SITE, SLUG, serve, signIn, wp } from './site.mjs';
 
@@ -61,6 +64,7 @@ const outOfReach = () => {
 	const header = document.querySelector( '.wp-site-blocks > header' );
 	const { clientWidth, scrollWidth } = document.documentElement;
 	const found = [
+		'.wp-block-site-logo a',
 		'.wp-block-site-title a',
 		'.wp-block-navigation__responsive-container-open',
 		'.wp-block-page-list > li:last-child > a',
@@ -107,6 +111,18 @@ const uneven = () => {
 		.map( ( [ name, values ] ) => `${ name }: ${ values.join( ', ' ) }` );
 };
 
+// A wide picture, the shape that takes most of the row.
+const importLogo = async ( page ) => {
+	const file = path.join( os.tmpdir(), `${ SLUG }-logo.png` );
+	await page.screenshot( {
+		path: file,
+		clip: { x: 0, y: 0, width: 600, height: 80 },
+	} );
+	const id = wp( 'media', 'import', file, '--porcelain' ).trim();
+	fs.rmSync( file );
+	return id;
+};
+
 const stop = await serve();
 const browser = await chromium.launch();
 try {
@@ -114,6 +130,7 @@ try {
 	const request = ( options ) =>
 		admin.evaluate( ( args ) => window.wp.apiFetch( args ), options );
 	const visitor = await ( await browser.newContext() ).newPage();
+	const logo = await importLogo( admin );
 	const check = async ( name, url, page = visitor ) => {
 		await page.goto( url );
 		for ( const width of WIDTHS ) {
@@ -159,17 +176,24 @@ try {
 					content: `<!-- wp:pattern {"slug":"${ SLUG }/${ header }"} /-->`,
 				},
 			} );
-			for ( const name of NAMES ) {
-				await request( {
-					path: '/wp/v2/settings',
-					method: 'POST',
-					data: { title: name },
-				} );
-				await check(
-					`"${ name }", ${ header }, ${ store ? 'with' : 'without' } a store,`,
-					page.link
-				);
+			for ( const siteLogo of [ 0, Number( logo ) ] ) {
+				for ( const name of NAMES ) {
+					await request( {
+						path: '/wp/v2/settings',
+						method: 'POST',
+						data: { title: name, site_logo: siteLogo },
+					} );
+					await check(
+						`"${ name }", ${ header }, ${ siteLogo ? 'with' : 'without' } a logo, ${ store ? 'with' : 'without' } a store,`,
+						page.link
+					);
+				}
 			}
+			await request( {
+				path: '/wp/v2/settings',
+				method: 'POST',
+				data: { site_logo: 0 },
+			} );
 
 			// Below 960 pixels the menu button is last on the screen, but not in the markup.
 			await visitor.setViewportSize( { width: 700, height: 800 } );
@@ -210,6 +234,7 @@ try {
 			);
 		}
 	}
+	wp( 'post', 'delete', logo, '--force' );
 } finally {
 	await browser.close();
 	stop();

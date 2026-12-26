@@ -24,6 +24,8 @@ Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testi
 
 Section styles for the Group block, Inverted, Muted and Inset, give a page rhythm. Other block styles cover buttons, cards, badges, alerts, frames, icons, lists, quotes, tables and search.
 
+Set a logo in the Site Editor under Design, Identity, and both headers show it before the site title. If the logo holds the name already, remove the Site Title block from the header.
+
 The Page, No Title template is for pages whose content brings its own heading. On small screens the menu opens as a sheet, which is the Navigation Overlay template part and can be edited in the Site Editor. Both headers switch to this overlay menu from 600 to 959 pixels wide as well.
 
 The contact and newsletter patterns use links and buttons, not a form. Put a form block from a plugin in their place if you have one.
