@@ -692,7 +692,7 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	overflow-y: auto;
 	padding: 0.625rem var(--wp--preset--spacing--40) var(--wp--preset--spacing--40);
 	border-bottom: 1px solid var(--wp--preset--color--border);
-	box-shadow: var(--wp--preset--shadow--lg);
+	box-shadow: var(--wp--preset--shadow--md);
 }
 
 .base-layr-sheet .wp-block-navigation-overlay-close,
