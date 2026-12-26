@@ -1843,6 +1843,19 @@
 	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--30) 0;
 }
 
+:root .wp-block-woocommerce-checkout-order-summary-block .wc-block-components-checkout-order-summary__title[role="button"] {
+	border: 0;
+}
+
+:root .wc-block-components-checkout-order-summary__title[aria-expanded="false"] {
+	padding-block-end: var(--wp--preset--spacing--30);
+}
+
+:root .wp-block-woocommerce-checkout-order-summary-block .wc-block-components-checkout-order-summary__title[role="button"] + .wc-block-components-checkout-order-summary__content {
+	padding-inline: var(--wp--preset--spacing--30);
+	border: 0;
+}
+
 :root .wc-block-components-checkout-order-summary__title .wc-block-components-checkout-order-summary__title-text {
 	margin: 0;
 	padding: 0;
