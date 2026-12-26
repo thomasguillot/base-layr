@@ -149,9 +149,9 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Show a shop pattern the way it was saved, or as it is inserted now.
+	 * Show a pattern the way it was saved, or as it is inserted now.
 	 *
-	 * @param string $slug  Slug of the pattern, without the prefix.
+	 * @param string $slug  Slug of the pattern, without the name of the theme.
 	 * @param string $saved Saved markup, when there is some.
 	 * @return string
 	 */
@@ -160,14 +160,14 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Read the markup a shop pattern has when it is inserted.
+	 * Read the markup a pattern has when it is inserted.
 	 *
-	 * @param string $slug Slug of the pattern, without the prefix.
+	 * @param string $slug Slug of the pattern, without the name of the theme.
 	 * @return string
 	 */
 	private function inserted_pattern( $slug ) {
 		ob_start();
-		include get_theme_file_path( "patterns/shop-$slug.php" );
+		include get_theme_file_path( "patterns/$slug.php" );
 		return ob_get_clean();
 	}
 
@@ -178,12 +178,12 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	 */
 	public function data_sections_and_what_they_need() {
 		return array(
-			'a featured product'   => array( 'featured', array( 'featured' => true ) ),
-			'a sold product'       => array( 'best-sellers', array( 'total_sales' => 3 ) ),
-			'a product on sale'    => array( 'sale-banner', array( 'sale_price' => 20 ) ),
-			'a category grid'      => array( 'categories', array( 'category_ids' => 'Candles' ) ),
-			'a category to choose' => array( 'category-band', array( 'category_ids' => 'Candles' ) ),
-			'a review'             => array( 'reviews', array( 'review' => true ) ),
+			'a featured product'   => array( 'shop-featured', array( 'featured' => true ) ),
+			'a sold product'       => array( 'shop-best-sellers', array( 'total_sales' => 3 ) ),
+			'a product on sale'    => array( 'shop-sale-banner', array( 'sale_price' => 20 ) ),
+			'a category grid'      => array( 'shop-categories', array( 'category_ids' => 'Candles' ) ),
+			'a category to choose' => array( 'shop-category-band', array( 'category_ids' => 'Candles' ) ),
+			'a review'             => array( 'shop-reviews', array( 'review' => true ) ),
 		);
 	}
 
@@ -192,7 +192,7 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	 *
 	 * @dataProvider data_sections_and_what_they_need
 	 *
-	 * @param string $slug  Slug of the pattern, without the prefix.
+	 * @param string $slug  Slug of the pattern, without the name of the theme.
 	 * @param array  $props What the product needs.
 	 */
 	public function test_sections_wait_until_the_shop_has_something_for_them( $slug, $props ) {
@@ -219,17 +219,29 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	 * A home page is often made before the first product, and is saved without one.
 	 */
 	public function test_a_home_page_made_in_an_empty_shop_fills_up_later() {
-		$saved = $this->inserted_pattern( 'home' );
-		$empty = $this->shown_pattern( 'home', $saved );
+		$saved = $this->inserted_pattern( 'shop-home' );
+		$empty = $this->shown_pattern( 'shop-home', $saved );
 		$this->assertStringContainsString( 'No products yet', $empty );
 		$this->assertStringNotContainsString( 'Shop by category', $empty );
 
 		$this->create_product();
 
-		$filled = $this->shown_pattern( 'home', $saved );
+		$filled = $this->shown_pattern( 'shop-home', $saved );
 		preg_match( '#<h1.*?</h1>#s', $filled, $title );
 		$this->assertStringContainsString( 'Brass holder', $title[0] ?? '' );
 		$this->assertStringNotContainsString( 'No products yet', $filled );
+	}
+
+	/**
+	 * In a shop without products there are no filters to blame.
+	 */
+	public function test_an_empty_shop_does_not_ask_for_fewer_filters() {
+		$this->go_to( get_post_type_archive_link( 'product' ) );
+		$this->assertStringContainsString( 'No products yet', $this->shown_pattern( 'hidden-shop-products' ) );
+
+		$this->create_product();
+		$this->go_to( add_query_arg( 'min_price', 900, get_post_type_archive_link( 'product' ) ) );
+		$this->assertStringContainsString( 'Try fewer filters.', $this->shown_pattern( 'hidden-shop-products' ) );
 	}
 
 	/**

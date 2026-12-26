@@ -11,14 +11,10 @@
 
 $base_layr_attributes = function_exists( 'wc_get_attribute_taxonomies' ) ? array_slice( wc_get_attribute_taxonomies(), 0, 3 ) : array();
 
-$base_layr_no_results = sprintf(
-	/* translators: %1$s and %2$s open and close the link that clears the filters, %3$s and %4$s the link to the shop. */
-	esc_html__( '%1$sClear the filters%2$s or %3$ssee everything in the shop%4$s', 'base-layr' ),
-	'<a class="wc-link-clear-any-filters" href="#">',
-	'</a>',
-	'<a href="' . esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' ) ) . '">',
-	'</a>'
-);
+$base_layr_no_results = array( __( 'No products found', 'base-layr' ), __( 'Try fewer filters.', 'base-layr' ) );
+if ( function_exists( 'base_layr_newest_product_id' ) && ! base_layr_newest_product_id() ) {
+	$base_layr_no_results = array( __( 'No products yet', 'base-layr' ), __( 'The first ones will show here.', 'base-layr' ) );
+}
 ?>
 <!-- wp:columns {"align":"wide","className":"base-layr-shop","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns alignwide base-layr-shop"><!-- wp:column {"width":"14rem"} -->
@@ -134,11 +130,11 @@ $base_layr_no_results = sprintf(
 <!-- wp:woocommerce/product-collection-no-results -->
 <!-- wp:group {"className":"is-style-alert","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-alert"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'No products match', 'base-layr' ); ?></p>
+<p><?php echo esc_html( $base_layr_no_results[0] ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php echo wp_kses_post( $base_layr_no_results ); ?></p>
+<p><?php echo esc_html( $base_layr_no_results[1] ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- /wp:woocommerce/product-collection-no-results --></div>

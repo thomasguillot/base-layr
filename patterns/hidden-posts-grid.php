@@ -34,11 +34,11 @@
 <!-- wp:query-no-results -->
 <!-- wp:group {"className":"is-style-alert","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-alert"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Nothing here yet', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'Nothing found', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'No posts matched. Try a different search or come back later.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'No posts matched. Try another word.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- /wp:query-no-results --></div>
