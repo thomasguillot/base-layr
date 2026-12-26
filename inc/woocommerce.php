@@ -86,6 +86,27 @@ if ( ! function_exists( 'base_layr_account_template' ) ) :
 endif;
 add_filter( 'page_template_hierarchy', 'base_layr_account_template' );
 
+if ( ! function_exists( 'base_layr_shop_front_page_template' ) ) :
+	/**
+	 * Uses the Product Catalog template when the shop page is the homepage.
+	 *
+	 * WordPress looks for a front page template before one for an archive, and
+	 * the theme's front page shows the content of a page, not the products.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @param string[] $templates Template candidates, the best match first.
+	 * @return string[]
+	 */
+	function base_layr_shop_front_page_template( $templates ) {
+		if ( is_shop() ) {
+			array_unshift( $templates, 'archive-product.php' );
+		}
+		return $templates;
+	}
+endif;
+add_filter( 'frontpage_template_hierarchy', 'base_layr_shop_front_page_template' );
+
 // The Single Products template shows upsells as cards, so the plain list WooCommerce adds is left out.
 remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
 
