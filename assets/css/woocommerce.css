@@ -707,8 +707,11 @@
 	color: var(--wp--preset--color--foreground);
 }
 
-.wc-block-product-filter-clear-button .wp-block-button__link {
+.wp-block-buttons > .wc-block-product-filter-clear-button {
 	margin-inline-start: -0.75rem;
+}
+
+.wc-block-product-filter-clear-button .wp-block-button__link {
 	padding: 0.25rem 0.75rem;
 	color: var(--wp--preset--color--muted-foreground);
 }
