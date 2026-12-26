@@ -127,16 +127,20 @@ if ( ! function_exists( 'base_layr_make_table_scrollable_by_keyboard' ) ) :
 	 *
 	 * On a narrow screen a wide table scrolls inside its figure. Without a
 	 * tab stop there, some browsers give keyboard users no way to scroll it.
+	 * The stop needs a name, which a table without a caption does not have.
 	 *
 	 * @since Base Layr 1.0.0
 	 *
 	 * @param string $block_content Markup of the Table block.
-	 * @return string Markup with the figure focusable.
+	 * @return string Markup with the figure focusable and named.
 	 */
 	function base_layr_make_table_scrollable_by_keyboard( $block_content ) {
 		$tags = new WP_HTML_Tag_Processor( $block_content );
 		if ( $tags->next_tag( 'figure' ) && null === $tags->get_attribute( 'tabindex' ) ) {
 			$tags->set_attribute( 'tabindex', '0' );
+			if ( false === stripos( $block_content, '<figcaption' ) && null === $tags->get_attribute( 'aria-label' ) ) {
+				$tags->set_attribute( 'aria-label', __( 'Table', 'base-layr' ) );
+			}
 		}
 
 		return $tags->get_updated_html();
