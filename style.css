@@ -82,6 +82,10 @@ a {
 	border-radius: var(--wp--preset--border-radius--sm);
 }
 
+.has-primary-background-color:not(.wp-element-button, .wp-block-button__link) {
+	--wp--custom--color--focus-ring: var(--wp--preset--color--primary-foreground);
+}
+
 /*
  * Controls show focus with the ring. Their outline stays, transparent, because
  * forced-colors mode drops the ring's shadow and paints outlines.
