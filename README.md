@@ -57,8 +57,7 @@ These files are written by two scripts, so edit the script and run it again inst
 - the section patterns in `patterns/`: every pattern except the headers, the footers, the navigation overlay, the component showcase and the `hidden-*` ones
 
 ```sh
-python3 bin/build-theme-json.py
-python3 bin/build-patterns.py
+npm run build   # or: python3 bin/build-theme-json.py && python3 bin/build-patterns.py
 ```
 
 They need Python 3 and nothing else. The first writes the JSON files, the second the patterns. Everything else in the theme (`style.css`, `assets/css/woocommerce.css`, `functions.php`, `inc/`, templates, parts and the other patterns) is written by hand.
@@ -67,9 +66,47 @@ WordPress caches a theme's patterns by version. After changing one, set `WP_DEVE
 
 `accessibility.txt` says what was tested for accessibility, with which tools, and what still needs a person with a screen reader. Update it when a template, a pattern or a color changes.
 
-`bin/`, `demo/` and this file are for development; `.distignore` lists what to leave out of a release zip.
+`bin/`, `demo/`, `tests/`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
 `screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It is a capture of the demo site's home page in the default style, signed out; retake it when the design changes.
+
+## Development
+
+The theme has no build step of its own. The tools below only check it, and none of them ship. They need Node 26, PHP 8.3 with Composer, Python 3, ShellCheck, WP-CLI and rsync.
+
+```sh
+npm install
+composer install
+pip install -r requirements-dev.txt   # Ruff
+npx playwright install chromium
+
+npm run build                         # write the generated files again
+npm run lint                          # CSS, JavaScript, PHP, Python and shell scripts
+npm run test:generated                # generated files match the scripts in bin/
+npm run test:schemas                  # theme.json, styles and blueprints are valid
+npm run test:contrast                 # text and focus colors of every style, in light and in dark
+npm run release:archive               # release/base-layr.zip, with a list of its files
+```
+
+The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/base-layr-tests`. The site there runs the theme from `release/`, so build the archive again after a change.
+
+```sh
+docker run -d --name base-layr-db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
+npm run release:archive && bin/install-wordpress.sh
+
+npm run test:php                      # PHPUnit, without and with WooCommerce
+npm run test:theme-check              # the checks of the WordPress.org theme directory
+npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
+```
+
+`DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
+
+CI runs the same commands on every pull request and on `main`. The versions of WordPress, WooCommerce and Theme Check are at the top of `bin/install-wordpress.sh`.
+
+Rules that differ from the standards, and why:
+
+- Stylelint: `no-descending-specificity` is off, because the stylesheets are ordered by component and the rule compares selectors that never meet. `selector-id-pattern` is off and `selector-class-pattern` looks at classes of the theme only, because the others belong to WordPress and WooCommerce. Line heights may be in `rem`, like the text sizes they belong to. `comment-pattern` allows no comment but the theme header.
+- PHPCS: the checks for global variables, slow queries and file functions skip `demo/`, whose scripts run once on a throwaway site.
 
 ## Stylesheets
 
