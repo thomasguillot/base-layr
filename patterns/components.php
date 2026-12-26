@@ -48,7 +48,8 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 <!-- /wp:heading -->
 
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><?php foreach ( $base_layr_buttons as $base_layr_class => $base_layr_label ) : ?><!-- wp:button<?php echo $base_layr_class ? ' {"className":"' . esc_attr( $base_layr_class ) . '"}' : ''; ?> -->
+<div class="wp-block-buttons"><?php foreach ( $base_layr_buttons as $base_layr_class => $base_layr_label ) : ?>
+<!-- wp:button<?php echo $base_layr_class ? ' {"className":"' . esc_attr( $base_layr_class ) . '"}' : ''; ?> -->
 <div class="wp-block-button<?php echo $base_layr_class ? ' ' . esc_attr( $base_layr_class ) : ''; ?>"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html( $base_layr_label ); ?></a></div>
 <!-- /wp:button -->
 
@@ -60,7 +61,8 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 <!-- /wp:heading -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group"><?php foreach ( $base_layr_badges as $base_layr_class => $base_layr_label ) : ?><!-- wp:paragraph {"className":"<?php echo esc_attr( $base_layr_class ); ?>"} -->
+<div class="wp-block-group"><?php foreach ( $base_layr_badges as $base_layr_class => $base_layr_label ) : ?>
+<!-- wp:paragraph {"className":"<?php echo esc_attr( $base_layr_class ); ?>"} -->
 <p class="<?php echo esc_attr( $base_layr_class ); ?>"><?php echo esc_html( $base_layr_label ); ?></p>
 <!-- /wp:paragraph -->
 
@@ -127,7 +129,8 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 <div class="wp-block-group is-style-frame"><!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column {"className":"is-style-card"} -->
 <div class="wp-block-column is-style-card"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group"><?php foreach ( $base_layr_icons as $base_layr_icon ) : ?><!-- wp:icon {"icon":"core/<?php echo esc_attr( $base_layr_icon ); ?>","className":"is-style-tile"} /-->
+<div class="wp-block-group"><?php foreach ( $base_layr_icons as $base_layr_icon ) : ?>
+<!-- wp:icon {"icon":"core/<?php echo esc_attr( $base_layr_icon ); ?>","className":"is-style-tile"} /-->
 
 <?php endforeach; ?></div>
 <!-- /wp:group -->
@@ -207,7 +210,9 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 
 <?php foreach ( $base_layr_tables as $base_layr_class => $base_layr_caption ) : ?>
 <!-- wp:table<?php echo $base_layr_class ? ' {"className":"' . esc_attr( $base_layr_class ) . '"}' : ''; ?> -->
-<figure class="wp-block-table<?php echo $base_layr_class ? ' ' . esc_attr( $base_layr_class ) : ''; ?>"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Invoice', 'base-layr' ); ?></th><th><?php esc_html_e( 'Status', 'base-layr' ); ?></th><th><?php esc_html_e( 'Method', 'base-layr' ); ?></th><th><?php esc_html_e( 'Amount', 'base-layr' ); ?></th></tr></thead><tbody><?php foreach ( $base_layr_rows as $base_layr_row ) : ?><tr><?php foreach ( $base_layr_row as $base_layr_cell ) : ?><td><?php echo esc_html( $base_layr_cell ); ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody><tfoot><tr><td><?php esc_html_e( 'Total', 'base-layr' ); ?></td><td></td><td></td><td><?php echo esc_html_x( '$580.00', 'Sample table total', 'base-layr' ); ?></td></tr></tfoot></table><figcaption class="wp-element-caption"><?php echo esc_html( $base_layr_caption ); ?></figcaption></figure>
+<figure class="wp-block-table<?php echo $base_layr_class ? ' ' . esc_attr( $base_layr_class ) : ''; ?>"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Invoice', 'base-layr' ); ?></th><th><?php esc_html_e( 'Status', 'base-layr' ); ?></th><th><?php esc_html_e( 'Method', 'base-layr' ); ?></th><th><?php esc_html_e( 'Amount', 'base-layr' ); ?></th></tr></thead><tbody><?php foreach ( $base_layr_rows as $base_layr_row ) : ?>
+<tr><?php foreach ( $base_layr_row as $base_layr_cell ) : ?>
+<td><?php echo esc_html( $base_layr_cell ); ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody><tfoot><tr><td><?php esc_html_e( 'Total', 'base-layr' ); ?></td><td></td><td></td><td><?php echo esc_html_x( '$580.00', 'Sample table total', 'base-layr' ); ?></td></tr></tfoot></table><figcaption class="wp-element-caption"><?php echo esc_html( $base_layr_caption ); ?></figcaption></figure>
 <!-- /wp:table -->
 
 <?php endforeach; ?>
