@@ -52,6 +52,8 @@ Results:
 == Known Limitations ==
 
 * On shop pages, the colors of hovered and pressed controls and of focus rings were not measured again. Most use values measured in round two.
+* Below 960 pixels the menu button is last in the header but comes earlier in the markup. The Tab key follows the order on the screen in browsers that support the CSS property reading-flow, such as Chrome and Edge. In the others it goes from the site title to the menu button, and then back to the search field, the account and the cart.
+* A site name that takes more than three lines in the header is cut off there with an ellipsis. Screen readers still read all of it.
 * The overlay menu between 600 and 959 pixels wide was not tested with axe-core or the keyboard. The tests of the menu were at 390 and 320 wide.
 * The order confirmation, the coming soon page, product search and the shop with WooCommerce's payment extensions were not tested with axe-core or the keyboard. Payment extensions bring fields of their own, which the theme does not style.
 * In the single product template, keep the thumbnails before the large picture. In the other order, the Tab key moves in circles between them and cannot leave the gallery.
