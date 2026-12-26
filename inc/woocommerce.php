@@ -96,13 +96,17 @@ if ( ! function_exists( 'base_layr_account_template' ) ) :
 	/**
 	 * Uses the My Account template for the account page, whatever its slug is.
 	 *
+	 * The Site Editor looks a page up by its slug, in a request of its own.
+	 *
 	 * @since Base Layr 1.0.0
 	 *
 	 * @param string[] $templates Template candidates, the best match first.
 	 * @return string[]
 	 */
 	function base_layr_account_template( $templates ) {
-		if ( is_account_page() && ! get_page_template_slug() ) {
+		if ( in_array( 'page-' . get_post_field( 'post_name', wc_get_page_id( 'myaccount' ) ), $templates, true ) ) {
+			array_unshift( $templates, 'page-my-account' );
+		} elseif ( is_account_page() && ! get_page_template_slug() ) {
 			array_unshift( $templates, 'page-my-account.php' );
 		}
 		return $templates;

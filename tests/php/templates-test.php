@@ -52,6 +52,18 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Name the template the Site Editor opens for a page.
+	 *
+	 * @param int $page_id Page ID.
+	 * @return string Slug of the template.
+	 */
+	private function edited_template( $page_id ) {
+		$request = new WP_REST_Request( 'GET', '/wp/v2/templates/lookup' );
+		$request->set_param( 'slug', 'page-' . get_post_field( 'post_name', $page_id ) );
+		return rest_do_request( $request )->get_data()['slug'];
+	}
+
+	/**
 	 * Name the template the Site Editor opens for the homepage: a listed front
 	 * page template, or else the one of the page.
 	 *
@@ -63,9 +75,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 			return 'front-page';
 		}
 
-		$request = new WP_REST_Request( 'GET', '/wp/v2/templates/lookup' );
-		$request->set_param( 'slug', 'page-' . get_post_field( 'post_name', get_option( 'page_on_front' ) ) );
-		return rest_do_request( $request )->get_data()['slug'];
+		return $this->edited_template( get_option( 'page_on_front' ) );
 	}
 
 	/**
@@ -157,6 +167,8 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		$account = $this->create_page( 'mein-konto' );
 		update_option( 'woocommerce_myaccount_page_id', $account );
 
+		$this->assertSame( 'page-my-account', $this->edited_template( $account ) );
+		$this->assertSame( 'page', $this->edited_template( $this->create_page( 'about' ) ) );
 		$this->assertSame( 'page-my-account', $this->visited_template( get_permalink( $account ) ) );
 	}
 
