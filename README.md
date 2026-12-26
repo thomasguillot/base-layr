@@ -40,7 +40,7 @@ In `patterns/hidden-single-product.php` the thumbnails come before the large pic
 
 ## Install
 
-Copy or symlink this folder into `wp-content/themes/base-layr` and activate **Base Layr**. Needs WordPress 7.2 or later.
+Copy or symlink this folder into `wp-content/themes/base-layr` and activate **Base Layr**. Needs WordPress 7.2 and PHP 8.3, or later.
 
 ## Try it in Playground
 
