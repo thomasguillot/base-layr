@@ -158,10 +158,10 @@ def ul(items, c="is-style-check", **o):
     return "%s\n<ul%s>%s</ul>\n<!-- /wp:list -->" % (comment("list", b.attrs), b.html(), lis)
 
 
-def table(head, rows, c=""):
+def table(head, rows, c="", row_headers=False):
     a = {"className": c} if c else {}
     th = "<thead><tr>%s</tr></thead>" % "".join("<th>%s</th>" % T(x) for x in head)
-    tb = "<tbody>%s</tbody>" % "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % T(x) for x in r) for r in rows)
+    tb = "<tbody>%s</tbody>" % "".join("<tr>%s</tr>" % "".join(('<th scope="row">%s</th>' if row_headers and not i else "<td>%s</td>") % T(x) for i, x in enumerate(r)) for r in rows)
     return '%s\n<figure class="%s"><table class="has-fixed-layout">%s%s</table></figure>\n<!-- /wp:table -->' % (comment("table", a), cls("wp-block-table", c), th, tb)
 
 
@@ -555,7 +555,7 @@ def build():
                 ["Card payments", "No", "Yes", "Yes"],
                 ["Accounting sync", "No", "No", "Yes"],
                 ["Support", "Email", "Phone", "Named contact"],
-            ], "is-style-comparison")], align="wide"),
+            ], "is-style-comparison", row_headers=True)], align="wide"),
         ]))
 
     entries = [

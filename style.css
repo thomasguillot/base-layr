@@ -462,7 +462,7 @@ mark {
 	border: 0;
 }
 
-.wp-block-table table tbody tr:last-child td,
+.wp-block-table table tbody tr:last-child :is(th, td),
 .wp-block-table table tfoot td {
 	border-bottom: 0;
 }
