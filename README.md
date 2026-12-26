@@ -26,9 +26,11 @@ Without WooCommerce none of this loads: no stylesheet, no shop patterns, and the
 
 | File | What it holds |
 | --- | --- |
-| `inc/woocommerce.php` | Loaded with WooCommerce: theme support, the stylesheet, the templates for the account page and for a shop used as the homepage, and a few additions to the account pages |
+| `inc/woocommerce.php` | Loaded with WooCommerce: theme support, the stylesheets, the templates for the account page and for a shop used as the homepage, and a few additions to the account pages |
 | `inc/no-woocommerce.php` | Loaded without it: takes the shop patterns and templates out |
-| `assets/css/woocommerce.css` | What `theme.json` cannot say about the cart, the checkout, the account and the shop blocks |
+| `assets/css/woocommerce.css` | What `theme.json` cannot say about the header links, the mini cart, notices and the product blocks. On every page |
+| `assets/css/woocommerce-checkout.css` | The same for the cart, the checkout and the order confirmation. On those pages only |
+| `assets/css/woocommerce-account.css` | The same for the account, and for the forms, tables and addresses WooCommerce prints there and on order pages. On the account, cart and checkout pages, and where an order can be tracked |
 | `patterns/shop-*.php` | The shop sections, written by `bin/build-patterns.py` |
 | `patterns/hidden-*.php` | The content of the templates, those of the shop included |
 
@@ -60,7 +62,7 @@ These files are written by two scripts, so edit the script and run it again inst
 npm run build   # or: python3 bin/build-theme-json.py && python3 bin/build-patterns.py
 ```
 
-They need Python 3 and nothing else. The first writes the JSON files, the second the patterns. Everything else in the theme (`style.css`, `assets/css/woocommerce.css`, `functions.php`, `inc/`, templates, parts and the other patterns) is written by hand.
+They need Python 3 and nothing else. The first writes the JSON files, the second the patterns. Everything else in the theme (`style.css`, `assets/css/`, `functions.php`, `inc/`, templates, parts and the other patterns) is written by hand.
 
 WordPress caches a theme's patterns by version. After changing one, set `WP_DEVELOPMENT_MODE` to `theme` or run `wp eval 'wp_get_theme()->delete_pattern_cache();'`.
 
@@ -140,7 +142,7 @@ A version on WordPress.org can never be changed, only followed by a higher one. 
 
 ## Stylesheets
 
-`style.css` and `assets/css/woocommerce.css` have no comments. These are the reasons a rule does not show:
+`style.css` and the files in `assets/css/` have no comments. These are the reasons a rule does not show:
 
 - Shop selectors start with `:root` where they have to outrank a WooCommerce rule, whatever order the stylesheets load in.
 - Core makes menu links inherit the color of the Navigation block. The color rules for hovered, focused and current links repeat `.wp-block-navigation-item__content` to outrank it; other links inherit, so the block's color settings work. Submenus are the exception: they have their own background, so when only the menu's text color is set, their links use the `popover-foreground` color.

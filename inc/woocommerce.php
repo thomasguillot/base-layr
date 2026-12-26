@@ -8,7 +8,7 @@
 
 if ( ! function_exists( 'base_layr_woocommerce_setup' ) ) :
 	/**
-	 * Declares WooCommerce support and loads the shop stylesheet in the editors.
+	 * Declares WooCommerce support and loads the shop stylesheets in the editors.
 	 *
 	 * The image widths fill a card and half of the wide size on dense screens.
 	 *
@@ -24,29 +24,52 @@ if ( ! function_exists( 'base_layr_woocommerce_setup' ) ) :
 				'single_image_width'    => 1200,
 			)
 		);
-		add_editor_style( 'assets/css/woocommerce.css' );
+		add_editor_style(
+			array(
+				'assets/css/woocommerce.css',
+				'assets/css/woocommerce-checkout.css',
+				'assets/css/woocommerce-account.css',
+			)
+		);
 	}
 endif;
 add_action( 'after_setup_theme', 'base_layr_woocommerce_setup' );
 
 if ( ! function_exists( 'base_layr_enqueue_woocommerce_styles' ) ) :
 	/**
-	 * Enqueues the shop stylesheet.
+	 * Enqueues the shop stylesheets.
 	 *
-	 * It loads on every page: the header holds the cart and the account link, and
-	 * product blocks can be on any page.
+	 * The first loads on every page: the header holds the cart and the account
+	 * link, and product blocks can be on any page. The account pages share their
+	 * forms, tables and addresses with the pages that show an order, and with the
+	 * cart and checkout shortcodes.
 	 *
 	 * @since Base Layr 1.0.0
 	 *
 	 * @return void
 	 */
 	function base_layr_enqueue_woocommerce_styles() {
-		wp_enqueue_style(
-			'base-layr-woocommerce',
-			get_parent_theme_file_uri( 'assets/css/woocommerce.css' ),
-			array( 'base-layr-style' ),
-			base_layr_asset_version( 'assets/css/woocommerce.css' )
-		);
+		$has_block   = is_singular() && ( has_block( 'woocommerce/cart' ) || has_block( 'woocommerce/checkout' ) );
+		$is_checkout = is_cart() || is_checkout() || $has_block;
+
+		$files = array( 'woocommerce' );
+		if ( $is_checkout ) {
+			$files[] = 'woocommerce-checkout';
+		}
+		if ( $is_checkout || is_account_page() || wc_post_content_has_shortcode( 'woocommerce_order_tracking' ) ) {
+			$files[] = 'woocommerce-account';
+		}
+
+		$after = 'base-layr-style';
+		foreach ( $files as $file ) {
+			wp_enqueue_style(
+				'base-layr-' . $file,
+				get_parent_theme_file_uri( "assets/css/$file.css" ),
+				array( $after ),
+				base_layr_asset_version( "assets/css/$file.css" )
+			);
+			$after = 'base-layr-' . $file;
+		}
 	}
 endif;
 add_action( 'wp_enqueue_scripts', 'base_layr_enqueue_woocommerce_styles', 20 );

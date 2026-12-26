@@ -245,7 +245,7 @@ QUIET = {"color": {"text": "currentColor"}, "typography": {"textDecoration": "no
 QUIET_LINK = {"link": {**QUIET, ":hover": {"typography": {"textDecoration": "underline"}}}}
 
 # WooCommerce blocks. WordPress skips these while WooCommerce is not active.
-# What they have no theme.json support for is in assets/css/woocommerce.css.
+# What they have no theme.json support for is in assets/css/.
 SHOP_MUTED = {"color": {"text": c("muted-foreground")}, "typography": {"fontSize": fs("sm")}}
 SHOP = {
     "woocommerce/breadcrumbs": SHOP_MUTED,
