@@ -1880,6 +1880,10 @@
 	border: 0;
 }
 
+:root .checkout-order-summary-block-fill-wrapper .wc-block-components-checkout-step__heading {
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--30) 0;
+}
+
 :root .wc-block-components-order-summary .wc-block-components-order-summary-item__quantity {
 	background-color: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--primary-foreground);
