@@ -628,8 +628,11 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	text-decoration: none;
 }
 
-.base-layr-footer :is(.wp-block-categories, .wp-block-latest-posts, .wp-block-navigation) a:hover {
+.base-layr-footer :is(.wp-block-categories, .wp-block-latest-posts) a:hover {
 	color: var(--wp--preset--color--foreground);
+}
+
+.base-layr-footer :is(.wp-block-categories, .wp-block-latest-posts, .wp-block-navigation) a:hover {
 	text-decoration: underline;
 }
 
@@ -637,13 +640,13 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	line-height: 1.4;
 }
 
-/* The class is doubled to match the rule in core that makes menu links inherit their color. */
-.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content {
-	color: var(--wp--preset--color--muted-foreground);
+/* The class is doubled to outrank the rule in core that makes menu links inherit their color. */
+.wp-block-navigation:not(.has-text-color) .wp-block-navigation-item__content.wp-block-navigation-item__content:where(:not(.wp-block-navigation__submenu-container.has-text-color *)):is(:hover, :focus-visible, [aria-current="page"]),
+.wp-block-navigation:not(.has-text-color) .current-menu-item > .wp-block-navigation-item__content.wp-block-navigation-item__content:where(:not(.wp-block-navigation__submenu-container.has-text-color *)) {
+	color: var(--wp--preset--color--foreground);
 }
 
-.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content:is(:hover, :focus-visible, [aria-current="page"]),
-.wp-block-navigation .current-menu-item > .wp-block-navigation-item__content.wp-block-navigation-item__content {
+.wp-block-navigation:where(:not(.has-text-color)) .wp-block-navigation__responsive-container-open {
 	color: var(--wp--preset--color--foreground);
 }
 
@@ -721,18 +724,24 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	padding: 0.5rem 0.75rem;
 	box-sizing: border-box;
 	border-radius: var(--wp--preset--border-radius--md);
-	color: var(--wp--preset--color--foreground);
 	font-size: var(--wp--preset--font-size--sm);
 	font-weight: 500;
 	line-height: 1.25rem;
 }
 
+.base-layr-sheet .wp-block-navigation:not(.has-text-color) {
+	color: var(--wp--preset--color--foreground);
+}
+
 .base-layr-sheet .wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content:hover {
 	background-color: var(--wp--custom--color--ghost-hover);
+}
+
+.base-layr-sheet .wp-block-navigation:not(.has-text-color) .wp-block-navigation-item__content.wp-block-navigation-item__content:hover {
 	color: var(--wp--preset--color--accent-foreground);
 }
 
-.base-layr-sheet .wp-block-navigation .wp-block-navigation__submenu-container {
+.base-layr-sheet nav.wp-block-navigation .wp-block-navigation__submenu-container {
 	position: static;
 	width: auto;
 	padding: 0;
@@ -740,6 +749,7 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	border: 0 !important;
 	border-radius: 0;
 	background-color: transparent !important;
+	color: inherit;
 	box-shadow: none;
 }
 
@@ -747,9 +757,15 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	width: 100%;
 }
 
+.wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container {
+	background-color: var(--wp--preset--color--popover);
+}
+
+.wp-block-navigation:not(.has-text-color) .wp-block-navigation__submenu-container {
+	color: var(--wp--preset--color--muted-foreground);
+}
+
 .wp-block-navigation__submenu-container {
-	background-color: var(--wp--preset--color--popover) !important;
-	color: var(--wp--preset--color--popover-foreground) !important;
 	border: 1px solid var(--wp--preset--color--border) !important;
 	border-radius: var(--wp--preset--border-radius--md);
 	box-shadow: var(--wp--preset--shadow--md);

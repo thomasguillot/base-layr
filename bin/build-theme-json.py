@@ -449,6 +449,7 @@ theme = {
             # The list indent and the quote rule are in style.css, as logical properties: theme.json sides are physical.
             "core/list": {"css": "& li{margin-top:0.5rem;}"},
             "core/navigation": {
+                "color": {"text": c("muted-foreground")},
                 "typography": {"fontSize": fs("sm"), "fontWeight": "500"},
                 "elements": {
                     "link": {
