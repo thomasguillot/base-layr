@@ -4,7 +4,8 @@
  * release notes to the changelog in readme.txt. Called by semantic-release.
  *
  * The notes come from that version's section of CHANGELOG.md, which the
- * changelog plugin writes just before this runs.
+ * changelog plugin writes just before this runs. An entry that is already in
+ * readme.txt stays as it is, and then CHANGELOG.md is not needed.
  *
  * Usage: node bin/set-version.js <version>
  */
@@ -131,16 +132,6 @@ function main() {
 		return;
 	}
 
-	const lines = notesToReadmeLines(
-		changelogSection(
-			fs.readFileSync( path.join( root, 'CHANGELOG.md' ), 'utf8' ),
-			version
-		)
-	);
-	const entry = [ `= ${ version } =`, '' ]
-		.concat( lines.length ? lines : [ '* Maintenance release.' ] )
-		.join( '\n' );
-
 	update(
 		'readme.txt',
 		/^(Stable tag:\s+).+$/m,
@@ -152,6 +143,18 @@ function main() {
 			if ( ! contents.includes( '== Changelog ==\n' ) ) {
 				throw new Error( 'No changelog section in readme.txt.' );
 			}
+			const lines = notesToReadmeLines(
+				changelogSection(
+					fs.readFileSync(
+						path.join( root, 'CHANGELOG.md' ),
+						'utf8'
+					),
+					version
+				)
+			);
+			const entry = [ `= ${ version } =`, '' ]
+				.concat( lines.length ? lines : [ '* Maintenance release.' ] )
+				.join( '\n' );
 			return contents.replace(
 				'== Changelog ==\n',
 				() => `== Changelog ==\n\n${ entry }\n`

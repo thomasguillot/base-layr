@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { describe, it } from 'node:test';
 import { readmeEntry } from '../bin/release-notes.js';
 import { changelogSection, notesToReadmeLines } from '../bin/set-version.js';
@@ -55,5 +59,41 @@ describe( 'readmeEntry', () => {
 		const readme =
 			'== Changelog ==\n\n= 1.0.0 =\n* First.\n* Second.\n\n= 0.9.0 =\n* Old.\n\n== Copyright ==\n';
 		assert.equal( readmeEntry( readme, '1.0.0' ), '* First.\n* Second.' );
+	} );
+} );
+
+describe( 'set-version.js', () => {
+	it( 'keeps an entry written by hand and needs no CHANGELOG.md for it', () => {
+		const root = path.join( import.meta.dirname, '..' );
+		const copy = fs.mkdtempSync( path.join( os.tmpdir(), 'base-layr-' ) );
+		const inCopy = ( file ) => path.join( copy, file );
+		for ( const file of [
+			'bin/set-version.js',
+			'style.css',
+			'package.json',
+			'package-lock.json',
+		] ) {
+			fs.cpSync( path.join( root, file ), inCopy( file ) );
+		}
+		const entry = '= 9.8.7 =\n* Written by hand.\n';
+		fs.writeFileSync(
+			inCopy( 'readme.txt' ),
+			`Stable tag: 9.8.6\n\n== Changelog ==\n\n${ entry }`
+		);
+
+		execFileSync( process.execPath, [
+			inCopy( 'bin/set-version.js' ),
+			'9.8.7',
+		] );
+
+		assert.equal(
+			fs.readFileSync( inCopy( 'readme.txt' ), 'utf8' ),
+			`Stable tag: 9.8.7\n\n== Changelog ==\n\n${ entry }`
+		);
+		assert.match(
+			fs.readFileSync( inCopy( 'style.css' ), 'utf8' ),
+			/^Version: 9\.8\.7$/m
+		);
+		fs.rmSync( copy, { recursive: true } );
 	} );
 } );
