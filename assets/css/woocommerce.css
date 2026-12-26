@@ -771,6 +771,11 @@
 		color: var(--wp--preset--color--foreground);
 	}
 
+	.has-primary-background-color .wc-block-product-filters__overlay-dialog {
+		--wp--custom--color--focus-ring: var(--base-layr-focus-ring);
+		--wp--custom--color--link: var(--base-layr-link);
+	}
+
 	:root .wc-block-product-filters__overlay-header {
 		padding: 0.625rem var(--wp--preset--spacing--30);
 	}
@@ -3244,6 +3249,11 @@
 
 :root :is(p.demo_store, .woocommerce-store-notice) a {
 	color: inherit;
+}
+
+.has-primary-background-color :where(.base-layr-category, .base-layr-category-band .wp-block-term, .base-layr-product .wc-block-components-product-image, .wc-block-product-gallery-large-image, .wc-block-woocommerce-product-gallery-large-image, .wp-block-woocommerce-product-gallery-large-image, .wc-block-product-gallery-dialog, .wc-block-components-review-list-item__item, .wc-block-components-notice-banner > *, .wc-block-components-drawer, .wc-block-cart .wc-block-components-sidebar, .wc-block-cart__submit-container--sticky, .wp-block-woocommerce-checkout-order-summary-block, .wc-block-components-radio-control--highlight-checked > *, .wc-block-order-confirmation-summary-list, .woocommerce-thankyou-order-details, :is(.wc-block-order-confirmation-totals, .wc-block-order-confirmation-downloads) table, .wc-block-order-confirmation-billing-address, .wc-block-order-confirmation-shipping-address, .wc-block-order-confirmation-order-note, .woocommerce-Address, .woocommerce-customer-details) {
+	--wp--custom--color--focus-ring: var(--base-layr-focus-ring);
+	--wp--custom--color--link: var(--base-layr-link);
 }
 
 @media (prefers-reduced-motion: reduce) {
