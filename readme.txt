@@ -37,7 +37,7 @@ The theme works without WooCommerce. With it, the shop is designed in the same s
 * The shop page has filters for the first three product attributes. You can add more in the Site Editor.
 * Both headers show an account link and the cart.
 
-While WooCommerce is not active, its styles do not load and its templates and patterns do not show in the editor.
+While WooCommerce is not active, its styles do not load and its templates and patterns do not show in the editor, apart from any templates you have edited.
 
 == Frequently Asked Questions ==
 
