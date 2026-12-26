@@ -139,7 +139,8 @@ def tokens(base, accent=None):
         "secondary": soft, "secondary-foreground": on_soft,
         "muted": soft,
         "accent": soft, "accent-foreground": on_soft,
-        "destructive": ld("oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"),
+        # shadcn's light value is L 0.577, which is 4.35:1 as text on the muted surface.
+        "destructive": ld("oklch(0.56 0.245 27.325)", "oklch(0.704 0.191 22.216)"),
         "border": ld(b["border"], "oklch(1 0 0 / 10%)"),
         "input": ld(b["border"], "oklch(1 0 0 / 15%)"),
         "ring": ld(*b["shadcn-ring"]),

@@ -76,7 +76,7 @@
 					"slug": "accent-foreground"
 				},
 				{
-					"color": "light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216))",
+					"color": "light-dark(oklch(0.56 0.245 27.325), oklch(0.704 0.191 22.216))",
 					"name": "Destructive",
 					"slug": "destructive"
 				},
