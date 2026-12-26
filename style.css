@@ -16,6 +16,7 @@ Tags: one-column, grid-layout, custom-colors, custom-menu, editor-style, feature
 :root {
 	color-scheme: var(--wp--custom--color-scheme);
 	--base-layr-focus-ring: var(--wp--custom--color--focus-ring);
+	--base-layr-link: var(--wp--custom--color--link);
 	--base-layr-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 	--base-layr-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
@@ -72,10 +73,20 @@ a {
 
 .has-primary-background-color :where(.is-style-card, .is-style-card-highlighted, .is-style-alert, .is-style-alert-destructive, .is-style-frame, :is(.wp-block-group, .wp-block-column).is-style-muted, .is-style-section-muted, .is-style-section-inverted, .is-style-section-inset, .is-style-hairline-grid > *, .has-background:not(.wp-element-button, .wp-block-button__link), .wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container, .wp-block-navigation__responsive-container.is-menu-open, .base-layr-sheet) {
 	--wp--custom--color--focus-ring: var(--base-layr-focus-ring);
+	--wp--custom--color--link: var(--base-layr-link);
 }
 
 .has-primary-background-color:not(.wp-element-button, .wp-block-button__link) {
 	--wp--custom--color--focus-ring: var(--wp--preset--color--primary-foreground);
+	--wp--custom--color--link: currentColor;
+}
+
+.has-primary-background-color:not(.has-text-color) {
+	--wp--custom--color--link: var(--wp--preset--color--primary-foreground);
+}
+
+.has-primary-background-color:not(.has-text-color) .has-text-color {
+	--wp--custom--color--link: currentColor;
 }
 
 .wp-element-button:focus-visible,
