@@ -33,7 +33,8 @@ if ( ! function_exists( 'base_layr_enqueue_woocommerce_styles' ) ) :
 	/**
 	 * Enqueues the shop stylesheet.
 	 *
-	 * It loads on every page, because the header holds the cart and the account link.
+	 * It loads on every page: the header holds the cart and the account link, and
+	 * product blocks can be on any page.
 	 *
 	 * @since Base Layr 1.0.0
 	 *
