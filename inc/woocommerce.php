@@ -87,12 +87,25 @@ if ( ! function_exists( 'base_layr_account_template' ) ) :
 endif;
 add_filter( 'page_template_hierarchy', 'base_layr_account_template' );
 
+if ( ! function_exists( 'base_layr_is_shop_front_page' ) ) :
+	/**
+	 * Says whether the shop page is the homepage.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @return bool
+	 */
+	function base_layr_is_shop_front_page() {
+		return 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === wc_get_page_id( 'shop' );
+	}
+endif;
+
 if ( ! function_exists( 'base_layr_shop_front_page_template' ) ) :
 	/**
 	 * Uses the Product Catalog template when the shop page is the homepage.
 	 *
-	 * WordPress looks for a front page template before one for an archive, and
-	 * the theme's front page shows the content of a page, not the products.
+	 * A Front Page template the site owner has edited comes first, as it does in
+	 * the Site Editor.
 	 *
 	 * @since Base Layr 1.0.0
 	 *
@@ -100,13 +113,63 @@ if ( ! function_exists( 'base_layr_shop_front_page_template' ) ) :
 	 * @return string[]
 	 */
 	function base_layr_shop_front_page_template( $templates ) {
-		if ( is_shop() ) {
-			array_unshift( $templates, 'archive-product.php' );
+		if ( base_layr_is_shop_front_page() ) {
+			array_splice( $templates, 1, 0, 'archive-product.php' );
 		}
 		return $templates;
 	}
 endif;
 add_filter( 'frontpage_template_hierarchy', 'base_layr_shop_front_page_template' );
+
+if ( ! function_exists( 'base_layr_shop_front_page_editor_template' ) ) :
+	/**
+	 * Opens the Product Catalog template in the Site Editor when the shop page is
+	 * the homepage.
+	 *
+	 * The editor looks the homepage up as a page once no front page template is listed.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @param string[] $templates Template candidates, the best match first.
+	 * @return string[]
+	 */
+	function base_layr_shop_front_page_editor_template( $templates ) {
+		if ( base_layr_is_shop_front_page() && in_array( 'page-' . get_post_field( 'post_name', wc_get_page_id( 'shop' ) ), $templates, true ) ) {
+			array_unshift( $templates, 'archive-product' );
+		}
+		return $templates;
+	}
+endif;
+add_filter( 'page_template_hierarchy', 'base_layr_shop_front_page_editor_template' );
+
+if ( ! function_exists( 'base_layr_hide_front_page_template' ) ) :
+	/**
+	 * Leaves the theme's Front Page template out while the shop page is the homepage.
+	 *
+	 * It shows the content of a page, not the products, and the Site Editor opens
+	 * a front page template whenever one is listed. One the site owner has edited is kept.
+	 *
+	 * @since Base Layr 1.0.0
+	 *
+	 * @param WP_Block_Template[] $templates Templates or template parts.
+	 * @return WP_Block_Template[]
+	 */
+	function base_layr_hide_front_page_template( $templates ) {
+		if ( ! base_layr_is_shop_front_page() ) {
+			return $templates;
+		}
+
+		return array_values(
+			array_filter(
+				$templates,
+				static function ( $template ) {
+					return 'theme' !== $template->source || 'front-page' !== $template->slug;
+				}
+			)
+		);
+	}
+endif;
+add_filter( 'get_block_templates', 'base_layr_hide_front_page_template' );
 
 // The Single Products template shows upsells as cards, so the plain list WooCommerce adds is left out.
 remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
