@@ -216,6 +216,56 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Find the levels of the headings in block markup, titles of posts and lists included.
+	 *
+	 * @param string $markup Block markup.
+	 * @return int[]
+	 */
+	private function heading_levels( $markup ) {
+		preg_match_all( '#<!-- wp:(?:heading|post-title|query-title) (\{.*?\}) ?/?-->|<!-- wp:(?:heading|post-title|query-title) /?-->#', $markup, $found );
+		return array_map(
+			static function ( $attributes ) {
+				return json_decode( $attributes, true )['level'] ?? 2;
+			},
+			$found[1]
+		);
+	}
+
+	/**
+	 * A page needs one level 1 heading. These templates leave it to the content of the
+	 * page, or to WooCommerce, which prints one in the status of an order.
+	 */
+	public function test_templates_print_one_title_at_most() {
+		update_option( 'show_on_front', 'page' );
+
+		$without_a_title = array();
+		foreach ( glob( get_theme_file_path( 'templates/*.html' ) ) as $file ) {
+			$titles = count( array_keys( $this->heading_levels( $this->with_patterns_and_parts( implode( '', file( $file ) ) ) ), 1, true ) );
+			$this->assertLessThan( 2, $titles, basename( $file ) );
+			if ( ! $titles ) {
+				$without_a_title[] = basename( $file, '.html' );
+			}
+		}
+		$this->assertSame( array( 'front-page', 'order-confirmation', 'page-no-title' ), $without_a_title );
+	}
+
+	/**
+	 * These patterns open a page on a template without a title.
+	 */
+	public function test_patterns_that_open_a_page_bring_its_title() {
+		$openers = array( 'hero', 'hero-split' );
+		if ( class_exists( 'WooCommerce' ) ) {
+			array_push( $openers, 'shop-product-hero', 'shop-home' );
+		}
+
+		foreach ( $openers as $opener ) {
+			$levels = $this->heading_levels( $this->with_patterns_and_parts( '<!-- wp:pattern {"slug":"base-layr/' . $opener . '"} /-->' ) );
+			$this->assertSame( 1, $levels[0], $opener );
+			$this->assertNotContains( 1, array_slice( $levels, 1 ), $opener );
+		}
+	}
+
+	/**
 	 * The shop templates are listed by name, so a new one is easy to forget. Only the
 	 * account template has no block of WooCommerce: its content is the page's.
 	 *

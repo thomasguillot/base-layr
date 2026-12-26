@@ -47,7 +47,7 @@ $base_layr_product = $base_layr_product ? $base_layr_product[0] : 0;
 <p class="is-style-badge-secondary"><?php esc_html_e( 'The one to start with', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:post-title {"level":2,"isLink":true,"fontSize":"display","__woocommerceNamespace":"woocommerce/product-title"} /-->
+<!-- wp:post-title {"level":1,"isLink":true,"fontSize":"display","__woocommerceNamespace":"woocommerce/product-title"} /-->
 
 <!-- wp:woocommerce/product-rating /-->
 

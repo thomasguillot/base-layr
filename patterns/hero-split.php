@@ -5,7 +5,7 @@
  * Categories: base-layr, banner, featured
  * Keywords: hero, split, product shot, screenshot, intro
  * Viewport width: 1280
- * Description: Text and buttons on one side, a framed product shot on the other. Swap the cards in the frame for an image of your own.
+ * Description: Text and buttons on one side, a framed product shot on the other. Swap the cards in the frame for an image of your own. Its heading is the title of the page.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -19,8 +19,8 @@
 <p class="is-style-badge-secondary"><?php esc_html_e( 'For trades and home services', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"fontSize":"display-lg"} -->
-<h2 class="wp-block-heading has-display-lg-font-size"><?php esc_html_e( 'Quotes out by lunch, paid by Friday', 'base-layr' ); ?></h2>
+<!-- wp:heading {"level":1,"fontSize":"display-lg"} -->
+<h1 class="wp-block-heading has-display-lg-font-size"><?php esc_html_e( 'Quotes out by lunch, paid by Friday', 'base-layr' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead"} -->

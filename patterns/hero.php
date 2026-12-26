@@ -5,7 +5,7 @@
  * Categories: base-layr, banner, featured
  * Keywords: hero, intro, landing, call to action, product
  * Viewport width: 1280
- * Description: A centered introduction with a badge, a large heading, a lead paragraph and two buttons, above a wide frame of example cards.
+ * Description: A centered introduction with a badge, a large heading, a lead paragraph and two buttons, above a wide frame of example cards. Its heading is the title of the page.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -18,8 +18,8 @@
 <p class="has-text-align-center is-style-badge-outline"><?php esc_html_e( 'New: text message reminders', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"style":{"typography":{"textAlign":"center"}},"fontSize":"display-lg"} -->
-<h2 class="wp-block-heading has-text-align-center has-display-lg-font-size"><?php esc_html_e( 'Run the whole job from one page', 'base-layr' ); ?></h2>
+<!-- wp:heading {"level":1,"style":{"typography":{"textAlign":"center"}},"fontSize":"display-lg"} -->
+<h1 class="wp-block-heading has-text-align-center has-display-lg-font-size"><?php esc_html_e( 'Run the whole job from one page', 'base-layr' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","style":{"typography":{"textAlign":"center"}}} -->

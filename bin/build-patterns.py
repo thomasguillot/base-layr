@@ -203,12 +203,12 @@ ALL_REVIEWS = (
 
 
 def hero():
-    return section_pattern("hero", "Hero, Centered", "A centered introduction with a badge, a large heading, a lead paragraph and two buttons, above a wide frame of example cards.",
+    return section_pattern("hero", "Hero, Centered", "A centered introduction with a badge, a large heading, a lead paragraph and two buttons, above a wide frame of example cards. Its heading is the title of the page.",
         ["banner", "featured"], "hero, intro, landing, call to action, product",
         section([
             group([
                 paragraph("New: text message reminders", "is-style-badge-outline", center=True),
-                heading(2, "Run the whole job from one page", size="display-lg", center=True),
+                heading(1, "Run the whole job from one page", size="display-lg", center=True),
                 paragraph("Bookings, quotes and invoices for trades and home services. Your crew sees the day, your customers see when you will arrive.", "is-style-lead", center=True),
                 buttons([button("Start a free trial"), button("See how it works", "is-style-outline")], CENTER),
             ], align="wide", layout=narrow_layout("46rem"), gap=spacing("40")),
@@ -221,12 +221,12 @@ def hero():
 
 
 def hero_split():
-    return section_pattern("hero-split", "Hero, Split", "Text and buttons on one side, a framed product shot on the other. Swap the cards in the frame for an image of your own.",
+    return section_pattern("hero-split", "Hero, Split", "Text and buttons on one side, a framed product shot on the other. Swap the cards in the frame for an image of your own. Its heading is the title of the page.",
         ["banner", "featured"], "hero, split, product shot, screenshot, intro",
         section([columns([
             column([
                 paragraph("For trades and home services", "is-style-badge-secondary"),
-                heading(2, "Quotes out by lunch, paid by Friday", size="display-lg"),
+                heading(1, "Quotes out by lunch, paid by Friday", size="display-lg"),
                 paragraph("Turn a site visit into a quote before you leave the driveway. When the customer accepts, the job is already in the calendar.", "is-style-lead"),
                 buttons([button("Start a free trial"), button("Book a demo", "is-style-ghost")]),
                 bullet_list(["Free for 30 days, no card needed", "Import customers from a spreadsheet", "Cancel from the settings page"]),
@@ -494,7 +494,7 @@ def shop_product_hero():
              ], width="54%", vertical_align="center"),
              column([
                  paragraph("The one to start with", "is-style-badge-secondary"),
-                 self_closing("post-title", {"level": 2, "isLink": True, "fontSize": "display", "__woocommerceNamespace": "woocommerce/product-title"}),
+                 self_closing("post-title", {"level": 1, "isLink": True, "fontSize": "display", "__woocommerceNamespace": "woocommerce/product-title"}),
                  self_closing("woocommerce/product-rating"),
                  self_closing("woocommerce/product-price", {"fontSize": "xxl"}),
                  self_closing("woocommerce/product-summary", {"showDescriptionIfEmpty": True, "summaryLength": 40}),
