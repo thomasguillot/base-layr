@@ -241,7 +241,7 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 
 		$this->create_product();
 		$this->go_to( add_query_arg( 'min_price', 900, get_post_type_archive_link( 'product' ) ) );
-		$this->assertStringContainsString( 'Try fewer filters.', $this->shown_pattern( 'hidden-shop-products' ) );
+		$this->assertStringContainsString( 'Try another word or fewer filters.', $this->shown_pattern( 'hidden-shop-products' ) );
 	}
 
 	/**
