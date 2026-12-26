@@ -67,12 +67,12 @@
 				},
 				{
 					"color": "light-dark(oklch(0.97 0.001 106.424), oklch(0.268 0.007 34.298))",
-					"name": "Accent",
+					"name": "Hover",
 					"slug": "accent"
 				},
 				{
 					"color": "light-dark(oklch(0.216 0.006 56.043), oklch(0.985 0.001 106.423))",
-					"name": "Accent Foreground",
+					"name": "Hover Foreground",
 					"slug": "accent-foreground"
 				},
 				{

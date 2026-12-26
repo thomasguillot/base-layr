@@ -148,14 +148,16 @@ def tokens(base, accent=None):
         "ring": light_dark(*b["shadcn-ring"]),
     }
 
+# "accent" is shadcn's name for the gray behind a hovered button or link. In the list
+# of colors it would read as the accent of the palette, which is "primary".
 NAMES = {
     "background": "Background", "foreground": "Foreground", "card": "Card",
     "card-foreground": "Card Foreground", "popover": "Popover",
     "popover-foreground": "Popover Foreground", "primary": "Primary",
     "primary-foreground": "Primary Foreground", "secondary": "Secondary",
     "secondary-foreground": "Secondary Foreground", "muted": "Muted",
-    "muted-foreground": "Muted Foreground", "accent": "Accent",
-    "accent-foreground": "Accent Foreground", "destructive": "Destructive",
+    "muted-foreground": "Muted Foreground", "accent": "Hover",
+    "accent-foreground": "Hover Foreground", "destructive": "Destructive",
     "border": "Border", "input": "Input", "ring": "Ring",
 }
 
