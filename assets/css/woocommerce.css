@@ -1,19 +1,8 @@
-/*
- * WooCommerce. Loaded only while WooCommerce is active.
- *
- * theme.json styles the shop blocks as far as it can. This file holds the rest:
- * the parts of the cart and the checkout that theme.json has no name for, the
- * account pages, and states. Selectors start with :root where they have to
- * outrank a WooCommerce rule, whatever order the stylesheets load in.
- */
-
 :root {
 	--wc-separator-color: var(--wp--preset--color--border);
 	--base-layr-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
 	--base-layr-eye-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M4 4l16 16'/%3E%3C/svg%3E");
 }
-
-/* Controls the shop draws itself, brought to the theme's buttons, fields and focus ring. */
 
 :root .wp-block-button.wc-block-components-product-button.is-style-outline .wp-block-button__link,
 :root .wc-block-components-button.wp-element-button.is-style-outline,
@@ -65,7 +54,6 @@
 	min-height: 2.25rem;
 }
 
-/* A second link next to the button, such as View cart, reads as a quiet link. */
 .wc-block-components-product-button .added_to_cart,
 :root .wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button + span a {
 	display: inline-block;
@@ -140,8 +128,6 @@
 	box-shadow: none;
 }
 
-/* Badges: a sale takes the primary color, what it saves takes the secondary. */
-
 :root :is(.wc-block-components-product-sale-badge, .wc-block-grid__product-onsale, .woocommerce span.onsale) {
 	box-sizing: border-box;
 	width: fit-content;
@@ -208,8 +194,6 @@
 	color: #fff;
 }
 
-/* Prices and stars */
-
 :root :is(.wc-block-components-product-price, .price, .woocommerce-Price-amount, .wc-block-grid__product-price) del,
 :root :is(del.wc-block-components-product-price__regular, .wc-block-components-product-price__regular) {
 	color: var(--wp--preset--color--muted-foreground);
@@ -256,8 +240,6 @@
 .wc-block-components-product-stock-indicator--out-of-stock {
 	color: var(--wp--preset--color--muted-foreground);
 }
-
-/* Product cards */
 
 .wc-block-product-template .wc-block-product {
 	display: flex;
@@ -331,7 +313,6 @@
 	display: none;
 }
 
-/* Cards as WooCommerce lays them out: the names take the size of a label, not of a section heading. */
 .wc-block-product > .wp-block-post-title:not([class*="font-size"]),
 .wc-block-product > .wp-block-post-title.has-medium-font-size {
 	font-size: var(--wp--preset--font-size--base) !important;
@@ -339,7 +320,6 @@
 	letter-spacing: -0.01em;
 }
 
-/* The title's link covers the card, so the picture and the text go to one place. */
 .base-layr-product .wp-block-post-title a::after {
 	content: "";
 	position: absolute;
@@ -360,8 +340,6 @@
 	position: relative;
 	z-index: 1;
 }
-
-/* Header: account and cart are icon buttons. The cart's count sits on its corner. */
 
 .base-layr-header-shop {
 	flex: none;
@@ -479,8 +457,6 @@
 		padding-inline: 0.25rem;
 	}
 }
-
-/* Shop page: a bar with the count and the order, and filters that become a sheet on small screens. */
 
 :root .woocommerce-breadcrumb {
 	margin: 0;
@@ -813,8 +789,6 @@
 	}
 }
 
-/* Single product. WooCommerce wraps the page's content in a group of its own, which must not add a gap below the header. */
-
 .wp-site-blocks > .woocommerce.product {
 	margin-block-start: 0;
 }
@@ -995,8 +969,6 @@
 	font-size: var(--wp--preset--font-size--sm);
 }
 
-/* Description, details and reviews: the same lines and chevron as the Details block. */
-
 .wp-block-woocommerce-product-details {
 	margin-block-start: var(--wp--preset--spacing--60);
 }
@@ -1103,8 +1075,6 @@
 	margin: 0;
 	padding: 0;
 }
-
-/* Reviews */
 
 :root .wp-block-woocommerce-product-review-template {
 	display: grid;
@@ -1219,8 +1189,6 @@
 	text-decoration: none;
 	visibility: visible;
 }
-
-/* Notices: the Alert style. The icon says what kind it is; an error takes the destructive color. */
 
 :root .wc-block-components-notice-banner,
 :root .wc-block-components-notices__snackbar .wc-block-components-notice-banner {
@@ -1360,8 +1328,6 @@
 	margin: 0;
 	margin-inline-start: -0.125rem;
 }
-
-/* Cart and checkout: a list or a form on one side, a card that adds it up on the other. */
 
 :root :is(.wc-block-components-sidebar, .wp-block-woocommerce-checkout-order-summary-block, .wc-block-components-checkout-order-summary) {
 	font-size: var(--wp--preset--font-size--sm);
@@ -1616,8 +1582,6 @@
 .wp-block-woocommerce-empty-cart-block > .wp-block-heading:first-child {
 	font-size: var(--wp--preset--font-size--xxl);
 }
-
-/* Checkout form: labels sit above their fields, as in the rest of the theme. */
 
 :root .wc-block-components-checkout-step {
 	margin: 0 0 var(--wp--preset--spacing--50);
@@ -1959,8 +1923,6 @@
 	border-radius: var(--wp--preset--border-radius--md);
 }
 
-/* Mini cart: a sheet from the end of the screen. */
-
 :root .wc-block-components-drawer__screen-overlay {
 	background-color: rgb(0 0 0 / 0.5);
 }
@@ -2045,8 +2007,6 @@
 .wc-block-mini-cart__empty-cart-wrapper p {
 	font-size: var(--wp--preset--font-size--base);
 }
-
-/* Order confirmation */
 
 :root .wc-block-order-confirmation-status {
 	color: var(--wp--preset--color--muted-foreground);
@@ -2163,8 +2123,6 @@
 :root :is(.wp-block-woocommerce-order-confirmation-totals-wrapper, .wp-block-woocommerce-order-confirmation-downloads-wrapper, .wp-block-woocommerce-order-confirmation-shipping-wrapper, .wp-block-woocommerce-order-confirmation-billing-wrapper) .wp-block-heading {
 	margin-block: 0 var(--wp--preset--spacing--30);
 }
-
-/* My account: classic WooCommerce markup, which theme.json does not reach. */
 
 :root :is(.woocommerce-account .entry-content, .wp-block-post-content) > .woocommerce::before,
 :root :is(.woocommerce-account .entry-content, .wp-block-post-content) > .woocommerce::after {
@@ -2374,8 +2332,6 @@
 	letter-spacing: -0.025em;
 }
 
-/* Signed out: one card in the middle of the page, split in two when readers can also register. */
-
 :root .woocommerce-account:not(.logged-in) :is(.wp-block-post-title, main > h1) {
 	text-align: center;
 }
@@ -2472,8 +2428,6 @@
 	font-size: var(--wp--preset--font-size--sm);
 	text-align: center;
 }
-
-/* Signed in: the menu is a column of ghost buttons, and a grid of them on small screens. */
 
 :root .woocommerce-account.logged-in .wp-block-post-content > .woocommerce {
 	display: grid;
@@ -2625,8 +2579,6 @@
 	font-size: var(--wp--preset--font-size--sm);
 	line-height: 1.5;
 }
-
-/* Tables of the account and of classic order pages: the Bordered table. */
 
 :root .woocommerce table.shop_table {
 	width: 100%;
@@ -2852,8 +2804,6 @@
 	content: none;
 }
 
-/* The searchable country and state lists, drawn at the end of the page by Select2. */
-
 :root .woocommerce .select2-container .select2-selection--single .select2-selection__rendered,
 :root .woocommerce form .form-row .select2-container .select2-selection--single .select2-selection__rendered {
 	padding: 0;
@@ -2956,8 +2906,6 @@
 	}
 }
 
-/* Below this width WooCommerce turns each row of its tables into a stack of labeled lines. */
-
 @media (max-width: 768px) {
 	:root .woocommerce table.shop_table_responsive {
 		border: 0;
@@ -3005,8 +2953,6 @@
 	}
 }
 
-/* Coming soon: the header and the footer sit inside the block, out of reach of the rules for the page's own. */
-
 .base-layr-coming-soon > header {
 	border-bottom: 1px solid var(--wp--preset--color--border);
 }
@@ -3014,8 +2960,6 @@
 .base-layr-coming-soon > footer {
 	border-top: 1px solid var(--wp--preset--color--border);
 }
-
-/* Shop patterns */
 
 @media (max-width: 599px) {
 	.base-layr-shop-heading .wp-block-button__link {
@@ -3207,8 +3151,6 @@
 :root .wc-block-components-review-list-item__text p {
 	margin: 0;
 }
-
-/* Classic grids: product shortcodes and the older product blocks. */
 
 :root :is(.wc-block-grid__product-title, .woocommerce ul.products li.product .woocommerce-loop-product__title, .woocommerce-loop-category__title) {
 	font-size: var(--wp--preset--font-size--base);
