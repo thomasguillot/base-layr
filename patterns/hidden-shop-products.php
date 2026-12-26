@@ -12,11 +12,11 @@
 $base_layr_attributes = function_exists( 'wc_get_attribute_taxonomies' ) ? array_slice( wc_get_attribute_taxonomies(), 0, 3 ) : array();
 
 $base_layr_no_results = sprintf(
-	/* translators: %1$s and %2$s open and close the link that clears the filters, %3$s and %4$s the link to the shop. Keep the links in this order: WooCommerce sets the address of the first one first. */
+	/* translators: %1$s and %2$s open and close the link that clears the filters, %3$s and %4$s the link to the shop. */
 	esc_html__( '%1$sClear the filters%2$s or %3$ssee everything in the shop%4$s', 'base-layr' ),
 	'<a class="wc-link-clear-any-filters" href="#">',
 	'</a>',
-	'<a class="wc-link-stores-home" href="#">',
+	'<a href="' . esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' ) ) . '">',
 	'</a>'
 );
 ?>
