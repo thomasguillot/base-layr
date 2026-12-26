@@ -533,6 +533,9 @@ mark {
 .wp-block-table.is-style-comparison table th,
 .wp-block-table.is-style-comparison table td {
 	padding: 0.875rem 1rem;
+}
+
+.wp-block-table:where(.is-style-comparison) table :is(th, td) {
 	text-align: center;
 }
 
@@ -540,7 +543,7 @@ mark {
 	font-weight: 500;
 }
 
-.wp-block-table.is-style-comparison table :is(th, td):first-child {
+.wp-block-table:where(.is-style-comparison) table :is(th, td):where(:first-child) {
 	text-align: start;
 }
 
