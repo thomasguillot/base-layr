@@ -1,6 +1,6 @@
 # Base Layr
 
-A quiet, neutral WordPress block theme for small software products and small shops. It has the parts of a product site, from heroes to pricing and changelogs, and WooCommerce pages that match them. Choose light or dark and the corners, then a gray and an accent; every block and every pattern follows. No build step: the folder is the theme.
+A quiet, neutral WordPress block theme for small software products and small shops. It has the parts of a product site, from heroes to pricing and changelogs, and WooCommerce pages that match them. Choose light or dark and the corners, then a palette; every block and every pattern follows. No build step: the folder is the theme.
 
 ## Documentation
 
@@ -55,6 +55,8 @@ npm run release:archive && bin/install-wordpress.sh
 npm run test:php                      # PHPUnit, without and with WooCommerce
 npm run test:theme-check              # the checks of the WordPress.org theme directory
 npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
+npm run test:search                   # the search dialog; add chromium, firefox or webkit to pick browsers
+npm run test:back-to-top              # the link in the footer scrolls to the top; add browsers in the same way
 npm run test:layout                   # names and words of any length fit, in both headers, from 320 to 1440 pixels
 ```
 
@@ -111,7 +113,7 @@ A version on WordPress.org can never be changed, only followed by a higher one. 
 
 ## Credits
 
-Color, radius and shadow tokens follow [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): its neutral, zinc, stone and slate base colors, and its blue, violet, rose, orange and emerald themes. A few values are changed for contrast; `bin/build-theme-json.py` says which and why. Geist and Geist Mono are bundled under the SIL Open Font License. See `readme.txt`.
+Color, radius and shadow tokens follow [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): its neutral base color, and its blue, violet, red, orange and emerald themes. A few values are changed for contrast; `bin/build-theme-json.py` says which and why. Geist and Geist Mono are bundled under the SIL Open Font License. See `readme.txt`.
 
 ## License
 

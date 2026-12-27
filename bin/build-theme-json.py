@@ -1,13 +1,13 @@
 """Writes theme.json and every file in styles/ from shadcn/ui's own tokens.
 
 Token sources, all in the shadcn-ui/ui repository (main):
-- base colors: apps/v4/public/r/colors/{neutral,zinc,stone,slate}.json, cssVarsV4
-- accents: apps/v4/registry/themes.ts ("blue", "violet", "rose", "orange", "emerald")
+- base color: apps/v4/public/r/colors/neutral.json, cssVarsV4
+- accents: apps/v4/registry/themes.ts ("blue", "violet", "red", "orange", "emerald"; rose is our own)
 Run from the theme folder: python3 bin/build-theme-json.py
 (or pass another output folder as the first argument).
 
 How the choices split, so that they can be combined in the Site Editor:
-- a palette (styles/colors/) is a base color with or without an accent. Every
+- a palette (styles/colors/) is an accent on the neutral grays of theme.json. Every
   value holds its light and its dark side in light-dark(), so one palette serves
   both modes. Everything in it sits under a "color" key, which is what makes
   WordPress list it as a palette and leave the rest of the style alone.
@@ -23,7 +23,7 @@ out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.p
 def light_dark(light, dark):
     return light if light == dark else f"light-dark({light}, {dark})"
 
-# Per base: shadcn's values by role, as (light, dark). "text" is foreground,
+# shadcn's values by role, as (light, dark). "text" is foreground,
 # "ink" is primary and the text on secondary and accent, "paper" is the text on
 # primary, "soft" is secondary, muted and accent.
 # "quiet" is muted-foreground. shadcn's light value is kept in "ring", where it
@@ -31,65 +31,29 @@ def light_dark(light, dark):
 # lightness gives about 4.35:1 on the muted surface.
 # "edge" is the border of a text field: shadcn's ring hue at L 0.62 in light and
 # its muted-foreground in dark, because its own input color is about 1.3:1.
-BASES = {
-    "neutral": {
-        "title": "Neutral",
-        "text": ("oklch(0.145 0 0)", "oklch(0.985 0 0)"),
-        "ink": ("oklch(0.205 0 0)", "oklch(0.922 0 0)"),
-        "paper": ("oklch(0.985 0 0)", "oklch(0.205 0 0)"),
-        "soft": ("oklch(0.97 0 0)", "oklch(0.269 0 0)"),
-        "quiet": ("oklch(0.54 0 0)", "oklch(0.708 0 0)"),
-        "border": "oklch(0.922 0 0)",
-        "shadcn-ring": ("oklch(0.708 0 0)", "oklch(0.556 0 0)"),
-        "ring": ("oklch(0.556 0 0)", "oklch(0.708 0 0)"),
-        "edge": ("oklch(0.62 0 0)", "oklch(0.556 0 0)"),
-    },
-    "zinc": {
-        "title": "Zinc",
-        "text": ("oklch(0.141 0.005 285.823)", "oklch(0.985 0 0)"),
-        "ink": ("oklch(0.21 0.006 285.885)", "oklch(0.92 0.004 286.32)"),
-        "paper": ("oklch(0.985 0 0)", "oklch(0.21 0.006 285.885)"),
-        "soft": ("oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"),
-        "quiet": ("oklch(0.54 0.016 285.938)", "oklch(0.705 0.015 286.067)"),
-        "border": "oklch(0.92 0.004 286.32)",
-        "shadcn-ring": ("oklch(0.705 0.015 286.067)", "oklch(0.552 0.016 285.938)"),
-        "ring": ("oklch(0.552 0.016 285.938)", "oklch(0.705 0.015 286.067)"),
-        "edge": ("oklch(0.62 0.015 286.067)", "oklch(0.552 0.016 285.938)"),
-    },
-    "stone": {
-        "title": "Stone",
-        "text": ("oklch(0.147 0.004 49.25)", "oklch(0.985 0.001 106.423)"),
-        "ink": ("oklch(0.216 0.006 56.043)", "oklch(0.923 0.003 48.717)"),
-        "paper": ("oklch(0.985 0.001 106.423)", "oklch(0.216 0.006 56.043)"),
-        "soft": ("oklch(0.97 0.001 106.424)", "oklch(0.268 0.007 34.298)"),
-        "quiet": ("oklch(0.54 0.013 58.071)", "oklch(0.709 0.01 56.259)"),
-        "border": "oklch(0.923 0.003 48.717)",
-        "shadcn-ring": ("oklch(0.709 0.01 56.259)", "oklch(0.553 0.013 58.071)"),
-        "ring": ("oklch(0.553 0.013 58.071)", "oklch(0.709 0.01 56.259)"),
-        "edge": ("oklch(0.62 0.01 56.259)", "oklch(0.553 0.013 58.071)"),
-    },
-    "slate": {
-        "title": "Slate",
-        "text": ("oklch(0.129 0.042 264.695)", "oklch(0.984 0.003 247.858)"),
-        "ink": ("oklch(0.208 0.042 265.755)", "oklch(0.929 0.013 255.508)"),
-        "paper": ("oklch(0.984 0.003 247.858)", "oklch(0.208 0.042 265.755)"),
-        "soft": ("oklch(0.968 0.007 247.896)", "oklch(0.279 0.041 260.031)"),
-        "quiet": ("oklch(0.54 0.046 257.417)", "oklch(0.704 0.04 256.788)"),
-        "border": "oklch(0.929 0.013 255.508)",
-        "shadcn-ring": ("oklch(0.704 0.04 256.788)", "oklch(0.551 0.027 264.364)"),
-        "ring": ("oklch(0.554 0.046 257.417)", "oklch(0.704 0.04 256.788)"),
-        "edge": ("oklch(0.62 0.04 256.788)", "oklch(0.554 0.046 257.417)"),
-    },
+NEUTRAL = {
+    "text": ("oklch(0.145 0 0)", "oklch(0.985 0 0)"),
+    "ink": ("oklch(0.205 0 0)", "oklch(0.922 0 0)"),
+    "paper": ("oklch(0.985 0 0)", "oklch(0.205 0 0)"),
+    "soft": ("oklch(0.97 0 0)", "oklch(0.269 0 0)"),
+    "quiet": ("oklch(0.54 0 0)", "oklch(0.708 0 0)"),
+    "border": "oklch(0.922 0 0)",
+    "shadcn-ring": ("oklch(0.708 0 0)", "oklch(0.556 0 0)"),
+    "ring": ("oklch(0.556 0 0)", "oklch(0.708 0 0)"),
+    "edge": ("oklch(0.62 0 0)", "oklch(0.556 0 0)"),
 }
 
 # Per accent: "primary" and "paper" are shadcn's in light. In dark shadcn uses the
 # theme's chart-5 as primary, which is 2.2:1 to 2.6:1 against the page, so a
 # lighter step of the same theme stands in: chart-3 for blue, chart-3 raised from
 # L 0.541 to 0.55 for violet, chart-4 for orange and emerald, and chart-4 raised
-# from L 0.514 to 0.53 for rose. That gives 3:1 or more on the page, on a band and
+# from L 0.505 to 0.53 for red. That gives 3:1 or more on the page, on a band and
 # on cards, with the label at 4.5:1 or more.
 # "text" is the accent as link text: primary in light, chart-1 in dark.
 # "ring" is the focus ring: chart-3 in light, chart-2 in dark.
+# Rose is not shadcn's, which at hue 17 reads as a red. It has the hue of a pink, is as
+# light as its label and its links allow at 4.5:1, and fits in sRGB, so that it looks the
+# same on every screen.
 ACCENTS = {
     "blue": {
         "title": "Blue", "paper": "oklch(0.97 0.014 254.604)",
@@ -104,10 +68,16 @@ ACCENTS = {
         "ring": ("oklch(0.541 0.281 293.009)", "oklch(0.606 0.25 292.717)"),
     },
     "rose": {
-        "title": "Rose", "paper": "oklch(0.969 0.015 12.422)",
-        "primary": ("oklch(0.514 0.222 16.935)", "oklch(0.53 0.222 16.935)"),
-        "text": ("oklch(0.514 0.222 16.935)", "oklch(0.81 0.117 11.638)"),
-        "ring": ("oklch(0.586 0.253 17.585)", "oklch(0.645 0.246 16.439)"),
+        "title": "Rose", "paper": "oklch(0.971 0.014 0)",
+        "primary": ("oklch(0.575 0.232 0)", "oklch(0.575 0.232 0)"),
+        "text": ("oklch(0.575 0.232 0)", "oklch(0.81 0.116 0)"),
+        "ring": ("oklch(0.6 0.238 0)", "oklch(0.65 0.235 0)"),
+    },
+    "red": {
+        "title": "Red", "paper": "oklch(0.971 0.013 17.38)",
+        "primary": ("oklch(0.505 0.213 27.518)", "oklch(0.53 0.213 27.518)"),
+        "text": ("oklch(0.505 0.213 27.518)", "oklch(0.808 0.114 19.571)"),
+        "ring": ("oklch(0.577 0.245 27.325)", "oklch(0.637 0.237 25.331)"),
     },
     "orange": {
         "title": "Orange", "paper": "oklch(0.98 0.016 73.684)",
@@ -123,8 +93,8 @@ ACCENTS = {
     },
 }
 
-def tokens(base, accent=None):
-    b = BASES[base]
+def tokens(accent=None):
+    b = NEUTRAL
     a = ACCENTS[accent] if accent else None
     card = light_dark("oklch(1 0 0)", b["paper"][1])
     text = light_dark(*b["text"])
@@ -181,16 +151,16 @@ def spacing(slug):
     return f"var(--wp--preset--spacing--{slug})"
 
 # The focus ring and the edge of a text field have their own colors: shadcn's
-# values fall short of 3:1 against the surfaces they sit on (see BASES).
+# values fall short of 3:1 against the surfaces they sit on (see NEUTRAL).
 FOCUS = "var(--wp--custom--color--focus-ring)"
 FIELD_EDGE = "var(--wp--custom--color--input-border)"
 RING = f"0 0 0 3px {FOCUS}"
 SHADOW_XS = "var(--wp--preset--shadow--xs)"
 SHADOW_SM = "var(--wp--preset--shadow--sm)"
 
-def custom_color(base, accent=None):
+def custom_color(accent=None):
     """The part of settings.custom that depends on the palette."""
-    b = BASES[base]
+    b = NEUTRAL
     a = ACCENTS[accent] if accent else None
     return {
         "inputBorder": light_dark(*b["edge"]),
@@ -204,14 +174,29 @@ def custom_color(base, accent=None):
         "primaryActive": light_dark("color-mix(in oklab, var(--wp--preset--color--primary) 80%, black)", mix("primary", 80)) if a else mix("primary", 80),
     }
 
+# How long things move, by what they are for, and along which curve. The same in
+# Plastc, Base Layr and Gunnr. The stylesheets set the times to zero for visitors
+# who ask for reduced motion.
+MOTION = {
+    "press": "160ms",
+    "hover": "125ms",
+    "small": "200ms",
+    "large": "300ms",
+    "leave": "150ms",
+    "spin": "700ms",
+    "easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "easeDrawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+}
+
 # Values that differ between light and dark beyond the palette itself.
 # They mirror the `dark:` utilities on shadcn's Button, Input and Badge.
 CUSTOM = {
     "colorScheme": "light",
     "colorSchemeInverse": "dark",
     "badgeRadius": radius("full"),
+    "motion": MOTION,
     "color": {
-        **custom_color("neutral"),
+        **custom_color(),
         "outlineBackground": light_dark(color("background"), mix("input", 30)),
         "outlineHover": light_dark(color("accent"), mix("input", 50)),
         "outlineBorder": light_dark(color("border"), color("input")),
@@ -281,7 +266,7 @@ theme = {
         },
         "color": {
             "defaultDuotone": False, "defaultGradients": False, "defaultPalette": False,
-            "palette": palette(tokens("neutral")),
+            "palette": palette(tokens()),
         },
         "custom": CUSTOM,
         "layout": {"contentSize": "672px", "wideSize": "1152px"},
@@ -549,8 +534,8 @@ def style(fname, title, settings, styles=None):
 # there and the palette's own everywhere else.
 DARK = {"custom": {"colorScheme": "dark", "colorSchemeInverse": "light"}}
 DARK_CARD = {"color": {
-    "background": light_dark(BASES["neutral"]["text"][0], "var(--wp--preset--color--background, transparent)"),
-    "text": light_dark(BASES["neutral"]["text"][1], "var(--wp--preset--color--foreground, currentColor)"),
+    "background": light_dark(NEUTRAL["text"][0], "var(--wp--preset--color--background, transparent)"),
+    "text": light_dark(NEUTRAL["text"][1], "var(--wp--preset--color--foreground, currentColor)"),
 }}
 # shadcn's radius options 0 and 1rem, on its scale of -4px, -2px, 0 and +4px.
 CORNERS = {
@@ -564,22 +549,16 @@ for i, (slug, (title, sizes, custom)) in enumerate(CORNERS.items()):
     style(f"0{2 * i + 2}-{slug}.json", title, {**border, **({"custom": custom} if custom else {})})
     style(f"0{2 * i + 3}-dark-{slug}.json", f"Dark, {title}", {**border, "custom": {**DARK["custom"], **custom}}, DARK_CARD)
 
-order = 0
-for base in BASES:
-    for accent in (None, *ACCENTS):
-        if (base, accent) == ("neutral", None):
-            continue
-        order += 1
-        name = f"{base}-{accent}" if accent else base
-        title = " ".join([BASES[base]["title"]] + ([ACCENTS[accent]["title"]] if accent else []))
-        write(os.path.join(out, "styles", "colors", f"{order:02d}-{name}.json"), {
-            "$schema": "https://schemas.wp.org/trunk/theme.json",
-            "version": 3, "title": title,
-            "settings": {
-                "color": {"palette": palette(tokens(base, accent))},
-                "custom": {"color": custom_color(base, accent)},
-            },
-        })
+# Neutral alone is theme.json itself, which WordPress lists as Default.
+for order, (accent, values) in enumerate(ACCENTS.items(), 1):
+    write(os.path.join(out, "styles", "colors", f"{order:02d}-{accent}.json"), {
+        "$schema": "https://schemas.wp.org/trunk/theme.json",
+        "version": 3, "title": values["title"],
+        "settings": {
+            "color": {"palette": palette(tokens(accent))},
+            "custom": {"color": custom_color(accent)},
+        },
+    })
 
 # Block style variations, one file each, as registered partials in styles/blocks/.
 # The editor lists them by file name, so the files are numbered in the order of the
@@ -742,6 +721,11 @@ variation("table-comparison.json", "Comparison", "comparison", ["core/table"], {
 })
 variation("search-outline.json", "Outline Button", "outline-button", ["core/search"], {
     "css": "& .wp-block-search__button{background-color:var(--wp--custom--color--outline-background);border-color:var(--wp--custom--color--outline-border);color:var(--wp--preset--color--foreground);box-shadow:var(--wp--preset--shadow--xs);} & .wp-block-search__button:hover{background-color:var(--wp--custom--color--outline-hover);color:var(--wp--preset--color--accent-foreground);} & .wp-block-search__button:focus-visible{border-color:var(--wp--custom--color--focus-ring);box-shadow:0 0 0 3px var(--wp--custom--color--focus-ring);}",
+})
+# The look of the button and its dialog is in assets/css/search.css, which loads with
+# them. inc/search.php turns the block into the two.
+variation("search-icon.json", "Icon", "icon", ["core/search"], {
+    "css": "& .wp-block-search__button{background-color:transparent;color:inherit;} & .wp-block-search__button:hover{background-color:var(--wp--custom--color--ghost-hover);color:var(--wp--preset--color--accent-foreground);}",
 })
 variation("image-bordered.json", "Bordered", "bordered", ["core/image", "core/post-featured-image"], {
     "css": "& img{border:1px solid var(--wp--preset--color--border);border-radius:var(--wp--preset--border-radius--xl);}",

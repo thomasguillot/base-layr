@@ -134,6 +134,16 @@
 			"colorScheme": "light",
 			"colorSchemeInverse": "dark",
 			"badgeRadius": "var(--wp--preset--border-radius--full)",
+			"motion": {
+				"press": "160ms",
+				"hover": "125ms",
+				"small": "200ms",
+				"large": "300ms",
+				"leave": "150ms",
+				"spin": "700ms",
+				"easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+				"easeDrawer": "cubic-bezier(0.32, 0.72, 0, 1)"
+			},
 			"color": {
 				"inputBorder": "light-dark(oklch(0.62 0 0), oklch(0.556 0 0))",
 				"focusRing": "light-dark(oklch(0.556 0 0), oklch(0.708 0 0))",

@@ -6,7 +6,7 @@
  * Block Types: core/template-part/footer
  * Keywords: footer, columns, menu, categories, latest posts
  * Viewport width: 1280
- * Description: The site title and tagline beside three columns: the menu, the categories and the latest posts. A credit line sits below.
+ * Description: The site title and tagline beside three columns: the menu, the categories and the latest posts. A credit line and a link back to the top sit below.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -57,6 +57,10 @@ printf(
 );
 ?>
 </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><a href="#"><?php esc_html_e( 'Back to top', 'base-layr' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

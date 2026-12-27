@@ -59,7 +59,7 @@ describe( 'bin/check-generated.sh', () => {
 
 	for ( const [ stale, source ] of [
 		[ 'patterns/hero-old.php', 'patterns/hero.php' ],
-		[ 'styles/colors/24-old.json', 'styles/colors/23-slate-emerald.json' ],
+		[ 'styles/colors/07-old.json', 'styles/colors/06-emerald.json' ],
 	] ) {
 		it( `finds ${ stale }, which no script writes`, () => {
 			const copy = copyTheme( path.basename( stale ) );

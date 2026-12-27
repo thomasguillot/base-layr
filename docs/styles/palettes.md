@@ -1,8 +1,10 @@
 # Pick a palette
 
-Choose the gray and the accent color of the site.
+Choose the colors of the site.
 
-There are 24 palettes: the grays Neutral, Zinc, Stone and Slate, each alone or with Blue, Violet, Rose, Orange or Emerald. Neutral alone is called **Default**. The accent colors the buttons, the links in text and the focus ring.
+There are seven palettes: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. All have the same plain grays. The color is for the buttons, the links in text and the focus ring. Neutral has none: its buttons are black, or white in dark. WordPress lists it as **Default**.
+
+With Red, the main button and the **Destructive** button are both red. Give each a label that says what it does.
 
 ## Steps
 
@@ -13,6 +15,8 @@ There are 24 palettes: the grays Neutral, Zinc, Stone and Slate, each alone or w
 
 3. Choose **Save**.
 
-   <!-- site: Shot name="palettes-2" alt="The front page with the Zinc Blue palette, with blue buttons" -->
+   <!-- site: Shot name="palettes-2" alt="The front page with the Blue palette, with blue buttons" -->
 
 Every palette works in light and in dark. Picking a palette leaves the style alone.
+
+If you picked a palette in an earlier version that is no longer in the list, your site keeps its colors until you pick another.

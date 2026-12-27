@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Icon",
+	"slug": "icon",
+	"blockTypes": [
+		"core/search"
+	],
+	"styles": {
+		"css": "& .wp-block-search__button{background-color:transparent;color:inherit;} & .wp-block-search__button:hover{background-color:var(--wp--custom--color--ghost-hover);color:var(--wp--preset--color--accent-foreground);}"
+	}
+}

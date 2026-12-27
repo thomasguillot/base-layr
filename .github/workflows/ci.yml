@@ -119,6 +119,10 @@ jobs:
 
       - run: npm run test:layout
 
+      - run: npm run test:search
+
+      - run: npm run test:back-to-top
+
       - name: Upload the theme zip
         # Unzips to a base-layr/ folder, ready to install for testing.
         if: matrix.php == '8.3'

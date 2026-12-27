@@ -10,7 +10,9 @@ Accessibility audit completed: No
 
 The checks below were run by the theme's author with automated tools and a scripted keyboard, on a local WordPress 7.2 install. It is self-testing. It is not an audit by an accessibility specialist, no screen reader was used, and nobody with a disability tested the theme. The WordPress accessibility theme unit test content was not used.
 
-There were three rounds. The first covered every template, before the palettes, the corner styles, the section styles and most of the patterns existed. The second covered those. A template was tested again in the second round only where this file says so. The third covered the WooCommerce templates, account pages and patterns.
+There were four rounds. The first covered every template, before the palettes, the corner styles, the section styles and most of the patterns existed. The second covered those. A template was tested again in the second round only where this file says so. The third covered the WooCommerce templates, account pages and patterns. The fourth covered the search dialog of the header.
+
+When the first three rounds ran, the theme had 24 palettes: four grays, each alone or with one of five accents. Today it has seven. Neutral, Blue, Violet, Orange and Emerald were among the 24 and have the same colors. Rose has a new color and Red is new: for these two the contrast of text, links, buttons, field edges and focus rings was computed from the theme's color values, and the axe-core and keyboard runs of the first three rounds were not repeated. Zinc Blue, Slate Orange and Slate Emerald below are no longer in the theme, and the lowest values below are the lowest of all 24.
 
 Round one. Tools: axe-core 4.14.1 (rule tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa and best-practice) driven by Playwright 1.63.0 in headless Chromium 159, and Playwright's keyboard and reduced-motion emulation.
 
@@ -34,6 +36,13 @@ Round three, with WooCommerce 11.4.1. Tools: axe-core 4.11.3 with the same rule 
 * Tabbing forwards at 1280 wide through the shop, a product, the cart, the checkout and four account pages. The mini cart at 1280 and the filters at 390 were opened and closed with the keyboard.
 * Horizontal scrolling at 320, 390, 782 and 1280 wide, and right to left by eye at 1280 and 390 on six of the pages.
 
+Round four, the search dialog, with WooCommerce 11.4.1. Tools: axe-core 4.14.1 with the same rule tags, and a scripted keyboard, driven by Playwright 1.66.1.
+
+* axe-core in headless Chromium on the header, and on the dialog when it is empty, with results and with nothing found, at 1440 and 390 wide, in Default, Dark, Dark, Sharp and Round: 32 runs.
+* The keyboard in headless Chromium, Firefox and WebKit, with and without WooCommerce: opening with the icon and with the shortcut, the arrow keys, Enter, Escape, and where the focus goes.
+* Position, size and horizontal scrolling in the same three browsers at 320, 390, 600, 782, 960, 1280 and 1440 wide, and at 320 by 256, which is a window of 1280 by 1024 at 400% zoom.
+* Right to left, reduced motion and forced colors by eye, with emulation.
+
 Results:
 
 * axe-core: in round one, one rule failed, "list", on the Navigation block when no menu is assigned. WordPress then prints a page list inside the menu's list, which is WordPress's markup, not the theme's; a site with a menu assigned does not have it. In round two no rule failed on the six pages. The page of patterns had no h1, because every pattern started at h2 then. axe-core could not decide the contrast of some elements; the contrast measurements cover them.
@@ -45,6 +54,7 @@ Results:
 * Keyboard: the skip link is the first stop. Every stop has a visible indicator, nothing is covered by the sticky header, and there is no trap other than the open menu, which holds focus until it is closed, as a modal dialog should.
 * Both headers switch to the overlay menu from 600px to 959px wide, as well as below that.
 * Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Escape and the close button close it and return focus to the button that opened it.
+* Search dialog: no rule failed. axe-core could not decide the contrast of two elements that slide under the last row, nor whether the empty list needs an item. The dialog is announced by its name and focus moves to its field. The arrow keys choose a result, which the field reports with aria-activedescendant. The number of results is announced once typing pauses. Escape, the close button and a click beside the dialog close it, and focus returns to the icon, or to where it was when a shortcut opened it.
 * No skipped heading level in the templates and patterns. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
 * No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard.
 * With reduced motion, no transition or animation remains.
@@ -52,7 +62,7 @@ Results:
 == Known Limitations ==
 
 * On shop pages, the colors of hovered and pressed controls and of focus rings were not measured again. Most use values measured in round two.
-* Below 960 pixels the menu button is last in the header but comes earlier in the markup. The Tab key follows the order on the screen in browsers that support the CSS property reading-flow, such as Chrome and Edge. In the others it goes from the site title to the menu button, and then back to the search field, the account and the cart.
+* Below 960 pixels the menu button is last in the header but comes earlier in the markup. The Tab key follows the order on the screen in browsers that support the CSS property reading-flow, such as Chrome and Edge. In the others it goes from the site title to the menu button, and then back to the account, the cart and the search.
 * A site name that takes more than three lines in the header is cut off there with an ellipsis. Screen readers still read all of it.
 * The overlay menu between 600 and 959 pixels wide was not tested with axe-core or the keyboard. The tests of the menu were at 390 and 320 wide.
 * The order confirmation, the coming soon page, product search and the shop with WooCommerce's payment extensions were not tested with axe-core or the keyboard. Payment extensions bring fields of their own, which the theme does not style.
@@ -63,7 +73,9 @@ Results:
 * Forced colors has styles of its own, checked by eye with emulation in Chromium, not on every pattern. Seen: the header, the open small-screen menu, buttons, a focused button, cards, the Comparison and Bordered tables, check marks, timeline dots and the chevron of the Details block; on shop pages, the chevrons, the show-password icon, the list arrows, the verified review tick and selected product options, some of them on elements added to the page for the test.
 * The Initials style holds letters that stand in for a photo. The patterns hide them from screen readers with aria-hidden; letters typed in the editor are not hidden.
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
-* Tested in Chromium only, and never on Windows High Contrast.
+* Apart from the search dialog, tested in Chromium only, and never on Windows High Contrast.
+* The field of the search dialog shows that it has the focus with its text cursor only. The dialog has one other control, the close button.
+* The search dialog was not tested on a real phone. The room it leaves for an on-screen keyboard was tested with a made-up height.
 * Submenus were checked by eye only, inline and inside the small-screen menu, in Light and Dark. They were not tested with axe-core or the keyboard.
 * The edge of the Outline button and the borders of cards, separators and tables are decorative hairlines of about 1.3:1. The button is identified by its label, and nothing is conveyed by those lines alone.
 * The comment form's "Leave a Reply" heading is an h3 printed by WordPress. On a post with no comments it follows the h1 directly.
@@ -82,9 +94,11 @@ WordPress provides the styles for this class to block themes. Enter `screen-read
 * A visible focus indicator on every focusable element: a ring on buttons and fields and an outline on links, both 3:1 or more against every surface of the theme, and an outline in forced-colors mode.
 * The sticky header never covers a focused element: the page scrolls it clear.
 * Links in text are underlined.
+* The search dialog is a modal dialog with a combobox and a list box. Without JavaScript its icon leads to the search page.
 * Named landmarks for every navigation region and every search form.
 * Text contrast of 4.5:1 or more in every palette, in Light and Dark, and field edges of 3:1 or more.
 * Transitions only run when the visitor has not asked for reduced motion.
+* A Back to top link in the footer. After it, the Tab key starts from the top of the page.
 * A table that is wider than the screen scrolls inside its own box, which the keyboard can reach.
 
 == Accessibility Help Contact ==

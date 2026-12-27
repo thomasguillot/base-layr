@@ -70,9 +70,12 @@
 	font-weight: 500;
 }
 
-:root .wc-block-components-panel__button:hover {
-	text-decoration: underline;
-	text-underline-offset: 4px;
+@media (hover: hover) and (pointer: fine) {
+
+	:root .wc-block-components-panel__button:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
 }
 
 :root .wc-block-components-totals-coupon__form {
@@ -123,8 +126,11 @@
 	color: inherit;
 }
 
-:root .wc-block-components-chip .wc-block-components-chip__remove:hover {
-	background-color: var(--wp--preset--color--background);
+@media (hover: hover) and (pointer: fine) {
+
+	:root .wc-block-components-chip .wc-block-components-chip__remove:hover {
+		background-color: var(--wp--preset--color--background);
+	}
 }
 
 :root .wc-block-components-chip .wc-block-components-chip__remove-icon {
@@ -291,9 +297,12 @@
 	font-weight: 500;
 }
 
-.wc-block-components-address-form__address_2-toggle:hover {
-	text-decoration: underline;
-	text-underline-offset: 4px;
+@media (hover: hover) and (pointer: fine) {
+
+	.wc-block-components-address-form__address_2-toggle:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
 }
 
 :root .wc-block-components-radio-control .wc-block-components-radio-control__input {
@@ -338,8 +347,11 @@
 	box-shadow: inset 0 0 0 1px var(--wp--preset--color--primary);
 }
 
-:root .wc-block-components-radio-control--highlight-checked > :is(label, div):not(:has(:checked)):hover {
-	background-color: var(--wp--custom--color--ghost-hover);
+@media (hover: hover) and (pointer: fine) {
+
+	:root .wc-block-components-radio-control--highlight-checked > :is(label, div):not(:has(:checked)):hover {
+		background-color: var(--wp--custom--color--ghost-hover);
+	}
 }
 
 :root .wc-block-components-radio-control :is(.wc-block-components-radio-control__label, .wc-block-components-radio-control__secondary-label, .wc-block-components-radio-control-accordion-content) {
@@ -578,8 +590,11 @@
 	font-weight: 400;
 }
 
-:root .wc-block-order-confirmation-totals__product a:hover {
-	text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+
+	:root .wc-block-order-confirmation-totals__product a:hover {
+		text-decoration: underline;
+	}
 }
 
 :is(.wc-block-order-confirmation-billing-address, .wc-block-order-confirmation-shipping-address) address {

@@ -18,7 +18,7 @@ The starting point is grayscale, with hairline borders, soft corners and compact
 Under Appearance, Editor, Styles:
 
 * Styles: Default, which is light, and Dark, each also with sharp or round corners.
-* Palettes: four grays (Neutral, Zinc, Stone, Slate), each alone or with one of five accents (Blue, Violet, Rose, Orange, Emerald). Neutral alone is listed as Default. Every palette works in Light and Dark.
+* Palettes: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. All have the same plain grays, and the color is for buttons, links in text and focus rings. WordPress lists Neutral as Default. Every palette works in Light and Dark.
 
 Pick the style first, then the palette. A style replaces the palette; a palette leaves the style alone.
 
@@ -27,6 +27,8 @@ Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testi
 Section styles for the Group block, Inverted, Muted and Inset, give a page rhythm. Other block styles cover buttons, cards, badges, alerts, frames, icons, lists, quotes, tables and search.
 
 Set a logo in the Site Editor under Design, Identity, and both headers show it before the site title. If the logo holds the name already, remove the Site Title block from the header.
+
+The search icon in the header opens a search box, also with Ctrl+K or ⌘K. It shows pages, posts and products while you type. The results come from your own site, no other service is involved. The icon is the Search block with the Icon style. Pick the Default style to have a field instead.
 
 The Page, No Title template is for pages whose content brings its own heading. On small screens the menu opens as a sheet, which is the Navigation Overlay template part and can be edited in the Site Editor. Both headers switch to this overlay menu from 600 to 959 pixels wide as well.
 
@@ -39,7 +41,7 @@ The theme works without WooCommerce. With it, the shop is designed in the same s
 * Templates: product catalog, product categories, tags, brands and attributes, product search, single product, cart, checkout, order confirmation, my account and coming soon. The mini cart and the checkout header are template parts.
 * Patterns, in the Base Layr Shop category: a product hero, featured products, new arrivals, best sellers, a category grid, shop by category, a sale banner, customer reviews, shipping and returns, and a shop home page. They fill themselves with your products, categories and reviews. A section about a sale, featured products, best sellers or reviews shows once your shop has them.
 * The shop page has filters for the first three product attributes. You can add more in the Site Editor.
-* Both headers show an account link and the cart.
+* Both headers show an account link and the cart. The search finds products too, with their prices.
 
 While WooCommerce is not active, its styles do not load and its templates and patterns do not show in the editor, apart from any templates you have edited.
 
@@ -64,6 +66,9 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 == Changelog ==
 
 = 1.0.2 =
+* Seven palettes instead of 24: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. The other grays are gone, Red is new and Rose is a pink now. A site that uses an earlier palette keeps its colors.
+* The search in the header is an icon that opens a search box, with results while you type. The Search block has a new style for it, Icon. Header with a Button has the icon too.
+* The small-screen menu hides its search field while the header has the search icon. Headers and menus you have saved stay as they are, with their search field.
 * Product Hero and Shop Home Page no longer pick a product that is hidden from the shop or protected by a password.
 * Best Sellers shows only when a product it can list is sold. Sales of hidden or out of stock products no longer put it over products nobody has bought.
 * An empty blog, archive or category says that there is nothing yet. Another word or fewer filters are only suggested after a search or a filter.
@@ -72,6 +77,8 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * Shipping and Returns holds placeholders in brackets instead of made-up terms, so that no shop publishes terms it did not write.
 * The default product category counts as a category once you rename it. The Shop by Category section leaves it out while it is still "Uncategorized".
 * The description of Product Hero says where to pick another product.
+* Both footers have a Back to top link. A footer you have saved stays as it is.
+* Buttons, menus and the cart move at one pace. Buttons shrink a little when pressed, and the small-screen menu slides in. With reduced motion set on the device, they do not move.
 * The screenshot shows the name of the theme.
 * accessibility.txt sends problem reports to the support forum only.
 
@@ -124,7 +131,7 @@ Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 License: SIL Open Font License, Version 1.1 (see assets/fonts/geist/OFL.txt and assets/fonts/geist-mono/OFL.txt)
 Source: https://www.npmjs.com/package/@fontsource-variable/geist and https://www.npmjs.com/package/@fontsource-variable/geist-mono (version 5.3.1)
 
-shadcn/ui: color, radius and shadow token values of its neutral, zinc, stone and slate base colors and its blue, violet, rose, orange and emerald themes, rewritten in theme.json and styles/, some of them changed for contrast. No code from the project is included. This theme is not affiliated with or endorsed by shadcn/ui.
+shadcn/ui: color, radius and shadow token values of its neutral base color and its blue, violet, red, orange and emerald themes, rewritten in theme.json and styles/, some of them changed for contrast. No code from the project is included. This theme is not affiliated with or endorsed by shadcn/ui.
 Copyright (c) 2023 shadcn
 License: MIT License
 Source: https://github.com/shadcn-ui/ui

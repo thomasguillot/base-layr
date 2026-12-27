@@ -2,9 +2,9 @@
 
 Edit the sheet that opens from the menu button.
 
-Below 960 pixels wide, the menu sits behind a button. It opens as a sheet with the site title, the menu and a search field. Below 600 pixels, the search field leaves the header and stays in the sheet.
+Below 960 pixels wide, the menu sits behind a button. It opens as a sheet with the site title and the menu. The [search icon](header.md#the-search) stays in the header at every width. The sheet holds a search field too, which shows only when the header has no search icon.
 
-<!-- site: Shot name="small-screens-1" alt="The menu sheet open on a phone, with the site title, a close button, the menu and a search field" -->
+<!-- site: Shot name="small-screens-1" alt="The menu sheet open on a phone, with the site title, a close button and the menu" -->
 
 ## Steps
 
