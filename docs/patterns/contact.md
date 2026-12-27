@@ -6,25 +6,25 @@ Patterns for questions, contact details and a next step.
 
 Questions that open to show their answers, beside a button.
 
-<!-- site: Shot name="contact-1" alt="The Questions and Answers pattern" -->
+<!-- site: Shot name="contact-1" alt="A heading and a button on the left, five questions on the right with the first one open" -->
 
 ## Contact
 
 Your hours, email, phone and address beside a card that sends people to the right place by topic.
 
-<!-- site: Shot name="contact-2" alt="The Contact pattern" -->
+<!-- site: Shot name="contact-2" alt="An email address, a phone number and a street address on the left, a card with three reasons to write on the right" -->
 
 ## Newsletter Band
 
 An invitation to subscribe, beside the titles of recent issues.
 
-<!-- site: Shot name="contact-3" alt="The Newsletter Band pattern" -->
+<!-- site: Shot name="contact-3" alt="A band with a heading and a Subscribe button on the left, and three recent issues on the right" -->
 
 ## Call to Action
 
 A closing line and two buttons.
 
-<!-- site: Shot name="contact-4" alt="The Call to Action pattern" -->
+<!-- site: Shot name="contact-4" alt="A dark band with a large heading, a line of text and two buttons" -->
 
 ## Forms
 

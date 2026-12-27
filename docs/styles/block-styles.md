@@ -30,4 +30,4 @@ Give a button, a card or a table another look.
 
 To see them together, add the **Component Showcase** pattern to a draft page.
 
-<!-- site: Shot name="block-styles-2" alt="The Component Showcase pattern with buttons, badges, cards and alerts" -->
+<!-- site: Shot name="block-styles-2" alt="Rows of buttons and badges in every style, above a card with two search fields and three alerts" -->
