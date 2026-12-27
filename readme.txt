@@ -3,7 +3,7 @@ Contributors: thomasguillot
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,9 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * Category Grid added before your first category fills up once you have categories.
 * Shipping and Returns holds placeholders in brackets instead of made-up terms, so that no shop publishes terms it did not write.
 * The default product category counts as a category once you rename it. The Shop by Category section leaves it out while it is still "Uncategorized".
+* The description of Product Hero says where to pick another product.
+* The screenshot shows the name of the theme.
+* accessibility.txt sends problem reports to the support forum only.
 
 = 1.0.1 =
 * The headers and the checkout header show your logo, once you set one.
@@ -96,11 +99,6 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * WooCommerce: templates for the whole shop, a mini cart, styles for its blocks and account pages, and ten shop patterns. Nothing of it loads while WooCommerce is not active.
 * Interaction states (hover, focus, active, placeholder) are set in theme.json, where the Styles panel can edit them.
 * Accessibility pass: see accessibility.txt for what was tested and what was not.
-
-== Upgrade Notice ==
-
-= 1.0.1 =
-Shows your logo in the header, and leaves out shop sections your shop has nothing for.
 
 == Copyright ==
 

@@ -1,6 +1,6 @@
 {
 	"name": "base-layr",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"private": true,
 	"description": "Development tools for the Base Layr theme.",
 	"author": "Thomas Guillot",
