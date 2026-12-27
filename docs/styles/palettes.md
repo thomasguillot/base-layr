@@ -1,0 +1,18 @@
+# Pick a palette
+
+Choose the gray and the accent color of the site.
+
+There are 24 palettes: the grays Neutral, Zinc, Stone and Slate, each alone or with Blue, Violet, Rose, Orange or Emerald. Neutral alone is called **Default**. The accent colors the buttons, the links in text and the focus ring.
+
+## Steps
+
+1. Go to **Appearance**, **Editor**, **Styles**, choose **Colors**, then **Edit palette**.
+2. Under **Palettes**, hold the pointer over a swatch to see its name, and click it.
+
+   <!-- site: Shot name="palettes-1" alt="The palette swatches under Palettes, with the name of one showing" -->
+
+3. Choose **Save**.
+
+   <!-- site: Shot name="palettes-2" alt="The front page with the Zinc Blue palette, with blue buttons" -->
+
+Every palette works in light and in dark. Picking a palette leaves the style alone.

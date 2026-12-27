@@ -1,0 +1,31 @@
+# Style one block
+
+Give a button, a card or a table another look.
+
+## Steps
+
+1. Select the block. For a block inside a pattern, choose **Edit pattern** first.
+2. In the sidebar, under **Styles**, pick one.
+
+   <!-- site: Shot name="block-styles-1" alt="The Styles of a Button block, with Default, Secondary, Outline, Ghost, Destructive and Link" -->
+
+3. Save.
+
+| Block | Styles |
+| --- | --- |
+| Button | Secondary; Outline; Ghost; Destructive; Link |
+| Group | Card; Card, Highlighted; Frame; Hairline Grid; Panel, Muted; Alert; Alert, Destructive |
+| Column | Card; Card, Highlighted; Frame; Panel, Muted |
+| Paragraph | Lead; Muted; Initials; Badge; Badge, Secondary; Badge, Outline; Badge, Destructive |
+| Heading | Section |
+| List | Check; Muted |
+| Quote | Plain; Card |
+| Table | Bordered; Comparison |
+| Icon | Tile |
+| Image, Featured Image | Bordered |
+| Separator | Dashed |
+| Search | Outline Button |
+
+To see them together, add the **Component Showcase** pattern to a draft page.
+
+<!-- site: Shot name="block-styles-2" alt="The Component Showcase pattern with buttons, badges, cards and alerts" -->

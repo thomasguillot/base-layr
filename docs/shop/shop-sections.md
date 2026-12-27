@@ -1,0 +1,38 @@
+# Shop sections
+
+Add products, categories and reviews to any page, and know when each section shows.
+
+## Steps
+
+1. Open a page, choose the plus button, then **Patterns** and **Base Layr Shop**.
+2. Click a pattern. It fills itself from your shop.
+3. Change the headings and publish.
+
+## When each shows
+
+A section with nothing to show stays hidden from visitors. The editor always shows it.
+
+| Pattern | What it shows | Shows when |
+| --- | --- | --- |
+| Product Hero | One product at full size, with add to cart | A product is listed in the shop and has no password. It takes the newest featured one, or the newest |
+| Featured Products | Four featured products | A product is marked with the star in **Products** |
+| New Arrivals | The six newest products | Always. An empty shop says **No products yet** |
+| Best Sellers | The four that sell most | A product in the shop, not out of stock, has been sold |
+| Sale Banner | Two products on sale | A product is on sale |
+| Customer Reviews | The three latest reviews | There is an approved review |
+| Shop by Category | A band of categories | A category has products. The default one counts once you rename it |
+| Category Grid | Your four largest categories as pictures | You had categories with products when you added it |
+| Shipping and Returns | Three promises and questions | Always |
+| Shop Home Page | Product Hero, Shop by Category and New Arrivals | Each part follows its own rule |
+
+A hidden section, other than **Category Grid**, shows by itself once there is something for it. If you replace its product block or add a block of your own to it, it always shows.
+
+**Category Grid** picks the categories when you add it. Add it after your products are in their categories. To change the choice, delete it and add it again.
+
+**Shipping and Returns** holds example terms, such as free shipping over $100. Replace them with yours before you publish.
+
+To show another product in **Product Hero**, select the product block and choose another in its settings.
+
+<!-- site: Shot name="shop-sections-1" alt="The Product Hero pattern with a large picture, name, price and add to cart" -->
+
+<!-- site: Shot name="shop-sections-2" alt="The Category Grid and Customer Reviews patterns" -->

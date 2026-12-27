@@ -1,0 +1,33 @@
+# What you offer
+
+Patterns for features, plans and news about your product.
+
+## Bento Grid
+
+Four features in cards of different widths, each with a small example above its title.
+
+<!-- site: Shot name="offer-1" alt="The Bento Grid pattern" -->
+
+## Feature Grid
+
+Six short features in a grid, each with an icon, a title and a sentence.
+
+<!-- site: Shot name="offer-2" alt="The Feature Grid pattern" -->
+
+## Pricing Cards
+
+Three plans, each with a price, a button and what is included. The middle one stands out.
+
+<!-- site: Shot name="offer-3" alt="The Pricing Cards pattern" -->
+
+## Comparison Table
+
+Three plans compared line by line. On a phone the table scrolls sideways.
+
+<!-- site: Shot name="offer-4" alt="The Comparison Table pattern" -->
+
+## Changelog
+
+Dated entries down a line, newest first, each with a version badge.
+
+<!-- site: Shot name="offer-5" alt="The Changelog pattern" -->
