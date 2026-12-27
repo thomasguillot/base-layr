@@ -30,7 +30,7 @@
 		"test:blocks": "node tests/blocks.mjs",
 		"test:layout": "node tests/layout.mjs",
 		"test:search": "node tests/search.mjs",
-		"test:back-to-top": "node --test tests/back-to-top.mjs",
+		"test:back-to-top": "node tests/back-to-top.mjs",
 		"release:archive": "node bin/build-archive.js",
 		"test:js": "node --test tests/release.mjs tests/tooling.mjs",
 		"semantic-release": "semantic-release"

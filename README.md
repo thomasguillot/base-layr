@@ -56,7 +56,7 @@ npm run test:php                      # PHPUnit, without and with WooCommerce
 npm run test:theme-check              # the checks of the WordPress.org theme directory
 npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
 npm run test:search                   # the search dialog; add chromium, firefox or webkit to pick browsers
-npm run test:back-to-top              # the link in the footer scrolls to the top
+npm run test:back-to-top              # the link in the footer scrolls to the top; add browsers in the same way
 npm run test:layout                   # names and words of any length fit, in both headers, from 320 to 1440 pixels
 ```
 
