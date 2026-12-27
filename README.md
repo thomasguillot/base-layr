@@ -1,6 +1,6 @@
 # Base Layr
 
-A quiet, neutral WordPress block theme for small software products and small shops. It has the parts of a product site, from heroes to pricing and changelogs, and WooCommerce pages that match them. Choose light or dark and the corners, then a gray and an accent; every block and every pattern follows. No build step: the folder is the theme.
+A quiet, neutral WordPress block theme for small software products and small shops. It has the parts of a product site, from heroes to pricing and changelogs, and WooCommerce pages that match them. Choose light or dark and the corners, then a palette; every block and every pattern follows. No build step: the folder is the theme.
 
 ## Documentation
 
@@ -112,7 +112,7 @@ A version on WordPress.org can never be changed, only followed by a higher one. 
 
 ## Credits
 
-Color, radius and shadow tokens follow [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): its neutral, zinc, stone and slate base colors, and its blue, violet, rose, orange and emerald themes. A few values are changed for contrast; `bin/build-theme-json.py` says which and why. Geist and Geist Mono are bundled under the SIL Open Font License. See `readme.txt`.
+Color, radius and shadow tokens follow [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): its neutral base color, and its blue, violet, red, orange and emerald themes. A few values are changed for contrast; `bin/build-theme-json.py` says which and why. Geist and Geist Mono are bundled under the SIL Open Font License. See `readme.txt`.
 
 ## License
 

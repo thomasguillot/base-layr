@@ -1,12 +1,12 @@
 # Add a palette to the theme
 
-Add a gray or an accent color. For one site, use a [child theme](child-theme.md) instead.
+Add a palette that every site with the theme gets. For one site, use a [child theme](child-theme.md) instead.
 
-A palette is a gray with an accent. Each new one is combined with all of the other kind.
+A palette is an accent color on the grays of `theme.json`.
 
 ## Steps
 
-1. In `bin/build-theme-json.py`, add an entry to `ACCENTS`, or a gray to `BASES`. Every pair is the light side, then the dark side. An accent has these:
+1. In `bin/build-theme-json.py`, add an accent to `ACCENTS`. Every pair is the light side, then the dark side. An accent has these:
 
    | Key | Color |
    | --- | --- |
@@ -16,7 +16,7 @@ A palette is a gray with an accent. Each new one is combined with all of the oth
    | `text` | Links and link buttons |
    | `ring` | The focus ring |
 
-2. Delete the palette files, because they are numbered in order and a new entry renames others. Then build:
+2. Delete the palette files, because they are numbered in order and a new entry can rename others. Then build:
 
    ```sh
    rm styles/colors/*.json

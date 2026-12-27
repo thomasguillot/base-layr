@@ -12,6 +12,8 @@ The checks below were run by the theme's author with automated tools and a scrip
 
 There were four rounds. The first covered every template, before the palettes, the corner styles, the section styles and most of the patterns existed. The second covered those. A template was tested again in the second round only where this file says so. The third covered the WooCommerce templates, account pages and patterns. The fourth covered the search dialog of the header.
 
+When the first three rounds ran, the theme had 24 palettes: four grays, each alone or with one of five accents. Today it has seven. Neutral, Blue, Violet, Orange and Emerald were among the 24 and have the same colors. Rose has a new color and Red is new: for these two the contrast of text, links, buttons, field edges and focus rings was computed from the theme's color values, and the axe-core and keyboard runs of the first three rounds were not repeated. Zinc Blue, Slate Orange and Slate Emerald below are no longer in the theme, and the lowest values below are the lowest of all 24.
+
 Round one. Tools: axe-core 4.14.1 (rule tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa and best-practice) driven by Playwright 1.63.0 in headless Chromium 159, and Playwright's keyboard and reduced-motion emulation.
 
 * axe-core on every template (blog list, single post with a comment and the comment form, page, category archive, search with results, search with none, 404) and on the open small-screen menu, in the Light and Dark styles, at 1440 and 390 CSS pixels wide, with a right-to-left spot check at 390.

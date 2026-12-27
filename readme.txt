@@ -18,7 +18,7 @@ The starting point is grayscale, with hairline borders, soft corners and compact
 Under Appearance, Editor, Styles:
 
 * Styles: Default, which is light, and Dark, each also with sharp or round corners.
-* Palettes: four grays (Neutral, Zinc, Stone, Slate), each alone or with one of five accents (Blue, Violet, Rose, Orange, Emerald). Neutral alone is listed as Default. Every palette works in Light and Dark.
+* Palettes: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. All have the same plain grays, and the color is for buttons, links in text and focus rings. WordPress lists Neutral as Default. Every palette works in Light and Dark.
 
 Pick the style first, then the palette. A style replaces the palette; a palette leaves the style alone.
 
@@ -66,6 +66,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 == Changelog ==
 
 = 1.0.2 =
+* Seven palettes instead of 24: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. The other grays are gone, Red is new and Rose is a pink now. A site that uses an earlier palette keeps its colors.
 * The search in the header is an icon that opens a search box, with results while you type. The Search block has a new style for it, Icon. Header with a Button has the icon too.
 * The small-screen menu hides its search field while the header has the search icon. Headers and menus you have saved stay as they are, with their search field.
 * Product Hero and Shop Home Page no longer pick a product that is hidden from the shop or protected by a password.
@@ -128,7 +129,7 @@ Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 License: SIL Open Font License, Version 1.1 (see assets/fonts/geist/OFL.txt and assets/fonts/geist-mono/OFL.txt)
 Source: https://www.npmjs.com/package/@fontsource-variable/geist and https://www.npmjs.com/package/@fontsource-variable/geist-mono (version 5.3.1)
 
-shadcn/ui: color, radius and shadow token values of its neutral, zinc, stone and slate base colors and its blue, violet, rose, orange and emerald themes, rewritten in theme.json and styles/, some of them changed for contrast. No code from the project is included. This theme is not affiliated with or endorsed by shadcn/ui.
+shadcn/ui: color, radius and shadow token values of its neutral base color and its blue, violet, red, orange and emerald themes, rewritten in theme.json and styles/, some of them changed for contrast. No code from the project is included. This theme is not affiliated with or endorsed by shadcn/ui.
 Copyright (c) 2023 shadcn
 License: MIT License
 Source: https://github.com/shadcn-ui/ui
