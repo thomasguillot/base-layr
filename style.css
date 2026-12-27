@@ -755,6 +755,10 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	width: 100%;
 }
 
+header:has(.wp-block-search.is-style-icon:not([class*="wp-block-hidden-"])) .base-layr-sheet-search {
+	display: none;
+}
+
 .wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container {
 	background-color: var(--wp--preset--color--popover);
 }
