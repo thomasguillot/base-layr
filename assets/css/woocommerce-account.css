@@ -352,9 +352,12 @@
 	text-decoration: none;
 }
 
-:root .woocommerce-MyAccount-navigation li a:hover {
-	background-color: var(--wp--custom--color--ghost-hover);
-	color: var(--wp--preset--color--accent-foreground);
+@media (hover: hover) and (pointer: fine) {
+
+	:root .woocommerce-MyAccount-navigation li a:hover {
+		background-color: var(--wp--custom--color--ghost-hover);
+		color: var(--wp--preset--color--accent-foreground);
+	}
 }
 
 :root .woocommerce-account .woocommerce-MyAccount-navigation li.is-active a,
@@ -420,8 +423,11 @@
 	box-shadow: var(--wp--preset--shadow--sm);
 }
 
-.base-layr-account-cards li:hover {
-	background-color: var(--wp--custom--color--ghost-hover);
+@media (hover: hover) and (pointer: fine) {
+
+	.base-layr-account-cards li:hover {
+		background-color: var(--wp--custom--color--ghost-hover);
+	}
 }
 
 .base-layr-account-cards a {
@@ -509,8 +515,11 @@
 	text-decoration: none;
 }
 
-:root .woocommerce table.shop_table :is(td.product-name, .woocommerce-orders-table__cell-order-number, .download-product) a:not(.button):hover {
-	text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+
+	:root .woocommerce table.shop_table :is(td.product-name, .woocommerce-orders-table__cell-order-number, .download-product) a:not(.button):hover {
+		text-decoration: underline;
+	}
 }
 
 :root .woocommerce table.shop_table td:is(.product-name, .download-product) {
@@ -553,10 +562,13 @@
 	text-decoration: none;
 }
 
-:root .woocommerce table.shop_table .button.wp-element-button:hover,
-:root .woocommerce table.shop_table a.button:hover {
-	background-color: var(--wp--custom--color--outline-hover);
-	color: var(--wp--preset--color--accent-foreground);
+@media (hover: hover) and (pointer: fine) {
+
+	:root .woocommerce table.shop_table .button.wp-element-button:hover,
+	:root .woocommerce table.shop_table a.button:hover {
+		background-color: var(--wp--custom--color--outline-hover);
+		color: var(--wp--preset--color--accent-foreground);
+	}
 }
 
 :root .woocommerce table.shop_table a.button.pay {
@@ -565,8 +577,11 @@
 	color: var(--wp--preset--color--primary-foreground);
 }
 
-:root .woocommerce table.shop_table a.button.pay:hover {
-	background-color: var(--wp--custom--color--primary-hover);
+@media (hover: hover) and (pointer: fine) {
+
+	:root .woocommerce table.shop_table a.button.pay:hover {
+		background-color: var(--wp--custom--color--primary-hover);
+	}
 }
 
 :root .woocommerce table.shop_table :is(.woocommerce-orders-table__header-order-actions, .woocommerce-orders-table__cell-order-actions) {
