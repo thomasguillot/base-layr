@@ -85,6 +85,18 @@ function changelogSection( changelog, version ) {
 }
 
 /**
+ * Pull one section out of readme.txt.
+ *
+ * @param {string} readme Contents of readme.txt.
+ * @param {string} title  Title of the section.
+ * @return {string} The section body, or an empty string.
+ */
+function readmeSection( readme, title ) {
+	const body = readme.split( `== ${ title } ==\n` )[ 1 ] ?? '';
+	return body.split( /^== /m )[ 0 ];
+}
+
+/**
  * Replace the first match in a file, failing when there is none.
  *
  * @param {string}                       file        Path relative to the repository root.
@@ -137,7 +149,19 @@ function main() {
 		/^(Stable tag:\s+).+$/m,
 		`$1${ version }`,
 		( contents ) => {
-			if ( contents.includes( `= ${ version } =` ) ) {
+			const heading = `= ${ version } =`;
+			// A notice for an earlier version says nothing about this one.
+			if (
+				! readmeSection( contents, 'Upgrade Notice' ).includes(
+					heading
+				)
+			) {
+				contents = contents.replace(
+					/^== Upgrade Notice ==\n[\s\S]*?(?=^== |(?![\s\S]))/m,
+					''
+				);
+			}
+			if ( readmeSection( contents, 'Changelog' ).includes( heading ) ) {
 				return contents;
 			}
 			if ( ! contents.includes( '== Changelog ==\n' ) ) {
@@ -152,7 +176,7 @@ function main() {
 					version
 				)
 			);
-			const entry = [ `= ${ version } =`, '' ]
+			const entry = [ heading, '' ]
 				.concat( lines.length ? lines : [ '* Maintenance release.' ] )
 				.join( '\n' );
 			return contents.replace(

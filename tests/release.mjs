@@ -62,38 +62,68 @@ describe( 'readmeEntry', () => {
 	} );
 } );
 
+const runSetVersion = ( readme ) => {
+	const root = path.join( import.meta.dirname, '..' );
+	const copy = fs.mkdtempSync( path.join( os.tmpdir(), 'base-layr-' ) );
+	const inCopy = ( file ) => path.join( copy, file );
+	for ( const file of [
+		'bin/set-version.js',
+		'style.css',
+		'package.json',
+		'package-lock.json',
+	] ) {
+		fs.cpSync( path.join( root, file ), inCopy( file ) );
+	}
+	fs.writeFileSync( inCopy( 'readme.txt' ), readme );
+
+	execFileSync( process.execPath, [
+		inCopy( 'bin/set-version.js' ),
+		'9.8.7',
+	] );
+
+	const written = {
+		readme: fs.readFileSync( inCopy( 'readme.txt' ), 'utf8' ),
+		style: fs.readFileSync( inCopy( 'style.css' ), 'utf8' ),
+	};
+	fs.rmSync( copy, { recursive: true } );
+	return written;
+};
+
 describe( 'set-version.js', () => {
+	const notice = ( version ) =>
+		`== Upgrade Notice ==\n\n= ${ version } =\nWorth having.\n\n`;
+
+	it( 'drops the upgrade notice of an earlier version', () => {
+		const entry = '== Changelog ==\n\n= 9.8.7 =\n* Written by hand.\n\n';
+		const { readme } = runSetVersion(
+			`Stable tag: 9.8.6\n\n${ entry }${ notice( '9.8.6' ) }== Copyright ==\n`
+		);
+
+		assert.equal(
+			readme,
+			`Stable tag: 9.8.7\n\n${ entry }== Copyright ==\n`
+		);
+	} );
+
+	it( 'keeps the upgrade notice of the new version', () => {
+		const rest = `== Changelog ==\n\n= 9.8.7 =\n* Written by hand.\n\n${ notice(
+			'9.8.7'
+		) }== Copyright ==\n`;
+		const { readme } = runSetVersion( `Stable tag: 9.8.6\n\n${ rest }` );
+
+		assert.equal( readme, `Stable tag: 9.8.7\n\n${ rest }` );
+	} );
+
 	it( 'keeps an entry written by hand and needs no CHANGELOG.md for it', () => {
-		const root = path.join( import.meta.dirname, '..' );
-		const copy = fs.mkdtempSync( path.join( os.tmpdir(), 'base-layr-' ) );
-		const inCopy = ( file ) => path.join( copy, file );
-		for ( const file of [
-			'bin/set-version.js',
-			'style.css',
-			'package.json',
-			'package-lock.json',
-		] ) {
-			fs.cpSync( path.join( root, file ), inCopy( file ) );
-		}
 		const entry = '= 9.8.7 =\n* Written by hand.\n';
-		fs.writeFileSync(
-			inCopy( 'readme.txt' ),
+		const { readme, style } = runSetVersion(
 			`Stable tag: 9.8.6\n\n== Changelog ==\n\n${ entry }`
 		);
 
-		execFileSync( process.execPath, [
-			inCopy( 'bin/set-version.js' ),
-			'9.8.7',
-		] );
-
 		assert.equal(
-			fs.readFileSync( inCopy( 'readme.txt' ), 'utf8' ),
+			readme,
 			`Stable tag: 9.8.7\n\n== Changelog ==\n\n${ entry }`
 		);
-		assert.match(
-			fs.readFileSync( inCopy( 'style.css' ), 'utf8' ),
-			/^Version: 9\.8\.7$/m
-		);
-		fs.rmSync( copy, { recursive: true } );
+		assert.match( style, /^Version: 9\.8\.7$/m );
 	} );
 } );

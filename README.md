@@ -158,7 +158,7 @@ If a release fails, re-run the workflow: the deploy and the merge into `main` ru
 
 ### WordPress.org
 
-Until the theme is approved, upload each version by hand. Write its entry in the changelog of `readme.txt`, run `node bin/set-version.js <version>` and commit that as `chore(release): <version>`. Then run `npm run release:archive`, send `release/base-layr.zip` at <https://wordpress.org/themes/upload/> and tag the commit. After it is approved, new versions can go [through SVN](https://developer.wordpress.org/themes/releasing-your-theme/updating-your-theme/), which is what the "Deploy to WordPress.org" workflow does. It is off until, in the repository settings, you:
+Until the theme is approved, upload each version by hand. Write its entry in the changelog of `readme.txt`, run `node bin/set-version.js <version>`, which drops the upgrade notice of an earlier version, and commit that as `chore(release): <version>`. Then run `npm run release:archive`, send `release/base-layr.zip` at <https://wordpress.org/themes/upload/> and tag the commit. After it is approved, new versions can go [through SVN](https://developer.wordpress.org/themes/releasing-your-theme/updating-your-theme/), which is what the "Deploy to WordPress.org" workflow does. It is off until, in the repository settings, you:
 
 - add the secrets `WP_ORG_USERNAME` and `WP_ORG_PASSWORD`;
 - add the variable `WP_ORG_DEPLOY` with the value `true`.
