@@ -93,4 +93,4 @@ For help with accessibility in this theme, contact the author through the theme'
 
 == Where to Report Issues ==
 
-Please report accessibility issues in the theme's support forum on WordPress.org, or in the theme's repository.
+Please report accessibility issues in the theme's support forum on WordPress.org.
