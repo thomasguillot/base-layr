@@ -366,15 +366,19 @@ if ( ! function_exists( 'base_layr_newest_product_id' ) ) :
 	/**
 	 * Returns the newest featured product, or the newest one when none is featured.
 	 *
+	 * Only products that the catalog lists, without a password, are considered.
+	 *
 	 * @since Base Layr 1.0.1
 	 *
 	 * @return int Product ID, or 0 in a shop without products.
 	 */
 	function base_layr_newest_product_id() {
 		$newest = array(
-			'limit'  => 1,
-			'status' => 'publish',
-			'return' => 'ids',
+			'limit'        => 1,
+			'status'       => 'publish',
+			'visibility'   => 'catalog',
+			'has_password' => false,
+			'return'       => 'ids',
 		);
 		$found  = wc_get_products( array_merge( $newest, array( 'featured' => true ) ) );
 		if ( ! $found ) {

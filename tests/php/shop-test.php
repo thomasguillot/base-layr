@@ -296,6 +296,37 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The hero prints a product at full size, as the title of the page.
+	 */
+	public function test_a_product_hero_passes_over_hidden_and_protected_products() {
+		$shown = $this->create_product( array( 'name' => 'Visible one' ) );
+		$this->create_product(
+			array(
+				'name'               => 'Hidden gift wrap',
+				'catalog_visibility' => 'hidden',
+				'featured'           => true,
+				'date_created'       => '2030-01-01',
+			)
+		);
+		$this->create_product(
+			array(
+				'name'               => 'Found by search only',
+				'catalog_visibility' => 'search',
+				'date_created'       => '2030-01-02',
+			)
+		);
+		$this->create_product(
+			array(
+				'name'          => 'Private offer',
+				'post_password' => 'secret',
+				'date_created'  => '2030-01-03',
+			)
+		);
+
+		$this->assertSame( $shown, base_layr_newest_product_id() );
+	}
+
+	/**
 	 * In a shop without products there are no filters to blame.
 	 */
 	public function test_an_empty_shop_does_not_ask_for_fewer_filters() {
