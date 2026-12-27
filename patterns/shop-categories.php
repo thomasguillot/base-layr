@@ -11,18 +11,8 @@
  * @since Base Layr 1.0.0
  */
 
-$base_layr_categories = get_terms(
-	array(
-		'taxonomy' => 'product_cat',
-		'fields'   => 'ids',
-		'number'   => 4,
-		'orderby'  => 'count',
-		'order'    => 'DESC',
-		'parent'   => 0,
-		'exclude'  => base_layr_untouched_default_category_ids(),
-	)
-);
-if ( ! $base_layr_categories || is_wp_error( $base_layr_categories ) ) {
+$base_layr_categories = base_layr_top_category_ids();
+if ( ! $base_layr_categories ) {
 	$base_layr_categories = array( 0 );
 }
 

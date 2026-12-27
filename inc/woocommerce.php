@@ -487,6 +487,61 @@ if ( ! function_exists( 'base_layr_unfilter_category_band' ) ) :
 endif;
 add_filter( 'render_block_core/terms-query', 'base_layr_unfilter_category_band' );
 
+if ( ! function_exists( 'base_layr_top_category_ids' ) ) :
+	/**
+	 * Returns the product categories Category Grid shows: the four largest top-level ones.
+	 *
+	 * @since Base Layr 1.0.2
+	 *
+	 * @return int[] Term IDs.
+	 */
+	function base_layr_top_category_ids() {
+		$ids = get_terms(
+			array(
+				'taxonomy' => 'product_cat',
+				'fields'   => 'ids',
+				'number'   => 4,
+				'orderby'  => 'count',
+				'order'    => 'DESC',
+				'parent'   => 0,
+				'exclude'  => base_layr_untouched_default_category_ids(),
+			)
+		);
+
+		return is_wp_error( $ids ) ? array() : $ids;
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_fill_category_grid' ) ) :
+	/**
+	 * Gives a category grid that was added before the first category some to show.
+	 *
+	 * Such a grid is saved with one Featured Category block without a category.
+	 *
+	 * @since Base Layr 1.0.2
+	 *
+	 * @param string $block_content Markup of the Group block.
+	 * @param array  $block         The parsed block.
+	 * @return string
+	 */
+	function base_layr_fill_category_grid( $block_content, $block ) {
+		$class_name = $block['attrs']['className'] ?? '';
+		$cards      = $block['innerBlocks'];
+		if ( ! str_contains( $class_name, 'base-layr-categories' ) || 1 !== count( $cards ) || 'woocommerce/featured-category' !== $cards[0]['blockName'] || 0 !== ( $cards[0]['attrs']['categoryId'] ?? null ) ) {
+			return $block_content;
+		}
+
+		$filled = '';
+		foreach ( base_layr_top_category_ids() as $id ) {
+			$cards[0]['attrs']['categoryId'] = $id;
+			$filled                         .= render_block( $cards[0] );
+		}
+
+		return substr_replace( $block_content, $filled, strrpos( $block_content, '</div>' ), 0 );
+	}
+endif;
+add_filter( 'render_block_core/group', 'base_layr_fill_category_grid', 10, 2 );
+
 if ( ! function_exists( 'base_layr_shop_has_sales' ) ) :
 	/**
 	 * Says whether a product that Best Sellers can list was ever sold: one in the

@@ -243,6 +243,28 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The grid is saved without a category when the shop has none yet.
+	 */
+	public function test_a_category_grid_added_before_the_categories_fills_up_later() {
+		$saved = $this->inserted_pattern( 'shop-categories' );
+		$this->assertSame( '', $this->shown_pattern( 'shop-categories', $saved ) );
+
+		foreach ( array( 'Candles', 'Holders' ) as $name ) {
+			$category = self::factory()->term->create(
+				array(
+					'taxonomy' => 'product_cat',
+					'name'     => $name,
+				)
+			);
+			$this->create_product( array( 'category_ids' => array( $category ) ) );
+		}
+
+		$grid = $this->shown_pattern( 'shop-categories', $saved );
+		$this->assertStringContainsString( 'Candles', $grid );
+		$this->assertStringContainsString( 'Holders', $grid );
+	}
+
+	/**
 	 * Data for test_a_section_with_content_of_the_owner_always_shows().
 	 *
 	 * @return array[]

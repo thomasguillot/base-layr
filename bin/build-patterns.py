@@ -548,18 +548,8 @@ def shop_categories():
                  self_closing("woocommerce/category-title", {"level": 3, "isLink": True, "backgroundColor": "background", "textColor": "foreground", "fontSize": "sm"})))],
                    "base-layr-categories", align="wide", layout=grid_layout(4, "9rem"), gap=spacing("30")),
          ], gap="50", from_shop=True),
-         setup="""$base_layr_categories = get_terms(
-	array(
-		'taxonomy' => 'product_cat',
-		'fields'   => 'ids',
-		'number'   => 4,
-		'orderby'  => 'count',
-		'order'    => 'DESC',
-		'parent'   => 0,
-		'exclude'  => base_layr_untouched_default_category_ids(),
-	)
-);
-if ( ! $base_layr_categories || is_wp_error( $base_layr_categories ) ) {
+         setup="""$base_layr_categories = base_layr_top_category_ids();
+if ( ! $base_layr_categories ) {
 	$base_layr_categories = array( 0 );
 }""")
 
