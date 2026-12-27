@@ -11,9 +11,14 @@
 
 $base_layr_attributes = function_exists( 'wc_get_attribute_taxonomies' ) ? array_slice( wc_get_attribute_taxonomies(), 0, 3 ) : array();
 
-$base_layr_no_results = array( __( 'No products found', 'base-layr' ), __( 'Try another word or fewer filters.', 'base-layr' ) );
-if ( function_exists( 'base_layr_newest_product_id' ) && ! base_layr_newest_product_id() ) {
-	$base_layr_no_results = array( __( 'No products yet', 'base-layr' ), __( 'The first ones will show here.', 'base-layr' ) );
+$base_layr_no_results = array( __( 'No products yet', 'base-layr' ), __( 'The first ones will show here.', 'base-layr' ) );
+if ( function_exists( 'base_layr_newest_product_id' ) && base_layr_newest_product_id() ) {
+	$base_layr_filtered = base_layr_is_product_list_filtered();
+	if ( is_search() ) {
+		$base_layr_no_results = array( __( 'No products found', 'base-layr' ), $base_layr_filtered ? __( 'Try another word or fewer filters.', 'base-layr' ) : __( 'Try another word.', 'base-layr' ) );
+	} elseif ( $base_layr_filtered ) {
+		$base_layr_no_results = array( __( 'No products found', 'base-layr' ), __( 'Try fewer filters.', 'base-layr' ) );
+	}
 }
 ?>
 <!-- wp:columns {"align":"wide","className":"base-layr-shop","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|60"}}}} -->

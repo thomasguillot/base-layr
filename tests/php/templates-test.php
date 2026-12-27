@@ -298,6 +298,24 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A blog without posts and an empty category have no word to change.
+	 */
+	public function test_an_empty_list_of_posts_suggests_another_word_to_a_search_only() {
+		$shown = static function () {
+			ob_start();
+			include get_theme_file_path( 'patterns/hidden-posts-grid.php' );
+			return do_blocks( ob_get_clean() );
+		};
+
+		$this->go_to( home_url( '/' ) );
+		$this->assertStringContainsString( 'Nothing here yet', $shown() );
+		$this->assertStringNotContainsString( 'another word', $shown() );
+
+		$this->go_to( add_query_arg( 's', 'nothing', home_url( '/' ) ) );
+		$this->assertStringContainsString( 'Try another word.', $shown() );
+	}
+
+	/**
 	 * Shop patterns are made of blocks that only WooCommerce has.
 	 *
 	 * @group no-shop

@@ -650,6 +650,20 @@ if ( ! function_exists( 'base_layr_hide_empty_shop_section' ) ) :
 endif;
 add_filter( 'render_block_core/group', 'base_layr_hide_empty_shop_section', 10, 2 );
 
+if ( ! function_exists( 'base_layr_is_product_list_filtered' ) ) :
+	/**
+	 * Says whether the visitor has set a product filter.
+	 *
+	 * @since Base Layr 1.0.2
+	 *
+	 * @return bool
+	 */
+	function base_layr_is_product_list_filtered() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only looks at which parameters the address has.
+		return (bool) preg_grep( '/^(min_price|max_price|rating_filter|categories|tags|brands|filter_.+)$/', array_keys( $_GET ) );
+	}
+endif;
+
 if ( ! function_exists( 'base_layr_register_shop_pattern_category' ) ) :
 	/**
 	 * Registers the pattern category of the shop patterns.

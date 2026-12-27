@@ -9,6 +9,10 @@
  * @since Base Layr 1.0.0
  */
 
+$base_layr_no_posts = array( __( 'Nothing here yet', 'base-layr' ), __( 'New posts will show here.', 'base-layr' ) );
+if ( is_search() ) {
+	$base_layr_no_posts = array( __( 'Nothing found', 'base-layr' ), __( 'No posts matched. Try another word.', 'base-layr' ) );
+}
 ?>
 <!-- wp:query {"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-query alignwide"><!-- wp:post-template {"layout":{"type":"grid","columnCount":null,"minimumColumnWidth":"18rem"}} -->
@@ -34,11 +38,11 @@
 <!-- wp:query-no-results -->
 <!-- wp:group {"className":"is-style-alert","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-alert"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Nothing found', 'base-layr' ); ?></p>
+<p><?php echo esc_html( $base_layr_no_posts[0] ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'No posts matched. Try another word.', 'base-layr' ); ?></p>
+<p><?php echo esc_html( $base_layr_no_posts[1] ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- /wp:query-no-results --></div>

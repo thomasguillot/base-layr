@@ -403,12 +403,45 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	 * In a shop without products there are no filters to blame.
 	 */
 	public function test_an_empty_shop_does_not_ask_for_fewer_filters() {
-		$this->go_to( get_post_type_archive_link( 'product' ) );
-		$this->assertStringContainsString( 'No products yet', $this->shown_pattern( 'hidden-shop-products' ) );
-
-		$this->create_product();
 		$this->go_to( add_query_arg( 'min_price', 900, get_post_type_archive_link( 'product' ) ) );
-		$this->assertStringContainsString( 'Try another word or fewer filters.', $this->shown_pattern( 'hidden-shop-products' ) );
+		$this->assertStringContainsString( 'No products yet', $this->shown_pattern( 'hidden-shop-products' ) );
+	}
+
+	/**
+	 * Data for test_an_empty_list_of_products_blames_only_what_the_visitor_asked_for().
+	 *
+	 * @return array[]
+	 */
+	public function data_empty_product_lists() {
+		return array(
+			'a category'          => array( array(), 'No products yet' ),
+			'a filter'            => array( array( 'min_price' => 900 ), 'Try fewer filters.' ),
+			'a search'            => array( array( 's' => 'nothing' ), 'Try another word.' ),
+			'a search and filter' => array(
+				array(
+					's'         => 'nothing',
+					'min_price' => 900,
+				),
+				'Try another word or fewer filters.',
+			),
+		);
+	}
+
+	/**
+	 * A category without products has no word and no filter to change.
+	 *
+	 * @dataProvider data_empty_product_lists
+	 *
+	 * @param array  $query    What the visitor asked for.
+	 * @param string $expected Text of the empty list.
+	 */
+	public function test_an_empty_list_of_products_blames_only_what_the_visitor_asked_for( $query, $expected ) {
+		$this->create_product();
+		$category = self::factory()->term->create( array( 'taxonomy' => 'product_cat' ) );
+		$url      = isset( $query['s'] ) ? add_query_arg( 'post_type', 'product', home_url( '/' ) ) : get_term_link( $category );
+		$this->go_to( add_query_arg( $query, $url ) );
+
+		$this->assertStringContainsString( $expected, $this->shown_pattern( 'hidden-shop-products' ) );
 	}
 
 	/**
