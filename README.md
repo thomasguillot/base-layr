@@ -143,13 +143,11 @@ git push
 
 Pushing to `alpha` publishes a pre-release on GitHub only. It works once the `release` branch exists.
 
-Versions 1.0.0 and 1.0.1 were uploaded by hand, before the `release` branch existed. semantic-release counts from the last tag, so both need their tag, on the commit their zip was built from, before the branch is pushed. Without them it would publish 1.0.0 or 1.0.1 a second time.
+Versions 1.0.0 and 1.0.1 were uploaded by hand, before the `release` branch existed. semantic-release counts from the last tag, so every version uploaded by hand needs its tag, on the commit its zip was built from, before the branch is pushed. Without it semantic-release would publish that version a second time. 1.0.0 and 1.0.1 are tagged. Create the branch from the last tag:
 
 ```sh
-git tag -m 1.0.0 1.0.0 7da11b3
-git tag -m 1.0.1 1.0.1 "$(git log -1 --format=%h --grep='^chore(release): 1.0.1')"
-git push origin main 1.0.0 1.0.1
-git push origin 1.0.1:refs/heads/release
+git fetch origin --tags
+git push origin '1.0.1^{commit}:refs/heads/release'
 ```
 
 That first push of `release` publishes nothing. The next `fix:` or `feat:` merged into it does, as 1.0.2 or 1.1.0.
