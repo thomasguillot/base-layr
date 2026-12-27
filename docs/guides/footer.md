@@ -20,4 +20,4 @@ Pick a footer and change what it says.
 4. To remove **Back to top**, click it, open **Options** in the toolbar and choose **Delete**.
 5. Choose **Save**.
 
-A footer that you saved with an earlier version has no **Back to top**. Click its design again under **Design** to get it, and put your own words back in.
+A footer that you saved with an earlier version has no **Back to top**. To add it, write a paragraph with these words, select them, choose **Link** in the toolbar, type `#` and press Enter. Or click the design again under **Design** and put your own words back in.

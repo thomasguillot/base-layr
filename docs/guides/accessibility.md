@@ -13,7 +13,7 @@ Base Layr aims for WCAG 2.2 level AA. It is tested by its author with automated 
 - Named navigation and search landmarks.
 - A search box that works with the keyboard alone, says how many results it has, and gives the focus back to the icon.
 - Text contrast of 4.5:1 or more in every palette, in light and dark, and field edges of 3:1 or more.
-- Transitions only for visitors who have not asked for reduced motion.
+- Nothing slides, grows or scrolls by itself for visitors who ask their device for less motion. Menus, the cart and the way back to the top are there at once.
 - Wide tables that scroll in their own box, which the keyboard can reach.
 
 ## Limits to know
