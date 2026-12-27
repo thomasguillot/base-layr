@@ -174,12 +174,27 @@ def custom_color(accent=None):
         "primaryActive": light_dark("color-mix(in oklab, var(--wp--preset--color--primary) 80%, black)", mix("primary", 80)) if a else mix("primary", 80),
     }
 
+# How long things move, by what they are for, and along which curve. The same in
+# Plastc, Base Layr and Gunnr. The stylesheets set the times to zero for visitors
+# who ask for reduced motion.
+MOTION = {
+    "press": "160ms",
+    "hover": "125ms",
+    "small": "200ms",
+    "large": "300ms",
+    "leave": "150ms",
+    "spin": "700ms",
+    "easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "easeDrawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+}
+
 # Values that differ between light and dark beyond the palette itself.
 # They mirror the `dark:` utilities on shadcn's Button, Input and Badge.
 CUSTOM = {
     "colorScheme": "light",
     "colorSchemeInverse": "dark",
     "badgeRadius": radius("full"),
+    "motion": MOTION,
     "color": {
         **custom_color(),
         "outlineBackground": light_dark(color("background"), mix("input", 30)),

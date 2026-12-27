@@ -129,9 +129,12 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 	cursor: pointer;
 }
 
-.base-layr-search-close:hover {
-	background-color: var(--wp--custom--color--ghost-hover);
-	color: var(--wp--preset--color--accent-foreground);
+@media (hover: hover) and (pointer: fine) {
+
+	.base-layr-search-close:hover {
+		background-color: var(--wp--custom--color--ghost-hover);
+		color: var(--wp--preset--color--accent-foreground);
+	}
 }
 
 .base-layr-search-close:focus-visible {
@@ -239,7 +242,7 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 	color: var(--wp--preset--color--accent-foreground);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 
 	.base-layr-search-results:not([data-keys]) .base-layr-search-option:hover {
 		background-color: var(--wp--preset--color--accent);
@@ -272,42 +275,14 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 
 @media (prefers-reduced-motion: no-preference) {
 
-	.base-layr-search,
-	.base-layr-search::backdrop {
-		opacity: 0;
-		transition: opacity 0.1s ease-out, transform 0.1s ease-out, overlay 0.1s allow-discrete, display 0.1s allow-discrete;
-	}
-
-	.base-layr-search[open],
-	.base-layr-search[open]::backdrop {
-		opacity: 1;
-		transition-duration: 0.15s;
-	}
-
-	.base-layr-search-body {
-		transition: height 0.15s ease-out;
-	}
-
 	.base-layr-search[data-looking] .base-layr-search-icon {
-		animation: base-layr-search-spin 0.8s linear infinite;
+		animation: base-layr-search-spin var(--wp--custom--motion--spin) linear infinite;
 	}
 
 	@keyframes base-layr-search-spin {
 
 		to {
-			transform: rotate(1turn);
-		}
-	}
-
-	@starting-style {
-
-		.base-layr-search[open] {
-			opacity: 0;
-			transform: translateY(-0.5rem) scale(0.98);
-		}
-
-		.base-layr-search[open]::backdrop {
-			opacity: 0;
+			rotate: 1turn;
 		}
 	}
 }

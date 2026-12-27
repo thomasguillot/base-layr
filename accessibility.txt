@@ -98,6 +98,7 @@ WordPress provides the styles for this class to block themes. Enter `screen-read
 * Named landmarks for every navigation region and every search form.
 * Text contrast of 4.5:1 or more in every palette, in Light and Dark, and field edges of 3:1 or more.
 * Transitions only run when the visitor has not asked for reduced motion.
+* A Back to top link in the footer. After it, the Tab key starts from the top of the page.
 * A table that is wider than the screen scrolls inside its own box, which the keyboard can reach.
 
 == Accessibility Help Contact ==

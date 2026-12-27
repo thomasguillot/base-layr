@@ -77,6 +77,8 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * Shipping and Returns holds placeholders in brackets instead of made-up terms, so that no shop publishes terms it did not write.
 * The default product category counts as a category once you rename it. The Shop by Category section leaves it out while it is still "Uncategorized".
 * The description of Product Hero says where to pick another product.
+* Both footers have a Back to top link. A footer you have saved stays as it is.
+* Buttons, menus and the cart move at one pace. Buttons shrink a little when pressed, and the small-screen menu slides in. With reduced motion set on the device, they do not move.
 * The screenshot shows the name of the theme.
 * accessibility.txt sends problem reports to the support forum only.
 
