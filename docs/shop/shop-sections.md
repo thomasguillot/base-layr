@@ -21,15 +21,15 @@ A section with nothing to show stays hidden from visitors. The editor always sho
 | Sale Banner | Two products on sale | A product is on sale |
 | Customer Reviews | The three latest reviews | There is an approved review |
 | Shop by Category | A band of categories | A category has products. The default one counts once you rename it |
-| Category Grid | Your four largest categories as pictures | You had categories with products when you added it |
+| Category Grid | Your four largest categories as pictures | A category has products. The default one counts once you rename it |
 | Shipping and Returns | Three promises and questions | Always |
 | Shop Home Page | Product Hero, Shop by Category and New Arrivals | Each part follows its own rule |
 
-A hidden section, other than **Category Grid**, shows by itself once there is something for it. If you replace its product block or add a block of your own to it, it always shows.
+A hidden section shows by itself once there is something for it. If you replace its product block or add a block of your own to it, it always shows.
 
-**Category Grid** picks the categories when you add it. Add it after your products are in their categories. To change the choice, delete it and add it again.
+**Category Grid** picks the categories when you add it. If you have none yet, it shows your largest ones once you do, and the editor asks you to choose a category until then. To change a choice made when you added it, delete the pattern and add it again.
 
-**Shipping and Returns** holds example terms, such as free shipping over $100. Replace them with yours before you publish.
+**Shipping and Returns** holds placeholders in square brackets, such as **Free over [amount]**. Put your own terms in their place before you publish. The section always shows, brackets and all.
 
 To show another product in **Product Hero**, select the product block and choose another in its settings.
 
