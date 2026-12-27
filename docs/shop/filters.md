@@ -13,6 +13,7 @@ The shop page has filters for category, price, rating, availability and your fir
 
    <!-- site: Shot name="filters-1" alt="The Shop Products pattern in the Product Catalog template with a Size Filter added after the other filters" -->
 
-5. Choose **Save**.
+5. The heading of the new filter is larger than the others. Click it, and under **Font Size** choose **Small**.
+6. Choose **Save**.
 
 Use a wide window. In a narrow one the editor shows the filters as a button only.

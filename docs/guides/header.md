@@ -12,6 +12,8 @@ Swap the header for the one with a button, and put your own words in it.
 1. Go to **Appearance**, **Editor**, **Patterns**. Under **All template parts**, open **Header**.
 2. In the sidebar, under **Design**, click **Header with a Button**.
 
+   With WooCommerce the list holds other designs too. The two above are the theme's own.
+
    <!-- site: Shot name="header-1" alt="The header template part open with the two designs in the sidebar" -->
 
 3. Click the line of news and type your own. Select its link and the button, and give each an address.

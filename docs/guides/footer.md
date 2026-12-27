@@ -12,6 +12,8 @@ Pick a footer and change what it says.
 1. Go to **Appearance**, **Editor**, **Patterns**. Under **All template parts**, open **Footer**.
 2. In the sidebar, under **Design**, click the one you want.
 
+   With WooCommerce the list holds other designs too. The two above are the theme's own.
+
    <!-- site: Shot name="footer-1" alt="The footer template part with the two footer designs in the sidebar" -->
 
 3. To change the credit, click **Built with WordPress** and type over it. The headings **Menu**, **Topics** and **Latest posts** are text too. If they are locked, choose **Edit pattern** first.

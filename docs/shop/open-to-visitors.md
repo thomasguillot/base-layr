@@ -1,6 +1,6 @@
 # Open the shop to visitors
 
-WooCommerce hides a new shop behind a **Coming soon** page. You see the site as usual, visitors do not.
+WooCommerce hides a new shop behind a **Coming soon** page. You see the shop as usual, visitors do not.
 
 <!-- site: Shot name="open-to-visitors-1" alt="The Coming soon page a visitor sees, with the site name, a line of text and a Log in button" -->
 
@@ -13,4 +13,9 @@ WooCommerce hides a new shop behind a **Coming soon** page. You see the site as 
 
 3. Choose **Save changes**.
 
-To hide only the shop, keep **Coming soon** and tick **Apply to store pages only**.
+## Close it again
+
+1. Choose **Coming soon** and then **Save changes**.
+2. A window asks you to confirm. Choose **Switch**.
+
+The **Apply to store pages only** switch under **Coming soon** decides what is hidden. When it is on, visitors still see the rest of your site. When it is off, they see the **Coming soon** page everywhere. Set it before you save.

@@ -8,7 +8,7 @@ A template is the layout around your content. The change shows everywhere the te
 
 1. Go to **Appearance**, **Editor**, **Templates**.
 
-   <!-- site: Shot name="templates-1" alt="The list of templates with a short description of each" -->
+   <!-- site: Shot name="templates-1" alt="The list of templates, each with a preview and its name" -->
 
 2. Open a template and click the page to edit it.
 3. Click the part you want to change. If the sidebar shows **Edit pattern**, choose it to reach the blocks inside.
