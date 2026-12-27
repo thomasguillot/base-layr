@@ -17,8 +17,8 @@ The starting point is grayscale, with hairline borders, soft corners and compact
 
 Under Appearance, Editor, Styles:
 
-* Styles: Light (the default) and Dark, each with default, sharp or round corners.
-* Palettes: four grays (Neutral, Zinc, Stone, Slate), each alone or with one of five accents (Blue, Violet, Rose, Orange, Emerald). Every palette works in Light and Dark.
+* Styles: Default, which is light, and Dark, each also with sharp or round corners.
+* Palettes: four grays (Neutral, Zinc, Stone, Slate), each alone or with one of five accents (Blue, Violet, Rose, Orange, Emerald). Neutral alone is listed as Default. Every palette works in Light and Dark.
 
 Pick the style first, then the palette. A style replaces the palette; a palette leaves the style alone.
 
@@ -68,6 +68,8 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * Best Sellers shows only when a product it can list is sold. Sales of hidden or out of stock products no longer put it over products nobody has bought.
 * An empty blog, archive or category says that there is nothing yet. Another word or fewer filters are only suggested after a search or a filter.
 * On phones, table cells with sentences wrap instead of running off to the side.
+* Category Grid added before your first category fills up once you have categories.
+* Shipping and Returns holds placeholders in brackets instead of made-up terms, so that no shop publishes terms it did not write.
 * The default product category counts as a category once you rename it. The Shop by Category section leaves it out while it is still "Uncategorized".
 
 = 1.0.1 =
