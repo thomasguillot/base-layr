@@ -145,8 +145,15 @@ const importLogo = async ( page, { width, height } ) => {
 		path: file,
 		clip: { x: 0, y: 0, width, height },
 	} );
-	const id = wp( 'media', 'import', file, '--porcelain' ).trim();
+	// A PHP notice can come before the ID.
+	const id = wp( 'media', 'import', file, '--porcelain' )
+		.trim()
+		.split( '\n' )
+		.pop();
 	fs.rmSync( file );
+	if ( ! /^\d+$/.test( id ) ) {
+		throw new Error( `wp media import printed no ID: ${ id }` );
+	}
 	return id;
 };
 

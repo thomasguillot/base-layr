@@ -95,7 +95,7 @@ function properties( { settings = {} } ) {
 
 // Every pair of a text and a background color that a node sets, hover and pressed included.
 function ownPairs( name, node ) {
-	const states = [ '', ':hover', ':focus', ':active' ];
+	const states = [ '', ':hover', ':focus', ':focus-visible', ':active' ];
 	return states.flatMap( ( state ) => {
 		const color = ( state ? node[ state ] : node )?.color;
 		const text = color?.text ?? node.color?.text;

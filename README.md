@@ -89,7 +89,7 @@ WordPress caches a theme's patterns by version. After changing one, set `WP_DEVE
 
 ## Development
 
-The theme has no build step of its own. The tools below only check it, and none of them ship. They need Node 26, PHP 8.3 with Composer, Python 3, ShellCheck, WP-CLI and rsync.
+The theme has no build step of its own. The tools below only check it, and none of them ship. They need Node 22.22 or later, PHP 8.3 with Composer, Python 3, ShellCheck, WP-CLI and rsync.
 
 ```sh
 npm install
@@ -106,7 +106,7 @@ npm run test:contrast                 # text and focus colors of every style, in
 npm run release:archive               # release/base-layr.zip, with a list of its files
 ```
 
-The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/base-layr-tests`; set `BASE_LAYR_TESTS_DIR` to use another folder, for the script and for the tests. Run it again after changing a version at its top. The site there runs the theme from `release/`, so build the archive again after a change.
+The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/base-layr-tests`; set `BASE_LAYR_TESTS_DIR` to use another folder and `BASE_LAYR_TESTS_PORT` to use a port other than 8889, for the script and for the tests. Run it again after changing a version at its top. The site there runs the theme from `release/`, so build the archive again after a change.
 
 ```sh
 docker run -d --name base-layr-db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8

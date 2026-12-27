@@ -1,6 +1,7 @@
 /**
  * The WordPress site that bin/install-wordpress.sh sets up, for the tests that
- * need a browser. BASE_LAYR_TESTS_DIR is the folder it is in.
+ * need a browser. BASE_LAYR_TESTS_DIR is the folder it is in, and
+ * BASE_LAYR_TESTS_PORT the port it answers on.
  */
 
 import net from 'node:net';
@@ -8,7 +9,7 @@ import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 
 export const SLUG = 'base-layr';
-export const PORT = 8889;
+export const PORT = Number( process.env.BASE_LAYR_TESTS_PORT ?? 8889 );
 export const SITE = `http://127.0.0.1:${ PORT }`;
 
 const wordpress = path.join(
