@@ -18,7 +18,7 @@ Upload Base Layr to your site and activate it.
 3. Choose **Activate**.
 4. Open your site. It shows your latest posts under a header and a footer.
 
-   <!-- site: Shot name="install-2" alt="The front page of a new site with Base Layr, showing the site title, a menu, a search field and one post card under the heading Latest posts" -->
+   <!-- site: Shot name="install-2" alt="The front page of a new site with Base Layr, showing the site title, a menu, a search icon and one post card under the heading Latest posts" -->
 
 Your posts and pages stay as they are. To go back, activate your old theme.
 

@@ -24,9 +24,9 @@ Give a button, a card or a table another look.
 | Icon | Tile |
 | Image, Featured Image | Bordered |
 | Separator | Dashed |
-| Search | Outline Button |
+| Search | Outline Button; Icon |
 
-**Fill** is the first style of a button, the one it has until you pick another.
+**Fill** is the first style of a button, the one it has until you pick another. **Icon** turns a Search block into an icon that opens [a search box](../guides/header.md#the-search).
 
 To see them together, add the **Component Showcase** pattern to a draft page.
 

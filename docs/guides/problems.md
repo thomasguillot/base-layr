@@ -22,6 +22,10 @@ The editor shows them. Visitors do not see them in a menu that lists your pages.
 
 Below 960 pixels wide, a row of links does not fit beside the rest of the header.
 
+## The search shows no results while I type
+
+The search box asks your site through the WordPress REST API. Some security plugins close it to visitors. Allow `wp/v2/search` in the plugin, and with WooCommerce `wc/store/v1/products`. Pressing Enter works either way.
+
 ## My logo looks small
 
 [Set its width](logo-size.md).

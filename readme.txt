@@ -28,6 +28,8 @@ Section styles for the Group block, Inverted, Muted and Inset, give a page rhyth
 
 Set a logo in the Site Editor under Design, Identity, and both headers show it before the site title. If the logo holds the name already, remove the Site Title block from the header.
 
+The search icon in the header opens a search box, also with Ctrl+K or ⌘K. It shows pages, posts and products while you type. The results come from your own site, no other service is involved. The icon is the Search block with the Icon style. Pick the Default style to have a field instead.
+
 The Page, No Title template is for pages whose content brings its own heading. On small screens the menu opens as a sheet, which is the Navigation Overlay template part and can be edited in the Site Editor. Both headers switch to this overlay menu from 600 to 959 pixels wide as well.
 
 The contact and newsletter patterns use links and buttons, not a form. Put a form block from a plugin in their place if you have one.
@@ -39,7 +41,7 @@ The theme works without WooCommerce. With it, the shop is designed in the same s
 * Templates: product catalog, product categories, tags, brands and attributes, product search, single product, cart, checkout, order confirmation, my account and coming soon. The mini cart and the checkout header are template parts.
 * Patterns, in the Base Layr Shop category: a product hero, featured products, new arrivals, best sellers, a category grid, shop by category, a sale banner, customer reviews, shipping and returns, and a shop home page. They fill themselves with your products, categories and reviews. A section about a sale, featured products, best sellers or reviews shows once your shop has them.
 * The shop page has filters for the first three product attributes. You can add more in the Site Editor.
-* Both headers show an account link and the cart.
+* Both headers show an account link and the cart. The search finds products too, with their prices.
 
 While WooCommerce is not active, its styles do not load and its templates and patterns do not show in the editor, apart from any templates you have edited.
 
@@ -64,6 +66,8 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 == Changelog ==
 
 = 1.0.2 =
+* The search in the header is an icon that opens a search box, with results while you type. The Search block has a new style for it, Icon. Header with a Button has the icon too.
+* The small-screen menu no longer holds a search field, because the search icon is in the header at every width. Headers and menus you have saved stay as they are.
 * Product Hero and Shop Home Page no longer pick a product that is hidden from the shop or protected by a password.
 * Best Sellers shows only when a product it can list is sold. Sales of hidden or out of stock products no longer put it over products nobody has bought.
 * An empty blog, archive or category says that there is nothing yet. Another word or fewer filters are only suggested after a search or a filter.
