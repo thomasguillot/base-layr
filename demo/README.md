@@ -4,8 +4,7 @@ Base Layr, the agency, is a fictional web design and development agency in the f
 
 ## Seed an env
 
-Use a WordPress site with no content of its own, with this theme available as `wp-content/themes/base-layr`. In the commands below, replace `<container>` with the env's container name. In a Newspack workspace env the theme is linked in with `docker exec <container> /var/scripts/link-repos.sh`.
-
+Use a WordPress site with no content of its own, with this theme available as `wp-content/themes/base-layr`. In the commands below, replace `<container>` with the env's container name.
 ```sh
 docker exec <container> sh -c "cd /var/www/html && wp plugin deactivate --all --allow-root && wp theme activate base-layr --allow-root"
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/base-layr/demo/seed.php --allow-root"
