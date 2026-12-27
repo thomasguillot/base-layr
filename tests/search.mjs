@@ -308,6 +308,39 @@ const tests = {
 		assert.equal( await isOpen(), false );
 	},
 
+	async 'closes with a cross on a touch screen and with Esc elsewhere'( {
+		browser,
+	} ) {
+		const seen = [];
+		// Firefox has no emulation of a touch screen.
+		const screens =
+			browser.browserType().name() === 'firefox'
+				? [ false ]
+				: [ false, true ];
+		for ( const isTouch of screens ) {
+			const page = await browser.newPage( {
+				hasTouch: isTouch,
+				isMobile: isTouch || undefined,
+				viewport: { width: 390, height: 760 },
+			} );
+			await page.goto( SITE );
+			await page.click( ICON );
+			const close = page.getByRole( 'button', {
+				name: 'Close',
+				exact: true,
+			} );
+			assert.equal( await close.locator( 'kbd' ).isVisible(), ! isTouch );
+			assert.equal( await close.locator( 'svg' ).isVisible(), isTouch );
+			await page.waitForTimeout( 300 );
+			seen.push( await close.boundingBox() );
+			await close.click();
+			assert.equal( await page.locator( FIELD ).isVisible(), false );
+			await page.close();
+		}
+		assert.ok( seen[ 0 ].width >= 24 && seen[ 0 ].height >= 24 );
+		assert.deepEqual( seen.at( -1 ), seen[ 0 ] );
+	},
+
 	async 'leads to the search page without JavaScript'( { browser } ) {
 		const page = await browser.newPage( { javaScriptEnabled: false } );
 		await page.goto( SITE );

@@ -138,13 +138,17 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 	outline-offset: -2px;
 }
 
+.base-layr-search-close > :is(kbd, svg) {
+	grid-area: 1 / 1;
+}
+
 .base-layr-search-close kbd {
 	font-size: var(--wp--preset--font-size--xs);
 	line-height: 1rem;
 }
 
 .base-layr-search-close svg {
-	display: none;
+	visibility: hidden;
 }
 
 .base-layr-search-body {
@@ -243,14 +247,14 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 	}
 }
 
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
 
 	.base-layr-search-close kbd {
-		display: none;
+		visibility: hidden;
 	}
 
 	.base-layr-search-close svg {
-		display: block;
+		visibility: visible;
 	}
 }
 

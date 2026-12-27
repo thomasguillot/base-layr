@@ -222,7 +222,7 @@ if ( ! function_exists( 'base_layr_print_search_dialogs' ) ) :
 			<?php foreach ( $dialog['query'] as $name => $value ) : ?>
 		<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
 			<?php endforeach; ?>
-		<button class="base-layr-search-close" type="button"><span class="screen-reader-text"><?php echo esc_html_x( 'Close', 'Button of the search dialog', 'base-layr' ); ?></span> <kbd><?php echo esc_html_x( 'Esc', 'Name of the Escape key', 'base-layr' ); ?></kbd><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+		<button class="base-layr-search-close" type="button"><span class="screen-reader-text"><?php echo esc_html_x( 'Close', 'Button of the search dialog', 'base-layr' ); ?></span><kbd aria-hidden="true"><?php echo esc_html_x( 'Esc', 'Name of the Escape key', 'base-layr' ); ?></kbd><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 11.8l6.1-6.3-1.1-1-6.1 6.2-6.1-6.2-1.1 1 6.1 6.3-6.5 6.7 1.1 1 6.5-6.6 6.5 6.6 1.1-1z"></path></svg></button>
 	</form>
 	<div class="base-layr-search-body">
 		<div class="base-layr-search-scroller">
