@@ -478,9 +478,10 @@ for ( const button of buttons ) {
 	} );
 }
 
+// A browser that fills in a form sends key events without a key.
 document.addEventListener( 'keydown', ( event ) => {
 	const isShortcut =
-		event.key.toLowerCase() === 'k' &&
+		event.key?.toLowerCase() === 'k' &&
 		( isMac ? event.metaKey && ! event.ctrlKey : event.ctrlKey ) &&
 		! event.altKey &&
 		! event.shiftKey;

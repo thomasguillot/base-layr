@@ -168,10 +168,6 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 	padding: 0.5rem 0.5rem 0;
 }
 
-.base-layr-search[data-looking] [role="group"] {
-	opacity: 0.6;
-}
-
 .base-layr-search-message {
 	margin: 0;
 	padding: 1rem;
@@ -209,6 +205,10 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 	color: var(--wp--preset--color--muted-foreground);
 	font-weight: 400;
 	font-variant-numeric: tabular-nums;
+}
+
+.base-layr-search[data-looking] [role="group"] .base-layr-search-option {
+	color: var(--wp--preset--color--muted-foreground);
 }
 
 .base-layr-search-results > .base-layr-search-option {
