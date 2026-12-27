@@ -587,19 +587,20 @@ def shop_reviews():
 
 
 def shop_help():
+    # Terms in brackets, so that a shop cannot publish invented ones as its own.
     promises = [
-        ("payment", "Free over $100", "Below that, standard shipping is a flat $6."),
-        ("calendar", "Out the door in a day", "Orders placed before noon leave the same day."),
-        ("shield", "30 days to change your mind", "Send it back as it arrived and we refund the price."),
+        ("payment", "Free over [amount]", "[What standard shipping costs below that amount.]"),
+        ("calendar", "Out the door in [time]", "[Which orders leave within that time.]"),
+        ("shield", "[Number] days to change your mind", "[The state an item has to come back in, and what you refund.]"),
     ]
     questions = [
-        ("How long does shipping take?", "Three to five working days in the country, one to two weeks elsewhere. You get a tracking link when the parcel leaves."),
-        ("How do I return something?", "Write to us with your order number. We send a label, and the refund follows within two days of the parcel arriving."),
-        ("Can I change an order?", "Yes, until it is packed. Reply to the confirmation email as soon as you can."),
-        ("Which ways to pay do you take?", "Cards, and the wallets on your phone. Everything is listed at checkout before you decide."),
+        ("How long does shipping take?", "[How long delivery takes at home and abroad, and whether there is a tracking link.]"),
+        ("How do I return something?", "[How to start a return, who pays for it, and when the refund arrives.]"),
+        ("Can I change an order?", "[Until when an order can be changed, and how to ask.]"),
+        ("Which ways to pay do you take?", "[The ways to pay you accept.]"),
     ]
 
-    return shop_pattern("help", "Shipping and Returns", "Three promises about shipping and returns above a list of questions that open to show their answers.",
+    return shop_pattern("help", "Shipping and Returns", "Three promises about shipping and returns above a list of questions that open to show their answers. The text in brackets is a placeholder: put your own terms there before you publish.",
          "shipping, returns, faq, questions, delivery, help, shop",
          section([
              group([group([icon(i), group([heading(3, t, size="base"), paragraph(d, "is-style-muted")], layout=STACK, gap=spacing("10"))], layout=STACK, gap=spacing("30")) for i, t, d in promises],
@@ -607,7 +608,7 @@ def shop_help():
              columns([
                  column([group([
                      heading(2, "Shipping and returns", size="display-sm"),
-                     paragraph("If your question is not here, a person answers the email.", "is-style-lead", size="base"),
+                     paragraph("[Who answers other questions, and how soon.]", "is-style-lead", size="base"),
                      buttons([button("Contact us", "is-style-outline")]),
                  ], gap=spacing("30"))], width="38%"),
                  column([group([details(q, a, i == 0) for i, (q, a) in enumerate(questions)], gap="0")], width="62%"),
