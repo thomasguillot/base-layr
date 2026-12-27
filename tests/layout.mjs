@@ -1,6 +1,6 @@
 /**
  * Checks in a browser that names and words of any length fit on the screen, next to
- * a logo as well: the search field, the account, the cart and the menu of both
+ * a logo as well: the search, the account, the cart and the menu of both
  * headers stay in reach, with and without WooCommerce, and no page scrolls
  * sideways. A logo of any shape stays large enough to read.
  *
@@ -89,7 +89,7 @@ const outOfReach = () => {
 		'.wp-block-site-title a',
 		'.wp-block-navigation__responsive-container-open',
 		'.wp-block-page-list > li:last-child > a',
-		'.wp-block-search__input',
+		'.wp-block-search__button',
 		'.wp-block-button__link',
 		'.wc-block-customer-account__link',
 		'.wc-block-mini-cart__button',
@@ -293,7 +293,7 @@ try {
 				.locator( '.wp-site-blocks > header .wp-block-site-title a' )
 				.first()
 				.focus();
-			const stops = await pressTab( store ? 3 : 2 );
+			const stops = await pressTab( store ? 4 : 2 );
 			if ( stops.some( ( left, i ) => left < stops[ i - 1 ] ) ) {
 				problems.push(
 					`${ header }: the Tab key goes to ${ stops.join( ', ' ) }`

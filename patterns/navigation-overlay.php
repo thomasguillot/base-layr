@@ -4,7 +4,7 @@
  * Slug: base-layr/navigation-overlay
  * Categories: navigation
  * Block Types: core/template-part/navigation-overlay
- * Description: The small-screen menu as a sheet: the site title and a close button, the menu as a column of ghost items, and a search field.
+ * Description: The small-screen menu as a sheet: the site title and a close button, and the menu as a column of ghost items.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -18,7 +18,5 @@
 <!-- wp:navigation-overlay-close /--></div>
 <!-- /wp:group -->
 
-<!-- wp:navigation {"overlayMenu":"never","showSubmenuIcon":false,"submenuVisibility":"always","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"0.125rem"}},"ariaLabel":<?php echo serialize_block_attributes( _x( 'Menu', 'Accessible name of the navigation inside the small-screen menu', 'base-layr' ) ); ?>} /-->
-
-<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'base-layr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>,"buttonPosition":"no-button"} /--></div>
+<!-- wp:navigation {"overlayMenu":"never","showSubmenuIcon":false,"submenuVisibility":"always","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"0.125rem"}},"ariaLabel":<?php echo serialize_block_attributes( _x( 'Menu', 'Accessible name of the navigation inside the small-screen menu', 'base-layr' ) ); ?>} /--></div>
 <!-- /wp:group -->

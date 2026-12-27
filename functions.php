@@ -8,14 +8,14 @@
 
 if ( ! function_exists( 'base_layr_setup' ) ) :
 	/**
-	 * Loads the theme stylesheet in the editors too.
+	 * Loads the theme stylesheets in the editors too.
 	 *
 	 * @since Base Layr 1.0.0
 	 *
 	 * @return void
 	 */
 	function base_layr_setup() {
-		add_editor_style( 'style.css' );
+		add_editor_style( array( 'style.css', 'assets/css/search.css' ) );
 	}
 endif;
 add_action( 'after_setup_theme', 'base_layr_setup' );
@@ -142,6 +142,8 @@ if ( ! function_exists( 'base_layr_make_table_scrollable_by_keyboard' ) ) :
 	}
 endif;
 add_filter( 'render_block_core/table', 'base_layr_make_table_scrollable_by_keyboard' );
+
+require get_parent_theme_file_path( 'inc/search.php' );
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require get_parent_theme_file_path( 'inc/woocommerce.php' );

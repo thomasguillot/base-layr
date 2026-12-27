@@ -808,6 +808,19 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 	max-width: 100%;
 }
 
+:is(.base-layr-header-icons, .base-layr-header-shop) {
+	flex: none;
+	margin-inline: -0.5rem;
+}
+
+:is(.base-layr-header-icons, .base-layr-header-shop) > * {
+	margin: 0;
+}
+
+.base-layr-header-menu > .wp-block-navigation:has(~ :is(.base-layr-header-icons, .base-layr-header-shop)) {
+	margin-inline-end: auto;
+}
+
 @media (min-width: 600px) {
 
 	.wp-site-blocks > header .base-layr-brand {
@@ -841,13 +854,26 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 		justify-content: flex-end;
 	}
 
+	.base-layr-header-menu > .wp-block-navigation:has(~ :is(.base-layr-header-icons, .base-layr-header-shop)) {
+		margin-inline-end: 0;
+	}
+
+	.wp-block-group:has(> .base-layr-header-icons) {
+		gap: 0;
+		justify-content: flex-end;
+	}
+
+	.base-layr-header-icons {
+		margin-inline: 0.5rem 0;
+	}
+
 	.base-layr-header-menu,
-	.wp-block-group:has(> .base-layr-header-search) {
+	.wp-block-group:has(> :is(.base-layr-header-icons, .base-layr-header-search)) {
 		reading-flow: flex-visual;
 	}
 
 	.base-layr-header-menu > .wp-block-navigation,
-	.wp-block-group:has(> .base-layr-header-search) > .wp-block-navigation {
+	.wp-block-group:has(> :is(.base-layr-header-icons, .base-layr-header-search, .base-layr-header-shop)) > .wp-block-navigation {
 		order: 1;
 	}
 }
@@ -886,6 +912,36 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 
 	.base-layr-header-search {
 		display: none;
+	}
+
+	.wp-block-group:has(> .base-layr-header-shop) {
+		gap: 0;
+		justify-content: flex-end;
+	}
+
+	:is(.base-layr-header-icons, .base-layr-header-shop) {
+		margin-inline: 0.25rem 0;
+	}
+}
+
+@media (max-width: 399px) {
+
+	.base-layr-header-menu:has(> :is(.base-layr-header-icons, .base-layr-header-shop)) .wp-block-button__link {
+		padding-inline: 0.5rem;
+	}
+
+	.base-layr-header-menu > :is(.base-layr-header-icons, .base-layr-header-shop) {
+		margin-inline-start: 0;
+	}
+
+	.wp-block-group:has(> .base-layr-header-menu > :is(.base-layr-header-icons, .base-layr-header-shop)) {
+		gap: 0.25rem;
+	}
+
+	:root .base-layr-header-menu :is(.wc-block-customer-account__link, .wc-block-mini-cart__button, .is-style-icon .wp-block-search__button, .wp-block-navigation__responsive-container-open) {
+		min-width: 2rem;
+		width: 2rem;
+		padding-inline: 0.25rem;
 	}
 }
 

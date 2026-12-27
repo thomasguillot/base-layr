@@ -743,6 +743,11 @@ variation("table-comparison.json", "Comparison", "comparison", ["core/table"], {
 variation("search-outline.json", "Outline Button", "outline-button", ["core/search"], {
     "css": "& .wp-block-search__button{background-color:var(--wp--custom--color--outline-background);border-color:var(--wp--custom--color--outline-border);color:var(--wp--preset--color--foreground);box-shadow:var(--wp--preset--shadow--xs);} & .wp-block-search__button:hover{background-color:var(--wp--custom--color--outline-hover);color:var(--wp--preset--color--accent-foreground);} & .wp-block-search__button:focus-visible{border-color:var(--wp--custom--color--focus-ring);box-shadow:0 0 0 3px var(--wp--custom--color--focus-ring);}",
 })
+# The look of the button and its dialog is in assets/css/search.css, which loads with
+# them. inc/search.php turns the block into the two.
+variation("search-icon.json", "Icon", "icon", ["core/search"], {
+    "css": "& .wp-block-search__button{background-color:transparent;color:inherit;} & .wp-block-search__button:hover{background-color:var(--wp--custom--color--ghost-hover);color:var(--wp--preset--color--accent-foreground);}",
+})
 variation("image-bordered.json", "Bordered", "bordered", ["core/image", "core/post-featured-image"], {
     "css": "& img{border:1px solid var(--wp--preset--color--border);border-radius:var(--wp--preset--border-radius--xl);}",
 })

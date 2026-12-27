@@ -6,7 +6,7 @@
  * Block Types: core/template-part/header
  * Keywords: header, menu, button, call to action, announcement
  * Viewport width: 1280
- * Description: A line of news above the site logo and title, the menu next to it and a button at the far end.
+ * Description: A line of news above the site logo and title, the menu next to it, and a button and icons at the far end.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -36,13 +36,16 @@
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 
+<!-- wp:group {"className":"base-layr-header-icons","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group base-layr-header-icons">
 <?php if ( class_exists( 'WooCommerce' ) ) : ?>
-<!-- wp:group {"className":"base-layr-header-shop","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group base-layr-header-shop"><!-- wp:woocommerce/customer-account {"displayStyle":"icon_only","iconStyle":"line","iconClass":"wc-block-customer-account__account-icon"} /-->
+<!-- wp:woocommerce/customer-account {"displayStyle":"icon_only","iconStyle":"line","iconClass":"wc-block-customer-account__account-icon"} /-->
 
-<!-- wp:woocommerce/mini-cart {"miniCartIcon":"bag","cartAndCheckoutRenderStyle":"removed"} /--></div>
-<!-- /wp:group -->
-<?php endif; ?></div>
+<!-- wp:woocommerce/mini-cart {"miniCartIcon":"bag","cartAndCheckoutRenderStyle":"removed"} /-->
+
+<?php endif; ?>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'base-layr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>,"buttonPosition":"button-only","buttonUseIcon":true,"className":"is-style-icon"} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
