@@ -2,14 +2,17 @@
 
 Let shoppers filter by another attribute, such as size.
 
-The shop page has filters for category, price, rating and your first three product attributes.
+The shop page has filters for category, price, rating, availability and your first three product attributes.
 
 ## Steps
 
 1. Go to **Appearance**, **Editor**, **Templates** and open **Product Catalog**.
-2. Open **Document Overview** and select **Product Filters**.
-3. Choose the plus button, add **Attribute Filter** and pick the attribute in its settings.
+2. Open **Document Overview**, open **Group**, select **Shop Products** and choose **Edit pattern**.
+3. In **Document Overview**, open **Shop Products** and its first **Column**, and select **Product Filters**.
+4. Choose the plus button at the end of the filters and pick the filter named after your attribute, such as **Size Filter**.
 
-   <!-- site: Shot name="filters-1" alt="The Product Catalog template with the filters selected and an Attribute Filter added" -->
+   <!-- site: Shot name="filters-1" alt="The Shop Products pattern in the Product Catalog template with a Size Filter added after the other filters" -->
 
-4. Choose **Save**.
+5. Choose **Save**.
+
+Use a wide window. In a narrow one the editor shows the filters as a button only.

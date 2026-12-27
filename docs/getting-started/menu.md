@@ -10,6 +10,8 @@ Until you change it, the menu lists all your published pages. The header, the fo
 2. Click a page in the list. A window says **Detach Page List**.
 3. Choose **Detach**. You can now add, move and remove items. New pages no longer join the menu by themselves.
 
+   With WooCommerce, the list now holds **Cart**, **Checkout** and **My account**. Remove them with their **Options** menu. The header already leads to the cart and the account.
+
    <!-- site: Shot name="menu-1" alt="The Detach Page List window over the Site Editor, with the Cancel and Detach buttons" -->
 
 4. To add a link, choose the plus button under the list. To move or remove one, use its **Options** menu.

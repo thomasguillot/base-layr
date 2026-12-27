@@ -31,7 +31,7 @@ A hidden section shows by itself once there is something for it. If you replace 
 
 **Shipping and Returns** holds placeholders in square brackets, such as **Free over [amount]**. Put your own terms in their place before you publish. The section always shows, brackets and all.
 
-To show another product in **Product Hero**, select the product block and choose another in its settings.
+To show another product in **Product Hero**, choose **Edit pattern**, open **Document Overview** and select **Product**. Choose **Edit selected product** in the toolbar, pick a product and choose **Done**.
 
 <!-- site: Shot name="shop-sections-1" alt="The Product Hero pattern with a large picture, name, price and add to cart" -->
 

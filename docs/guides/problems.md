@@ -16,7 +16,7 @@ Set it under **Settings**, **Reading**. See [Build your front page](../getting-s
 
 ## The menu in the editor lists Cart, Checkout and My account
 
-The editor shows them. Visitors do not see them in a menu that lists your pages.
+The editor shows them. Visitors do not see them in a menu that lists your pages. After you choose **Detach** they are ordinary links, and visitors see them: [remove them from the menu](../getting-started/menu.md).
 
 ## There is a menu button on my tablet
 
