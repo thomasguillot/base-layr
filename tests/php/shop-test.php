@@ -216,6 +216,33 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Data for test_best_sellers_ignore_sales_of_products_the_section_cannot_list().
+	 *
+	 * @return array[]
+	 */
+	public function data_unlisted_products() {
+		return array(
+			'hidden'       => array( array( 'catalog_visibility' => 'hidden' ) ),
+			'search only'  => array( array( 'catalog_visibility' => 'search' ) ),
+			'out of stock' => array( array( 'stock_status' => 'outofstock' ) ),
+		);
+	}
+
+	/**
+	 * The row would show products nobody has bought as the ones people buy most.
+	 *
+	 * @dataProvider data_unlisted_products
+	 *
+	 * @param array $props What keeps the sold product out of the row.
+	 */
+	public function test_best_sellers_ignore_sales_of_products_the_section_cannot_list( $props ) {
+		$this->create_product();
+		$this->create_product( array_merge( $props, array( 'total_sales' => 3 ) ) );
+
+		$this->assertSame( '', $this->shown_pattern( 'shop-best-sellers' ) );
+	}
+
+	/**
 	 * Data for test_a_section_with_content_of_the_owner_always_shows().
 	 *
 	 * @return array[]

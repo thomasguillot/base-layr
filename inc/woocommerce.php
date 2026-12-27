@@ -489,7 +489,8 @@ add_filter( 'render_block_core/terms-query', 'base_layr_unfilter_category_band' 
 
 if ( ! function_exists( 'base_layr_shop_has_sales' ) ) :
 	/**
-	 * Says whether a product was ever sold.
+	 * Says whether a product that Best Sellers can list was ever sold: one in the
+	 * catalog and not out of stock.
 	 *
 	 * @since Base Layr 1.0.1
 	 *
@@ -508,6 +509,18 @@ if ( ! function_exists( 'base_layr_shop_has_sales' ) ) :
 						'value'   => 0,
 						'compare' => '>',
 						'type'    => 'NUMERIC',
+					),
+					array(
+						'key'   => '_stock_status',
+						'value' => array( 'instock', 'onbackorder' ),
+					),
+				),
+				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+					array(
+						'taxonomy' => 'product_visibility',
+						'field'    => 'name',
+						'terms'    => 'exclude-from-catalog',
+						'operator' => 'NOT IN',
 					),
 				),
 			)

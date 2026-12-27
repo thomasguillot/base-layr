@@ -65,6 +65,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 = 1.0.2 =
 * Product Hero and Shop Home Page no longer pick a product that is hidden from the shop or protected by a password.
+* Best Sellers shows only when a product it can list is sold. Sales of hidden or out of stock products no longer put it over products nobody has bought.
 * An empty blog, archive or category says that there is nothing yet. Another word or fewer filters are only suggested after a search or a filter.
 * On phones, table cells with sentences wrap instead of running off to the side.
 * The default product category counts as a category once you rename it. The Shop by Category section leaves it out while it is still "Uncategorized".
