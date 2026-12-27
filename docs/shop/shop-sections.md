@@ -35,4 +35,4 @@ To show another product in **Product Hero**, choose **Edit pattern**, open **Doc
 
 <!-- site: Shot name="shop-sections-1" alt="The Product Hero pattern with a large picture, name, price and add to cart" -->
 
-<!-- site: Shot name="shop-sections-2" alt="The Category Grid and Customer Reviews patterns" -->
+<!-- site: Shot name="shop-sections-2" alt="Four categories as pictures with their names, above three product reviews with stars" -->
