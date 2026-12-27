@@ -41,6 +41,11 @@ const LOGOS = {
 
 const SENTENCE =
 	'<!-- wp:paragraph --><p>Two texts of the same length share the row in equal parts, whatever the width of the screen.</p><!-- /wp:paragraph -->';
+const CELL =
+	'A sentence in a table cell wraps in its column instead of running off to the side.';
+const TABLE = `<!-- wp:table --><figure class="wp-block-table is-fitting"><table><tbody><tr><td>${ CELL }</td><td>${ CELL }</td></tr></tbody></table></figure><!-- /wp:table -->`;
+const ROW = '<td>M</td><td>18</td><td>20</td><td>22</td>';
+const SIZES = `<!-- wp:table --><figure class="wp-block-table is-fitting"><table><tbody><tr>${ ROW }</tr></tbody></table></figure><!-- /wp:table -->`;
 const CONTENT = `
 <!-- wp:heading --><h2 class="wp-block-heading">${ LONG_WORD }</h2><!-- /wp:heading -->
 <!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>https://example.test/${ LONG_WORD }</li><!-- /wp:list-item --></ul><!-- /wp:list -->
@@ -49,7 +54,9 @@ const CONTENT = `
 <!-- wp:paragraph {"className":"is-style-badge"} --><p class="is-style-badge">${ LONG_WORD }</p><!-- /wp:paragraph -->
 <!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">${ LONG_WORD }</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
 <!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">${ LONG_WORD }</h3><!-- /wp:heading --><!-- wp:paragraph {"className":"is-style-badge"} --><p class="is-style-badge">Most popular</p><!-- /wp:paragraph --></div><!-- /wp:group -->
-<!-- wp:group {"className":"even","layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group even">${ SENTENCE.repeat( 2 ) }</div><!-- /wp:group -->`;
+<!-- wp:group {"className":"even","layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group even">${ SENTENCE.repeat( 2 ) }</div><!-- /wp:group -->
+${ TABLE }
+${ SIZES }`;
 
 // An order of a file with a long name. Prints its address and the IDs to delete.
 const ORDER = `
@@ -98,6 +105,13 @@ const outOfReach = () => {
 		);
 		return left < 0 || right > clientWidth || ! element.contains( front );
 	} );
+	for ( const table of document.querySelectorAll(
+		'.wp-block-table.is-fitting'
+	) ) {
+		if ( table.scrollWidth > table.clientWidth ) {
+			found.push( `a table, ${ table.scrollWidth }px wide` );
+		}
+	}
 	return scrollWidth > clientWidth
 		? [ ...found, `the page, ${ scrollWidth }px wide` ]
 		: found;

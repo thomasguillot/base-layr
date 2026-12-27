@@ -477,8 +477,12 @@ mark {
 	}
 
 	.wp-block-table table th,
-	.wp-block-table table td {
+	.wp-block-table.is-style-comparison table td {
 		white-space: nowrap;
+	}
+
+	.wp-block-table:not(.is-style-comparison) table td {
+		overflow-wrap: break-word;
 	}
 }
 
