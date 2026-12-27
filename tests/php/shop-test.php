@@ -327,6 +327,79 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Data for test_a_default_category_the_owner_made_their_own_is_a_category().
+	 *
+	 * @return array[]
+	 */
+	public function data_default_categories() {
+		return array(
+			'as WooCommerce made it' => array( array(), false ),
+			'renamed'                => array( array( 'name' => 'Candles' ), true ),
+			'with another address'   => array( array( 'slug' => 'candles' ), true ),
+		);
+	}
+
+	/**
+	 * WooCommerce's "Uncategorized" is not something to choose, a real category is.
+	 *
+	 * @dataProvider data_default_categories
+	 *
+	 * @param array $change What the owner changed about the default category.
+	 * @param bool  $shown  Whether the sections offer it.
+	 */
+	public function test_a_default_category_the_owner_made_their_own_is_a_category( $change, $shown ) {
+		$default = $this->create_default_category();
+		if ( $change ) {
+			wp_update_term( $default, 'product_cat', $change );
+		}
+		$this->create_product( array( 'category_ids' => array( $default ) ) );
+
+		foreach ( array( 'shop-categories', 'shop-category-band' ) as $slug ) {
+			$this->assertSame( $shown, '' !== $this->shown_pattern( $slug ), $slug );
+		}
+	}
+
+	/**
+	 * Create the category as WooCommerce does on install. The test library empties the terms.
+	 *
+	 * @return int Term ID.
+	 */
+	private function create_default_category() {
+		$category = self::factory()->term->create(
+			array(
+				'taxonomy' => 'product_cat',
+				'name'     => 'Uncategorized',
+				'slug'     => 'uncategorized',
+			)
+		);
+		update_option( 'default_product_cat', $category );
+
+		return $category;
+	}
+
+	/**
+	 * Another category is no reason to offer "Uncategorized" beside it.
+	 */
+	public function test_the_category_band_leaves_out_uncategorized() {
+		$this->create_product( array( 'category_ids' => array( $this->create_default_category() ) ) );
+		$this->create_product( array( 'category_ids' => array( self::factory()->term->create( array( 'taxonomy' => 'product_cat' ) ) ) ) );
+
+		$band = $this->shown_pattern( 'shop-category-band' );
+		$this->assertStringContainsString( 'wp-block-term ', $band );
+		$this->assertStringNotContainsString( 'Uncategorized', $band );
+		$this->assertContains(
+			'Uncategorized',
+			get_terms(
+				array(
+					'taxonomy' => 'product_cat',
+					'fields'   => 'names',
+				)
+			),
+			'The category is only left out of the band.'
+		);
+	}
+
+	/**
 	 * In a shop without products there are no filters to blame.
 	 */
 	public function test_an_empty_shop_does_not_ask_for_fewer_filters() {

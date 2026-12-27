@@ -556,7 +556,7 @@ def shop_categories():
 		'orderby'  => 'count',
 		'order'    => 'DESC',
 		'parent'   => 0,
-		'exclude'  => array( (int) get_option( 'default_product_cat' ) ),
+		'exclude'  => base_layr_untouched_default_category_ids(),
 	)
 );
 if ( ! $base_layr_categories || is_wp_error( $base_layr_categories ) ) {

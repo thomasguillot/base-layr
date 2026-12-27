@@ -408,6 +408,85 @@ if ( ! function_exists( 'base_layr_fill_product_hero' ) ) :
 endif;
 add_filter( 'render_block_data', 'base_layr_fill_product_hero' );
 
+if ( ! function_exists( 'base_layr_untouched_default_category_ids' ) ) :
+	/**
+	 * Returns the ID of the default product category while it is still the
+	 * "Uncategorized" WooCommerce made, which is nothing to choose.
+	 *
+	 * @since Base Layr 1.0.2
+	 *
+	 * @return int[] The ID, or nothing once the owner has made the category theirs.
+	 */
+	function base_layr_untouched_default_category_ids() {
+		$category = get_term( (int) get_option( 'default_product_cat' ), 'product_cat' );
+		if ( ! $category instanceof WP_Term ) {
+			return array();
+		}
+
+		// WooCommerce's own translation, without a second text domain in the theme's strings.
+		$names = array( 'Uncategorized', translate_with_gettext_context( 'Uncategorized', 'Default category slug', 'woocommerce' ) ); // phpcs:ignore WordPress.WP.I18n
+
+		return in_array( $category->name, $names, true ) && sanitize_title( $category->name ) === $category->slug ? array( $category->term_id ) : array();
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_without_default_category' ) ) :
+	/**
+	 * Leaves the untouched default category out of a query for product categories.
+	 *
+	 * @since Base Layr 1.0.2
+	 *
+	 * @param array    $args       Arguments of the query.
+	 * @param string[] $taxonomies Taxonomies of the query.
+	 * @return array
+	 */
+	function base_layr_without_default_category( $args, $taxonomies ) {
+		if ( array( 'product_cat' ) === $taxonomies && empty( $args['include'] ) ) {
+			$args['exclude'] = base_layr_untouched_default_category_ids();
+		}
+
+		return $args;
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_filter_category_band' ) ) :
+	/**
+	 * Keeps that category out of the band of categories while it renders.
+	 *
+	 * The Terms Query block has no setting to leave a term out.
+	 *
+	 * @since Base Layr 1.0.2
+	 *
+	 * @param array $block The parsed block.
+	 * @return array
+	 */
+	function base_layr_filter_category_band( $block ) {
+		if ( 'core/terms-query' === $block['blockName'] && str_contains( $block['attrs']['className'] ?? '', 'base-layr-category-band' ) ) {
+			add_filter( 'get_terms_args', 'base_layr_without_default_category', 10, 2 );
+		}
+
+		return $block;
+	}
+endif;
+add_filter( 'render_block_data', 'base_layr_filter_category_band' );
+
+if ( ! function_exists( 'base_layr_unfilter_category_band' ) ) :
+	/**
+	 * Ends what base_layr_filter_category_band() started.
+	 *
+	 * @since Base Layr 1.0.2
+	 *
+	 * @param string $block_content Markup of the block.
+	 * @return string
+	 */
+	function base_layr_unfilter_category_band( $block_content ) {
+		remove_filter( 'get_terms_args', 'base_layr_without_default_category' );
+
+		return $block_content;
+	}
+endif;
+add_filter( 'render_block_core/terms-query', 'base_layr_unfilter_category_band' );
+
 if ( ! function_exists( 'base_layr_shop_has_sales' ) ) :
 	/**
 	 * Says whether a product was ever sold.
@@ -543,9 +622,8 @@ if ( ! function_exists( 'base_layr_hide_empty_shop_section' ) ) :
 	 * Leaves out a section of a shop pattern while the shop has nothing for it.
 	 *
 	 * Without a product on sale, a review or a sold product, all that is left of
-	 * the section is a heading that is not true. The category of products without
-	 * one does not count as something to choose from. A section with content of the
-	 * site owner always shows.
+	 * the section is a heading that is not true. A section with content of the site
+	 * owner always shows.
 	 *
 	 * @since Base Layr 1.0.1
 	 *
@@ -563,10 +641,8 @@ if ( ! function_exists( 'base_layr_hide_empty_shop_section' ) ) :
 			$has_something = base_layr_shop_has_reviews();
 		} elseif ( str_contains( $block_content, 'data-collection="woocommerce/product-collection/best-sellers"' ) ) {
 			$has_something = base_layr_shop_has_sales();
-		} elseif ( preg_match_all( '#class="wp-block-term term-(\d+) #', $block_content, $terms ) ) {
-			$has_something = array( (int) get_option( 'default_product_cat' ) ) !== array_map( 'intval', $terms[1] );
 		} else {
-			$has_something = 1 === preg_match( '#data-block-name="woocommerce/(single-product|product-collection|featured-category)"#', $block_content );
+			$has_something = 1 === preg_match( '#data-block-name="woocommerce/(single-product|product-collection|featured-category)"|class="wp-block-term term-#', $block_content );
 		}
 
 		return $has_something ? $block_content : '';
