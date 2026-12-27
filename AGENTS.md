@@ -9,7 +9,7 @@ Base Layr is a quiet, neutral WordPress block theme for small software products 
 | Word on the screen | In code | What it is |
 | --- | --- | --- |
 | Style: Default, Dark, Sharp and more | `theme.json`, `styles/*.json` | Light or dark, and the corners |
-| Palette | `styles/colors/` | The colors alone, for light and for dark. Pick it after the style |
+| Palette: Neutral, Blue, Violet, Rose, Red, Orange, Emerald | `theme.json`, `styles/colors/` | The accent color on the same grays, for light and for dark. Neutral is the default, and WordPress lists it as Default. Pick a palette after the style |
 | Block styles, such as Card or Ghost | `styles/blocks/` | The look of one block |
 | Section, Inverted, Section, Muted and Section, Inset | `section-*` | Block styles of a Group that color everything inside |
 | Pattern | `patterns/` | A section to insert, under Base Layr in the inserter |
@@ -35,6 +35,15 @@ Base Layr is a quiet, neutral WordPress block theme for small software products 
 
 - The scripts do not delete files that they no longer write. Delete those yourself, and `npm run test:generated` finds the ones you forgot.
 - Files in `styles/blocks/` and `styles/colors/` are numbered in the order of the editor. When numbers move, delete the `.json` files of that folder first and build again.
+
+The scripts in `assets/js/` are written by hand and load only where something needs them:
+
+| File | What it does | Loads |
+| --- | --- | --- |
+| `search.js` | Opens the search dialog and shows results | On pages with a Search block in the style **Icon**, with `assets/css/search.css` |
+| `back-to-top.js` | Scrolls to the top | On pages whose footer has a link to `#` or `#top` |
+
+[How the theme is built](docs/developers/structure.md) explains them.
 
 `.distignore` lists what stays out of the zip. A new file for development belongs in it.
 
@@ -75,8 +84,11 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:theme-check` | The rules of the WordPress.org theme directory |
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:layout` | Long names and words fit in both headers, from 320 to 1440 pixels |
+| `npm run test:search` | The search dialog: what it finds, its keys, a slow connection, and the page without JavaScript |
+| `npm run test:back-to-top` | The link in the footer goes to the top, for the mouse and the keyboard |
 | `npm test` | All tests, also those above |
 
+- `test:search` and `test:back-to-top` take the names of browsers: `npm run test:search -- chromium firefox webkit`. Install them once with `npx playwright install`.
 - The tests empty the tables of that database. Never point them at one that matters.
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `BASE_LAYR_TESTS_DIR` to use another folder than `/tmp/base-layr-tests`, and `BASE_LAYR_TESTS_PORT` to use another port than 8889, for the script and for the tests.
@@ -99,6 +111,8 @@ The start says "WordPress latest", but the blueprint picks 7.2. For the shop, us
 - **Where a value goes.** What `theme.json` can say goes into `bin/build-theme-json.py`. Only the rest goes into the stylesheets.
 - **CSS.** No comments in stylesheets: the linter refuses them. Write a reason that is not obvious into [How the theme is built](docs/developers/structure.md). Use logical properties, such as `margin-inline-start`, because sites are also read from right to left.
 - **Colors.** Name a preset, such as `var(--wp--preset--color--foreground)`, never a value. Then every style follows.
+- **Motion.** Everything that moves takes its time and its curve from `settings.custom.motion`, such as `var(--wp--custom--motion--hover)` and `var(--wp--custom--motion--ease-out)`. Write no time and no curve of your own. A new value goes into `MOTION` in `bin/build-theme-json.py`. [Make a child theme](docs/developers/child-theme.md) says what each is for. For people who ask for less motion nothing moves: the times are zero then, apart from `spin`. So an animation with `spin`, or a part that jumps or grows without a time, also needs a `prefers-reduced-motion` rule.
+- **JavaScript.** Only the scripts [above](#where-things-live), without a library. What they do also works without them: the search goes to the search page, and the link jumps to the top.
 - **Accessibility.** WCAG 2.2 AA. Text has a contrast of 4.5:1 in every style. Everything works with the keyboard, shows its focus, fits at 320 pixels, and keeps still for people who ask for less motion.
 - **PHP.** Every function starts with `base_layr_` and is only defined if it does not exist yet, because a child theme may replace it. Escape everything that is printed, and clean everything that comes from a request.
 - **Text.** Every text that a visitor or an editor reads can be translated, with the text domain `base-layr`. That includes the texts in patterns.
@@ -110,7 +124,8 @@ These names are saved in the posts and settings of sites. Add new ones, and neve
 
 - the slugs of patterns, `base-layr/hero`, and of templates and parts
 - the slugs of colors, sizes, typefaces and spaces
-- the slugs of block styles, which are classes in posts: `is-style-section-muted`
+- the slugs of block styles, which are classes in posts: `is-style-section-muted`, or `is-style-icon` for the search
+- the names in `settings.custom.motion`, which child themes use
 - classes that PHP reads, such as `base-layr-shop-section`
 
 File names in `styles/` may change. The slug inside may not.
@@ -137,6 +152,8 @@ In one pull request:
 - Docs say how things are now, not what changed.
 - Docs are in US English, in short and plain sentences, with labels exactly as they are on the screen. No em dashes and no praise.
 - The website is https://base-layr-wp.space.fast. It shows `docs/` of the latest release, with pictures of its own. It has [a repository of its own](https://github.com/thomasguillot/base-layr-site), with the scripts that take its pictures. It follows after a release, so the docs of your change go live with your change.
+- The website also writes every page as Markdown, and [llms.txt](https://base-layr-wp.space.fast/llms.txt) to find them, for programs that read the docs. Its build makes them from the pages, so there is nothing to write by hand.
+- The website refuses a page in `docs/` that hides something: tag characters, marks that turn the direction of text, or a link without words. They can carry text that nobody sees in a review. Take them out. To check a page, run `npm run docs` in [the folder of the website](#take-a-picture), after `npm run sources`. It names the page and the line.
 
 ## Pictures
 
@@ -146,7 +163,7 @@ These are the same for Gunnr, Gaffr and its extensions, Base Layr, Plastc and Si
 
 - Show the product as it is on your branch, in WordPress 7.2, in US English.
 - Use light mode and the default style, unless the page is about another one.
-- One size for all: a window of 1280 x 900, and 390 x 844 for a phone, both at density 2. When something is higher than the window, make the window higher, never wider. When something is small, crop closer.
+- One size for all: a window of 1280 x 900, and 390 x 844 for a phone, both at density 2. When something is higher than the window, make the window higher. Make it wider only where the table below says so. When something is small, crop closer.
 - PNG for the editor and WP Admin. JPEG, quality 86, for public pages with photos or drawings, and PNG for the others.
 - Many pictures are older than these two rules. When you retake one, use the size and format above, whatever it had.
 - Take public pages signed out. Take the editor and WP Admin signed in, without the admin bar.
@@ -186,7 +203,7 @@ Alternative text:
 | A public page | 1280 x 900 | All of the width, from the top to the end of what the step is about |
 | A pattern | 1280 x 900 | The pattern, without header and footer |
 | The editor and WP Admin | 1280 x 900 | The part that the step is about |
-| A header, a footer or a template in the Site Editor | 1280 x 900 | Everything below the top bar. Beside the open sidebar the header can show its menu button in place of the menu, which is right |
+| A header, a footer or a template in the Site Editor | 1440 x 900 | Everything below the top bar. In a narrower window the menu does not fit beside the settings |
 | A phone | 390 x 844 | The window |
 | Two styles side by side | 1280 x 900 for each | The same part of both, 640 pixels wide, 24 pixels apart |
 
@@ -225,7 +242,7 @@ npm run build
 - When the script still has another size or format than the rules above, change it for your picture.
 - `git restore generated` takes back the note of your branch. Without it the build fails.
 - The last line of the build has to say 0 problems.
-- npm 12 refuses packages from GitHub. Use `npm ci --allow-git=root` there.
+- The package of the website comes from GitHub. npm 12 takes it because of the `.npmrc` there.
 - The sites use port 9474. Set `PORT` for another one.
 
 ### Check a picture
