@@ -461,7 +461,8 @@ if ( ! function_exists( 'base_layr_filter_category_band' ) ) :
 	 * @return array
 	 */
 	function base_layr_filter_category_band( $block ) {
-		if ( 'core/terms-query' === $block['blockName'] && str_contains( $block['attrs']['className'] ?? '', 'base-layr-category-band' ) ) {
+		$class_name = isset( $block['attrs']['className'] ) && is_string( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+		if ( 'core/terms-query' === $block['blockName'] && str_contains( $class_name, 'base-layr-category-band' ) ) {
 			add_filter( 'get_terms_args', 'base_layr_without_default_category', 10, 2 );
 		}
 
@@ -525,7 +526,7 @@ if ( ! function_exists( 'base_layr_fill_category_grid' ) ) :
 	 * @return string
 	 */
 	function base_layr_fill_category_grid( $block_content, $block ) {
-		$class_name = $block['attrs']['className'] ?? '';
+		$class_name = isset( $block['attrs']['className'] ) && is_string( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
 		$cards      = $block['innerBlocks'];
 		if ( ! str_contains( $class_name, 'base-layr-categories' ) || 1 !== count( $cards ) || 'woocommerce/featured-category' !== $cards[0]['blockName'] || 0 !== ( $cards[0]['attrs']['categoryId'] ?? null ) ) {
 			return $block_content;

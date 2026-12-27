@@ -133,7 +133,9 @@ class Base_Layr_Blocks_Test extends WP_UnitTestCase {
 	 */
 	public function data_attributes_the_theme_reads() {
 		return array(
-			'the label of a search' => array( '<!-- wp:search {"label":%s} /-->', 'aria-label="Search"' ),
+			'the label of a search'        => array( '<!-- wp:search {"label":%s} /-->', 'aria-label="Search"' ),
+			'the class of a group'         => array( '<!-- wp:group {"className":%s} --><div class="wp-block-group"><!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph --></div><!-- /wp:group -->', 'Owner' ),
+			'the class of a list of terms' => array( '<!-- wp:terms-query {"className":%s} --><div class="wp-block-terms-query"><!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph --></div><!-- /wp:terms-query -->', 'Owner' ),
 		);
 	}
 
