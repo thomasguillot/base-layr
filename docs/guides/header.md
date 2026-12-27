@@ -25,14 +25,51 @@ The header stays at the top while you scroll. With WooCommerce, both designs als
 
 ## The search
 
-The search icon opens a search box over the page. Results show while the visitor types: up to four products, pages and posts each, with the price of a product. The last row leads to the search page with every result. **Ctrl+K** opens it too, or **⌘K** on a Mac.
+The search icon opens a search box over the page.
 
-The icon is WordPress’s own Search block with the **Icon** style. Open the header as above and select the icon to:
+<!-- site: Shot name="header-3" alt="The search box over a page, with one product and its price, three pages and a post below what was typed" -->
 
-- change the hint in the field: type in the field that shows while the block is selected;
-- move or remove the search: use the block’s toolbar;
-- show a field instead of the icon: under **Styles**, choose **Default**. Then set **Button position** to **No button** in the settings.
+Results show from the second letter on: up to four products, pages and posts each, and the price of a product. The last row leads to the search page with every result. **Ctrl+K** opens the box too, or **⌘K** on a Mac, and **Esc** closes it.
 
-You can add the icon anywhere else: add a Search block and choose the **Icon** style.
+On phones the icon stays in the header, and the box is as wide as the screen.
+
+<!-- site: Shot name="header-4" alt="The search box on a phone, with results and a button to close it" -->
+
+### What it finds
+
+| It finds | It leaves out |
+| --- | --- |
+| Pages and posts, by their title, text and excerpt | Drafts, private posts and posts with a password |
+| Products, by name, SKU and description | Products that you hide from search, and every product while the shop says [**Coming soon**](../shop/open-to-visitors.md) |
+| What a plugin adds, when it can be searched | Comments, categories, tags and pictures |
+
+### Change or remove the icon
+
+The icon is WordPress’s own Search block with the **Icon** style.
+
+1. Open **Header** as above and click the search icon. A field shows beside it while it is selected.
+2. To change the hint in the search box, type in that field. To remove the search, open **Options** in the toolbar and choose **Delete**.
+3. Choose **Save**.
+
+You can have the icon anywhere else too: add a Search block and choose the **Icon** style.
+
+### Show a field instead
+
+1. Open **Header** and click the search icon.
+2. In the sidebar, open **Styles**, the half-filled circle, and choose **Default**.
+3. Open **Settings**, the gear, and set **Button position** to **No button**.
+4. Choose **Save**.
+
+The field shows at every width. What a visitor types opens the search page, without results on the way.
+
+### If your header has no icon
+
+A header that you saved with an earlier version stays as it was: with a field, or, as **Header with a Button**, without a search.
+
+1. Open **Header**. In the sidebar, under **Design**, click **Header** or **Header with a Button** again.
+2. Your menu, logo and title are still there. Your own line of news, the button and other blocks you added are not, so put them back.
+3. Choose **Save**.
+
+It is not enough to choose the **Icon** style for the old field. That field is hidden on phones, and so is an icon made from it.
 
 To go back to the theme’s header, see [Undo your changes](reset.md).
