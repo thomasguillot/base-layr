@@ -25,7 +25,7 @@ The links work once this repository is public and `demo/` and the two blueprints
 
 `bin/`, `demo/`, `docs/`, `tests/`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
-`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It shows only what the theme holds: a page with the Hero, Centered pattern and nothing else, set as the homepage of a site with WooCommerce and four links in its menu, signed out. The screenshot must show the name of the theme as the site title, and the theme's default style as it is right after activation. Here that is Base Layr. Retake it when the design changes, with `node bin/screenshot.mjs`, and compress it losslessly.
+`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It shows only what the theme holds: a page with the Hero, Centered pattern and nothing else, set as the homepage of a site with WooCommerce and four links in its menu, signed out. The screenshot must show the name of the theme as the site title, and the theme's default style as it is right after activation. Here that is Base Layr. Retake it when the design changes, with `node bin/screenshot.mjs`, and compress it losslessly. It serves the site on port 9472; set `BASE_LAYR_SCREENSHOT_PORT` to use another.
 
 ## Development
 
@@ -85,11 +85,11 @@ git push
 
 Pushing to `alpha` publishes a pre-release on GitHub only. It works once the `release` branch exists.
 
-Versions 1.0.0 and 1.0.1 were uploaded by hand, before the `release` branch existed. semantic-release counts from the last tag, so every version uploaded by hand needs its tag, on the commit its zip was built from, before the branch is pushed. Without it semantic-release would publish that version a second time. 1.0.0 and 1.0.1 are tagged. Create the branch from the last tag:
+Versions 1.0.0 and 1.0.1 were uploaded by hand, before the `release` branch existed. semantic-release counts from the last tag, so every version uploaded by hand needs its tag, on the commit its zip was built from, before the branch is pushed. Without it semantic-release would publish that version a second time. 1.0.0 and 1.0.1 are tagged. Create the branch from the last tag, with its version in place of `<last version>`:
 
 ```sh
 git fetch origin --tags
-git push origin '1.0.1^{commit}:refs/heads/release'
+git push origin '<last version>^{commit}:refs/heads/release'
 ```
 
 That first push of `release` publishes nothing. The next `fix:` or `feat:` merged into it does, as 1.0.2 or 1.1.0.

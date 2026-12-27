@@ -2,6 +2,8 @@
  * Takes screenshot.png on a new WordPress Playground site with this checkout as
  * the theme. Needs `npm install` and `npx playwright install chromium`.
  *
+ * BASE_LAYR_SCREENSHOT_PORT is the port of the site, 9472 unless set.
+ *
  * Usage: node bin/screenshot.mjs
  */
 
@@ -15,6 +17,7 @@ const root = path.join( import.meta.dirname, '..' );
 const temporary = fs.mkdtempSync( path.join( os.tmpdir(), 'base-layr-shot-' ) );
 const blueprint = path.join( temporary, 'blueprint.json' );
 const theme = root;
+const port = Number( process.env.BASE_LAYR_SCREENSHOT_PORT ?? 9472 );
 
 const steps = [
 	{
@@ -56,7 +59,7 @@ const server = spawn(
 		'-y',
 		'@wp-playground/cli@latest',
 		'server',
-		'--port=9472',
+		`--port=${ port }`,
 		`--blueprint=${ blueprint }`,
 		`--mount=${ theme }:/wordpress/wp-content/themes/base-layr`,
 	],
@@ -80,7 +83,9 @@ try {
 	const page = await browser.newPage( {
 		viewport: { width: 1200, height: 900 },
 	} );
-	await page.goto( 'http://127.0.0.1:9472/', { waitUntil: 'networkidle' } );
+	await page.goto( `http://127.0.0.1:${ port }/`, {
+		waitUntil: 'networkidle',
+	} );
 	await page.evaluate( async () => {
 		const { document } = window;
 		await document.fonts.ready;
