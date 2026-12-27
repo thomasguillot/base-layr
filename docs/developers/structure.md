@@ -41,7 +41,36 @@ The search icon is the core Search block with the **Icon** block style, `is-styl
 
 The script and the stylesheet load only on pages with such a block. The button submits an empty search to the search page. The script takes over when it has loaded, so the icon works without it.
 
-Results come from `/wp/v2/search`, one request for each of pages and posts and one for the other post types. That route also returns products hidden from the shop’s search, so product results go through `/wc/store/v1/products` as well, which leaves them out and has the prices. Requests are sent as a visitor, so nobody sees more than the public does.
+Results come from one request to `/wp/v2/search` for all post types. In a shop a second one goes to `/wc/store/v1/products`, which knows the prices and leaves out products hidden from the shop’s search. A follow-up is sent only when posts crowd out another type, or when WordPress finds a product that the shop does not find by its name or SKU. Requests are sent as a visitor, so nobody sees more than the public does.
+
+A request goes out 350 milliseconds after the last key, from two letters on. WordPress finishes a search that a browser has cancelled, so a new one waits until the last one is answered.
+
+The dialog covers every post type that is public, in the REST API and not excluded from search. To leave one out, register it with `exclude_from_search`, or for a type that is not yours:
+
+```php
+add_filter(
+	'register_post_type_args',
+	function ( $args, $name ) {
+		return 'recipe' === $name ? array( 'exclude_from_search' => true ) + $args : $args;
+	},
+	10,
+	2
+);
+```
+
+This takes it off the search page as well. To keep it there, define `base_layr_search_types()` in a child theme and return the types you want, with their plural names.
+
+A plugin that hides single posts from the search page often changes the main query only. The dialog does not use that query, so those posts still show in it. Hide them there too with the filter `rest_post_search_query`:
+
+```php
+add_filter(
+	'rest_post_search_query',
+	function ( $query ) {
+		$query['post__not_in'] = array_merge( $query['post__not_in'] ?? array(), array( 12, 34 ) );
+		return $query;
+	}
+);
+```
 
 Blocks with the same label, placeholder and query share a dialog. A block with a post type in its query searches only that type.
 
@@ -67,6 +96,7 @@ The sections of the shop patterns that need something from the shop carry the cl
 - Core makes menu links inherit the color of the Navigation block. The color rules for hovered, focused and current links repeat `.wp-block-navigation-item__content` to outrank it. Other links inherit, so the block’s color settings work. Submenus are the exception: they have their own background, so when only the menu’s text color is set, their links use the `popover-foreground` color.
 - Buttons and fields show focus with a shadow and keep a transparent outline. Forced-colors mode drops the shadow and paints the outline.
 - The logo and site title in the header take at most 40% of the row from 600px, and the title shows three lines at most, so that a long name leaves the search, account, cart and menu in reach.
+- The search field in the small-screen menu has the class `base-layr-sheet-search`. It is hidden while the header has a search icon, and shows for a header saved without one.
 - The header rules for `base-layr-header-search` and `base-layr-header-shop` are for headers saved with an earlier version, which have a search field.
 - Below 960px the menu button comes last in the header, by `order`. `reading-flow` makes the Tab key follow, in the browsers that have it.
 - The header has no backdrop filter while the small-screen menu is open. A filter would confine the fixed sheet to the header’s box.

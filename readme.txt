@@ -67,7 +67,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 = 1.0.2 =
 * The search in the header is an icon that opens a search box, with results while you type. The Search block has a new style for it, Icon. Header with a Button has the icon too.
-* The small-screen menu no longer holds a search field, because the search icon is in the header at every width. Headers and menus you have saved stay as they are.
+* The small-screen menu hides its search field while the header has the search icon. Headers and menus you have saved stay as they are, with their search field.
 * Product Hero and Shop Home Page no longer pick a product that is hidden from the shop or protected by a password.
 * Best Sellers shows only when a product it can list is sold. Sales of hidden or out of stock products no longer put it over products nobody has bought.
 * An empty blog, archive or category says that there is nothing yet. Another word or fewer filters are only suggested after a search or a filter.
