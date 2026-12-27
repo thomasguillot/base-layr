@@ -1,0 +1,24 @@
+# Change the header
+
+Swap the header for the one with a button, and put your own words in it.
+
+| Design | What it holds |
+| --- | --- |
+| Header | Logo and title on the left, menu and search on the right |
+| Header with a Button | A line of news on top, then logo, title, menu and a button |
+
+## Steps
+
+1. Go to **Appearance**, **Editor**, **Patterns**. Under **All template parts**, open **Header**.
+2. In the sidebar, under **Design**, click **Header with a Button**.
+
+   <!-- site: Shot name="header-1" alt="The header template part open with the two designs in the sidebar" -->
+
+3. Click the line of news and type your own. Select its link and the button, and give each an address.
+4. Choose **Save**. The header changes on every page.
+
+   <!-- site: Shot name="header-2" alt="The site header with a line of news above the logo, title, menu and button" -->
+
+The header stays at the top while you scroll. With WooCommerce, both designs also show the account link and the cart.
+
+To go back to the theme’s header, see [Undo your changes](reset.md).

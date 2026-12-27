@@ -1,0 +1,15 @@
+# Hide the title of a page
+
+Use this when a page has its own heading, such as a hero, and shows two.
+
+## Steps
+
+1. Open the page and choose **Page** in the sidebar.
+2. Beside **Template**, click **Pages**.
+3. In the menu, pick **Page, No Title**.
+
+   <!-- site: Shot name="page-title-1" alt="The Template menu open in the page sidebar, with Pages and Page, No Title" -->
+
+4. Choose **Save**. The title is gone from the page, and stays in your menu.
+
+A front page never shows its title, so it needs none of this.

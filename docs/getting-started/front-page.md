@@ -1,0 +1,28 @@
+# Build your front page
+
+Make a page from patterns and show it as the homepage. To keep your latest posts there, skip this page.
+
+## Steps
+
+1. Go to **Pages**, **Add Page** and type a title, such as Home.
+2. Choose the plus button at the top of the editor, then **Patterns** and **Base Layr**. The patterns show as small previews.
+
+   <!-- site: Shot name="front-page-1" alt="The block inserter open on the Patterns tab, with the Base Layr category chosen and previews of the patterns" -->
+
+3. Click **Hero, Centered** or **Hero, Split**. It appears on the page.
+4. Add more sections under it from the same list. See [the patterns](../patterns/add-a-pattern.md#which-pattern).
+5. [Change the text](../patterns/change-a-pattern.md). The words, names and prices are examples. Give each button a link.
+6. Choose **Publish**, then **Publish** again.
+7. Go to **Settings**, **Reading**. Under **Your homepage displays**, choose **A static page**, pick your page as **Homepage** and choose **Save Changes**.
+
+   <!-- site: Shot name="front-page-2" alt="The Reading settings with A static page chosen and Home picked as the homepage" -->
+
+8. Open your site. Your page is the front page, with no page title above it.
+
+   <!-- site: Shot name="front-page-3" alt="A front page built from the Hero, Centered pattern with its example cards, under the header" -->
+
+The front page never shows a page title, so start it with a heading. The two heroes bring one.
+
+## Next
+
+[Set up your menu](menu.md). Your posts need [a page of their own](../guides/blog.md) now.

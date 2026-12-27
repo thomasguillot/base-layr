@@ -1,0 +1,67 @@
+# Common problems
+
+What to do when something looks wrong.
+
+## The front page shows my posts, not my page
+
+Set it under **Settings**, **Reading**. See [Build your front page](../getting-started/front-page.md).
+
+## A page shows two titles
+
+[Hide the title of the page](page-title.md).
+
+## The menu lists every page
+
+[Set up your menu](../getting-started/menu.md) and choose **Detach**.
+
+## The menu in the editor lists Cart, Checkout and My account
+
+The editor shows them. Visitors do not see them in a menu that lists your pages.
+
+## There is a menu button on my tablet
+
+Below 960 pixels wide, a row of links does not fit beside the rest of the header.
+
+## My logo looks small
+
+[Set its width](logo-size.md).
+
+## My site name is cut off
+
+The header shows three lines of it at most. Use a shorter title, or a logo that holds the name.
+
+## I picked a palette and nothing changed
+
+Palettes use modern CSS color functions. WordPress removes them when the person saving may not post unfiltered HTML, which is the case for site administrators on a multisite network. Ask a network administrator to apply the palette.
+
+## The colors are wrong in an old browser
+
+The colors need Chrome or Edge 123, Firefox 120, Safari 17.5, or later.
+
+## My palette is gone
+
+Picking a style replaces the palette. [Pick the palette again](../styles/palettes.md).
+
+## I cannot move or delete a block in a pattern
+
+Select the pattern and choose [**Edit pattern**](../patterns/change-a-pattern.md).
+
+## A button does nothing
+
+A button from a pattern has no address until you give it one.
+
+## Visitors see “Coming soon”
+
+That is WooCommerce. [Open the shop](../shop/open-to-visitors.md).
+
+## A shop section does not show
+
+It has nothing to show yet. See [the shop sections](../shop/shop-sections.md).
+
+## An update did not change my header
+
+A header, footer or template that you saved stays yours. [Reset it](reset.md).
+
+## Something else
+
+Switch off your plugins and see if the problem is still there. Then open an [issue](https://github.com/thomasguillot/base-layr/issues) with what you did, what you expected, what happened, and your versions of WordPress, PHP and Base Layr.
