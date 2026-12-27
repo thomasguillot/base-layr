@@ -211,7 +211,15 @@ const tests = {
 		} );
 		await page.goto( SITE );
 		await page.click( ICON );
-		await page.keyboard.type( 'accessibility', { delay: 100 } );
+		// Typed by the page itself, so that a slow machine does not look like a slow typist.
+		await page.evaluate( async ( field ) => {
+			const input = document.querySelector( field );
+			for ( const letter of 'accessibility' ) {
+				input.value += letter;
+				input.dispatchEvent( new window.InputEvent( 'input' ) );
+				await new Promise( ( resolve ) => setTimeout( resolve, 250 ) );
+			}
+		}, FIELD );
 		await page.waitForTimeout( 600 );
 		assert.deepEqual( asked, [ 'accessibility' ] );
 		await page.keyboard.type( ' audits', { delay: 450 } );
