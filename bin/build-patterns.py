@@ -494,7 +494,7 @@ def cta():
 
 
 def shop_product_hero():
-    return shop_pattern("product-hero", "Product Hero", "One product at full size: a large picture beside its name, price, summary and add to cart. Starts with your newest featured product; pick another in the block's settings. Its name is the title of the page.",
+    return shop_pattern("product-hero", "Product Hero", "One product at full size: a large picture beside its name, price, summary and add to cart. Starts with your newest featured product; to pick another, edit the pattern and choose Edit selected product on its Product block. Its name is the title of the page.",
          "product, hero, single product, buy, featured",
          section([woocommerce_block("single-product", [columns([
              column([

@@ -5,7 +5,7 @@
  * Categories: base-layr, base-layr-shop
  * Keywords: product, hero, single product, buy, featured
  * Viewport width: 1280
- * Description: One product at full size: a large picture beside its name, price, summary and add to cart. Starts with your newest featured product; pick another in the block's settings. Its name is the title of the page.
+ * Description: One product at full size: a large picture beside its name, price, summary and add to cart. Starts with your newest featured product; to pick another, edit the pattern and choose Edit selected product on its Product block. Its name is the title of the page.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
