@@ -226,6 +226,8 @@ class Export:
             return tag[:-1].rstrip() + ' title="Static demo: search shows one sample results page">'
 
         text = re.sub(r'<form\b[^>]*>', search_form, text)
+        # The search dialog needs WordPress. Without it, the icon leads to the sample page.
+        text = re.sub(r'\sdata-base-layr-search="[^"]*"', '', text)
 
         def comment_form(match):
             form = re.sub(r'\saction=(["\'])[^"\']*\1', '', match.group(0), count=1)

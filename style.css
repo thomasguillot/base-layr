@@ -892,6 +892,10 @@ html:has(.wp-site-blocks > header .base-layr-announcement) {
 		flex: 1 1 min-content;
 	}
 
+	.base-layr-brand ~ .base-layr-header-menu {
+		flex-grow: 0;
+	}
+
 	.wp-block-group:has(> .base-layr-brand > .wp-block-site-logo) {
 		flex-wrap: wrap;
 		row-gap: 0.625rem;

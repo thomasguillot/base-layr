@@ -160,12 +160,12 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 	scroll-padding-block: 2.25rem 3.5rem;
 }
 
-.base-layr-search-results [role="group"] {
-	padding: 0.5rem 0.5rem 0;
+.base-layr-search-scroller:has([role="option"]) {
+	border-block-start: 1px solid var(--wp--preset--color--border);
 }
 
-.base-layr-search-results [role="group"]:first-child {
-	border-block-start: 1px solid var(--wp--preset--color--border);
+.base-layr-search-results [role="group"] {
+	padding: 0.5rem 0.5rem 0;
 }
 
 .base-layr-search[data-looking] [role="group"] {
@@ -175,7 +175,6 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 .base-layr-search-message {
 	margin: 0;
 	padding: 1rem;
-	border-block-start: 1px solid var(--wp--preset--color--border);
 	color: var(--wp--preset--color--muted-foreground);
 }
 
@@ -217,7 +216,6 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 	inset-block-end: 0;
 	display: block;
 	padding: 0.75rem 1rem;
-	border-block-start: 1px solid var(--wp--preset--color--border);
 	border-radius: 0;
 	background-color: var(--wp--preset--color--popover);
 	overflow-wrap: anywhere;
@@ -225,6 +223,11 @@ html:has(.base-layr-search[data-scrollbar][open]) {
 
 .base-layr-search-results [role="group"] + .base-layr-search-option {
 	margin-block-start: 0.5rem;
+	border-block-start: 1px solid var(--wp--preset--color--border);
+}
+
+.base-layr-search-message:not([hidden]) + .base-layr-search-results > .base-layr-search-option {
+	border-block-start: 1px solid var(--wp--preset--color--border);
 }
 
 .base-layr-search-results .base-layr-search-option[aria-selected="true"] {
