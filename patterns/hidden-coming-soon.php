@@ -19,8 +19,9 @@ if ( $base_layr_store_only ) :
 	?>
 	<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<?php endif; ?><!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"},"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"},"blockGap":"var:preset|spacing|30"},"dimensions":{"minHeight":"<?php echo $base_layr_store_only ? '60vh' : '100vh'; ?>"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
-<main class="wp-block-group" style="min-height:<?php echo $base_layr_store_only ? '60vh' : '100vh'; ?>;margin-top:0;padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)"><!-- wp:paragraph {"className":"is-style-badge-outline"} -->
+<?php endif; ?><!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="margin-top:0"><!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"},"blockGap":"var:preset|spacing|30"},"dimensions":{"minHeight":"<?php echo $base_layr_store_only ? '60vh' : '100vh'; ?>"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group alignwide" style="min-height:<?php echo $base_layr_store_only ? '60vh' : '100vh'; ?>;padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)"><!-- wp:paragraph {"className":"is-style-badge-outline"} -->
 <p class="is-style-badge-outline"><?php esc_html_e( 'Coming soon', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
@@ -36,7 +37,8 @@ if ( $base_layr_store_only ) :
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( wp_login_url() ); ?>"><?php esc_html_e( 'Log in', 'base-layr' ); ?></a></div>
 <!-- /wp:button --></div>
-<!-- /wp:buttons --></main>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></main>
 <!-- /wp:group --><?php if ( $base_layr_store_only ) : ?>
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /--><?php endif; ?></div>
