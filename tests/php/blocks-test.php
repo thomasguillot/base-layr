@@ -11,13 +11,14 @@
 class Base_Layr_Blocks_Test extends WP_UnitTestCase {
 
 	/**
-	 * The names of the blocks of the Logo Cloud, the attributes of its logos, and its markup.
+	 * The names of the blocks of a pattern with the Logo Cloud, the attributes of its logos, and its markup.
 	 *
-	 * @return array[]
+	 * @param string $pattern Name of the pattern file.
+	 * @return array
 	 */
-	private function logo_cloud() {
+	private function logo_cloud( $pattern = 'logo-cloud' ) {
 		ob_start();
-		include get_theme_file_path( 'patterns/logo-cloud.php' );
+		include get_theme_file_path( "patterns/$pattern.php" );
 		$names = array();
 		$logos = array();
 		$html  = ob_get_clean();
@@ -57,6 +58,7 @@ class Base_Layr_Blocks_Test extends WP_UnitTestCase {
 		add_filter( 'gettext_base-layr', $translate );
 		try {
 			list( $names, $logos, $html ) = $this->logo_cloud();
+			list( , $in_page )            = $this->logo_cloud( 'page-home' );
 		} finally {
 			unregister_block_type( 'simple-logo-gallery/logo' );
 		}
@@ -65,6 +67,7 @@ class Base_Layr_Blocks_Test extends WP_UnitTestCase {
 		$this->assertContains( 'simple-logo-gallery/logo-gallery', $names );
 		$this->assertNotContains( 'core/icon', $names );
 		$this->assertCount( 6, $logos );
+		$this->assertSame( $logos, $in_page );
 		$this->assertSame( $translate( 'Hale & Sons' ), $logos[0]['alt'] );
 		foreach ( $logos as $logo ) {
 			$this->assertStringStartsWith( get_theme_file_uri( 'assets/logos/' ), $logo['url'] );

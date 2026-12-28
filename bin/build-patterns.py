@@ -47,8 +47,8 @@ def pattern(slug, title, description, categories, keywords, body, width=1280, se
        width, description, setup + "\n\n" if setup else "", body), body, setup)
 
 
-def section_pattern(slug, title, description, categories, keywords, body, setup=""):
-    return pattern(slug, title, description, ["base-layr"] + categories, keywords, body, setup=setup)
+def section_pattern(slug, title, description, categories, keywords, body, **options):
+    return pattern(slug, title, description, ["base-layr"] + categories, keywords, body, **options)
 
 
 # inc/no-woocommerce.php takes every pattern whose slug starts with "shop-" out
@@ -363,7 +363,7 @@ def testimonial_large():
         ], "is-style-section-inverted", size="56rem", gap="50"))
 
 
-def faq():
+def faq(lead="Something else on your mind? A person answers, usually within the hour.", ask=True, answers=None):
     faqs = [
         ("Can I try it with real jobs?", "Yes. The trial is the full product for 30 days. Anything you enter stays when you pick a plan."),
         ("Do my customers need an account?", "No. They get a link by text or email, where they can accept a quote, pay or change a time."),
@@ -377,14 +377,14 @@ def faq():
         section([columns([
             column([group([
                 heading(2, "Questions people ask first", size="display-sm"),
-                paragraph("Something else on your mind? A person answers, usually within the hour.", "is-style-lead", size="base"),
-                buttons([button("Ask us", "is-style-outline")]),
+                paragraph(lead, "is-style-lead", size="base"),
+                *([buttons([button("Ask us", "is-style-outline")])] if ask else []),
             ], "base-layr-sticky", gap=spacing("30"))], width="38%"),
-            column([group([details(q, a, i == 0) for i, (q, a) in enumerate(faqs)], gap="0")], width="62%"),
+            column([group([details(q, (answers or {}).get(q, a), i == 0) for i, (q, a) in enumerate(faqs)], gap="0")], width="62%"),
         ], align="wide", gap=spacing("70"))]))
 
 
-def pricing():
+def pricing(note="Every plan starts with 30 free days. Change or cancel at any time."):
     plans = [
         ("Solo", "", "$0", "For one person and one van.", ["20 jobs a month", "Quotes and invoices", "Email support"], "Start for free", "is-style-outline", "is-style-card"),
         ("Crew", "Most popular", "$39", "For teams that share a calendar.", ["Unlimited jobs", "Up to 10 people", "Text message reminders", "Card payments", "Phone support"], "Start a free trial", "", "is-style-card-highlighted"),
@@ -403,7 +403,7 @@ def pricing():
     return section_pattern("pricing", "Pricing Cards", "Three plans as cards with a price, a button and what is included. The middle plan is highlighted.",
         ["call-to-action", "services"], "pricing, plans, cards, subscription, tiers",
         section([
-            intro("Pay for the crew you have", "Every plan starts with 30 free days. Change or cancel at any time.", center=True),
+            intro("Pay for the crew you have", note, center=True),
             columns([plan(*x) for x in plans], align="wide", gap=spacing("30")),
         ]))
 
@@ -503,6 +503,38 @@ def cta():
             paragraph("Set it up tonight, use it tomorrow. The first 30 days are free.", "is-style-lead", center=True),
             buttons([button("Start a free trial"), button("Talk to us", "is-style-outline")], CENTER),
         ], "is-style-section-inverted", size="44rem", gap="40"))
+
+
+def full_page(slug, title, description, keywords, sections):
+    return section_pattern("page-" + slug, title, description, [], keywords + ", full page",
+                           "\n\n".join(section.body for section in sections),
+                           setup="\n\n".join(section.setup for section in sections if section.setup), page=True)
+
+
+def page_home():
+    return full_page("home", "Home Page", "A front page: a hero, customer logos, features, a quote, numbers and a closing call to action. Its heading is the title of the page.",
+                     "home, front page, landing", [hero(), logo_cloud(), bento(), testimonial_large(), stats(), cta()])
+
+
+def page_about():
+    return full_page("about", "About Page", "A page about your company: the team, numbers, what customers say and a closing call to action.",
+                     "about, company, team", [team(), stats(), testimonial_wall(), cta()])
+
+
+def page_pricing():
+    # The answers on their own do not know which plan has what.
+    answers = {
+        "Do my customers need an account?": "No. They get a link by text or email, where they can accept a quote or change a time. On the Crew and Company plans they can also pay there by card.",
+        "Does it work with my accounting software?": "Yes, on the Company plan. It sends invoices and payments to the common accounting packages every night. On any plan you can download them.",
+    }
+    return full_page("pricing", "Pricing Page", "A page for your plans: pricing cards, a comparison table, questions and a closing call to action.",
+                     "pricing, plans", [pricing("Paid plans start with 30 free days. Change or cancel at any time."), comparison(), faq(answers=answers), cta()])
+
+
+def page_contact():
+    # The contact section already says how to reach somebody, and how fast.
+    return full_page("contact", "Contact Page", "A page to get in touch: contact details, common questions and a newsletter sign-up.",
+                     "contact, support", [contact(), faq("Short answers to what we hear most.", ask=False), newsletter()])
 
 
 def shop_product_hero():
@@ -653,6 +685,10 @@ PATTERNS = [
     contact,
     newsletter,
     cta,
+    page_home,
+    page_about,
+    page_pricing,
+    page_contact,
     shop_product_hero,
     shop_featured,
     shop_new_arrivals,

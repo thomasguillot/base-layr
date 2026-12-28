@@ -11,7 +11,7 @@ Two scripts write part of the theme:
 | Script | Writes |
 | --- | --- |
 | `bin/build-theme-json.py` | `theme.json`, `styles/*.json`, `styles/colors/` and `styles/blocks/` |
-| `bin/build-patterns.py` | Every section pattern in `patterns/`, and the product cards in `patterns/hidden-shop-products.php` and `patterns/hidden-single-product.php` |
+| `bin/build-patterns.py` | Every section and page pattern in `patterns/`, and the product cards in `patterns/hidden-shop-products.php` and `patterns/hidden-single-product.php` |
 
 Do not edit those by hand. Change the script, then run `npm run build`, or both scripts with Python 3 and nothing else. The scripts do not delete files that they no longer write.
 

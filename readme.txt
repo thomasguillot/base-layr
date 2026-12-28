@@ -22,7 +22,7 @@ Under Appearance, Editor, Styles:
 
 Pick the style first, then the palette. A style replaces the palette; a palette leaves the style alone.
 
-Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testimonial wall and a large testimonial, questions and answers, pricing cards, a comparison table, a changelog, a team grid, contact, a newsletter band, a call to action, and a showcase of the block styles. There are two headers and two footers.
+Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testimonial wall and a large testimonial, questions and answers, pricing cards, a comparison table, a changelog, a team grid, contact, a newsletter band, a call to action, and a showcase of the block styles. There are two headers and two footers. A new page offers four full pages to start from: Home Page, About Page, Pricing Page and Contact Page.
 
 With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos. The theme does not need the plugin.
 
@@ -51,7 +51,7 @@ While WooCommerce is not active, its styles do not load and its templates and pa
 
 = My page shows its title above a pattern. How do I hide it? =
 
-Open the page settings and choose the Page, No Title template. The two heroes, Product Hero and Shop Home Page bring the title of the page themselves. A page set as the homepage never shows its title.
+Open the page settings and choose the Page, No Title template. The two heroes, Home Page, Product Hero and Shop Home Page bring the title of the page themselves. A page set as the homepage never shows its title.
 
 = I picked a palette and nothing changed. Why? =
 
@@ -68,6 +68,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 == Changelog ==
 
 = 1.0.2 =
+* A new page offers four full pages to start from: Home Page, About Page, Pricing Page and Contact Page.
 * With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos.
 * Seven palettes instead of 24: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. The other grays are gone, Red is new and Rose is a pink now. A site that uses an earlier palette keeps its colors.
 * The search in the header is an icon that opens a search box, with results while you type. The Search block has a new style for it, Icon. Header with a Button has the icon too.

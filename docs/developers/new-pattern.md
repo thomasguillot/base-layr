@@ -4,7 +4,7 @@ Add a section that every site with the theme gets.
 
 ## Steps
 
-1. Write a function in `bin/build-patterns.py` with the blocks of `bin/block_markup.py`. Return `section_pattern()`, or `shop_pattern()` when it needs WooCommerce.
+1. Write a function in `bin/build-patterns.py` with the blocks of `bin/block_markup.py`. Return `section_pattern()`, or `shop_pattern()` when it needs WooCommerce. For a whole page made of sections, return `full_page()`.
 2. Add the function to `PATTERNS`.
 3. Run `npm run build`.
 4. Run `npm run test:blocks` and `npm run test:layout`. Both need the [test site](../../README.md#development).

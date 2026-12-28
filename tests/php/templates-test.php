@@ -253,7 +253,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	 * These patterns open a page on a template without a title.
 	 */
 	public function test_patterns_that_open_a_page_bring_its_title() {
-		$openers = array( 'hero', 'hero-split' );
+		$openers = array( 'hero', 'hero-split', 'page-home' );
 		if ( class_exists( 'WooCommerce' ) ) {
 			array_push( $openers, 'shop-product-hero', 'shop-home' );
 		}
@@ -263,6 +263,39 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 			$this->assertSame( 1, $levels[0], $opener );
 			$this->assertNotContains( 1, array_slice( $levels, 1 ), $opener );
 		}
+	}
+
+	/**
+	 * These pages are shown under their title, which is the level 1 heading.
+	 */
+	public function test_pages_under_a_title_carry_on_from_it() {
+		foreach ( array( 'page-about', 'page-pricing', 'page-contact' ) as $page ) {
+			$levels = $this->heading_levels( $this->with_patterns_and_parts( '<!-- wp:pattern {"slug":"base-layr/' . $page . '"} /-->' ) );
+			$this->assertNotContains( 1, $levels, $page );
+			$above = 1;
+			foreach ( $levels as $level ) {
+				$this->assertLessThanOrEqual( $above + 1, $level, $page );
+				$above = $level;
+			}
+		}
+	}
+
+	/**
+	 * The window Choose a pattern of a new page lists these patterns.
+	 */
+	public function test_a_new_page_is_offered_full_pages() {
+		$offered = array();
+		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
+			if ( str_starts_with( $pattern['name'], 'base-layr/' ) && in_array( 'core/post-content', $pattern['blockTypes'] ?? array(), true ) && in_array( 'page', $pattern['postTypes'] ?? array(), true ) ) {
+				$offered[] = $pattern['name'];
+			}
+		}
+
+		$pages = array( 'base-layr/page-about', 'base-layr/page-contact', 'base-layr/page-home', 'base-layr/page-pricing' );
+		if ( class_exists( 'WooCommerce' ) ) {
+			$pages[] = 'base-layr/shop-home';
+		}
+		$this->assertEqualsCanonicalizing( $pages, $offered );
 	}
 
 	/**

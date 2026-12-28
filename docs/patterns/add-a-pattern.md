@@ -23,3 +23,18 @@ Put a ready-made section on a page.
 **Component Showcase** holds every block style on one page. See [Style one block](../styles/block-styles.md).
 
 The headers, footers and phone menu are patterns too. Change them in [Guides](../guides/header.md).
+
+## Full pages
+
+A new page opens the window **Choose a pattern**. Click a page to start from it. They are under **Base Layr** in the list of patterns too.
+
+| Pattern | Sections |
+| --- | --- |
+| Home Page | A hero, customer logos, features, a quote, numbers and a call to action |
+| About Page | The team, numbers, customer quotes and a call to action |
+| Pricing Page | Plans, a comparison, questions and a call to action |
+| Contact Page | Contact details, questions and a newsletter |
+
+Home Page brings the main heading of the page. Make it your [front page](../getting-started/front-page.md), or [hide the page title](../guides/page-title.md). The other three go under the page title.
+
+With WooCommerce the window offers [Shop Home Page](../shop/shop-front-page.md) too.

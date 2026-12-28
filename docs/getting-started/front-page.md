@@ -2,9 +2,17 @@
 
 Make a page from patterns and show it as the homepage. To keep your latest posts there, skip this page.
 
-## Steps
+## The quick way
 
-1. Go to **Pages**, **Add Page** and type a title, such as Home.
+1. Go to **Pages**, **Add Page**. In the window **Choose a pattern**, click **Home Page**.
+2. Type a title, such as Home, and [change the text](../patterns/change-a-pattern.md). Give each button a link.
+3. Choose **Publish**, then **Publish** again, and set the page as your homepage as in steps 7 and 8 below.
+
+Home Page is a whole page with its own main heading. If the window does not open, you find it in the list of patterns under **Base Layr**.
+
+## Section by section
+
+1. Go to **Pages**, **Add Page**, close the window **Choose a pattern** and type a title, such as Home.
 2. Choose the plus button at the top of the editor, then **Patterns** and **Base Layr**. The patterns show as small previews.
 
    <!-- site: Shot name="front-page-1" alt="The block inserter open on the Patterns tab, with the Base Layr category chosen and previews of the patterns" -->
@@ -21,7 +29,7 @@ Make a page from patterns and show it as the homepage. To keep your latest posts
 
    <!-- site: Shot name="front-page-3" alt="A front page built from the Hero, Centered pattern with its example cards, under the header" -->
 
-The front page never shows a page title, so start it with a heading. The two heroes bring one.
+The front page never shows a page title, so start it with a heading. The two heroes and Home Page bring one.
 
 ## Next
 

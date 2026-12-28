@@ -10,7 +10,7 @@ Accessibility audit completed: No
 
 The checks below were run by the theme's author with automated tools and a scripted keyboard, on a local WordPress 7.2 install. It is self-testing. It is not an audit by an accessibility specialist, no screen reader was used, and nobody with a disability tested the theme. The WordPress accessibility theme unit test content was not used.
 
-There were four rounds. The first covered every template, before the palettes, the corner styles, the section styles and most of the patterns existed. The second covered those. A template was tested again in the second round only where this file says so. The third covered the WooCommerce templates, account pages and patterns. The fourth covered the search dialog of the header.
+There were five rounds. The first covered every template, before the palettes, the corner styles, the section styles and most of the patterns existed. The second covered those. A template was tested again in the second round only where this file says so. The third covered the WooCommerce templates, account pages and patterns. The fourth covered the search dialog of the header. The fifth covered the four full pages.
 
 When the first three rounds ran, the theme had 24 palettes: four grays, each alone or with one of five accents. Today it has seven. Neutral, Blue, Violet, Orange and Emerald were among the 24 and have the same colors. Rose has a new color and Red is new: for these two the contrast of text, links, buttons, field edges and focus rings was computed from the theme's color values, and the axe-core and keyboard runs of the first three rounds were not repeated. Zinc Blue, Slate Orange and Slate Emerald below are no longer in the theme, and the lowest values below are the lowest of all 24.
 
@@ -43,6 +43,11 @@ Round four, the search dialog, with WooCommerce 11.4.1. Tools: axe-core 4.14.1 w
 * Position, size and horizontal scrolling in the same three browsers at 320, 390, 600, 782, 960, 1280 and 1440 wide, and at 320 by 256, which is a window of 1280 by 1024 at 400% zoom.
 * Right to left, reduced motion and forced colors by eye, with emulation.
 
+Round five, the patterns Home Page, About Page, Pricing Page and Contact Page, without WooCommerce. Tools: axe-core 4.14.1 with the same rule tags, and a scripted keyboard, driven by Playwright 1.66.1 in headless Chromium.
+
+* axe-core at 1280 and 390 wide in Default and Dark, Home Page also with Simple Logo Gallery: 20 runs, and 8 more with every question open.
+* Tabbing forwards and backwards at 1280 and 390 wide, the questions and the table with the keyboard, and horizontal scrolling at 320 wide, in both styles.
+
 Results:
 
 * axe-core: in round one, one rule failed, "list", on the Navigation block when no menu is assigned. WordPress then prints a page list inside the menu's list, which is WordPress's markup, not the theme's; a site with a menu assigned does not have it. In round two no rule failed on the six pages. The page of patterns had no h1, because every pattern started at h2 then. axe-core could not decide the contrast of some elements; the contrast measurements cover them.
@@ -55,6 +60,7 @@ Results:
 * Both headers switch to the overlay menu from 600px to 959px wide, as well as below that.
 * Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Escape and the close button close it and return focus to the button that opened it.
 * Search dialog: no rule failed. axe-core could not decide the contrast of two elements that slide under the last row, nor whether the empty list needs an item. The dialog is announced by its name and focus moves to its field. The arrow keys choose a result, which the field reports with aria-activedescendant. The number of results is announced once typing pauses. Escape, the close button and a click beside the dialog close it, and focus returns to the icon, or to where it was when a shortcut opened it.
+* Full pages: no rule failed. axe-core could not decide the contrast of the newsletter section and of the last column of the table on a phone. Computed, the newsletter section is 4.62:1 or more. The column passed once scrolled into view.
 * No skipped heading level in the templates and patterns. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
 * No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard.
 * With reduced motion, no transition or animation remains.
@@ -67,7 +73,7 @@ Results:
 * The overlay menu between 600 and 959 pixels wide was not tested with axe-core or the keyboard. The tests of the menu were at 390 and 320 wide.
 * The order confirmation, the coming soon page, product search and the shop with WooCommerce's payment extensions were not tested with axe-core or the keyboard. Payment extensions bring fields of their own, which the theme does not style.
 * In the single product template, keep the thumbnails before the large picture. In the other order, the Tab key moves in circles between them and cannot leave the gallery.
-* The Front Page template on a static front page and the Page, No Title template print no title, so the page's content has to supply the h1. The patterns Hero, Centered, Hero, Split, Product Hero and Shop Home Page start with one; if another pattern comes first, change its first heading to h1. The Pages template prints the title as the h1, so there change the heading of such a pattern to h2. In a shop without products, Shop Home Page has no h1.
+* The Front Page template on a static front page and the Page, No Title template print no title, so the page's content has to supply the h1. The patterns Hero, Centered, Hero, Split, Home Page, Product Hero and Shop Home Page start with one; if another pattern comes first, change its first heading to h1. The Pages template prints the title as the h1, so there change the heading of such a pattern to h2. In a shop without products, Shop Home Page has no h1.
 * The site logo in the header was not tested with a screen reader. The logo and the site title are two links to the same page.
 * With an accent in Dark, the fill of the primary button is as low as 2.53:1 against a muted panel. The button is identified by its label.
 * Forced colors has styles of its own, checked by eye with emulation in Chromium, not on every pattern. Seen: the header, the open small-screen menu, buttons, a focused button, cards, the Comparison and Bordered tables, check marks, timeline dots and the chevron of the Details block; on shop pages, the chevrons, the show-password icon, the list arrows, the verified review tick and selected product options, some of them on elements added to the page for the test.
