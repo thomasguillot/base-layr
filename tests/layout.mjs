@@ -205,6 +205,7 @@ const measureLines = () => {
 		]
 			.filter( ( heading ) => heading.checkVisibility() )
 			.map( ( heading ) => heading.textContent.trim() ),
+		buttons: boxes( '.base-layr-shop-link a' ).length,
 	};
 };
 
@@ -419,8 +420,13 @@ try {
 					names
 				);
 				await visitor.goto( shop.pages[ 'price-list' ] );
-				const { narrowest, gaps } =
+				const { narrowest, gaps, buttons } =
 					await visitor.evaluate( measureLines );
+				expect(
+					`Buttons to the shop below a price list at ${ width }`,
+					buttons === 1,
+					buttons
+				);
 				expect(
 					`Narrowest name in a price list at ${ width }`,
 					narrowest > 120,
@@ -445,7 +451,13 @@ try {
 				`foreach ( array( ${ shop.products } ) as $id ) { $product = wc_get_product( $id ); $product->set_stock_status( 'outofstock' ); $product->save(); }`
 			);
 			await visitor.goto( shop.pages[ 'price-list' ] );
-			const { headings } = await visitor.evaluate( measureLines );
+			const { headings, buttons } =
+				await visitor.evaluate( measureLines );
+			expect(
+				'Buttons to the shop below a price list with nothing in stock',
+				buttons === 0,
+				buttons
+			);
 			expect(
 				'Headings of a price list with nothing in stock',
 				headings.join() === 'Before you order',

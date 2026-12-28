@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1280
- * Description: A front page for a small store people come back to: everything in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. The text in brackets is a placeholder: put your own terms there before you publish.
+ * Description: A front page for a small store people come back to: what you have in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. A list holds up to 100 products, and a button leads to the whole shop. The text in brackets is a placeholder: put your own terms there before you publish.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0
@@ -103,6 +103,12 @@ $base_layr_rest     = $base_layr_listed ? array( 'exclude' => array( 'product_ca
 <p class="has-sm-font-size"><?php esc_html_e( '[Where to ask, and how soon you answer.]', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons {"className":"base-layr-shop-link","layout":{"type":"flex","justifyContent":"right"}} -->
+<div class="wp-block-buttons base-layr-shop-link"><!-- wp:button {"className":"is-style-ghost"} -->
+<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'See all products', 'base-layr' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

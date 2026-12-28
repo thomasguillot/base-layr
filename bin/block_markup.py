@@ -160,9 +160,9 @@ def button(text, class_name="", full=False, href="#"):
         opening("button", attributes), class_names("wp-block-button", class_name), href, translated(text))
 
 
-def buttons(items, layout=None):
-    attributes = {"layout": layout} if layout else {}
-    return '%s\n<div class="wp-block-buttons">%s</div>\n<!-- /wp:buttons -->' % (opening("buttons", attributes), "\n\n".join(items))
+def buttons(items, layout=None, class_name=""):
+    attributes = {**({"className": class_name} if class_name else {}), **({"layout": layout} if layout else {})}
+    return '%s\n<div class="%s">%s</div>\n<!-- /wp:buttons -->' % (opening("buttons", attributes), class_names("wp-block-buttons", class_name), "\n\n".join(items))
 
 
 def bullet_list(items, class_name="is-style-check", **options):

@@ -61,6 +61,7 @@ Round seven, the patterns Shop Home Page, Index, Shop Home Page, Letter, Shop Ho
 * Tabbing forwards and backwards at both widths in the same four styles.
 * Horizontal scrolling at nine widths from 320 to 1440, in Default and Dark, left to right and right to left.
 * Again after changes to Index, Letter and Price List: axe-core on the four pages at 1280 and 390 wide in Default and Dark, with a product that is out of stock, 16 runs. The content of the four pages also in a shop with a long product name, a long product number and products without a picture, and in one with nothing in stock: 16 runs. Tabbing forwards and backwards on all of them, and horizontal scrolling at the nine widths in Default, left to right.
+* Shop Home Page, Price List once more with its button See all products: axe-core at 1280 and 390 wide in Default and Dark, 4 runs, tabbing forwards and backwards at both widths, and horizontal scrolling at the nine widths in Default, left to right.
 * Category Grid, Sale Banner, Best Sellers and Customer Reviews, each on a page of its own: axe-core at 1280 and 390 wide in Default and Dark, 16 runs, and horizontal scrolling at the nine widths in Default, left to right and right to left.
 
 Round eight, the pattern Event Page, without WooCommerce, on five pages: as it comes, and with one, two, three and six dates. Tools: axe-core 4.14.1 with the same rule tags, and a scripted keyboard, driven by Playwright 1.66.1 in headless Chromium.

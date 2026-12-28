@@ -988,8 +988,9 @@ def shop_home_price_list():
             group([title(translated("Before you order")), *(paragraph(text, size="sm") for text in (
                 "[What shipping costs, and when orders leave.]", "[How long somebody can return something.]", "[Where to ask, and how soon you answer.]"))], gap=spacing("20")),
         ], "base-layr-price-columns"),
+        buttons([shop_button("See all products", "is-style-ghost")], layout={"type": "flex", "justifyContent": "right"}, class_name="base-layr-shop-link"),
     ], "is-style-card", align="wide", gap=spacing("50"), padding={side: "clamp(1.25rem, 5vw, 4rem)" for side in SIDES})
-    return shop_page("home-price-list", "Shop Home Page, Price List", "A front page for a small store people come back to: everything in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. The text in brackets is a placeholder: put your own terms there before you publish.",
+    return shop_page("home-price-list", "Shop Home Page, Price List", "A front page for a small store people come back to: what you have in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. A list holds up to 100 products, and a button leads to the whole shop. The text in brackets is a placeholder: put your own terms there before you publish.",
                      ", price list, order form, table, trade, wholesale", [Pattern("", "", section([sheet], "is-style-section-muted", padding="60"), """// The editor makes requests for every list, so only the largest categories get one.
 $base_layr_families = base_layr_category_families( 8 );
 $base_layr_listed   = array_merge( ...array_values( $base_layr_families ) );

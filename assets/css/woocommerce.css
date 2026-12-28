@@ -1790,6 +1790,14 @@
 	display: none;
 }
 
+:root .base-layr-price-columns ~ .base-layr-shop-link {
+	margin-inline-end: -1rem;
+}
+
+.base-layr-price-columns:not(:has(.wc-block-product)) ~ .base-layr-shop-link:not(.is-selected, .has-child-selected) {
+	display: none;
+}
+
 .base-layr-price-columns .wp-block-term-template {
 	margin: 0;
 	padding: 0;
@@ -1934,6 +1942,10 @@
 
 	:root .base-layr-enclosed .wc-block-product-template {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:root .base-layr-price-columns ~ .base-layr-shop-link {
+		margin-block-start: var(--wp--preset--spacing--50);
 	}
 
 	:root .base-layr-price-columns .base-layr-price-row {

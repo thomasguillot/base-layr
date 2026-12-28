@@ -44,7 +44,7 @@ All six bring the main heading of the page, so [no page title shows above it](..
 
 **Shop Home Page, Letter** changes with your shop: a new product, a new name or another best seller shows in it by itself. Write your own words around those sentences, not about one product in them. A sentence stays hidden from visitors while your shop has nothing for it, such as a first sale. The editor always shows it.
 
-**Shop Home Page, Price List** has a list for each category you have when you add it, for the eight largest when you have more, and names them as your shop does. A category includes the ones below it. Products of all other categories, also of one you add later, show under **Everything else**. To pick the largest categories again, add the pattern again. A product in two categories has a line in both. The number is the SKU of the product, and a product without one shows none. What is out of stock is left out until it is back. A list holds up to 100 products.
+**Shop Home Page, Price List** has a list for each category you have when you add it, for the eight largest when you have more, and names them as your shop does. A category includes the ones below it. Products of all other categories, also of one you add later, show under **Everything else**. To pick the largest categories again, add the pattern again. A product in two categories has a line in both. The number is the SKU of the product, and a product without one shows none. What is out of stock is left out until it is back. A list holds up to 100 products. The button **See all products** below the lists leads to the shop, which has the rest and what is out of stock. It does not show while there is nothing to order.
 
 ## Why the editor shows fewer products
 
