@@ -19,31 +19,6 @@ if ( 'base-layr' !== get_stylesheet() ) {
 require_once __DIR__ . '/helpers.php';
 
 /**
- * Creates or updates a post identified by a demo key.
- *
- * @param string $key  Demo key.
- * @param array  $args Arguments for wp_insert_post().
- * @return int Post ID.
- */
-function base_layr_demo_post( $key, $args ) {
-	$args['ID']          = base_layr_demo_find( $args['post_type'], $key );
-	$args['post_status'] = isset( $args['post_status'] ) ? $args['post_status'] : 'publish';
-
-	if ( isset( $args['post_date'] ) ) {
-		$args['post_date_gmt'] = get_gmt_from_date( $args['post_date'] );
-		$args['edit_date']     = true;
-	}
-
-	$id = wp_insert_post( wp_slash( $args ), true );
-	if ( is_wp_error( $id ) ) {
-		WP_CLI::error( $key . ': ' . $id->get_error_message() );
-	}
-	update_post_meta( $id, BASE_LAYR_DEMO_META, $key );
-
-	return $id;
-}
-
-/**
  * Activates Simple Local Avatars when it is installed.
  *
  * @return Simple_Local_Avatars|null The plugin instance, or null when it is not available.
@@ -105,7 +80,62 @@ function base_layr_demo_content( $path, $urls = array(), $images = array() ) {
 		$replace[ '{{image_url:' . $name . '}}' ] = wp_get_attachment_url( $id );
 	}
 
-	return strtr( trim( file_get_contents( $file ) ), $replace );
+	$content = strtr( trim( file_get_contents( $file ) ), $replace );
+
+	return preg_replace_callback(
+		'/\{\{pattern:([a-z-]+)\}\}/',
+		static function ( $found ) {
+			return base_layr_demo_pattern( $found[1] );
+		},
+		$content
+	);
+}
+
+/**
+ * Returns what the demo says in the Event Page pattern: a workshop on the second
+ * Friday of each of the next four months, the first of them full.
+ *
+ * @param string $contact Contact page URL.
+ * @return array Texts of the pattern and their replacements.
+ */
+function base_layr_demo_event( $contact ) {
+	$today = new DateTimeImmutable( 'today', wp_timezone() );
+	$dates = array();
+	$month = $today->modify( 'first day of this month' );
+	do {
+		$date = $month->modify( 'second friday of this month' );
+		if ( $date > $today ) {
+			$dates[] = $date;
+		}
+		$month = $month->modify( '+1 month' );
+	} while ( ! isset( $dates[3] ) );
+
+	$replace = array(
+		'Open Workshop' => 'Website Workshop',
+		'Come in, look around and try a tool. [Place and town]' => 'Bring a laptop and a question about your website. 214 Mill Street, Marlow Falls',
+		'Bring something that is broken. We look at it together, and some of it goes home mended.' => 'Bring the page that gives you trouble. We look at it together, and some of it is fixed before you leave.',
+		'>Tickets<'     => '>Seats<',
+		'[Price], or [price] for children. [Until when people can return a ticket, and how.]' => 'Free. Save a seat so that we have enough chairs, and tell us if you cannot come.',
+		'Doors open at [time]. Stay for ten minutes or until we close. There is [coffee, music, a table for children].' => 'Doors open at 12:45. Stay for ten minutes or until we close. There is coffee and a long table for laptops.',
+		'[Street and number], near [stop or parking]. The way in is [without steps]. Questions? Call [phone number].' => '214 Mill Street, second floor, near the Route 4 bus stop. Take the freight elevator. Questions? Call (555) 010-0142.',
+		'>Sold out<'    => '>Full<',
+		'href="#"'      => 'href="' . esc_url( $contact ) . '"',
+	);
+
+	// The pattern's four dates, in its order. The first one is crossed out.
+	foreach ( array( array( 'Friday, March <strong><s>12</s></strong>', '2 PM to 6 PM' ), array( 'Saturday, March <strong>13</strong>', '10 AM to 4 PM' ), array( 'Sunday, March <strong>14</strong>', '10 AM to 4 PM' ), array( 'Friday, March <strong>19</strong>', '2 PM to 9 PM' ) ) as $index => list( $heading, $hours ) ) {
+		$day = $dates[ $index ]->format( 'j' );
+
+		$replace[ $heading ] = $dates[ $index ]->format( 'l, F' ) . ' <strong>' . ( $index ? $day : "<s>{$day}</s>" ) . '</strong>';
+		$replace[ $hours ]   = '1 PM to 4 PM';
+
+		if ( $index ) {
+			preg_match( '/(\w+), March <strong>(\d+)/', $heading, $old );
+			$replace[ "Tickets for {$old[1]}, March {$old[2]}" ] = 'Save a seat for ' . $dates[ $index ]->format( 'l, F j' );
+		}
+	}
+
+	return $replace;
 }
 
 $data = require __DIR__ . '/content/data.php';
@@ -206,7 +236,9 @@ foreach ( $pages as $slug => $id ) {
 		wp_slash(
 			array(
 				'ID'           => $id,
-				'post_content' => base_layr_demo_content( 'pages/' . $slug . '.html', $urls, $images ),
+				'post_content' => 'workshops' === $slug
+					? base_layr_demo_pattern( 'page-event', base_layr_demo_event( $urls['contact'] ) )
+					: base_layr_demo_content( 'pages/' . $slug . '.html', $urls, $images ),
 			)
 		)
 	);
@@ -233,7 +265,7 @@ foreach ( $data['posts'] as $slug => $post ) {
 			'comment_status' => 'open',
 			'post_title'     => $post['title'],
 			'post_name'      => $slug,
-			'post_date'      => $post['date'],
+			'post_date'      => base_layr_demo_date( $post['date'] ),
 			'post_author'    => $authors[ $post['author'] ],
 			'post_excerpt'   => $post['excerpt'],
 			'post_content'   => base_layr_demo_content( 'posts/' . $slug . '.html', $urls, $images ),
@@ -253,6 +285,7 @@ foreach ( $data['comments'] as $key => list( $slug, $parent, $name, $date, $text
 			'status'     => 'all',
 		)
 	);
+	$date   = base_layr_demo_date( $date );
 	$author = isset( $authors[ $name ] ) ? get_userdata( $authors[ $name ] ) : null;
 	$args   = array(
 		'comment_post_ID'      => $posts[ $slug ],
@@ -275,52 +308,22 @@ foreach ( $data['comments'] as $key => list( $slug, $parent, $name, $date, $text
 	}
 }
 
-$entries = array();
-foreach ( $data['menu'] as $slug ) {
-	$entries[ $slug ] = array( $data['pages'][ $slug ], $pages[ $slug ] );
+// Without the shop, its pages would show blocks that do not work.
+if ( ! base_layr_demo_has_shop() ) {
+	foreach ( array_keys( ( require __DIR__ . '/content/shop/data.php' )['pages'] ) as $key ) {
+		$shop_page = base_layr_demo_find( 'page', 'page-' . $key );
+		if ( $shop_page ) {
+			wp_update_post(
+				array(
+					'ID'          => $shop_page,
+					'post_status' => 'draft',
+				)
+			);
+		}
+	}
 }
 
-// The shop seed leaves its terms page behind, which tells a seeded shop from a bare WooCommerce.
-$shop_seeded = class_exists( 'WooCommerce' ) && get_posts(
-	array(
-		'post_type'  => 'page',
-		'meta_key'   => BASE_LAYR_DEMO_META,
-		'meta_value' => 'page-shop-terms',
-		'fields'     => 'ids',
-	)
-);
-if ( $shop_seeded && 'publish' === get_post_status( wc_get_page_id( 'shop' ) ) ) {
-	$position = array_search( 'contact', array_keys( $entries ), true );
-	$entries  = array_merge(
-		array_slice( $entries, 0, $position, true ),
-		array( 'shop' => array( 'Shop', wc_get_page_id( 'shop' ) ) ),
-		array_slice( $entries, $position, null, true )
-	);
-}
-
-$links = array();
-foreach ( $entries as list( $label, $page_id ) ) {
-	$links[] = '<!-- wp:navigation-link ' . wp_json_encode(
-		array(
-			'label' => $label,
-			'type'  => 'page',
-			'id'    => $page_id,
-			'url'   => get_permalink( $page_id ),
-			'kind'  => 'post-type',
-		),
-		JSON_UNESCAPED_SLASHES
-	) . ' /-->';
-}
-
-$menu = base_layr_demo_post(
-	'menu-primary',
-	array(
-		'post_type'    => 'wp_navigation',
-		'post_title'   => 'Primary',
-		'post_name'    => 'primary',
-		'post_content' => implode( "\n", $links ),
-	)
-);
+$menu = base_layr_demo_navigation();
 
 // The theme's Navigation blocks name no menu, so this has to be the only published one.
 $others = get_posts(
@@ -341,9 +344,11 @@ foreach ( $others as $other ) {
 	);
 }
 
-// export-static.py needs this to leave out the shop or choose a style.
-if ( ! wp_mkdir_p( WPMU_PLUGIN_DIR ) || ! copy( __DIR__ . '/static-export-switch.php', WPMU_PLUGIN_DIR . '/base-layr-static-export-switch.php' ) ) {
-	WP_CLI::warning( 'Could not install the static export switch in ' . WPMU_PLUGIN_DIR );
+// export-static.py needs the switch to leave out the shop or choose a style.
+foreach ( array( 'static-export-switch', 'demo-site' ) as $plugin ) {
+	if ( ! wp_mkdir_p( WPMU_PLUGIN_DIR ) || ! copy( __DIR__ . '/' . $plugin . '.php', WPMU_PLUGIN_DIR . '/base-layr-' . $plugin . '.php' ) ) {
+		WP_CLI::warning( 'Could not install ' . $plugin . '.php in ' . WPMU_PLUGIN_DIR );
+	}
 }
 
 $wp_rewrite->flush_rules();

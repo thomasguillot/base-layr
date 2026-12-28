@@ -283,7 +283,7 @@ foreach ( $data['products'] as $slug => $item ) {
 		)
 	);
 	$product->set_featured( ! empty( $item['featured'] ) );
-	$product->set_date_created( $item['date'] );
+	$product->set_date_created( base_layr_demo_date( $item['date'] ) );
 	$product->set_reviews_allowed( true );
 	$product->set_sold_individually( ! empty( $item['service'] ) );
 
@@ -374,6 +374,7 @@ foreach ( $data['reviews'] as $index => list( $slug, $name, $rating, $date, $tex
 			'type'       => 'review',
 		)
 	);
+	$date  = base_layr_demo_date( $date );
 	$args  = array(
 		'comment_post_ID'      => $products[ $slug ],
 		'comment_author'       => $name,
@@ -410,51 +411,39 @@ $coupon->set_discount_type( 'percent' );
 $coupon->set_amount( $amount );
 $coupon->save();
 
-$menu = base_layr_demo_find( 'wp_navigation', 'menu-primary' );
-$shop = wc_get_page_id( 'shop' );
-if ( ! $menu ) {
-	WP_CLI::warning( 'No demo menu found. Run seed.php first, then this again.' );
-} else {
-	$contact = base_layr_demo_find( 'page', 'page-contact' );
-	$links   = array_values(
-		array_filter(
-			explode( "\n", get_post( $menu )->post_content ),
-			static function ( $line ) use ( $shop ) {
-				return ! str_contains( $line, '"id":' . $shop . ',' );
-			}
-		)
-	);
-	$before  = count( $links );
-	foreach ( $links as $index => $line ) {
-		if ( str_contains( $line, '"id":' . $contact . ',' ) ) {
-			$before = $index;
-			break;
-		}
-	}
-	$link = '<!-- wp:navigation-link ' . wp_json_encode(
-		array(
-			'label' => 'Shop',
-			'type'  => 'page',
-			'id'    => $shop,
-			'url'   => get_permalink( $shop ),
-			'kind'  => 'post-type',
-		),
-		JSON_UNESCAPED_SLASHES
-	) . ' /-->';
-	array_splice( $links, $before, 0, $link );
-	wp_update_post(
-		wp_slash(
-			array(
-				'ID'           => $menu,
-				'post_content' => implode( "\n", $links ),
-			)
-		)
-	);
-}
-
 wc_update_product_lookup_tables();
 wc_delete_product_transients();
 WC_Cache_Helper::get_transient_version( 'product', true );
+
+// Made last, because the patterns read the products and categories.
+$contact    = wp_make_link_relative( home_url( '/contact/' ) );
+$shop_pages = array();
+foreach ( $data['pages'] as $key => $page ) {
+	$replace = isset( $page['replace'] ) ? $page['replace'] : array();
+	$content = base_layr_demo_pattern( $page['pattern'], $replace );
+	$content = str_replace( array( '{{month}}', 'href="#"' ), array( wp_date( 'F Y' ), 'href="' . esc_url( $contact ) . '"' ), $content );
+
+	$shop_pages[ $key ] = base_layr_demo_post(
+		'page-' . $key,
+		array(
+			'post_type'      => 'page',
+			'post_title'     => $page['title'],
+			'post_name'      => $key,
+			'post_content'   => $content,
+			'post_author'    => $author->ID,
+			'comment_status' => 'closed',
+		)
+	);
+	update_post_meta( $shop_pages[ $key ], '_wp_page_template', 'page-no-title' );
+}
+// export-static.py leaves these out with the shop.
+update_option( 'base_layr_demo_shop_pages', array_values( $shop_pages ) );
+
+if ( ! base_layr_demo_find( 'wp_navigation', 'menu-primary' ) ) {
+	WP_CLI::warning( 'No demo menu found. Run seed.php first, then this again.' );
+} else {
+	base_layr_demo_navigation();
+}
 flush_rewrite_rules();
 wp_cache_flush();
 

@@ -1,15 +1,15 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Base Layr shop demo",
-		"description": "The Base Layr theme with the demo site and its WooCommerce shop.",
+		"title": "Base Layr demo",
+		"description": "The Base Layr theme with the Base Layr demo site and its shop.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {
 		"php": "8.3",
 		"wp": "7.2"
 	},
-	"landingPage": "/shop/",
+	"landingPage": "/",
 	"steps": [
 		{
 			"step": "installTheme",
@@ -35,6 +35,10 @@
 			}
 		},
 		{
+			"step": "wp-cli",
+			"command": "wp eval-file /wordpress/wp-content/themes/base-layr/demo/seed.php"
+		},
+		{
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "wordpress.org/plugins",
@@ -43,10 +47,6 @@
 			"options": {
 				"activate": true
 			}
-		},
-		{
-			"step": "wp-cli",
-			"command": "wp eval-file /wordpress/wp-content/themes/base-layr/demo/seed.php"
 		},
 		{
 			"step": "wp-cli",

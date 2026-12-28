@@ -188,7 +188,7 @@ return array(
 			'price'    => '480',
 			'category' => 'services',
 			'images'   => array( 'shop-workshop' ),
-			'summary'  => 'Half a day with Lena and a wall of notes. You leave with an outline for every page. Booked through March.',
+			'summary'  => 'Half a day with Lena and a wall of notes. You leave with an outline for every page. Booked for the next three months.',
 			'date'     => '2026-03-22 09:00:00',
 			'sales'    => 19,
 			'service'  => true,
@@ -227,4 +227,61 @@ return array(
 		array( 'site-audit', 'Sam Whitlock', 5, '2026-08-14 10:00:00', 'Fourteen pages, in the order we should do them. We did the first five ourselves.' ),
 	),
 	'coupon'     => array( 'welcome10', '10', '10% off your first order' ),
+	'pages'      => array(
+		'shop-home'       => array(
+			'title'   => 'Shop Home',
+			'pattern' => 'shop-home',
+		),
+		'shop-story'      => array(
+			'title'   => 'Story',
+			'pattern' => 'shop-home-story',
+			'replace' => array(
+				'[What you sell, who it is for, and why you started.]' => 'Templates, kits and a book for people who look after a website of their own. We started when clients kept asking us for the same things.',
+				'[Your name]'                            => 'Dana Okafor',
+				'[Your town]'                            => 'Marlow Falls',
+				'[Year]'                                 => '2019',
+				'[Who answers other questions, and how soon.]' => 'Lena answers other questions within two working days.',
+				'[How long delivery takes at home and abroad, and whether there is a tracking link.]' => 'The book takes 3 to 5 days in the US and 1 to 2 weeks elsewhere, with a tracking link. Files are ready as soon as we have your payment.',
+				'[How to start a return, who pays for it, and when the refund arrives.]' => 'Write to us with your order number. We pay the postage if something is wrong, and the refund arrives within five working days.',
+				'[Until when an order can be changed, and how to ask.]' => 'Until we mail the book or send the files. Write to us with your order number.',
+				'[The ways to pay you accept.]'          => 'Bank transfer, or pay on delivery.',
+				'Free over [amount]'                     => 'Free over $100',
+				'[What standard shipping costs below that amount.]' => 'Below that, standard shipping in the US is $6.',
+				'Out the door in [time]'                 => 'Out the door on Thursday',
+				'[Which orders leave within that time.]' => 'Books are mailed once a week. Files are sent when payment arrives.',
+				'[Number] days to change your mind'      => '30 days to change your mind',
+				'[The state an item has to come back in, and what you refund.]' => 'Send the book back as it arrived and we refund its price.',
+			),
+		),
+		'shop-index'      => array(
+			'title'   => 'Index',
+			'pattern' => 'shop-home-index',
+			'replace' => array(
+				'[What you make, in one line.]' => 'Templates, kits, icons and a book for people who run their own websites.',
+			),
+		),
+		'shop-letter'     => array(
+			'title'   => 'Letter',
+			'pattern' => 'shop-home-letter',
+			'replace' => array(
+				'[Who you are, what you make, and why you started.]' => 'We are a small web studio in Marlow Falls. We make templates, icons and a book, because clients kept asking us for the same things.',
+				'[Your name], [your town]' => 'Dana Okafor, Marlow Falls',
+			),
+		),
+		'shop-price-list' => array(
+			'title'   => 'Price List',
+			'pattern' => 'shop-home-price-list',
+			// {{month}} becomes the month the seed runs in.
+			'replace' => array(
+				'[Month and year]'                         => '{{month}}',
+				'[What shipping costs, and when orders leave.]' => 'Files have no shipping. The book costs $6 to mail in the US, nothing over $100, and leaves on Thursdays.',
+				'[How long somebody can return something.]' => 'You have 30 days to send something back.',
+				'[Where to ask, and how soon you answer.]' => 'Write to hello@yourgroovydomain.com. We answer within two working days.',
+			),
+		),
+		'shop-newest'     => array(
+			'title'   => 'Newest Largest',
+			'pattern' => 'shop-home-newest',
+		),
+	),
 );

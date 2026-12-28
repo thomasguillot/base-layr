@@ -12,7 +12,7 @@ docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/theme
 
 The first command is for setting the site up. To seed again, run only the second: on a site with the shop, the first would deactivate WooCommerce.
 
-The seed also puts [`static-export-switch.php`](static-export-switch.php) in `wp-content/mu-plugins/`, for the [static copy](#static-copy).
+The seed also puts two files in `wp-content/mu-plugins/`: [`static-export-switch.php`](static-export-switch.php), for the [static copy](#static-copy), and [`demo-site.php`](demo-site.php). The second shows a drawing in place of every Gravatar, so that no page loads anything from another server. It also keeps WooCommerce from scaling images: the demo images have one size each, because scaling them is the slowest part of a start in Playground.
 
 Running the seed again restores the demo content and creates no duplicates. It overwrites edits made in wp-admin to the items it created, so make lasting changes in the files here.
 
@@ -20,16 +20,16 @@ The two seed scripts share `helpers.php`.
 
 ## Add the shop
 
-The shop needs WooCommerce, and it goes on top of the site: run `seed.php` first.
+The shop needs WooCommerce, and it goes on top of the site: run `seed.php` first. The demo that visitors get has both.
 
 ```sh
 docker exec <container> sh -c "cd /var/www/html && wp plugin install woocommerce --activate --allow-root"
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/base-layr/demo/seed-shop.php --allow-root"
 ```
 
-It creates 12 products in 4 categories, 13 reviews, shipping rates, two ways to pay that need no account (bank transfer and pay on delivery), the coupon `WELCOME10` and the shop pages, and puts Shop in the menu before Contact. One product has variations, one is out of stock and one, a book, has to be shipped. Running it again restores the products and creates no duplicates. Orders are left alone.
+It creates 12 products in 4 categories, 13 reviews, shipping rates, two ways to pay that need no account (bank transfer and pay on delivery), the coupon `WELCOME10`, the shop pages and one page for each Shop Home Page pattern. It puts Shop in the menu before Contact, with those pages below it. One product has variations, one is out of stock and one, a book, has to be shipped. Running it again restores the products and creates no duplicates. Orders are left alone.
 
-Once the shop is seeded, `seed.php` keeps Shop in the menu, so the two can be run again in either order. To go back to the site without a shop, deactivate WooCommerce and run `seed.php`.
+Once the shop is seeded, `seed.php` keeps Shop in the menu, so the two can be run again in either order. To go back to the site without a shop, deactivate WooCommerce and run `seed.php`, which also drafts the pattern pages.
 
 ## Screenshots
 
@@ -45,7 +45,9 @@ npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mou
 
 Open the address it prints. The mount is writable, so changes made to theme files inside Playground change your checkout. A change to the steps in `../blueprint.json` needs the same change here.
 
-The shop has blueprints of its own, [`blueprint-shop-local.json`](blueprint-shop-local.json) and `../blueprint-shop.json`, because WooCommerce and its products make Playground slower to start.
+`../blueprint.json` is the whole demo, with the shop. It runs `seed.php` before it installs WooCommerce, which starts faster. `../blueprint-shop.json` has the same steps and stays for now, because published pages link to it.
+
+To try the theme without WooCommerce, use [`blueprint-no-shop-local.json`](blueprint-no-shop-local.json) in the command above.
 
 ## Author photos
 
@@ -60,8 +62,9 @@ The seed activates it, imports the photos and assigns them. Without the plugin, 
 ## What the site contains
 
 - Title, tagline, `/%postname%/` permalinks and six posts per page, so the blog has two pages.
-- Pages: Home (front page), Work, Services, Pricing, About, Contact and Blog (posts page).
-- 8 posts in 4 categories, with tags, excerpts and featured images, dated March to December 2026.
+- Pages: Home (front page), Work, Services, Pricing, About, Workshops, Contact and Blog (posts page). Workshops is below About in the menu.
+- With the shop, six pages from the Shop Home Page patterns, below Shop in the menu.
+- 8 posts in 4 categories, with tags, excerpts and featured images.
 - 3 authors with photos: Dana Okafor, Miles Harding and Lena Ortiz.
 - 5 comments on two posts, one of them a reply.
 - One navigation menu, used by the header, the footer and the small-screen menu.
@@ -81,9 +84,15 @@ The seed activates it, imports the photos and assigns them. Without the plugin, 
 | `media-src/` | HTML sources of the images, one file each, and the stylesheets they share. Product images start with `shop-`. |
 | `render-media.sh` | Renders the sources to `media/`. |
 
-In the block markup, `{{url:slug}}` is replaced by a page's address, and `{{image_url:name}}` and `{{image_id:name}}` by the matching image from `media/`.
+In the block markup, `{{pattern:name}}` is replaced by a pattern of the theme, `{{url:slug}}` by a page's address, and `{{image_url:name}}` and `{{image_id:name}}` by the matching image from `media/`.
 
-Every page but Home and Blog uses the theme's "Page, No Title" template, because its content brings its own heading. The pages use copies of the theme's pattern markup and section styles with the agency's own text. A change to a pattern does not reach them; update the content files if the markup changes.
+Every page but Home and Blog uses the theme's "Page, No Title" template, because its content brings its own heading.
+
+Latest Posts on the homepage, Workshops and the shop pages from patterns are read from the theme when the seed runs, so they follow it. Their texts are in `seed.php` and `content/shop/data.php`, and the seed warns when a pattern no longer has a text that it replaces. The other pages use copies of the theme's pattern markup and section styles with the agency's own text. A change to a pattern does not reach them; update the content files if the markup changes.
+
+## Dates
+
+The dates in the content files are of 2026. The seed moves those of posts, comments, products and reviews forward by whole weeks, so that the newest is recent and every weekday stays. The workshop dates are the second Friday of each of the next four months, and the price list shows the current month.
 
 ## Images
 
@@ -98,7 +107,7 @@ The first line renders every image, the second only the ones named. Set `CHROME`
 
 The seed replaces an image in the media library when its file has changed. If an image shows something else after a change, update its description in `content/data.php`, which is its alternative text, and the `alt` in the page that uses it.
 
-The photos in `media/avatars/` are not rendered. Some of the images include them, so render those again if a photo changes.
+The photos in `media/avatars/` are not rendered, and `visitor.svg` there is drawn by hand. Some of the images include them, so render those again if a photo changes.
 
 ## Credits
 
@@ -129,7 +138,7 @@ The copy shows the style the site has saved, and leaves out the shop. Two option
 demo/export-static.py https://base-layr.test https://base-layr-wp.space.fast --style light
 ```
 
-Without the shop, the copy has no shop, shop terms, cart, checkout, account or product pages, no Shop menu item, no cart or account icons and no WooCommerce files. The summary lists any link to the shop that is left, for example one written into a post, and the script exits with an error.
+Without the shop, the copy has no shop, shop terms, cart, checkout, account, product or pattern shop pages, no Shop menu item, no cart or account icons and no WooCommerce files. The summary lists any link to the shop that is left, for example one written into a post, and the script exits with an error.
 
 Both work through [`static-export-switch.php`](static-export-switch.php), a must-use plugin that the seed installs. It only acts on requests that carry the script's cookie, and saves nothing, so visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites. On a site seeded before it existed, or after changing it, copy it by hand:
 
@@ -143,7 +152,6 @@ These are also left out or changed:
 - The author archive of any account with no posts
 - Comments: the form is shown, but its button is disabled
 - Search: the search icon and every search field open one sample results page, `/search/`, with posts matching "site". Choose another word with `--search`. Only the first page of results is kept
-- Commenters' Gravatar images are saved with the site
 
 Every page asks search engines not to index it, and `robots.txt` disallows everything. The host must serve `404.html` for missing pages.
 

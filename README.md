@@ -17,11 +17,9 @@ Copy or symlink this folder into `wp-content/themes/base-layr` and activate **Ba
 
 ## Try it in Playground
 
-[Open Base Layr in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/base-layr/main/blueprint.json). It runs in your browser with the demo content, and nothing is saved to a server.
+[Try Base Layr in WordPress](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/base-layr/main/blueprint.json). It opens WordPress Playground, another website, with a made-up web agency and its shop. There is nothing to install.
 
-[Open it with the shop](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/base-layr/main/blueprint-shop.json) to see it with WooCommerce and twelve products. This one takes longer to start.
-
-The links work once this repository is public and `demo/` and the two blueprints are on `main`.
+The link works once this repository is public and `demo/` and `blueprint.json` are on `main`.
 
 `bin/`, `demo/`, `docs/`, `tests/`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
@@ -109,7 +107,7 @@ A version on WordPress.org can never be changed, only followed by a higher one. 
 
 ## Demo site
 
-`demo/` holds the content and seed scripts for a demo site, a fictional web agency with an optional shop. See [demo/README.md](demo/README.md).
+`demo/` holds the content and seed scripts for a demo site, a fictional web agency with a shop. See [demo/README.md](demo/README.md).
 
 ## Credits
 

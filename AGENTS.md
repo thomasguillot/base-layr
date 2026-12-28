@@ -103,7 +103,7 @@ A site to look at, with the demo content and your checkout. It needs Node only:
 npx @wp-playground/cli@latest server --port=9482 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/base-layr
 ```
 
-The start says "WordPress latest", but the blueprint picks 7.2. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in light and in dark.
+The start says "WordPress latest", but the blueprint picks 7.2. The demo has the shop. To see the theme without WooCommerce, use `--blueprint=demo/blueprint-no-shop-local.json`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in light and in dark.
 
 ## Rules for a change
 
@@ -143,7 +143,7 @@ In one pull request:
 | A block style | [Block styles](docs/styles/block-styles.md), and the Component Showcase in `patterns/components.php` |
 | A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: axe-core at 1280 and 390 pixels, the keyboard, and 320 pixels, in the default style and one other. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
 | What the theme is or offers | The description in `style.css`, and `readme.txt` above its changelog |
-| The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/` |
+| The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/`. `demo/blueprint-no-shop-local.json` leaves out WooCommerce and the shop seed |
 | The markup of a pattern | Its copies in `demo/`. Search there for a class or a word of the pattern. Change their markup, and keep their own text |
 | A typeface, picture or library | Its credit and license in `readme.txt` |
 | The look of the front page | `screenshot.png`, see [below](#the-screenshot-of-the-theme) |

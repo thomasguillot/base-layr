@@ -37,15 +37,24 @@ return array(
 		'lena'  => array( 'Lena', 'Ortiz', 'Content strategist at Base Layr.' ),
 	),
 	'pages'    => array(
-		'home'     => 'Home',
-		'work'     => 'Work',
-		'services' => 'Services',
-		'pricing'  => 'Pricing',
-		'about'    => 'About',
-		'blog'     => 'Blog',
-		'contact'  => 'Contact',
+		'home'      => 'Home',
+		'work'      => 'Work',
+		'services'  => 'Services',
+		'pricing'   => 'Pricing',
+		'about'     => 'About',
+		'workshops' => 'Workshops',
+		'blog'      => 'Blog',
+		'contact'   => 'Contact',
 	),
-	'menu'     => array( 'work', 'services', 'pricing', 'about', 'blog', 'contact' ),
+	// Top-level pages, each with the pages of its submenu.
+	'menu'     => array(
+		'work'     => array(),
+		'services' => array(),
+		'pricing'  => array(),
+		'about'    => array( 'workshops' ),
+		'blog'     => array(),
+		'contact'  => array(),
+	),
 	'posts'    => array(
 		'write-the-page-outline-first'         => array(
 			'title'    => 'Write the page outline first',

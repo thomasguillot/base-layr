@@ -57,6 +57,7 @@ if ( ! defined( 'ABSPATH' ) || ! isset( $_COOKIE['wp_static_export'] ) ) {
 		foreach ( array( 'shop', 'cart', 'checkout', 'myaccount', 'refund_returns', 'terms' ) as $name ) {
 			$ids[] = (int) get_option( 'woocommerce_' . $name . '_page_id' );
 		}
+		$ids = array_merge( $ids, array_map( 'intval', (array) get_option( 'base_layr_demo_shop_pages', array() ) ) );
 		return array_filter( $ids );
 	};
 
@@ -67,13 +68,10 @@ if ( ! defined( 'ABSPATH' ) || ! isset( $_COOKIE['wp_static_export'] ) ) {
 		}
 	);
 
-	add_filter(
-		'render_block_core/navigation-link',
-		static function ( $content, $block ) use ( $shop_pages ) {
-			$id = isset( $block['attrs']['id'] ) ? (int) $block['attrs']['id'] : 0;
-			return in_array( $id, $shop_pages(), true ) ? '' : $content;
-		},
-		10,
-		2
-	);
+	$without_shop = static function ( $content, $block ) use ( $shop_pages ) {
+		$id = isset( $block['attrs']['id'] ) ? (int) $block['attrs']['id'] : 0;
+		return in_array( $id, $shop_pages(), true ) ? '' : $content;
+	};
+	add_filter( 'render_block_core/navigation-link', $without_shop, 10, 2 );
+	add_filter( 'render_block_core/navigation-submenu', $without_shop, 10, 2 );
 } )();
