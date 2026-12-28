@@ -432,6 +432,227 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Data for test_a_home_page_of_products_only_fills_up_later().
+	 *
+	 * @return array[]
+	 */
+	public function data_home_pages_of_products_only() {
+		return array(
+			'Index'      => array( 'shop-home-index', 'Everything in the shop, A to Z' ),
+			'Letter'     => array( 'shop-home-letter', 'Hello, and come in.' ),
+			'Price List' => array( 'shop-home-price-list', 'Price list' ),
+			'Newest'     => array( 'shop-home-newest', 'The newest is the largest' ),
+		);
+	}
+
+	/**
+	 * In an empty shop such a page has its title and says once that nothing is there.
+	 *
+	 * @dataProvider data_home_pages_of_products_only
+	 *
+	 * @param string $slug  Slug of the pattern, without the name of the theme.
+	 * @param string $title Its main heading.
+	 */
+	public function test_a_home_page_of_products_only_fills_up_later( $slug, $title ) {
+		$saved = $this->inserted_pattern( $slug );
+		$empty = $this->shown_pattern( $slug, $saved );
+		$this->assertStringContainsString( $title . '</h1>', $empty );
+		$this->assertSame( 1, substr_count( $empty, 'No products yet' ) );
+
+		$this->create_product();
+
+		$filled = $this->shown_pattern( $slug, $saved );
+		$this->assertStringContainsString( 'Brass holder', $filled );
+		$this->assertStringNotContainsString( 'No products yet', $filled );
+	}
+
+	/**
+	 * Create a product category.
+	 *
+	 * @param string $name  Name.
+	 * @param int    $above Category above it.
+	 * @return int Term ID.
+	 */
+	private function create_category( $name, $above = 0 ) {
+		return self::factory()->term->create(
+			array(
+				'taxonomy' => 'product_cat',
+				'name'     => $name,
+				'parent'   => $above,
+			)
+		);
+	}
+
+	/**
+	 * A letter is read for months. What it says about the shop has to stay true.
+	 */
+	public function test_a_letter_says_only_what_is_true_of_the_shop_now() {
+		$saved = $this->inserted_pattern( 'shop-home-letter' );
+		$empty = $this->shown_pattern( 'shop-home-letter', $saved );
+		foreach ( array( 'The latest to come in', 'What people buy most', 'Only looking?' ) as $sentence ) {
+			$this->assertStringNotContainsString( $sentence, $empty );
+		}
+
+		$this->create_product( array( 'category_ids' => array( $this->create_default_category() ) ) );
+		$unsold = $this->shown_pattern( 'shop-home-letter', $saved );
+		$this->assertStringContainsString( 'The latest to come in', $unsold );
+		$this->assertStringNotContainsString( 'What people buy most', $unsold );
+		$this->assertStringNotContainsString( 'Only looking?', $unsold );
+
+		$sold   = $this->create_product(
+			array(
+				'name'         => 'Oak stool',
+				'total_sales'  => 3,
+				'category_ids' => array( $this->create_category( 'Furniture' ) ),
+			)
+		);
+		$letter = $this->shown_pattern( 'shop-home-letter', $saved );
+		$this->assertMatchesRegularExpression( '#What people buy most.*Oak stool.*Only looking\?.*Furniture#s', $letter );
+
+		$product = wc_get_product( $sold );
+		$product->set_name( 'Ash stool' );
+		$product->save();
+		$renamed = $this->shown_pattern( 'shop-home-letter', $saved );
+		$this->assertStringContainsString( 'Ash stool', $renamed );
+		$this->assertStringNotContainsString( 'Oak stool', $renamed );
+
+		$product->set_status( 'private' );
+		$product->save();
+		$this->assertStringNotContainsString( 'stool', $this->shown_pattern( 'shop-home-letter', $saved ) );
+	}
+
+	/**
+	 * The words of the owner stay, also when the shop has nothing for the sentence.
+	 */
+	public function test_a_sentence_of_a_letter_with_more_words_always_shows() {
+		$saved = preg_replace( '#(What people buy most:</p>\s*<!-- /wp:paragraph -->)#', '$1<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->', $this->inserted_pattern( 'shop-home-letter' ), 1, $changed );
+		$this->assertSame( 1, $changed );
+		$this->assertStringContainsString( 'Owner', $this->shown_pattern( 'shop-home-letter', $saved ) );
+	}
+
+	/**
+	 * Between the words of a sentence a description of the picture is noise, and a
+	 * gray square says nothing.
+	 */
+	public function test_a_small_picture_is_silent_and_left_out_when_there_is_none() {
+		$this->create_product();
+		$this->assertStringNotContainsString( '<img', $this->shown_pattern( 'shop-home-letter' ) );
+
+		$picture = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		update_post_meta( $picture, '_wp_attachment_image_alt', 'A field' );
+		$this->create_product( array( 'image_id' => $picture ) );
+
+		$letter = $this->shown_pattern( 'shop-home-letter' );
+		$this->assertStringContainsString( 'alt=""', $letter );
+		$this->assertStringNotContainsString( 'A field', $letter );
+		$this->assertStringContainsString( 'A field', $this->shown_pattern( 'shop-home-newest' ) );
+	}
+
+	/**
+	 * Read the lines of a price list.
+	 *
+	 * @param string $saved Saved markup of the pattern.
+	 * @return array[] Names of the products under each heading.
+	 */
+	private function price_list( $saved ) {
+		preg_match_all( '#<h([23])[^>]*>(.*?)</h\1>#s', $this->shown_pattern( 'shop-home-price-list', $saved ), $headings, PREG_SET_ORDER );
+		$list = array();
+		foreach ( $headings as list( , $level, $text ) ) {
+			if ( '2' === $level ) {
+				$category          = $text;
+				$list[ $category ] = array();
+			} else {
+				$list[ $category ][] = wp_strip_all_tags( $text );
+			}
+		}
+		return $list;
+	}
+
+	/**
+	 * The categories are those of the day the pattern was added. No product may be missing.
+	 */
+	public function test_a_price_list_keeps_up_with_the_categories() {
+		$candles = $this->create_category( 'Candles' );
+		$tall    = $this->create_category( 'Tall candles', $candles );
+		$holders = $this->create_category( 'Holders' );
+		$this->create_product(
+			array(
+				'name'         => 'Taper',
+				'category_ids' => array( $candles, $tall ),
+			)
+		);
+		$this->create_product(
+			array(
+				'name'         => 'Gift set',
+				'category_ids' => array( $candles, $holders ),
+			)
+		);
+		$saved = $this->inserted_pattern( 'shop-home-price-list' );
+
+		$list = $this->price_list( $saved );
+		$this->assertSame( array( 'Gift set', 'Taper' ), $list['Candles'], 'A category below another one makes no second line.' );
+		$this->assertSame( array( 'Gift set' ), $list['Holders'] );
+		$this->assertSame( array(), $list['Everything else'] );
+
+		wp_update_term( $candles, 'product_cat', array( 'name' => 'Lights' ) );
+		$this->create_product(
+			array(
+				'name'         => 'Match box',
+				'category_ids' => array( $this->create_category( 'Matches' ) ),
+			)
+		);
+		wp_delete_term( $holders, 'product_cat' );
+
+		$list = $this->price_list( $saved );
+		$this->assertArrayHasKey( 'Lights', $list );
+		$this->assertArrayNotHasKey( 'Candles', $list );
+		$this->assertArrayNotHasKey( 'Holders', $list );
+		$this->assertSame( array( 'Match box' ), $list['Everything else'] );
+	}
+
+	/**
+	 * A category without products is a heading over nothing.
+	 */
+	public function test_a_price_list_leaves_out_a_category_that_became_empty() {
+		$category = $this->create_category( 'Candles' );
+		$product  = $this->create_product( array( 'category_ids' => array( $category ) ) );
+		$this->create_product( array( 'name' => 'Match box' ) );
+		$saved = $this->inserted_pattern( 'shop-home-price-list' );
+		$this->assertArrayHasKey( 'Candles', $this->price_list( $saved ) );
+
+		wp_trash_post( $product );
+		$this->assertArrayNotHasKey( 'Candles', $this->price_list( $saved ) );
+	}
+
+	/**
+	 * Most small shops give their products no number.
+	 */
+	public function test_a_price_list_shows_a_number_only_where_there_is_one() {
+		$this->create_product();
+		$this->assertStringNotContainsString( 'No.</span>', $this->shown_pattern( 'shop-home-price-list' ) );
+
+		$this->create_product( array( 'sku' => 'BH-1' ) );
+		$this->assertMatchesRegularExpression( '#No\.</span>\s*<span class="sku"[^>]*>BH-1<#', $this->shown_pattern( 'shop-home-price-list' ) );
+	}
+
+	/**
+	 * The heading promises everything in the shop.
+	 */
+	public function test_an_index_of_many_products_has_more_pages() {
+		for ( $i = 1; $i <= 30; $i++ ) {
+			$this->create_product( array( 'name' => "Product $i" ) );
+		}
+		$index = $this->shown_pattern( 'shop-home-index' );
+		$this->assertSame( 30, substr_count( $index, '<h2' ) );
+		$this->assertStringNotContainsString( 'wp-block-query-pagination-next', $index );
+
+		$this->create_product( array( 'name' => 'Zinc bucket' ) );
+		$index = $this->shown_pattern( 'shop-home-index' );
+		$this->assertStringNotContainsString( 'Zinc bucket', $index );
+		$this->assertStringContainsString( 'wp-block-query-pagination-next', $index );
+	}
+
+	/**
 	 * The hero prints a product at full size, as the title of the page.
 	 */
 	public function test_a_product_hero_passes_over_hidden_and_protected_products() {

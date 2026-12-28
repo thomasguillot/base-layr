@@ -451,7 +451,8 @@ endif;
 
 if ( ! function_exists( 'base_layr_filter_category_band' ) ) :
 	/**
-	 * Keeps that category out of the band of categories while it renders.
+	 * Keeps that category out of the band of categories, and out of the sentence
+	 * with them in a letter, while they render.
 	 *
 	 * The Terms Query block has no setting to leave a term out.
 	 *
@@ -462,7 +463,7 @@ if ( ! function_exists( 'base_layr_filter_category_band' ) ) :
 	 */
 	function base_layr_filter_category_band( $block ) {
 		$class_name = isset( $block['attrs']['className'] ) && is_string( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
-		if ( 'core/terms-query' === $block['blockName'] && str_contains( $class_name, 'base-layr-category-band' ) ) {
+		if ( 'core/terms-query' === $block['blockName'] && preg_match( '/\bbase-layr-category-(band|words)\b/', $class_name ) ) {
 			add_filter( 'get_terms_args', 'base_layr_without_default_category', 10, 2 );
 		}
 
@@ -668,6 +669,10 @@ if ( ! function_exists( 'base_layr_is_shop_section_untouched' ) ) :
 			'core/terms-query'                            => $heading_and_text,
 			'woocommerce/all-reviews'                     => $heading_and_text,
 		);
+		if ( str_contains( $section['attrs']['className'], 'base-layr-letter-line' ) ) {
+			// A sentence of a letter: its words, then products or categories.
+			$patterns = array_fill_keys( array( 'woocommerce/product-collection/new-arrivals', 'woocommerce/product-collection/best-sellers', 'core/terms-query' ), array( 'core/paragraph' ) );
+		}
 
 		$counts      = array_count_values( base_layr_shop_section_parts( array( $section ) ) );
 		$shop_blocks = array_intersect_key( $patterns, $counts );
@@ -718,6 +723,39 @@ if ( ! function_exists( 'base_layr_hide_empty_shop_section' ) ) :
 	}
 endif;
 add_filter( 'render_block_core/group', 'base_layr_hide_empty_shop_section', 10, 2 );
+
+if ( ! function_exists( 'base_layr_small_picture' ) ) :
+	/**
+	 * Leaves a small picture beside the name of its product to the eye.
+	 *
+	 * Read aloud it would come between the words of a sentence, or say the name
+	 * twice. A product without a picture gets none: a gray square says nothing there.
+	 *
+	 * @since Base Layr 1.1.0
+	 *
+	 * @param string $block_content Markup of the Product Image block.
+	 * @param array  $block         The parsed block.
+	 * @return string
+	 */
+	function base_layr_small_picture( $block_content, $block ) {
+		$class_name = isset( $block['attrs']['className'] ) && is_string( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+		if ( ! str_contains( $class_name, 'base-layr-small-picture' ) ) {
+			return $block_content;
+		}
+
+		$picture = new WP_HTML_Tag_Processor( $block_content );
+		if ( ! $picture->next_tag( 'img' ) ) {
+			return $block_content;
+		}
+		if ( $picture->has_class( 'woocommerce-placeholder' ) ) {
+			return preg_replace( '/<img\b[^>]*>/', '', $block_content, 1 );
+		}
+		$picture->set_attribute( 'alt', '' );
+
+		return $picture->get_updated_html();
+	}
+endif;
+add_filter( 'render_block_woocommerce/product-image', 'base_layr_small_picture', 10, 2 );
 
 if ( ! function_exists( 'base_layr_is_product_list_filtered' ) ) :
 	/**

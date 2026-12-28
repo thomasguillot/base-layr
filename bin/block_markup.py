@@ -265,5 +265,11 @@ def php_number(name):
     return "@@%s@@" % name
 
 
-def with_php_numbers(markup):
-    return re.sub(r'"@@(\w+)@@"', r"<?php echo (int) $base_layr_\1; ?>", markup)
+def php_json(name):
+    """A list or an object from the pattern's setup code, in a place where JSON expects a value."""
+    return "@@json:%s@@" % name
+
+
+def with_php_values(markup):
+    markup = re.sub(r'"@@(\w+)@@"', r"<?php echo (int) $base_layr_\1; ?>", markup)
+    return re.sub(r'"@@json:(\w+)@@"', r"<?php echo wp_json_encode( $base_layr_\1 ); ?>", markup)

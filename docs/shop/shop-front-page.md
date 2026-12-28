@@ -11,20 +11,36 @@ Visitors get the shop page with its filters.
 
 ## A home page for the shop
 
-1. Go to **Pages**, **Add Page**. In the window **Choose a pattern**, click one of the three pages below.
-2. Change the words. In **Shop Home Page, Story**, put your own in place of those in square brackets.
+1. Go to **Pages**, **Add Page**. In the window **Choose a pattern**, click one of the seven pages below.
+2. Change the words. Put your own in place of those in square brackets.
 3. Publish it and pick it as **Homepage** under **Settings**, **Reading**.
 
-| Pattern | Pick it when | What it shows |
-| --- | --- | --- |
-| Shop Home Page | One product leads your shop | That product with a button to its page, your categories and your newest products |
-| Shop Home Page, Categories | You sell many products, in several categories | A welcome and your categories as pictures, then a sale, best sellers and reviews once your shop has them |
-| Shop Home Page, Story | You sell a few products, and people want to know who you are | Words about you beside four of your products, then shipping and returns |
+Start with what matters most to the people who visit:
 
-All three bring the main heading of the page, so [no page title shows above it](../guides/page-title.md). Shop Home Page needs a product to lead with. It has none in a shop without products, or when its product becomes private, a draft or goes to the trash. Then the page title is the main heading for screen readers. As your homepage it has no main heading then, until you publish the product or pick another one as below.
+| They come for | Pattern | What it shows |
+| --- | --- | --- |
+| One product | Shop Home Page | That product with a button to its page, your categories and your newest products |
+| Something in a category | Shop Home Page, Categories | A welcome and your categories as pictures, then a sale, best sellers and reviews once your shop has them |
+| What is new | Shop Home Page, Newest Largest | Your ten newest products as pictures from edge to edge. The newest fills the window, and the others get smaller row by row |
+| A name they know | Shop Home Page, Index | Every product from A to Z in very large letters, with its price and a small picture |
+| The same order as last time | Shop Home Page, Price List | Every product by category on one sheet, with its number, price and a way to buy it. No pictures |
+| You, and what you make | Shop Home Page, Story | Words about you beside four of your products, then shipping and returns |
+| You, in your own words | Shop Home Page, Letter | A letter from you, with your newest products, your best seller and your categories as words in it, and prices below |
+
+Without good pictures, pick Index, Letter or Price List. With fewer than five products, pick Shop Home Page, Story or Letter.
+
+All seven bring the main heading of the page, so [no page title shows above it](../guides/page-title.md). Shop Home Page needs a product to lead with. It has none in a shop without products, or when its product becomes private, a draft or goes to the trash. Then the page title is the main heading for screen readers. As your homepage it has no main heading then, until you publish the product or pick another one as below.
 
 **Shop Home Page** picks your newest featured product, or the newest one. To show another, open **Document Overview** and select **Product**. Choose **Edit selected product** in the toolbar, pick a product and choose **Done**.
 
 **Shop Home Page, Story** shows the first four products in the order of your shop. To change the order, go to **Products**, **All Products** and choose **Sorting**.
+
+**Shop Home Page, Newest Largest** shows pictures in their full shape only in the first row. The others are cut to a square, so keep what matters in the middle. On a phone the names are below the pictures.
+
+**Shop Home Page, Index** shows 30 products, and links to the next ones when you have more. Short names work best.
+
+**Shop Home Page, Letter** changes with your shop: a new product, a new name or another best seller shows in it by itself. Write your own words around those sentences, not about one product in them. A sentence stays hidden from visitors while your shop has nothing for it, such as a first sale. The editor always shows it.
+
+**Shop Home Page, Price List** has a list for each category you have when you add it, and names them as your shop does. Products of a category you add later show under **Everything else**. To give it a list of its own, add the pattern again. A product in two categories has a line in both. The number is the SKU of the product, and a product without one shows none. A list holds up to 100 products.
 
 <!-- site: Shot name="shop-front-page-1" alt="A shop home page with one large product and a View product button, a band of categories and six new products" -->

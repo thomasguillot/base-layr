@@ -217,18 +217,21 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 
 	/**
 	 * Find the levels of the headings in block markup, titles of posts and lists included.
+	 * A title with level 0 is a paragraph.
 	 *
 	 * @param string $markup Block markup.
 	 * @return int[]
 	 */
 	private function heading_levels( $markup ) {
 		preg_match_all( '#<!-- wp:(?:heading|post-title|query-title) (\{.*?\}) ?/?-->|<!-- wp:(?:heading|post-title|query-title) /?-->#', $markup, $found );
-		return array_map(
+		$levels = array_map(
 			static function ( $attributes ) {
 				return json_decode( $attributes, true )['level'] ?? 2;
 			},
 			$found[1]
 		);
+
+		return array_values( array_filter( $levels ) );
 	}
 
 	/**
@@ -255,7 +258,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	public function test_patterns_that_open_a_page_bring_its_title() {
 		$openers = array( 'hero', 'hero-split', 'page-home', 'page-about', 'page-services', 'page-work', 'page-pricing', 'page-contact' );
 		if ( class_exists( 'WooCommerce' ) ) {
-			array_push( $openers, 'shop-product-hero', 'shop-home', 'shop-home-categories', 'shop-home-story' );
+			array_push( $openers, 'shop-product-hero', 'shop-home', 'shop-home-categories', 'shop-home-story', 'shop-home-index', 'shop-home-letter', 'shop-home-price-list', 'shop-home-newest' );
 		}
 
 		foreach ( $openers as $opener ) {
@@ -271,7 +274,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	public function test_full_pages_skip_no_heading_level() {
 		$pages = array( 'page-home', 'page-about', 'page-services', 'page-work', 'page-pricing', 'page-contact' );
 		if ( class_exists( 'WooCommerce' ) ) {
-			array_push( $pages, 'shop-home', 'shop-home-categories', 'shop-home-story' );
+			array_push( $pages, 'shop-home', 'shop-home-categories', 'shop-home-story', 'shop-home-index', 'shop-home-letter', 'shop-home-price-list', 'shop-home-newest' );
 		}
 		foreach ( $pages as $page ) {
 			$above = 0;
@@ -485,6 +488,10 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 				'shop-product-hero'    => 'shown',
 				'shop-home-categories' => 'left out',
 				'shop-home-story'      => 'left out',
+				'shop-home-index'      => 'left out',
+				'shop-home-letter'     => 'left out',
+				'shop-home-price-list' => 'left out',
+				'shop-home-newest'     => 'left out',
 			);
 		}
 
@@ -809,7 +816,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 
 		$pages = array( 'base-layr/page-about', 'base-layr/page-contact', 'base-layr/page-home', 'base-layr/page-pricing', 'base-layr/page-services', 'base-layr/page-work' );
 		if ( class_exists( 'WooCommerce' ) ) {
-			array_push( $pages, 'base-layr/shop-home', 'base-layr/shop-home-categories', 'base-layr/shop-home-story' );
+			array_push( $pages, 'base-layr/shop-home', 'base-layr/shop-home-categories', 'base-layr/shop-home-story', 'base-layr/shop-home-index', 'base-layr/shop-home-letter', 'base-layr/shop-home-price-list', 'base-layr/shop-home-newest' );
 		}
 		$this->assertEqualsCanonicalizing( $pages, $offered );
 	}

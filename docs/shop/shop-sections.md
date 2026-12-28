@@ -26,12 +26,16 @@ A section with nothing to show stays hidden from visitors. The editor always sho
 | Shop Home Page | Product Hero with a View product button in place of add to cart, Shop by Category and New Arrivals | Each part follows its own rule |
 | Shop Home Page, Categories | A welcome, Category Grid, Sale Banner, Best Sellers and Customer Reviews | The welcome always shows. Each other part follows its own rule |
 | Shop Home Page, Story | Words about you beside four products, and Shipping and Returns | Always. An empty shop says **No products yet** |
+| Shop Home Page, Index | Every product by name, 30 on a page | Always. An empty shop says **No products yet** |
+| Shop Home Page, Letter | A letter with your newest products, best seller and categories in it, and the four newest products with prices | Always. Each sentence about the shop shows once there is something for it |
+| Shop Home Page, Price List | Every product by category, and what to know before an order | Always. A category without products stays hidden |
+| Shop Home Page, Newest Largest | The ten newest products as pictures | Always. An empty shop says **No products yet** |
 
 A hidden section shows by itself once there is something for it. If you replace its product block or add a block of your own to it, it always shows.
 
 **Category Grid** picks the categories when you add it. If you have none yet, it shows your largest ones once you do, and the editor asks you to choose a category until then. To change a choice made when you added it, delete the pattern and add it again.
 
-**Shipping and Returns** holds placeholders in square brackets, such as **Free over [amount]**. Put your own terms in their place before you publish. The section always shows, brackets and all. **Shop Home Page, Story** has the same ones, and more for the words about you.
+**Shipping and Returns** holds placeholders in square brackets, such as **Free over [amount]**. Put your own terms in their place before you publish. The section always shows, brackets and all. **Shop Home Page, Story** has the same ones, and more for the words about you. Index, Letter and Price List have some too.
 
 To show another product in **Product Hero**, choose **Edit pattern**, open **Document Overview** and select **Product**. Choose **Edit selected product** in the toolbar, pick a product and choose **Done**.
 

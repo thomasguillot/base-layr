@@ -119,7 +119,11 @@ Where the title does show above a full-width section, `style.css` gives it the w
 
 `templates/single-product.html` names the header and footer itself. WooCommerce wraps the rest of that template in a group, and the header has to stay outside it to stick to the top. In `patterns/hidden-single-product.php` the thumbnails come before the large picture. The other way around, the Tab key goes in circles between the two.
 
-The sections of the shop patterns that need something from the shop carry the class `base-layr-shop-section`. `inc/woocommerce.php` leaves such a section out while there is nothing for it. A section in which the site owner replaced the shop block, or added a block, always shows.
+The sections of the shop patterns that need something from the shop carry the class `base-layr-shop-section`. `inc/woocommerce.php` leaves such a section out while there is nothing for it. A section in which the site owner replaced the shop block, or added a block, always shows. The sentences of `shop-home-letter.php` work the same way.
+
+Shop Home Page, Price List knows the categories of the moment it was added. Its last list has every product outside of them. The query says so twice, because WordPress reads `taxQuery` on the site, and the editor of WooCommerce passes `product_cat_exclude` on to the REST API.
+
+A picture with the class `base-layr-small-picture` stands beside the name of its product. `inc/woocommerce.php` empties its alternative text, and takes the placeholder of WooCommerce out.
 
 ## Stylesheets
 
@@ -131,6 +135,10 @@ The sections of the shop patterns that need something from the shop carry the cl
 - The logo and site title in the header take at most 40% of the row from 600px, and the title shows three lines at most, so that a long name leaves the search, account, cart and menu in reach.
 - The search field in the small-screen menu has the class `base-layr-sheet-search`. It is hidden while the header has a search icon, and shows for a header saved without one.
 - The editor shows the message for a shop without products below every list of products. The rule for `base-layr-product-list` hides it there while the list has products, unless the message is selected, so that it can still be changed.
+- A list or a category without products in `base-layr-price-columns` is hidden by the stylesheet and not in PHP, so that the editor and the window **Choose a pattern** leave it out too. It shows while it is selected.
+- The editor keeps a hidden copy of the first product in every list. Rules that count products look for `[style*="none"]` to leave it out.
+- The rows of `base-layr-newest` hold one, two, three and four products. With 4, 7 or 8 products the last one would be alone or too large, so the rows are shared out differently.
+- The commas and the full stop in `base-layr-letter-line` come from the stylesheet, because the number of products changes.
 - The header rules for `base-layr-header-search` and `base-layr-header-shop` are for headers saved with an earlier version, which have a search field.
 - Below 960px the menu button comes last in the header, by `order`. `reading-flow` makes the Tab key follow, in the browsers that have it.
 - The header has no backdrop filter while the small-screen menu is open. A filter would confine the fixed sheet to the header’s box.
