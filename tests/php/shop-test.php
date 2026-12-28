@@ -345,6 +345,41 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * This home page starts with its own words, so it has its title in an empty shop too.
+	 */
+	public function test_a_category_home_page_made_in_an_empty_shop_fills_up_later() {
+		$saved    = $this->inserted_pattern( 'shop-home-categories' );
+		$headings = array( 'Find your way around', 'What people buy most', 'What customers say', 'Some prices are down' );
+
+		$empty = $this->shown_pattern( 'shop-home-categories', $saved );
+		$this->assertStringContainsString( 'Welcome to the shop</h1>', $empty );
+		$this->assertStringContainsString( 'No products yet', $empty );
+		foreach ( $headings as $heading ) {
+			$this->assertStringNotContainsString( $heading, $empty );
+		}
+
+		$product = $this->create_product(
+			array(
+				'category_ids' => array( self::factory()->term->create( array( 'taxonomy' => 'product_cat' ) ) ),
+				'sale_price'   => 20,
+				'total_sales'  => 3,
+			)
+		);
+		self::factory()->comment->create(
+			array(
+				'comment_post_ID' => $product,
+				'comment_type'    => 'review',
+			)
+		);
+
+		$filled = $this->shown_pattern( 'shop-home-categories', $saved );
+		$this->assertStringNotContainsString( 'No products yet', $filled );
+		foreach ( $headings as $heading ) {
+			$this->assertStringContainsString( $heading, $filled );
+		}
+	}
+
+	/**
 	 * The hero prints a product at full size, as the title of the page.
 	 */
 	public function test_a_product_hero_passes_over_hidden_and_protected_products() {

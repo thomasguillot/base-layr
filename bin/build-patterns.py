@@ -668,6 +668,19 @@ def shop_home():
                         setup="\n\n".join(section.setup for section in sections if section.setup), page=True)
 
 
+def shop_home_categories():
+    opening_section = section([group([
+        heading(1, "Welcome to the shop", size="display-lg", center=True),
+        paragraph("Have a look around, or go straight to the full list of products.", "is-style-lead", center=True),
+        buttons([shop_button("See all products")], CENTER),
+    ], align="wide", layout=narrow_layout("46rem"), gap=spacing("40"))], gap="50")
+    sections = [shop_categories(), shop_new_arrivals(), shop_best_sellers(), shop_reviews(), shop_sale_banner()]
+    return shop_pattern("home-categories", "Shop Home Page, Categories", "A front page for a store with many products: a welcome, the categories and the newest products, then best sellers, reviews and a sale once your shop has them.",
+                        "shop, store, home, front page, landing, categories, full page",
+                        "\n\n".join([opening_section] + [section.body for section in sections]),
+                        setup="\n\n".join(section.setup for section in sections if section.setup), page=True)
+
+
 PATTERNS = [
     hero,
     hero_split,
@@ -699,6 +712,7 @@ PATTERNS = [
     shop_reviews,
     shop_help,
     shop_home,
+    shop_home_categories,
 ]
 
 # The heading level of the product cards in the patterns written by hand.

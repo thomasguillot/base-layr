@@ -11,9 +11,14 @@ Visitors get the shop page with its filters.
 
 ## A home page for the shop
 
-1. Make a new page and add the **Shop Home Page** pattern from **Base Layr Shop**.
+1. Go to **Pages**, **Add Page**. In the window **Choose a pattern**, click **Shop Home Page** or **Shop Home Page, Categories**.
 2. Publish it and pick it as **Homepage** under **Settings**, **Reading**.
 
-It shows one product, your categories and your newest products.
+| Pattern | Pick it when | What it shows |
+| --- | --- | --- |
+| Shop Home Page | One product leads your shop | That product, your categories and your newest products |
+| Shop Home Page, Categories | You sell many products | A welcome, your categories and your newest products, then best sellers, reviews and a sale once your shop has them |
+
+Both bring the main heading of the page. On a page that is not the front page, [hide the page title](../guides/page-title.md).
 
 <!-- site: Shot name="shop-front-page-1" alt="A shop home page with one large product, a band of categories and six new products" -->

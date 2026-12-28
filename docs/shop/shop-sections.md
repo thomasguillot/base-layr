@@ -24,6 +24,7 @@ A section with nothing to show stays hidden from visitors. The editor always sho
 | Category Grid | Your four largest categories as pictures | A category has products. The default one counts once you rename it |
 | Shipping and Returns | Three promises and questions | Always |
 | Shop Home Page | Product Hero, Shop by Category and New Arrivals | Each part follows its own rule |
+| Shop Home Page, Categories | A welcome, Category Grid, New Arrivals, Best Sellers, Customer Reviews and Sale Banner | The welcome always shows. Each other part follows its own rule |
 
 A hidden section shows by itself once there is something for it. If you replace its product block or add a block of your own to it, it always shows.
 

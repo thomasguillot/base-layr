@@ -41,7 +41,7 @@ The contact and newsletter patterns use links and buttons, not a form. Put a for
 The theme works without WooCommerce. With it, the shop is designed in the same style, in every palette, in Light and Dark and with every corner option. Tested with WooCommerce 11.4.1.
 
 * Templates: product catalog, product categories, tags, brands and attributes, product search, single product, cart, checkout, order confirmation, my account and coming soon. The mini cart and the checkout header are template parts.
-* Patterns, in the Base Layr Shop category: a product hero, featured products, new arrivals, best sellers, a category grid, shop by category, a sale banner, customer reviews, shipping and returns, and a shop home page. They fill themselves with your products, categories and reviews. A section about a sale, featured products, best sellers or reviews shows once your shop has them.
+* Patterns, in the Base Layr Shop category: a product hero, featured products, new arrivals, best sellers, a category grid, shop by category, a sale banner, customer reviews, shipping and returns, and two shop home pages. They fill themselves with your products, categories and reviews. A section about a sale, featured products, best sellers or reviews shows once your shop has them.
 * The shop page has filters for the first three product attributes. You can add more in the Site Editor.
 * Both headers show an account link and the cart. The search finds products too, with their prices.
 
@@ -51,7 +51,7 @@ While WooCommerce is not active, its styles do not load and its templates and pa
 
 = My page shows its title above a pattern. How do I hide it? =
 
-Open the page settings and choose the Page, No Title template. The two heroes, Home Page, Product Hero and Shop Home Page bring the title of the page themselves. A page set as the homepage never shows its title.
+Open the page settings and choose the Page, No Title template. The two heroes, Home Page, Product Hero and both Shop Home Page patterns bring the title of the page themselves. A page set as the homepage never shows its title.
 
 = I picked a palette and nothing changed. Why? =
 
@@ -69,6 +69,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 = 1.0.2 =
 * A new page offers four full pages to start from: Home Page, About Page, Pricing Page and Contact Page.
+* A shop has a second home page to start from, Shop Home Page, Categories, which leads with the categories.
 * With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos.
 * Seven palettes instead of 24: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. The other grays are gone, Red is new and Rose is a pink now. A site that uses an earlier palette keeps its colors.
 * The search in the header is an icon that opens a search box, with results while you type. The Search block has a new style for it, Icon. Header with a Button has the icon too.

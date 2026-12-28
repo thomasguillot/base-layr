@@ -255,7 +255,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	public function test_patterns_that_open_a_page_bring_its_title() {
 		$openers = array( 'hero', 'hero-split', 'page-home' );
 		if ( class_exists( 'WooCommerce' ) ) {
-			array_push( $openers, 'shop-product-hero', 'shop-home' );
+			array_push( $openers, 'shop-product-hero', 'shop-home', 'shop-home-categories' );
 		}
 
 		foreach ( $openers as $opener ) {
@@ -293,7 +293,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 
 		$pages = array( 'base-layr/page-about', 'base-layr/page-contact', 'base-layr/page-home', 'base-layr/page-pricing' );
 		if ( class_exists( 'WooCommerce' ) ) {
-			$pages[] = 'base-layr/shop-home';
+			array_push( $pages, 'base-layr/shop-home', 'base-layr/shop-home-categories' );
 		}
 		$this->assertEqualsCanonicalizing( $pages, $offered );
 	}

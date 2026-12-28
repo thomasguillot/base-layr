@@ -37,4 +37,4 @@ A new page opens the window **Choose a pattern**. Click a page to start from it.
 
 Home Page brings the main heading of the page. Make it your [front page](../getting-started/front-page.md), or [hide the page title](../guides/page-title.md). The other three go under the page title.
 
-With WooCommerce the window offers [Shop Home Page](../shop/shop-front-page.md) too.
+With WooCommerce the window offers [Shop Home Page and Shop Home Page, Categories](../shop/shop-front-page.md) too. Both bring the main heading of the page.
