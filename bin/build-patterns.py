@@ -13,8 +13,8 @@ from typing import NamedTuple
 
 from block_markup import (
     BETWEEN, CENTER, ROW, SIDES, STACK,
-    bullet_list, button, buttons, column, columns, details, grid_layout, group, heading, icon, narrow_layout, opening,
-    paragraph, php_number, quote, self_closing, separator, spacing, table, translated, with_php_numbers, woocommerce_block,
+    bullet_list, button, buttons, column, columns, details, grid_layout, group, heading, icon, if_block_registered, logo_array, logo_gallery,
+    narrow_layout, opening, paragraph, php_number, quote, self_closing, separator, spacing, table, translated, with_php_numbers, woocommerce_block,
 )
 
 
@@ -47,8 +47,8 @@ def pattern(slug, title, description, categories, keywords, body, width=1280, se
        width, description, setup + "\n\n" if setup else "", body), body, setup)
 
 
-def section_pattern(slug, title, description, categories, keywords, body):
-    return pattern(slug, title, description, ["base-layr"] + categories, keywords, body)
+def section_pattern(slug, title, description, categories, keywords, body, setup=""):
+    return pattern(slug, title, description, ["base-layr"] + categories, keywords, body, setup=setup)
 
 
 # inc/no-woocommerce.php takes every pattern whose slug starts with "shop-" out
@@ -310,14 +310,26 @@ def stats():
 
 
 def logo_cloud():
-    logos = [("home", "Hale & Sons"), ("star-filled", "Brightside"), ("store", "Millworks"), ("shuffle", "Crosswire"), ("shield", "Keystone"), ("asterisk", "Fernhill")]
+    # The measurements are those of Simple Logo Gallery for the files in assets/logos.
+    # Measure them again in its editor when a file changes.
+    logos = [
+        ("home", "Hale & Sons", "hale-and-sons", {"w": 1.724, "h": 0.543, "dy": 0.057}),
+        ("star-filled", "Brightside", "brightside", {"w": 2.516, "h": 0.429, "dy": -0.023}),
+        ("store", "Millworks", "millworks", {"w": 2.989, "h": 0.328, "dy": 0.037}),
+        ("shuffle", "Crosswire", "crosswire", {"w": 2.587, "h": 0.404, "dy": 0.052}),
+        ("shield", "Keystone", "keystone", {"w": 1.402, "h": 0.9}),
+        ("asterisk", "Fernhill", "fernhill", {"w": 2.246, "h": 0.471, "crop": [0, 0.0403, 1, 0.8306], "dy": 0.103}),
+    ]
+    row = group([group([icon(i, "", "1.5rem"), strong_line(n, "xl", "600")], layout=ROW, gap=spacing("20")) for i, n, _, _ in logos],
+                align="wide", layout={**CENTER, "justifyContent": "space-between"}, color="muted-foreground", gap=spacing("50"))
+    gallery = logo_gallery("base_layr_logos", align="wide")
     return section_pattern("logo-cloud", "Logo Cloud", "A line of text over a row of customer names with small marks. Replace them with your customers' logos.",
         ["featured"], "logos, customers, clients, brands, partners",
         section([
             paragraph("Used every day by crews at", "is-style-muted", center=True),
-            group([group([icon(i, "", "1.5rem"), strong_line(n, "xl", "600")], layout=ROW, gap=spacing("20")) for i, n in logos],
-                  align="wide", layout={**CENTER, "justifyContent": "space-between"}, color="muted-foreground", gap=spacing("50")),
-        ], gap="50", padding="60"))
+            if_block_registered("simple-logo-gallery/logo", gallery, row),
+        ], gap="50", padding="60"),
+        setup=logo_array("base_layr_logos", [(file, name, measured) for _, name, file, measured in logos]))
 
 
 def testimonial_wall():

@@ -24,8 +24,12 @@ def narrow_layout(size, side=None):
     return {"type": "constrained", "contentSize": size, **({"justifyContent": side} if side else {})}
 
 
+def php_string(text):
+    return "'%s'" % text.replace("\\", "\\\\").replace("'", "\\'")
+
+
 def translated(text):
-    return "<?php esc_html_e( '%s', 'base-layr' ); ?>" % text.replace("\\", "\\\\").replace("'", "\\'")
+    return "<?php esc_html_e( %s, 'base-layr' ); ?>" % php_string(text)
 
 
 def class_names(*names):
@@ -196,6 +200,33 @@ def icon(name, class_name="is-style-tile", width=None, color=None):
 
 def separator():
     return '<!-- wp:separator -->\n<hr class="wp-block-separator has-alpha-channel-opacity"/>\n<!-- /wp:separator -->'
+
+
+def logo_gallery(variable, align=None, gap=32, layout="wrap"):
+    """The block of Simple Logo Gallery, with a logo for each set of attributes in a PHP array."""
+    attributes = {"layout": layout, "gap": gap, "marqueePauseButton": False, **({"align": align} if align else {})}
+    return """%s<?php foreach ( $%s as $base_layr_logo ) : ?>
+
+<!-- wp:simple-logo-gallery/logo <?php echo serialize_block_attributes( $base_layr_logo ); ?> /-->
+<?php endforeach; ?>
+<!-- /wp:simple-logo-gallery/logo-gallery -->""" % (opening("simple-logo-gallery/logo-gallery", attributes), variable)
+
+
+def logo_array(variable, logos):
+    """PHP that sets the variable to the attributes of each logo (file, name, measurements)."""
+    items = []
+    for file, name, measured in logos:
+        values = {"url": "get_theme_file_uri( 'assets/logos/%s.svg' )" % file, "alt": "__( %s, 'base-layr' )" % php_string(name)}
+        for key, value in measured.items():
+            values[key] = "array( %s )" % ", ".join(map(str, value)) if isinstance(value, list) else str(value)
+        width = max(len(key) for key in values) + 2
+        lines = "".join("\t\t%s => %s,\n" % (("'%s'" % key).ljust(width), value) for key, value in values.items())
+        items.append("\tarray(\n%s\t),\n" % lines)
+    return "$%s = array(\n%s);" % (variable, "".join(items))
+
+
+def if_block_registered(name, then, otherwise):
+    return "<?php if ( WP_Block_Type_Registry::get_instance()->is_registered( '%s' ) ) : ?>\n%s<?php else : ?>\n%s<?php endif; ?>" % (name, then, otherwise)
 
 
 def woocommerce_block(name, blocks, attributes=None, class_name=""):

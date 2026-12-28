@@ -24,6 +24,8 @@ Pick the style first, then the palette. A style replaces the palette; a palette 
 
 Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testimonial wall and a large testimonial, questions and answers, pricing cards, a comparison table, a changelog, a team grid, contact, a newsletter band, a call to action, and a showcase of the block styles. There are two headers and two footers.
 
+With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos. The theme does not need the plugin.
+
 Section styles for the Group block, Inverted, Muted and Inset, give a page rhythm. Other block styles cover buttons, cards, badges, alerts, frames, icons, lists, quotes, tables and search.
 
 Set a logo in the Site Editor under Design, Identity, and both headers show it before the site title. If the logo holds the name already, remove the Site Title block from the header.
@@ -140,5 +142,10 @@ The file structure follows Ipsum, the WordPress 7.2 default theme
 Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
+
+The six placeholder logos in assets/logos/, of made-up companies
+Drawn for this theme. The lettering is outlines of the Geist font, see above.
+Copyright 2026 Thomas Guillot
+License: GNU General Public License v2 or later
 
 The picture in screenshot.png is a capture of the theme's Hero, Centered pattern. It holds no image.

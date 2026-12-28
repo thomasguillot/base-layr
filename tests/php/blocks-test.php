@@ -11,6 +11,68 @@
 class Base_Layr_Blocks_Test extends WP_UnitTestCase {
 
 	/**
+	 * The names of the blocks of the Logo Cloud, the attributes of its logos, and its markup.
+	 *
+	 * @return array[]
+	 */
+	private function logo_cloud() {
+		ob_start();
+		include get_theme_file_path( 'patterns/logo-cloud.php' );
+		$names = array();
+		$logos = array();
+		$html  = ob_get_clean();
+		$queue = parse_blocks( $html );
+		while ( $queue ) {
+			$block = array_shift( $queue );
+			if ( $block['blockName'] ) {
+				$names[] = $block['blockName'];
+			}
+			if ( 'simple-logo-gallery/logo' === $block['blockName'] ) {
+				$logos[] = $block['attrs'];
+			}
+			$queue = array_merge( $queue, $block['innerBlocks'] );
+		}
+		return array( $names, $logos, $html );
+	}
+
+	/**
+	 * Without the block of Simple Logo Gallery the pattern uses blocks of WordPress only.
+	 */
+	public function test_logo_cloud_has_a_row_of_icons_without_the_gallery_block() {
+		list( $names, $logos ) = $this->logo_cloud();
+
+		$this->assertCount( 6, array_keys( $names, 'core/icon', true ) );
+		$this->assertSame( array(), preg_grep( '#^simple-logo-gallery/#', $names ) );
+		$this->assertSame( array(), $logos );
+	}
+
+	/**
+	 * With the block, a gallery takes the place of the row, with the files of the theme.
+	 */
+	public function test_logo_cloud_is_a_gallery_with_the_gallery_block() {
+		$translate = static function ( $text ) {
+			return $text . ' \\d "x" -- <y> & \'z\'';
+		};
+		register_block_type( 'simple-logo-gallery/logo' );
+		add_filter( 'gettext_base-layr', $translate );
+		try {
+			list( $names, $logos, $html ) = $this->logo_cloud();
+		} finally {
+			unregister_block_type( 'simple-logo-gallery/logo' );
+		}
+
+		$this->assertSame( $html, serialize_blocks( parse_blocks( $html ) ) );
+		$this->assertContains( 'simple-logo-gallery/logo-gallery', $names );
+		$this->assertNotContains( 'core/icon', $names );
+		$this->assertCount( 6, $logos );
+		$this->assertSame( $translate( 'Hale & Sons' ), $logos[0]['alt'] );
+		foreach ( $logos as $logo ) {
+			$this->assertStringStartsWith( get_theme_file_uri( 'assets/logos/' ), $logo['url'] );
+			$this->assertFileExists( get_theme_file_path( 'assets/logos/' . basename( $logo['url'] ) ) );
+		}
+	}
+
+	/**
 	 * Read an attribute of the first tag of a kind.
 	 *
 	 * @param string $html Markup.

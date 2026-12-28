@@ -12,6 +12,10 @@ Four large numbers, each with a label and a line of context.
 
 A row of customer names with small marks. Replace them with your customers’ logos.
 
+When the plugin [Simple Logo Gallery](https://simple-logo-gallery.space.fast) is active, the pattern inserts a Simple Logo Gallery block with six placeholder logos instead. Without the plugin it inserts the names, each with an icon. You do not need the plugin.
+
+A page that already has the pattern keeps what it has when you turn the plugin on or off. With the plugin turned off, the logos of the gallery do not show. The line of text stays.
+
 <!-- site: Shot name="trust-2" alt="Six customer names with small marks in one row, below a short line of text" -->
 
 ## Testimonial Wall

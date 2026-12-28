@@ -107,7 +107,7 @@ The start says "WordPress latest", but the blueprint picks 7.2. For the shop, us
 ## Rules for a change
 
 - **Versions.** WordPress 7.2 and PHP 8.3 are the lowest. Newer functions need a check that they exist.
-- **Blocks.** Patterns and templates use blocks of WordPress only, and of WooCommerce in the shop. The theme never needs a plugin.
+- **Blocks.** Patterns and templates use blocks of WordPress only, and of WooCommerce in the shop. The theme never needs a plugin. One pattern uses more when it can: Logo Cloud inserts a gallery of [Simple Logo Gallery](https://github.com/thomasguillot/simple-logo-gallery) when that block is registered, and blocks of WordPress when it is not.
 - **Where a value goes.** What `theme.json` can say goes into `bin/build-theme-json.py`. Only the rest goes into the stylesheets.
 - **CSS.** No comments in stylesheets: the linter refuses them. Write a reason that is not obvious into [How the theme is built](docs/developers/structure.md). Use logical properties, such as `margin-inline-start`, because sites are also read from right to left.
 - **Colors.** Name a preset, such as `var(--wp--preset--color--foreground)`, never a value. Then every style follows.
