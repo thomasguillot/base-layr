@@ -952,7 +952,7 @@ def shop_home_letter():
                      ", letter, story, text, personal", [
                          section([letter], size="60rem"),
                          section([
-                             group([heading(2, "Enclosed", size="lg"), buttons([shop_button("See all products", "is-style-ghost")])], "base-layr-shop-heading", layout={**BETWEEN, "flexWrap": "wrap"}),
+                             group([heading(2, "From the shop", size="lg"), buttons([shop_button("See all products", "is-style-ghost")])], "base-layr-shop-heading", layout={**BETWEEN, "flexWrap": "wrap"}),
                              products(4, 2, align=None, when_empty=NO_PRODUCTS_YET, card=row, class_name="base-layr-enclosed base-layr-product-list"),
                          ], "is-style-section-muted", from_shop=True, size="60rem", gap="40", padding="60"),
                      ], since="1.1.0")

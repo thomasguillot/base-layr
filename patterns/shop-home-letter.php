@@ -73,7 +73,7 @@
 <!-- wp:group {"align":"full","className":"is-style-section-muted base-layr-shop-section","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained","contentSize":"60rem"}} -->
 <div class="wp-block-group alignfull is-style-section-muted base-layr-shop-section" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"className":"base-layr-shop-heading","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group base-layr-shop-heading"><!-- wp:heading {"fontSize":"lg"} -->
-<h2 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Enclosed', 'base-layr' ); ?></h2>
+<h2 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'From the shop', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:buttons -->
