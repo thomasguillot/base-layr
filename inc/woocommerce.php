@@ -852,7 +852,7 @@ if ( ! function_exists( 'base_layr_register_shop_pattern_category' ) ) :
 			'base-layr-shop',
 			array(
 				'label'       => _x( 'Base Layr Shop', 'Block pattern category', 'base-layr' ),
-				'description' => __( 'Sections for a store, filled with its own products, categories and reviews.', 'base-layr' ),
+				'description' => __( 'Sections and home pages for a shop, filled with its own products, categories and reviews.', 'base-layr' ),
 			)
 		);
 	}

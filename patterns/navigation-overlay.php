@@ -4,7 +4,7 @@
  * Slug: base-layr/navigation-overlay
  * Categories: navigation
  * Block Types: core/template-part/navigation-overlay
- * Description: The small-screen menu as a sheet: the site title and a close button, the menu as a column of ghost items, and a search field, which shows when the header has no search icon.
+ * Description: The small-screen menu as a sheet: the site title and a close button, the menu as a list, and a search field, which shows when the header has no search icon.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0

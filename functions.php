@@ -72,7 +72,7 @@ if ( ! function_exists( 'base_layr_register_pattern_categories' ) ) :
 			'base-layr',
 			array(
 				'label'       => _x( 'Base Layr', 'Block pattern category', 'base-layr' ),
-				'description' => __( 'Sections built from the theme’s cards, badges and buttons.', 'base-layr' ),
+				'description' => __( 'Sections and full pages. Replace the sample texts with your own.', 'base-layr' ),
 			)
 		);
 	}
