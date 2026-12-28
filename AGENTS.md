@@ -197,7 +197,7 @@ Alternative text:
 - **Style:** Default, with the default palette. `light-and-dark-*` and `palettes-*` show others.
 - **People:** Dana Okafor signs what the editor shows an author for.
 - **Shop:** only in pictures of `docs/shop/`.
-- **Format:** a pattern without photos is PNG. The blog and the shop are JPEG.
+- **Format:** as in the rules above. A pattern with drawings is JPEG, and a drawing in the editor is PNG like the rest of the editor.
 
 | Shows | Window | Crop |
 | --- | --- | --- |

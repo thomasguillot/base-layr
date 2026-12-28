@@ -1,5 +1,7 @@
 # Hide the title of a page
 
+When a page shows its title, and how to hide it.
+
 A page that opens with a full-width section shows no title when that section has a heading of its own, such as a hero, Team Grid or Pricing Cards. You do nothing for it. The page still uses your **Pages** template, with what you changed there, and the editor still shows the title, so that you can name the page.
 
 - When the heading of the section is level 1, it is the main heading of the page.
