@@ -74,7 +74,7 @@ npx playwright install chromium
 Those need no WordPress. The others need an empty database and a site, which `bin/install-wordpress.sh` makes:
 
 ```sh
-docker run -d --name base-layr-db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
+docker run --rm -d --name base-layr-db --tmpfs /var/lib/mysql -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
 npm run release:archive && bin/install-wordpress.sh
 ```
 
@@ -94,7 +94,7 @@ npm run release:archive && bin/install-wordpress.sh
 - Set `BASE_LAYR_TESTS_DIR` to use another folder than `/tmp/base-layr-tests`, and `BASE_LAYR_TESTS_PORT` to use another port than 8889, for the script and for the tests.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
 
-When you are done: `docker rm -f base-layr-db`.
+When you are done: `docker rm -f -v base-layr-db`. The database is kept in memory, so it leaves nothing behind.
 
 A site to look at, with the demo content and your checkout. It needs Node only:
 

@@ -49,7 +49,7 @@ npm run release:archive               # release/base-layr.zip, with a list of it
 The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/base-layr-tests`; set `BASE_LAYR_TESTS_DIR` to use another folder and `BASE_LAYR_TESTS_PORT` to use a port other than 8889, for the script and for the tests. Run it again after changing a version at its top. The site there runs the theme from `release/`, so build the archive again after a change.
 
 ```sh
-docker run -d --name base-layr-db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
+docker run --rm -d --name base-layr-db --tmpfs /var/lib/mysql -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
 npm run release:archive && bin/install-wordpress.sh
 
 npm run test:php                      # PHPUnit, without and with WooCommerce
