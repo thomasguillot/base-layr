@@ -402,10 +402,10 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	 */
 	public function data_home_pages_of_products_only() {
 		return array(
-			'Index'      => array( 'shop-home-index', 'Everything in the shop, A to Z' ),
-			'Letter'     => array( 'shop-home-letter', 'Hello, and come in.' ),
-			'Price List' => array( 'shop-home-price-list', 'Price list' ),
-			'Newest'     => array( 'shop-home-newest', 'The newest is the largest' ),
+			'Index'      => array( 'shop-home-index', 'Everything in the shop, A to Z', 'No products yet' ),
+			'Letter'     => array( 'shop-home-letter', 'Hello, and come in.', 'No products yet' ),
+			'Price List' => array( 'shop-home-price-list', 'Price list', 'Nothing to order right now' ),
+			'Newest'     => array( 'shop-home-newest', 'The newest is the largest', 'No products yet' ),
 		);
 	}
 
@@ -416,18 +416,19 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	 *
 	 * @param string $slug  Slug of the pattern, without the name of the theme.
 	 * @param string $title Its main heading.
+	 * @param string $note  What it says without products.
 	 */
-	public function test_a_home_page_of_products_only_fills_up_later( $slug, $title ) {
+	public function test_a_home_page_of_products_only_fills_up_later( $slug, $title, $note ) {
 		$saved = $this->inserted_pattern( $slug );
 		$empty = $this->shown_pattern( $slug, $saved );
 		$this->assertStringContainsString( $title . '</h1>', $empty );
-		$this->assertSame( 1, substr_count( $empty, 'No products yet' ) );
+		$this->assertSame( 1, substr_count( $empty, $note ) );
 
 		$this->create_product();
 
 		$filled = $this->shown_pattern( $slug, $saved );
 		$this->assertStringContainsString( 'Brass holder', $filled );
-		$this->assertStringNotContainsString( 'No products yet', $filled );
+		$this->assertStringNotContainsString( $note, $filled );
 	}
 
 	/**
@@ -589,6 +590,181 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A category with nothing but categories in it is listed by the name shoppers know.
+	 */
+	public function test_a_price_list_has_the_products_of_a_subcategory_once() {
+		$candles = $this->create_category( 'Candles' );
+		$this->create_product(
+			array(
+				'name'         => 'Taper',
+				'category_ids' => array( $this->create_category( 'Tall candles', $candles ) ),
+			)
+		);
+		$this->assertSame(
+			array(
+				'Candles'          => array( 'Taper' ),
+				'Everything else'  => array(),
+				'Before you order' => array(),
+			),
+			$this->price_list( $this->inserted_pattern( 'shop-home-price-list' ) )
+		);
+	}
+
+	/**
+	 * Create products in a category.
+	 *
+	 * @param int   $count    How many.
+	 * @param int   $category Term ID.
+	 * @param array $props    More properties.
+	 * @return void
+	 */
+	private function create_products( $count, $category, $props = array() ) {
+		for ( $i = 1; $i <= $count; $i++ ) {
+			$this->create_product(
+				array_merge(
+					array(
+						'name'         => "Product $i",
+						'category_ids' => array( $category ),
+					),
+					$props
+				)
+			);
+		}
+	}
+
+	/**
+	 * The editor makes requests for every list and every product, also in the
+	 * window a new page opens with.
+	 */
+	public function test_a_price_list_asks_the_editor_for_little() {
+		for ( $i = 1; $i <= 12; $i++ ) {
+			$this->create_products( 1, $this->create_category( "Category $i" ) );
+		}
+		preg_match_all( '#wp:woocommerce/product-collection .*?"perPage":(\d+)#', $this->inserted_pattern( 'shop-home-price-list' ), $lists );
+		$this->assertCount( 9, $lists[1] );
+		$this->assertLessThanOrEqual( 18, array_sum( $lists[1] ) );
+	}
+
+	/**
+	 * With more categories than lists, the smallest ones share the last list.
+	 */
+	public function test_a_price_list_gives_the_largest_categories_a_list() {
+		$this->create_products( 1, $this->create_category( 'A small one' ), array( 'name' => 'Match box' ) );
+		$parent = $this->create_category( 'Zinc' );
+		$this->create_products( 3, $this->create_category( 'Buckets', $parent ) );
+		for ( $i = 1; $i <= 7; $i++ ) {
+			$this->create_products( 2, $this->create_category( "Category $i" ) );
+		}
+
+		$list = $this->price_list( $this->inserted_pattern( 'shop-home-price-list' ) );
+		$this->assertSame( array( 'Category 1', 'Category 2', 'Category 3', 'Category 4', 'Category 5', 'Category 6', 'Category 7', 'Zinc', 'Everything else', 'Before you order' ), array_keys( $list ) );
+		$this->assertSame( array( 'Match box' ), $list['Everything else'] );
+	}
+
+	/**
+	 * The editor has the first products only. Another number is a choice.
+	 */
+	public function test_visitors_see_the_whole_price_list_unless_the_owner_picks_a_number() {
+		$this->create_products( 5, $this->create_category( 'Candles' ) );
+		$saved = $this->inserted_pattern( 'shop-home-price-list' );
+		$this->assertCount( 5, $this->price_list( $saved )['Candles'] );
+
+		$changed = str_replace( '"perPage":2,"pages"', '"perPage":3,"pages"', $saved, $count );
+		$this->assertSame( 2, $count );
+		$this->assertCount( 3, $this->price_list( $changed )['Candles'] );
+
+		$without_class = preg_replace( '/base-layr-price-list ?/', '', $saved );
+		$this->assertCount( 2, $this->price_list( $without_class )['Candles'] );
+	}
+
+	/**
+	 * WordPress and WooCommerce read pictures one by one, and render each list twice.
+	 */
+	public function test_a_long_price_list_takes_no_more_queries_than_a_short_one() {
+		// Without a cart page, WooCommerce looks for it again for every button.
+		update_option( 'woocommerce_cart_page_id', self::factory()->post->create( array( 'post_type' => 'page' ) ) );
+		$category = $this->create_category( 'Candles' );
+		$add      = function ( $count ) use ( $category ) {
+			for ( $i = 0; $i < $count; $i++ ) {
+				$pictures = self::factory()->attachment->create_many( 2, array( 'post_mime_type' => 'image/jpeg' ) );
+				$this->create_product(
+					array(
+						'image_id'          => $pictures[0],
+						'gallery_image_ids' => array( $pictures[1] ),
+						'category_ids'      => array( $category ),
+					)
+				);
+			}
+		};
+		$add( 1 );
+		$saved   = $this->inserted_pattern( 'shop-home-price-list' );
+		$queries = function () use ( $saved ) {
+			wp_cache_flush();
+			$before = get_num_queries();
+			$this->shown_pattern( 'shop-home-price-list', $saved );
+			return get_num_queries() - $before;
+		};
+		// WooCommerce keeps what it has read of a product, so only new ones count.
+		$queries();
+		$add( 1 );
+		$short = $queries();
+		$add( 7 );
+		$this->assertLessThanOrEqual( $short + 2, $queries() );
+
+		$rendered = 0;
+		$count    = static function ( $markup ) use ( &$rendered ) {
+			++$rendered;
+			return $markup;
+		};
+		add_filter( 'render_block_woocommerce/product-price', $count );
+		$this->shown_pattern( 'shop-home-price-list', $saved );
+		remove_filter( 'render_block_woocommerce/product-price', $count );
+		$this->assertSame( 9, $rendered );
+	}
+
+	/**
+	 * The heading says everything, and WooCommerce has a setting for what that is.
+	 */
+	public function test_an_index_marks_what_is_out_of_stock_or_leaves_it_out() {
+		$this->create_product();
+		$this->create_product(
+			array(
+				'name'           => 'Counted cup',
+				'manage_stock'   => true,
+				'stock_quantity' => 5,
+			)
+		);
+		$this->create_product(
+			array(
+				'name'         => 'Oak stool',
+				'stock_status' => 'outofstock',
+			)
+		);
+		// WooCommerce remembers the IDs of its stock terms from before the tests, so what the list asks for is tested.
+		$asked = array();
+		add_filter(
+			'render_block_context',
+			static function ( $context, $block ) use ( &$asked ) {
+				if ( 'woocommerce/product-template' === $block['blockName'] ) {
+					$asked = $context['query']['woocommerceStockStatus'];
+				}
+				return $context;
+			},
+			20,
+			2
+		);
+		$saved = $this->inserted_pattern( 'shop-home-index' );
+		$index = $this->shown_pattern( 'shop-home-index', $saved );
+		$this->assertSame( array( 'instock', 'onbackorder', 'outofstock' ), $asked );
+		$this->assertSame( 1, substr_count( $index, 'Out of stock' ) );
+		$this->assertMatchesRegularExpression( '#Oak stool</a>.*Out of stock#s', $index );
+
+		update_option( 'woocommerce_hide_out_of_stock_items', 'yes' );
+		$this->shown_pattern( 'shop-home-index', $saved );
+		$this->assertSame( array( 'instock', 'onbackorder' ), $asked );
+	}
+
+	/**
 	 * Most small shops give their products no number.
 	 */
 	public function test_a_price_list_shows_a_number_only_where_there_is_one() {
@@ -614,6 +790,12 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 		$index = $this->shown_pattern( 'shop-home-index' );
 		$this->assertStringNotContainsString( 'Zinc bucket', $index );
 		$this->assertStringContainsString( 'wp-block-query-pagination-next', $index );
+		$this->assertStringContainsString( 'query-0-page=2"', $index );
+		$this->assertStringNotContainsString( 'query-0-page=3"', $index );
+
+		$chosen = str_replace( '"perPage":10,', '"perPage":4,', $this->inserted_pattern( 'shop-home-index' ), $count );
+		$this->assertSame( 1, $count );
+		$this->assertSame( 4, substr_count( $this->shown_pattern( 'shop-home-index', $chosen ), '<h2' ) );
 	}
 
 	/**

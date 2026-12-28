@@ -270,6 +270,12 @@ def php_json(name):
     return "@@json:%s@@" % name
 
 
+def php_text(text):
+    """A text that can be translated, in a place where JSON expects a value."""
+    return "@@text:%s@@" % text
+
+
 def with_php_values(markup):
+    markup = re.sub(r'"@@text:(.*?)@@"', lambda found: "<?php echo serialize_block_attributes( __( %s, 'base-layr' ) ); ?>" % php_string(found[1]), markup)
     markup = re.sub(r'"@@(\w+)@@"', r"<?php echo (int) $base_layr_\1; ?>", markup)
     return re.sub(r'"@@json:(\w+)@@"', r"<?php echo wp_json_encode( $base_layr_\1 ); ?>", markup)

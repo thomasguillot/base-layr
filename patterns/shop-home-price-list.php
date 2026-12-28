@@ -7,26 +7,16 @@
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1280
- * Description: A front page for a store people come back to: the whole shop on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. The text in brackets is a placeholder: put your own terms there before you publish.
+ * Description: A front page for a small store people come back to: everything in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. The text in brackets is a placeholder: put your own terms there before you publish.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0
  */
 
-// A product that is in a category and in one below it has one line.
-$base_layr_families = array();
-foreach ( get_terms(
-	array(
-		'taxonomy' => 'product_cat',
-		'fields'   => 'ids',
-		'parent'   => 0,
-		'exclude'  => base_layr_untouched_default_category_ids(),
-	)
-) as $base_layr_id ) {
-	$base_layr_families[ $base_layr_id ] = array_merge( array( $base_layr_id ), get_term_children( $base_layr_id, 'product_cat' ) );
-}
-$base_layr_listed = array_merge( ...array_values( $base_layr_families ) );
-$base_layr_rest   = $base_layr_listed ? array( 'exclude' => array( 'product_cat' => $base_layr_listed ) ) : (object) array();
+// The editor makes requests for every list, so only the largest categories get one.
+$base_layr_families = base_layr_category_families( 8 );
+$base_layr_listed   = array_merge( ...array_values( $base_layr_families ) );
+$base_layr_rest     = $base_layr_listed ? array( 'exclude' => array( 'product_cat' => $base_layr_listed ) ) : (object) array();
 
 ?>
 <!-- wp:group {"align":"full","className":"is-style-section-muted","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
@@ -47,8 +37,8 @@ $base_layr_rest   = $base_layr_listed ? array( 'exclude' => array( 'product_cat'
 <div class="wp-block-terms-query"><!-- wp:term-template -->
 <!-- wp:term-name {"level":2,"style":{"border":{"bottom":{"color":"var:preset|color|foreground","width":"2px"}},"spacing":{"padding":{"bottom":"0.75rem"}}},"fontSize":"lg"} /-->
 
-<!-- wp:woocommerce/product-collection {"query":{"perPage":100,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{"product_cat":<?php echo wp_json_encode( $base_layr_family ); ?>},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":1,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"]} -->
-<div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template -->
+<!-- wp:woocommerce/product-collection {"metadata":{"name":<?php echo serialize_block_attributes( __( 'First 2 products, up to 100 on the site', 'base-layr' ) ); ?>},"query":{"perPage":2,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{"product_cat":<?php echo wp_json_encode( $base_layr_family ); ?>},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":1,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"],"className":"base-layr-price-list"} -->
+<div class="wp-block-woocommerce-product-collection base-layr-price-list"><!-- wp:woocommerce/product-template -->
 <!-- wp:group {"className":"base-layr-price-row base-layr-linked","layout":{"type":"default"}} -->
 <div class="wp-block-group base-layr-price-row base-layr-linked"><!-- wp:woocommerce/product-sku {"prefix":<?php echo serialize_block_attributes( _x( 'No.', 'Before the number (SKU) of a product', 'base-layr' ) ); ?>,"fontSize":"xs"} /-->
 
@@ -64,13 +54,13 @@ $base_layr_rest   = $base_layr_listed ? array( 'exclude' => array( 'product_cat'
 <!-- /wp:terms-query -->
 <?php endforeach; ?>
 
-<!-- wp:group {"className":"base-layr-price-rest","layout":{"type":"default"}} -->
-<div class="wp-block-group base-layr-price-rest"><!-- wp:heading {"style":{"border":{"bottom":{"color":"var:preset|color|foreground","width":"2px"}},"spacing":{"padding":{"bottom":"0.75rem"}}},"fontSize":"lg"} -->
+<!-- wp:group {"className":"base-layr-price-rest base-layr-shop-section","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group base-layr-price-rest base-layr-shop-section"><!-- wp:heading {"style":{"border":{"bottom":{"color":"var:preset|color|foreground","width":"2px"}},"spacing":{"padding":{"bottom":"0.75rem"}}},"fontSize":"lg"} -->
 <h2 class="wp-block-heading has-lg-font-size" style="border-bottom-color:var(--wp--preset--color--foreground);border-bottom-width:2px;padding-bottom:0.75rem"><?php echo esc_html( $base_layr_families ? __( 'Everything else', 'base-layr' ) : __( 'Products', 'base-layr' ) ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:woocommerce/product-collection {"query":{"perPage":100,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":<?php echo wp_json_encode( $base_layr_rest ); ?>,"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"product_cat_exclude":<?php echo wp_json_encode( $base_layr_listed ); ?>},"tagName":"div","displayLayout":{"type":"flex","columns":1,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"],"className":"base-layr-product-list"} -->
-<div class="wp-block-woocommerce-product-collection base-layr-product-list"><!-- wp:woocommerce/product-template -->
+<!-- wp:woocommerce/product-collection {"metadata":{"name":<?php echo serialize_block_attributes( __( 'First 2 products, up to 100 on the site', 'base-layr' ) ); ?>},"query":{"perPage":2,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":<?php echo wp_json_encode( $base_layr_rest ); ?>,"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"product_cat_exclude":<?php echo wp_json_encode( $base_layr_listed ); ?>},"tagName":"div","displayLayout":{"type":"flex","columns":1,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"],"className":"base-layr-price-list base-layr-product-list"} -->
+<div class="wp-block-woocommerce-product-collection base-layr-price-list base-layr-product-list"><!-- wp:woocommerce/product-template -->
 <!-- wp:group {"className":"base-layr-price-row base-layr-linked","layout":{"type":"default"}} -->
 <div class="wp-block-group base-layr-price-row base-layr-linked"><!-- wp:woocommerce/product-sku {"prefix":<?php echo serialize_block_attributes( _x( 'No.', 'Before the number (SKU) of a product', 'base-layr' ) ); ?>,"fontSize":"xs"} /-->
 
@@ -85,11 +75,11 @@ $base_layr_rest   = $base_layr_listed ? array( 'exclude' => array( 'product_cat'
 <!-- wp:woocommerce/product-collection-no-results -->
 <!-- wp:group {"className":"is-style-alert","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-alert"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'No products yet', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'Nothing to order right now', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'The first ones will show here.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'Products show here once they are in stock.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- /wp:woocommerce/product-collection-no-results --></div>

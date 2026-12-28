@@ -112,16 +112,20 @@ Where the title does show above a full-width section, `style.css` gives it the w
 | File | What it holds |
 | --- | --- |
 | `inc/woocommerce.php` | Loaded with WooCommerce: theme support, the stylesheets, the templates for the account page and for a shop used as the homepage, hiding of empty shop sections, and a few additions to the account pages |
-| `inc/no-woocommerce.php` | Loaded without it: takes the shop patterns and templates out, apart from templates the site owner edited |
+| `inc/no-woocommerce.php` | Loaded without it: takes the shop patterns and templates out, apart from templates the site owner edited, and the shop sections and lists of products out of saved pages |
 | `assets/css/woocommerce.css` | Account and cart links in the header, mini cart, notices and product blocks. On every page |
 | `assets/css/woocommerce-checkout.css` | Cart, checkout and order confirmation. On those pages only |
 | `assets/css/woocommerce-account.css` | The account, and the forms, tables and addresses WooCommerce prints there and on order pages. On the account, cart and checkout pages, and where an order can be tracked |
 
 `templates/single-product.html` names the header and footer itself. WooCommerce wraps the rest of that template in a group, and the header has to stay outside it to stick to the top. In `patterns/hidden-single-product.php` the thumbnails come before the large picture. The other way around, the Tab key goes in circles between the two.
 
-The sections of the shop patterns that need something from the shop carry the class `base-layr-shop-section`. `inc/woocommerce.php` leaves such a section out while there is nothing for it. A section in which the site owner replaced the shop block, or added a block, always shows. The sentences of `shop-home-letter.php` work the same way.
+The sections of the shop patterns that need something from the shop carry the class `base-layr-shop-section`. `inc/woocommerce.php` leaves such a section out while there is nothing for it. A section in which the site owner replaced the shop block, or added a block, always shows. The sentences of `shop-home-letter.php` work the same way. Without WooCommerce, `inc/no-woocommerce.php` leaves out every section with that class or `base-layr-shop-heading`, apart from an h1 in it. A section of a shop pattern that is always there with WooCommerce, but means nothing without it, has the class too.
 
 Shop Home Page, Price List knows the categories of the moment it was added. Its last list has every product outside of them. The query says so twice, because WordPress reads `taxQuery` on the site, and the editor of WooCommerce passes `product_cat_exclude` on to the REST API.
+
+The blocks of WooCommerce make two requests in the editor for every product, and two for every list. The window **Choose a pattern** shows all shop home pages at once, so their lists are saved with few products, and Price List gives a list to eight categories at most. `base_layr_show_whole_list()` raises the number when the page renders, for lists with the class `base-layr-price-list` or `base-layr-index-list` that still have the number they were saved with: 2 becomes 100, and 10 becomes 30. When you change a number in `bin/build-patterns.py`, change it there as well.
+
+Two more functions keep Price List fast for visitors. `base_layr_prime_product_pictures()` reads all pictures of a list at once, because WooCommerce hands them to its scripts one by one, also when no picture shows. `base_layr_render_terms_once()` sets `skip_inner_blocks` for the Term Template block. Without it, WordPress renders what is inside once more, and throws it away.
 
 A picture with the class `base-layr-small-picture` stands beside the name of its product. `inc/woocommerce.php` empties its alternative text, and takes the placeholder of WooCommerce out.
 
@@ -135,7 +139,8 @@ A picture with the class `base-layr-small-picture` stands beside the name of its
 - The logo and site title in the header take at most 40% of the row from 600px, and the title shows three lines at most, so that a long name leaves the search, account, cart and menu in reach.
 - The search field in the small-screen menu has the class `base-layr-sheet-search`. It is hidden while the header has a search icon, and shows for a header saved without one.
 - The editor shows the message for a shop without products below every list of products. The rule for `base-layr-product-list` hides it there while the list has products, unless the message is selected, so that it can still be changed.
-- A list or a category without products in `base-layr-price-columns` is hidden by the stylesheet and not in PHP, so that the editor and the window **Choose a pattern** leave it out too. It shows while it is selected.
+- A list or a category without products in `base-layr-price-columns` is hidden by the stylesheet and not in PHP, so that the editor and the window **Choose a pattern** leave it out too. It shows while it is selected. With no product in any list, the heading above the message is hidden as well.
+- The small pictures of `base-layr-index` and `base-layr-enclosed` have the width of the picture on their wrapper too, so that the lines stay in their columns without a picture.
 - The editor keeps a hidden copy of the first product in every list. Rules that count products look for `[style*="none"]` to leave it out.
 - The rows of `base-layr-newest` hold one, two, three and four products. With 4, 7 or 8 products the last one would be alone or too large, so the rows are shared out differently.
 - The commas and the full stop in `base-layr-letter-line` come from the stylesheet, because the number of products changes.

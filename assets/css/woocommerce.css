@@ -318,7 +318,8 @@
 	margin: 0;
 }
 
-.base-layr-product :is(.wc-block-components-product-stock-indicator--in-stock, .wc-block-components-product-rating__reviews_count) {
+.base-layr-product :is(.wc-block-components-product-stock-indicator--in-stock, .wc-block-components-product-rating__reviews_count),
+.base-layr-index .wc-block-components-product-stock-indicator--in-stock {
 	display: none;
 }
 
@@ -1705,9 +1706,15 @@
 	letter-spacing: -0.05em;
 }
 
-.base-layr-index-row > .wc-block-components-product-image {
+.base-layr-index-row > .base-layr-small-picture {
 	flex: none;
-	min-width: 3.5rem;
+	width: clamp(3.5rem, 6vw, 5rem);
+}
+
+.base-layr-enclosed .base-layr-small-picture {
+	flex: none;
+	width: 4.5rem;
+	aspect-ratio: 1;
 }
 
 .base-layr-letter p {
@@ -1777,7 +1784,9 @@
 	margin-block: 0;
 }
 
-.base-layr-price-columns:has(.wc-block-product) > :is(.wp-block-terms-query, .base-layr-price-rest):not(:has(.wc-block-product), .is-selected, .has-child-selected) {
+.base-layr-price-columns > .wp-block-terms-query:not(:has(.wc-block-product), .is-selected, .has-child-selected),
+.base-layr-price-columns:has(.wc-block-product) > .base-layr-price-rest:not(:has(.wc-block-product), .is-selected, .has-child-selected),
+.base-layr-price-columns:has(> .wp-block-terms-query):not(:has(.wc-block-product)) > .base-layr-price-rest:not(.is-selected, .has-child-selected) > .wp-block-heading {
 	display: none;
 }
 
@@ -1801,6 +1810,10 @@
 
 :root .base-layr-price-row > * {
 	margin: 0;
+}
+
+.base-layr-price-row > .wc-block-components-product-sku {
+	overflow-wrap: anywhere;
 }
 
 .base-layr-price-row > .wp-block-post-title {
@@ -1934,6 +1947,8 @@
 	.base-layr-price-row > .wc-block-components-product-sku {
 		grid-area: 1 / 2;
 		justify-self: end;
+		max-width: 6rem;
+		text-align: end;
 	}
 
 	.base-layr-price-row > .wp-block-woocommerce-product-price {

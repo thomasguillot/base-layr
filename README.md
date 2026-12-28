@@ -57,7 +57,7 @@ npm run test:theme-check              # the checks of the WordPress.org theme di
 npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
 npm run test:search                   # the search dialog; add chromium, firefox or webkit to pick browsers
 npm run test:back-to-top              # the link in the footer scrolls to the top; add browsers in the same way
-npm run test:layout                   # names and words of any length fit, in both headers, from 320 to 1440 pixels
+npm run test:layout                   # names and words of any length fit, in both headers and three shop home pages, from 320 to 1440 pixels
 ```
 
 `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.

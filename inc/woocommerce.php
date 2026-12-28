@@ -514,6 +514,157 @@ if ( ! function_exists( 'base_layr_top_category_ids' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'base_layr_category_families' ) ) :
+	/**
+	 * Returns the largest top-level product categories in the order of the shop,
+	 * each with the categories below it.
+	 *
+	 * A product that is in a category and in one below it counts once.
+	 *
+	 * @since Base Layr 1.1.0
+	 *
+	 * @param int $number How many to return at most.
+	 * @return array[] Term IDs of each family, by the ID of its top-level category.
+	 */
+	function base_layr_category_families( $number ) {
+		$ids = get_terms(
+			array(
+				'taxonomy' => 'product_cat',
+				'fields'   => 'ids',
+				'parent'   => 0,
+				'exclude'  => base_layr_untouched_default_category_ids(),
+			)
+		);
+		if ( is_wp_error( $ids ) ) {
+			return array();
+		}
+
+		$sizes = array();
+		foreach ( $ids as $id ) {
+			$sizes[ $id ] = (int) get_term_meta( $id, 'product_count_product_cat', true );
+		}
+		arsort( $sizes );
+		$largest = array_slice( $sizes, 0, $number, true );
+
+		$families = array();
+		foreach ( $ids as $id ) {
+			if ( isset( $largest[ $id ] ) ) {
+				$families[ $id ] = array_merge( array( $id ), get_term_children( $id, 'product_cat' ) );
+			}
+		}
+
+		return $families;
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_show_whole_list' ) ) :
+	/**
+	 * Shows visitors more products than the editor in Shop Home Page, Price List
+	 * and Shop Home Page, Index.
+	 *
+	 * The editor makes two requests for every product, also in the window Choose a
+	 * pattern, so the patterns are saved with a few. Any other number is the choice
+	 * of the site owner, and stays.
+	 *
+	 * @since Base Layr 1.1.0
+	 *
+	 * @param array         $context    What the block gets from the blocks around it.
+	 * @param array         $block      The parsed block.
+	 * @param WP_Block|null $collection The block around it.
+	 * @return array
+	 */
+	function base_layr_show_whole_list( $context, $block, $collection ) {
+		if ( ! $collection || 'woocommerce/product-collection' !== $collection->name || ! isset( $context['query']['perPage'] ) ) {
+			return $context;
+		}
+
+		$class_name = $collection->parsed_block['attrs']['className'] ?? '';
+		if ( ! is_string( $class_name ) || ! preg_match( '/(?<!\S)base-layr-(price|index)-list(?!\S)/', $class_name, $list ) ) {
+			return $context;
+		}
+
+		list( $saved, $shown ) = 'index' === $list[1] ? array( 10, 30 ) : array( 2, 100 );
+		if ( $saved === $context['query']['perPage'] ) {
+			$context['query']['perPage'] = $shown;
+		}
+
+		// With a stock status of its own, a list no longer follows this setting.
+		if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) && isset( $context['query']['woocommerceStockStatus'] ) ) {
+			$context['query']['woocommerceStockStatus'] = array_values( array_diff( (array) $context['query']['woocommerceStockStatus'], array( 'outofstock' ) ) );
+		}
+
+		add_filter( 'the_posts', 'base_layr_prime_product_pictures' );
+
+		return $context;
+	}
+endif;
+add_filter( 'render_block_context', 'base_layr_show_whole_list', 10, 3 );
+
+if ( ! function_exists( 'base_layr_prime_product_pictures' ) ) :
+	/**
+	 * Reads the pictures of a list of products from the database at once.
+	 *
+	 * WooCommerce hands every product to its scripts with its pictures, also when
+	 * the list shows none, and reads them one by one.
+	 *
+	 * @since Base Layr 1.1.0
+	 *
+	 * @param WP_Post[] $products Products.
+	 * @return WP_Post[] The same products.
+	 */
+	function base_layr_prime_product_pictures( $products ) {
+		$pictures = array();
+		foreach ( $products as $product ) {
+			$gallery    = (string) get_post_meta( $product->ID, '_product_image_gallery', true );
+			$pictures[] = (int) get_post_thumbnail_id( $product );
+			$pictures   = array_merge( $pictures, wp_parse_id_list( $gallery ) );
+		}
+		_prime_post_caches( array_filter( array_unique( $pictures ) ), false );
+
+		return $products;
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_end_whole_list' ) ) :
+	/**
+	 * Ends what base_layr_show_whole_list() started.
+	 *
+	 * @since Base Layr 1.1.0
+	 *
+	 * @param string $block_content Markup of the block.
+	 * @return string The same markup.
+	 */
+	function base_layr_end_whole_list( $block_content ) {
+		remove_filter( 'the_posts', 'base_layr_prime_product_pictures' );
+
+		return $block_content;
+	}
+endif;
+add_filter( 'render_block_woocommerce/product-collection', 'base_layr_end_whole_list' );
+
+if ( ! function_exists( 'base_layr_render_terms_once' ) ) :
+	/**
+	 * Keeps WordPress from rendering what is inside a Term Template block once
+	 * more than there are terms, and throwing the result away.
+	 *
+	 * With a list of products inside, that doubles the time a page takes.
+	 *
+	 * @since Base Layr 1.1.0
+	 *
+	 * @param array  $args Block type arguments.
+	 * @param string $name Block name.
+	 * @return array
+	 */
+	function base_layr_render_terms_once( $args, $name ) {
+		if ( 'core/term-template' === $name ) {
+			$args['skip_inner_blocks'] = true;
+		}
+
+		return $args;
+	}
+endif;
+add_filter( 'register_block_type_args', 'base_layr_render_terms_once', 10, 2 );
+
 if ( ! function_exists( 'base_layr_fill_category_grid' ) ) :
 	/**
 	 * Gives a category grid that was added before the first category some to show.

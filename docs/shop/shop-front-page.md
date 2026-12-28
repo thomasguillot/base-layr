@@ -21,12 +21,14 @@ Start with what matters most to the people who visit:
 | --- | --- | --- |
 | One product | Shop Home Page | That product with a button to its page, your categories and your newest products |
 | What is new | Shop Home Page, Newest Largest | Your ten newest products as pictures from edge to edge. The newest fills the window, and the others get smaller row by row |
-| A name they know | Shop Home Page, Index | Every product from A to Z in very large letters, with its price and a small picture |
-| The same order as last time | Shop Home Page, Price List | Every product by category on one sheet, with its number, price and a way to buy it. No pictures |
+| A name they know | Shop Home Page, Index | Every product from A to Z in very large letters, with its price and a small picture. What is out of stock says so |
+| The same order as last time | Shop Home Page, Price List | What you have in stock by category on one sheet, with its number, price and a way to buy it. No pictures |
 | You, and what you make | Shop Home Page, Story | Words about you beside four of your products, then shipping and returns |
 | You, in your own words | Shop Home Page, Letter | A letter from you, with your newest products, your best seller and your categories as words in it, and prices below |
 
 Without good pictures, pick Index, Letter or Price List. With fewer than five products, pick Story or Letter.
+
+Price List suits a small shop, with up to about 100 products. It puts them on one page, which gets heavy with more. With several hundred products, pick Index, which shares them out over pages.
 
 With many products, start with Shop Home Page and add **Category Grid**, **Sale Banner**, **Best Sellers** or **Customer Reviews** from [Shop sections](shop-sections.md).
 
@@ -38,10 +40,16 @@ All six bring the main heading of the page, so [no page title shows above it](..
 
 **Shop Home Page, Newest Largest** shows pictures in their full shape only in the first row. The others are cut to a square, so keep what matters in the middle. On a phone the names are below the pictures.
 
-**Shop Home Page, Index** shows 30 products, and links to the next ones when you have more. Short names work best.
+**Shop Home Page, Index** shows 30 products, and links to the next ones when you have more. Short names work best. To leave out what is out of stock, go to **WooCommerce**, **Settings**, **Products**, **Inventory** and turn on **Hide out of stock items from the catalog**.
 
 **Shop Home Page, Letter** changes with your shop: a new product, a new name or another best seller shows in it by itself. Write your own words around those sentences, not about one product in them. A sentence stays hidden from visitors while your shop has nothing for it, such as a first sale. The editor always shows it.
 
-**Shop Home Page, Price List** has a list for each category you have when you add it, and names them as your shop does. Products of a category you add later show under **Everything else**. To give it a list of its own, add the pattern again. A product in two categories has a line in both. The number is the SKU of the product, and a product without one shows none. A list holds up to 100 products.
+**Shop Home Page, Price List** has a list for each category you have when you add it, for the eight largest when you have more, and names them as your shop does. A category includes the ones below it. Products of all other categories, also of one you add later, show under **Everything else**. To pick the largest categories again, add the pattern again. A product in two categories has a line in both. The number is the SKU of the product, and a product without one shows none. What is out of stock is left out until it is back. A list holds up to 100 products.
+
+## Why the editor shows fewer products
+
+In **Price List** and **Index** the editor shows only the first products of a list: two for each category, and ten in Index. That keeps the window **Choose a pattern** and the editor fast. Visitors see up to 100 in each list of Price List, and 30 on a page of Index. The name of the list in **Document Overview** says so.
+
+To show visitors another number, select the list of products and change **Products per page** in its settings. Visitors then see that many, and so does the editor. To show exactly two in Price List or ten in Index, also remove `base-layr-price-list` or `base-layr-index-list` under **Advanced**, **Additional CSS class(es)**.
 
 <!-- site: Shot name="shop-front-page-1" alt="A shop home page with one large product and a View product button, a band of categories and six new products" -->

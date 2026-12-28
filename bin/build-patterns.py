@@ -14,7 +14,7 @@ from typing import NamedTuple
 from block_markup import (
     BETWEEN, CENTER, FLOW, ROW, SIDES, STACK,
     bullet_list, button, buttons, class_names, column, columns, details, grid_layout, group, heading, icon, if_block_registered, image, logo_array, logo_gallery,
-    media_text, narrow_layout, opening, paragraph, php_json, php_number, quote, self_closing, separator, spacing, table, translated, with_php_values, woocommerce_block,
+    media_text, narrow_layout, opening, paragraph, php_json, php_number, php_text, quote, self_closing, separator, spacing, table, translated, with_php_values, woocommerce_block,
 )
 
 
@@ -179,8 +179,9 @@ def product_row():
     ], stacked=False, border_top=True, padding={"top": spacing("50")}, gap=spacing("40"))
 
 
-def products(count, columns, order_by="date", order="desc", collection=None, align="wide", when_empty="", card=None, class_name="", query_id=None, after="", **query):
+def products(count, columns, order_by="date", order="desc", collection=None, align="wide", when_empty="", card=None, class_name="", query_id=None, after="", name=None, **query):
     attributes = {
+        **({"metadata": {"name": php_text(name)}} if name else {}),
         **({"queryId": query_id} if query_id is not None else {}),
         "query": {
             "perPage": count, "pages": 1, "offset": 0, "postType": "product", "order": order, "orderBy": order_by,
@@ -201,8 +202,8 @@ def products(count, columns, order_by="date", order="desc", collection=None, ali
     ] + [block for block in (after, when_empty) if block], attributes, class_names("align" + align if align else "", class_name))
 
 
-def no_products_yet(from_edge_to_edge=False):
-    message = [paragraph("No products yet"), paragraph("The first ones will show here.")]
+def no_products_yet(from_edge_to_edge=False, title="No products yet", text="The first ones will show here."):
+    message = [paragraph(title), paragraph(text)]
     return "<!-- wp:woocommerce/product-collection-no-results -->\n%s\n<!-- /wp:woocommerce/product-collection-no-results -->" % (
         group([group(message, "is-style-alert", align="wide")], layout={"type": "constrained"}) if from_edge_to_edge else group(message, "is-style-alert"))
 
@@ -881,14 +882,16 @@ def shop_home_index():
     row = group([
         group([
             product_name(2, style={"typography": {"fontSize": "clamp(2.25rem, 7vw, 5.75rem)", "lineHeight": "1"}}),
-            self_closing("woocommerce/product-price", {"fontSize": "sm"}),
+            group([self_closing("woocommerce/product-stock-indicator", {"fontSize": "sm"}), self_closing("woocommerce/product-price", {"fontSize": "sm"})], layout=ROW, gap=spacing("20")),
         ], layout={"type": "flex", "flexWrap": "wrap", "justifyContent": "space-between"}, gap=spacing("20"), style={"layout": {"selfStretch": "fill", "flexSize": None}}),
         small_picture("clamp(3.5rem, 6vw, 5rem)"),
     ], "base-layr-index-row base-layr-linked", layout=ROW, gap=spacing("30"), border_top=True, padding={"top": "0.75rem", "bottom": "0.75rem"})
     return shop_page("home-index", "Shop Home Page, Index", "A front page for a store whose names speak for themselves: every product from A to Z in very large letters, with its price and a small picture. The text in brackets is a placeholder: put your own words there before you publish.",
                      ", index, names, list, large text", [section([
                          group([heading(1, "Everything in the shop, A to Z", size="lg"), paragraph("[What you make, in one line.]", "is-style-muted")], align="wide", layout={**BETWEEN, "flexWrap": "wrap"}),
-                         products(30, 1, order_by="title", order="asc", when_empty=NO_PRODUCTS_YET, card=row, class_name="base-layr-index base-layr-product-list", query_id=0, after=pages, pages=0),
+                         # base_layr_show_whole_list() makes it 30.
+                         products(10, 1, order_by="title", order="asc", when_empty=NO_PRODUCTS_YET, card=row, class_name="base-layr-index base-layr-index-list base-layr-product-list", query_id=0, after=pages, pages=0,
+                                  name="First 10 products, 30 a page on the site", woocommerceStockStatus=["instock", "onbackorder", "outofstock"]),
                      ], gap="40", padding="50")], since="1.1.0")
 
 
@@ -917,7 +920,7 @@ def shop_home_letter():
                          section([
                              group([heading(2, "Enclosed", size="lg"), buttons([shop_button("See all products", "is-style-ghost")])], "base-layr-shop-heading", layout={**BETWEEN, "flexWrap": "wrap"}),
                              products(4, 2, align=None, when_empty=NO_PRODUCTS_YET, card=row, class_name="base-layr-enclosed base-layr-product-list"),
-                         ], "is-style-section-muted", size="60rem", gap="40", padding="60"),
+                         ], "is-style-section-muted", from_shop=True, size="60rem", gap="40", padding="60"),
                      ], since="1.1.0")
 
 
@@ -936,8 +939,9 @@ def shop_home_price_list():
         self_closing("woocommerce/product-button", {"className": "is-style-outline"}),
     ], "base-layr-price-row base-layr-linked")
 
-    def lines(tax_query, **options):
-        return products(100, 1, order_by="title", order="asc", align=None, card=line, taxQuery=tax_query, **options)
+    def lines(tax_query, class_name="base-layr-price-list", **options):
+        # base_layr_show_whole_list() makes it 100.
+        return products(2, 1, order_by="title", order="asc", align=None, card=line, class_name=class_name, taxQuery=tax_query, name="First 2 products, up to 100 on the site", **options)
 
     category = terms("\n\n".join([
         self_closing("term-name", {"level": 2, "style": rule, "fontSize": "lg"}),
@@ -949,26 +953,17 @@ def shop_home_price_list():
             "<?php foreach ( $base_layr_families as $base_layr_category => $base_layr_family ) : ?>\n%s\n<?php endforeach; ?>" % category,
             group([title("<?php echo esc_html( $base_layr_families ? __( 'Everything else', 'base-layr' ) : __( 'Products', 'base-layr' ) ); ?>"),
                    # The site reads the first, the editor the second.
-                   lines(php_json("rest"), when_empty=NO_PRODUCTS_YET, class_name="base-layr-product-list", product_cat_exclude=php_json("listed"))], "base-layr-price-rest"),
+                   lines(php_json("rest"), "base-layr-price-list base-layr-product-list", when_empty=no_products_yet(title="Nothing to order right now", text="Products show here once they are in stock."),
+                         product_cat_exclude=php_json("listed"))], "base-layr-price-rest base-layr-shop-section", gap="0"),
             group([title(translated("Before you order")), *(paragraph(text, size="sm") for text in (
                 "[What shipping costs, and when orders leave.]", "[How long somebody can return something.]", "[Where to ask, and how soon you answer.]"))], gap=spacing("20")),
         ], "base-layr-price-columns"),
     ], "is-style-card", align="wide", gap=spacing("50"), padding={side: "clamp(1.25rem, 5vw, 4rem)" for side in SIDES})
-    return shop_page("home-price-list", "Shop Home Page, Price List", "A front page for a store people come back to: the whole shop on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. The text in brackets is a placeholder: put your own terms there before you publish.",
-                     ", price list, order form, table, trade, wholesale", [Pattern("", "", section([sheet], "is-style-section-muted", padding="60"), """// A product that is in a category and in one below it has one line.
-$base_layr_families = array();
-foreach ( get_terms(
-	array(
-		'taxonomy' => 'product_cat',
-		'fields'   => 'ids',
-		'parent'   => 0,
-		'exclude'  => base_layr_untouched_default_category_ids(),
-	)
-) as $base_layr_id ) {
-	$base_layr_families[ $base_layr_id ] = array_merge( array( $base_layr_id ), get_term_children( $base_layr_id, 'product_cat' ) );
-}
-$base_layr_listed = array_merge( ...array_values( $base_layr_families ) );
-$base_layr_rest   = $base_layr_listed ? array( 'exclude' => array( 'product_cat' => $base_layr_listed ) ) : (object) array();""")], since="1.1.0")
+    return shop_page("home-price-list", "Shop Home Page, Price List", "A front page for a small store people come back to: everything in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. The text in brackets is a placeholder: put your own terms there before you publish.",
+                     ", price list, order form, table, trade, wholesale", [Pattern("", "", section([sheet], "is-style-section-muted", padding="60"), """// The editor makes requests for every list, so only the largest categories get one.
+$base_layr_families = base_layr_category_families( 8 );
+$base_layr_listed   = array_merge( ...array_values( $base_layr_families ) );
+$base_layr_rest     = $base_layr_listed ? array( 'exclude' => array( 'product_cat' => $base_layr_listed ) ) : (object) array();""")], since="1.1.0")
 
 
 def shop_home_newest():

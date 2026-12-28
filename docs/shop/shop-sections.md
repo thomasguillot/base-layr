@@ -25,12 +25,14 @@ A section with nothing to show stays hidden from visitors. The editor always sho
 | Shipping and Returns | Three promises and questions | Always |
 | Shop Home Page | Product Hero with a View product button in place of add to cart, Shop by Category and New Arrivals | Each part follows its own rule |
 | Shop Home Page, Story | Words about you beside four products, and Shipping and Returns | Always. An empty shop says **No products yet** |
-| Shop Home Page, Index | Every product by name, 30 on a page | Always. An empty shop says **No products yet** |
+| Shop Home Page, Index | Every product by name, 30 on a page, also what is out of stock | Always. An empty shop says **No products yet** |
 | Shop Home Page, Letter | A letter with your newest products, best seller and categories in it, and the four newest products with prices | Always. Each sentence about the shop shows once there is something for it |
-| Shop Home Page, Price List | Every product by category, and what to know before an order | Always. A category without products stays hidden |
+| Shop Home Page, Price List | What is in stock by category, and what to know before an order | Always. A category without products stays hidden. With nothing in stock it says **Nothing to order right now** |
 | Shop Home Page, Newest Largest | The ten newest products as pictures | Always. An empty shop says **No products yet** |
 
 A hidden section shows by itself once there is something for it. If you replace its product block or add a block of your own to it, it always shows.
+
+While WooCommerce is turned off, these sections, lists of products and their headings do not show on the site. Your own words around them stay.
 
 **Category Grid** picks the categories when you add it. If you have none yet, it shows your largest ones once you do, and the editor asks you to choose a category until then. To change a choice made when you added it, delete the pattern and add it again.
 

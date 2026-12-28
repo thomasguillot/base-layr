@@ -2,7 +2,8 @@
  * Checks in a browser that names and words of any length fit on the screen, next to
  * a logo as well: the search, the account, the cart and the menu of both
  * headers stay in reach, with and without WooCommerce, and no page scrolls
- * sideways. A logo of any shape stays large enough to read.
+ * sideways. A logo of any shape stays large enough to read. The lines of three shop
+ * home pages keep their columns with a long name, a long number and no picture.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -78,6 +79,27 @@ $order->calculate_totals();
 $order->update_status( 'completed' );
 echo wp_json_encode( array( $order->get_checkout_order_received_url(), $order->get_view_order_url(), $order->get_id(), $product->get_id() ) );`;
 
+// Pages of three shop patterns with four products, and what to delete. All but the last product are in a category.
+const SHOP_PAGES = `
+$file = wp_upload_bits( 'square.png', null, base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==' ) );
+$picture = wp_insert_attachment( array( 'post_mime_type' => 'image/png', 'post_status' => 'inherit' ), $file['file'] );
+wp_update_attachment_metadata( $picture, array( 'width' => 1, 'height' => 1, 'file' => _wp_relative_upload_path( $file['file'] ) ) );
+$category = wp_insert_term( 'Candles', 'product_cat' )['term_id'];
+$products = array();
+foreach ( array( array( 'Taper', 'T-1', $picture ), array( 'Holder', '', 0 ), array( '${ 'Beeswax dinner candle '.repeat(
+	4
+) }', 'BEESWAX-DINNER-CANDLE-0001-EU-RECYCLED', $picture ), array( 'Match box', 'M-1', $picture ) ) as $i => $line ) {
+	$product = new WC_Product_Simple();
+	$product->set_props( array( 'name' => $line[0], 'sku' => $line[1], 'image_id' => $line[2], 'regular_price' => 32, 'category_ids' => $i < 3 ? array( $category ) : array() ) );
+	$products[] = $product->save();
+}
+$pages = array();
+foreach ( array( 'index', 'letter', 'price-list' ) as $name ) {
+	$content = WP_Block_Patterns_Registry::get_instance()->get_registered( "${ SLUG }/shop-home-$name" )['content'];
+	$pages[ $name ] = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $name, 'post_content' => $content ) ) );
+}
+echo wp_json_encode( array( 'pages' => array_map( 'get_permalink', $pages ), 'products' => $products, 'category' => $category, 'posts' => array_merge( array_values( $pages ), array( $picture ) ) ) );`;
+
 const problems = [];
 
 // Runs in the page. Names what is not where a visitor can see and press it.
@@ -137,6 +159,53 @@ const uneven = () => {
 	return Object.entries( pairs )
 		.filter( ( [ , [ a, b ] ] ) => Math.abs( a - b ) > 1 )
 		.map( ( [ name, values ] ) => `${ name }: ${ values.join( ', ' ) }` );
+};
+
+// Runs in the page. Measures the lines of a shop home page, from the start of the page.
+const measureLines = () => {
+	const boxes = ( selector ) =>
+		[ ...document.querySelectorAll( selector ) ]
+			.filter( ( element ) => element.checkVisibility() )
+			.map( ( element ) => element.getBoundingClientRect() );
+	const round = ( values ) => [ ...new Set( values.map( Math.round ) ) ];
+	return {
+		pictures: round(
+			boxes( '.base-layr-enclosed img' ).map( ( { width } ) => width )
+		),
+		names: round(
+			boxes( '.base-layr-enclosed h3' ).map( ( { left } ) => left )
+		),
+		prices: round(
+			boxes( '.base-layr-index .wc-block-components-product-price' )
+				.map( ( { right } ) => right )
+				.sort( ( a, b ) => b - a )
+				.slice( 0, 3 )
+		),
+		narrowest: Math.min(
+			...boxes( '.base-layr-price-row > h3' ).map(
+				( { width } ) => width
+			)
+		),
+		gaps: round(
+			[
+				...document.querySelectorAll(
+					'.base-layr-price-columns .wc-block-product-template'
+				),
+			].map(
+				( list ) =>
+					list.getBoundingClientRect().top -
+					list
+						.closest( '.wp-block-term, .base-layr-price-rest' )
+						.querySelector( 'h2' )
+						.getBoundingClientRect().bottom
+			)
+		),
+		headings: [
+			...document.querySelectorAll( '.base-layr-price-columns h2' ),
+		]
+			.filter( ( heading ) => heading.checkVisibility() )
+			.map( ( heading ) => heading.textContent.trim() ),
+	};
 };
 
 const importLogo = async ( page, { width, height } ) => {
@@ -321,6 +390,71 @@ try {
 			wp(
 				'eval',
 				`wc_get_order( ${ orderId } )->delete( true ); wc_get_product( ${ productId } )->delete( true );`
+			);
+
+			const shop = JSON.parse(
+				wp( 'eval', SHOP_PAGES ).trim().split( '\n' ).pop()
+			);
+			const expect = ( name, isRight, found ) => {
+				if ( ! isRight ) {
+					problems.push( `${ name }: ${ JSON.stringify( found ) }` );
+				}
+			};
+			for ( const [ name, url ] of Object.entries( shop.pages ) ) {
+				await check( `Shop home page ${ name }`, url );
+			}
+			for ( const width of [ 320, 390, 1280 ] ) {
+				await visitor.setViewportSize( { width, height: 800 } );
+				await visitor.goto( shop.pages.letter );
+				const { pictures, names } =
+					await visitor.evaluate( measureLines );
+				expect(
+					`Pictures in a letter at ${ width }`,
+					pictures.join() === '72',
+					pictures
+				);
+				expect(
+					`Starts of the names in a letter at ${ width }`,
+					names.length === ( width < 782 ? 1 : 2 ),
+					names
+				);
+				await visitor.goto( shop.pages[ 'price-list' ] );
+				const { narrowest, gaps } =
+					await visitor.evaluate( measureLines );
+				expect(
+					`Narrowest name in a price list at ${ width }`,
+					narrowest > 120,
+					narrowest
+				);
+				expect(
+					`Space above the first line of a price list at ${ width }`,
+					gaps.length === 1,
+					gaps
+				);
+			}
+			await visitor.goto( shop.pages.index );
+			const { prices } = await visitor.evaluate( measureLines );
+			expect(
+				'Ends of the prices in an index',
+				prices.length === 1,
+				prices
+			);
+
+			wp(
+				'eval',
+				`foreach ( array( ${ shop.products } ) as $id ) { $product = wc_get_product( $id ); $product->set_stock_status( 'outofstock' ); $product->save(); }`
+			);
+			await visitor.goto( shop.pages[ 'price-list' ] );
+			const { headings } = await visitor.evaluate( measureLines );
+			expect(
+				'Headings of a price list with nothing in stock',
+				headings.join() === 'Before you order',
+				headings
+			);
+			wp( 'post', 'delete', ...shop.posts.map( String ), '--force' );
+			wp(
+				'eval',
+				`foreach ( array( ${ shop.products } ) as $id ) { wc_get_product( $id )->delete( true ); } wp_delete_term( ${ shop.category }, 'product_cat' );`
 			);
 		}
 	}
