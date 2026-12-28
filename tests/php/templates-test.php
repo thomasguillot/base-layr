@@ -253,7 +253,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	 * These patterns open a page on a template without a title.
 	 */
 	public function test_patterns_that_open_a_page_bring_its_title() {
-		$openers = array( 'hero', 'hero-split', 'page-home', 'page-about', 'page-pricing', 'page-contact' );
+		$openers = array( 'hero', 'hero-split', 'page-home', 'page-about', 'page-services', 'page-work', 'page-pricing', 'page-contact' );
 		if ( class_exists( 'WooCommerce' ) ) {
 			array_push( $openers, 'shop-product-hero', 'shop-home', 'shop-home-categories', 'shop-home-story' );
 		}
@@ -269,7 +269,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	 * A level left out sounds like a missing part to a screen reader.
 	 */
 	public function test_full_pages_skip_no_heading_level() {
-		$pages = array( 'page-home', 'page-about', 'page-pricing', 'page-contact' );
+		$pages = array( 'page-home', 'page-about', 'page-services', 'page-work', 'page-pricing', 'page-contact' );
 		if ( class_exists( 'WooCommerce' ) ) {
 			array_push( $pages, 'shop-home', 'shop-home-categories', 'shop-home-story' );
 		}
@@ -463,6 +463,8 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		$patterns = array(
 			'page-home'     => 'left out',
 			'page-about'    => 'left out',
+			'page-services' => 'left out',
+			'page-work'     => 'left out',
 			'page-pricing'  => 'left out',
 			'page-contact'  => 'left out',
 			'team'          => 'for screen readers',
@@ -805,7 +807,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 			}
 		}
 
-		$pages = array( 'base-layr/page-about', 'base-layr/page-contact', 'base-layr/page-home', 'base-layr/page-pricing' );
+		$pages = array( 'base-layr/page-about', 'base-layr/page-contact', 'base-layr/page-home', 'base-layr/page-pricing', 'base-layr/page-services', 'base-layr/page-work' );
 		if ( class_exists( 'WooCommerce' ) ) {
 			array_push( $pages, 'base-layr/shop-home', 'base-layr/shop-home-categories', 'base-layr/shop-home-story' );
 		}

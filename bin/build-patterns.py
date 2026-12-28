@@ -665,6 +665,44 @@ def page_contact():
                      "contact, support", [contact(level=1), faq("Short answers to what we hear most.", ask=False), newsletter()])
 
 
+def page_services():
+    opening_row = picture_row(("hills", "Placeholder drawing of a small house on a hill"), "Planned, made and looked after",
+                              "For homes, shops and small offices. One team from the first visit to the last check, and after it.",
+                              level=1, links=[button("Ask for a visit"), button("See our work", "is-style-ghost")])
+    services = [
+        (("plan", "Placeholder drawing of the plan of four rooms"), "Plans you can read", "Drawings with real sizes and no secret language. You see what changes, what stays and what each part costs.",
+         ["A visit and measurements", "Two versions to compare", "One price in writing"]),
+        (ROOM, "Built by the people who planned it", "Nobody has to explain your job to the next team. The person who drew the window is there when it goes in.",
+         ["One person to call", "A clean room every evening", "Dates that we keep, or call about"]),
+        (("garden", "Placeholder drawing of three trees"), "Looked after once it is done", "Wood moves and paint wears. We come back once a year, check everything we made and fix what needs it.",
+         ["A visit every spring", "Small repairs included", "Photos and notes of every visit"]),
+    ]
+    questions = [
+        ("Do you take small jobs?", "Yes. About half of our jobs take less than a week. Small ones often fit between two large ones."),
+        ("How soon can you start?", "Usually four to six weeks after you say yes. If something is leaking, call us and we come sooner."),
+        ("Can we stay in while you work?", "Mostly, yes. The plan says on which days there is no water, no power or too much dust."),
+        ("What if the price changes?", "It does not, unless you change the plan. Then you get the new price first and decide."),
+    ]
+    rows = [picture_row(picture, title, text, side="left" if i % 2 == 0 else "right", items=items) for i, (picture, title, text, items) in enumerate(services)]
+    return full_page("services", "Services Page", "A page for what you do: three services, each beside a picture, the steps from the first call to the last day, questions and a closing call to action. The drawings are placeholders: select one and choose Replace.",
+                     "services, what we do, agency, studio, process",
+                     [section([opening_row]), section(rows, gap="80"), steps(),
+                      faq("Something else on your mind? Ask, and a person answers.", questions=questions),
+                      cta("Tell us what needs doing", "A few words and a photo are enough to start. We call back within two days.", ("Ask for a visit", "See our work"))])
+
+
+def page_work():
+    small_jobs = picture_row(("garden", "Placeholder drawing of three trees"), "Not every job makes a nice picture",
+                             "A stair that no longer creaks, a door that closes, a wall that stays dry. Half of what we do takes less than a week, and we like that half too.",
+                             side="left", links=[button("Ask about a small job", "is-style-outline")])
+    return full_page("work", "Work Page", "A page for your projects: three of them with large pictures, a quote on an inverted section, a picture beside a few words and a closing call to action. The drawings are placeholders: select one and choose Replace.",
+                     "work, portfolio, projects, case studies, agency, studio",
+                     [selected_work(level=1),
+                      testimonial_large("They told us which walls to leave alone. That saved us a month and most of the garden.", ("JO", "June Okada", "Owner, Okada Pools")),
+                      section([small_jobs]),
+                      cta("Yours could be the next one", "Tell us where it is and what you would like to change. The first visit is free.", ("Start a project", "How we work"))])
+
+
 def shop_product_hero(home=False):
     """On a home page, one button leads to the product, where people buy it."""
     view_product = "<!-- wp:read-more {\"content\":<?php echo serialize_block_attributes( __( 'View product', 'base-layr' ) ); ?>,\"className\":\"wp-element-button\"} /-->"
@@ -850,6 +888,8 @@ PATTERNS = [
     latest_posts,
     page_home,
     page_about,
+    page_services,
+    page_work,
     page_pricing,
     page_contact,
     shop_product_hero,

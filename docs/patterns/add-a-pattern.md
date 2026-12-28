@@ -33,8 +33,12 @@ A new page opens the window **Choose a pattern**. Click a page to start from it.
 | --- | --- |
 | Home Page | A hero, customer logos, features, a quote, numbers and a call to action |
 | About Page | The team, numbers, customer quotes and a call to action |
+| Services Page | Three services beside pictures, the steps of a job, questions and a call to action |
+| Work Page | Three projects with large pictures, a quote, a picture beside text and a call to action |
 | Pricing Page | Plans, a comparison, questions and a call to action |
 | Contact Page | Contact details, questions and a newsletter |
+
+Services Page and Work Page hold gray drawings. [Put your pictures in their place](pictures.md#put-your-picture-in).
 
 Each of these pages brings the main heading of the page, so [no page title shows above it](../guides/page-title.md). Home Page makes a good [front page](../getting-started/front-page.md).
 
