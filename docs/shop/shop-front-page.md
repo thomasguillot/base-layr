@@ -12,8 +12,9 @@ Visitors get the shop page with its filters.
 ## A home page for the shop
 
 1. Go to **Pages**, **Add Page**. In the window **Choose a pattern**, click one of the six pages below.
-2. Change the words. Put your own in place of those in square brackets.
-3. Publish it and pick it as **Homepage** under **Settings**, **Reading**.
+2. Type a title above the pattern, such as Shop home. Only you see it there, so [keep the template that is set](../guides/page-title.md).
+3. Change the words. Put your own in place of those in square brackets.
+4. Publish it and pick it as **Homepage** under **Settings**, **Reading**.
 
 Start with what matters most to the people who visit:
 
@@ -34,7 +35,7 @@ Price List suits a small shop, with up to about 100 products. It puts them on on
 
 With many products, start with Shop Home Page and add **Category Grid**, **Sale Banner**, **Best Sellers** or **Customer Reviews** from [Shop sections](shop-sections.md).
 
-All six bring the main heading of the page, so [no page title shows above it](../guides/page-title.md). Shop Home Page needs a product to lead with. It has none in a shop without products, or when its product becomes private, a draft or goes to the trash. Then the page title is the main heading for screen readers. As your homepage it has no main heading then, until you publish the product or pick another one as below.
+All six bring the main heading of the page. Shop Home Page needs a product to lead with. It has none in a shop without products, or when its product becomes private, a draft or goes to the trash. Then the page title is the main heading for screen readers. As your homepage it has no main heading then, until you publish the product or pick another one as below.
 
 **Shop Home Page** picks your newest featured product, or the newest one. To show another, open **Document Overview** and select **Product**. Choose **Edit selected product** in the toolbar, pick a product and choose **Done**.
 

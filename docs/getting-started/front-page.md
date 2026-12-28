@@ -5,10 +5,11 @@ Make a page from patterns and show it as the homepage. To keep your latest posts
 ## The quick way
 
 1. Go to **Pages**, **Add Page**. In the window **Choose a pattern**, click **Home Page**.
-2. Type a title, such as Home, and [change the text](../patterns/change-a-pattern.md). Give each button a link.
-3. Choose **Publish**, then **Publish** again, and set the page as your homepage as in steps 7 and 8 below.
+2. Type a title, such as Home, above the pattern. It names the page for you, and visitors do not see it. [You do not need another template](../guides/page-title.md).
+3. [Change the text](../patterns/change-a-pattern.md). Give each button a link.
+4. Choose **Publish**, then **Publish** again, and set the page as your homepage as in steps 7 and 8 below.
 
-Home Page is a whole page with its own main heading, so no page title shows above it. If the window does not open, you find it in the list of patterns under **Base Layr**.
+Home Page is a whole page with its own main heading. If the window does not open, you find it in the list of patterns under **Base Layr**.
 
 ## Section by section
 

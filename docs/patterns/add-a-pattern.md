@@ -27,7 +27,9 @@ The headers, footers and phone menu are patterns too. Change them in [Guides](..
 
 ## Full pages
 
-A new page opens the window **Choose a pattern**. Click a page to start from it. They are under **Base Layr** in the list of patterns too.
+A new page opens the window **Choose a pattern**. Click a page to start from it. The editor still shows the title of the page above the pattern. Visitors do not see it, so [leave the template as it is](../guides/page-title.md).
+
+These pages are under **Base Layr** in the list of patterns too.
 
 | Pattern | Sections |
 | --- | --- |
@@ -43,6 +45,6 @@ Services Page and Work Page hold gray placeholder pictures. [Put your pictures i
 
 Event Page suits a play, a workshop, a market or an open day. [Change its dates](event-page.md) for yours.
 
-Each of these pages brings the main heading of the page, so [no page title shows above it](../guides/page-title.md). Home Page makes a good [front page](../getting-started/front-page.md).
+Each of these pages brings the main heading of the page. Home Page makes a good [front page](../getting-started/front-page.md).
 
 With WooCommerce the window offers [six home pages for a shop](../shop/shop-front-page.md) too: Shop Home Page and its versions Story, Index, Letter, Price List and Newest Largest. You find them under **Base Layr Shop**. They bring the main heading of the page as well.
