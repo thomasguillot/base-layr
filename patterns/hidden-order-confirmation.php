@@ -29,7 +29,7 @@
 
 <!-- wp:woocommerce/order-confirmation-totals-wrapper {"align":"wide"} -->
 <!-- wp:heading {"fontSize":"xl"} -->
-<h2 class="wp-block-heading has-xl-font-size"><?php esc_html_e( 'What you ordered', 'base-layr' ); ?></h2>
+<h2 class="wp-block-heading has-xl-font-size"><?php esc_html_e( 'Order details', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/order-confirmation-totals {"lock":{"remove":true}} /-->
@@ -39,7 +39,7 @@
 <div class="wp-block-columns alignwide wc-block-order-confirmation-address-wrapper"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:woocommerce/order-confirmation-shipping-wrapper {"align":"wide"} -->
 <!-- wp:heading {"fontSize":"xl"} -->
-<h2 class="wp-block-heading has-xl-font-size"><?php esc_html_e( 'Ship to', 'base-layr' ); ?></h2>
+<h2 class="wp-block-heading has-xl-font-size"><?php esc_html_e( 'Shipping address', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/order-confirmation-shipping-address {"lock":{"remove":true}} /-->
@@ -49,7 +49,7 @@
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:woocommerce/order-confirmation-billing-wrapper {"align":"wide"} -->
 <!-- wp:heading {"fontSize":"xl"} -->
-<h2 class="wp-block-heading has-xl-font-size"><?php esc_html_e( 'Bill to', 'base-layr' ); ?></h2>
+<h2 class="wp-block-heading has-xl-font-size"><?php esc_html_e( 'Billing address', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/order-confirmation-billing-address {"lock":{"remove":true}} /-->

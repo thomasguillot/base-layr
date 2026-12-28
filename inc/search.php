@@ -258,7 +258,7 @@ if ( ! function_exists( 'base_layr_search_script_data' ) ) :
 			'all'      => __( 'See all results for “%s”', 'base-layr' ),
 			/* translators: %d: Number of search results. */
 			'count'    => __( 'Results: %d', 'base-layr' ),
-			'none'     => __( 'Nothing found.', 'base-layr' ),
+			'none'     => __( 'Nothing found. Try another word.', 'base-layr' ),
 			'failed'   => __( 'The suggestions did not load. Press Enter to search the site.', 'base-layr' ),
 			'untitled' => __( '(no title)', 'base-layr' ),
 			/* translators: 1: Name of the button, 2: Keyboard shortcut, such as Ctrl+K. */

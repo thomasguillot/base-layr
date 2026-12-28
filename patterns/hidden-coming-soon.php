@@ -4,7 +4,7 @@
  * Slug: base-layr/hidden-coming-soon
  * Template Types: coming-soon
  * Inserter: no
- * Description: What visitors see before a store opens: the site title, a line of news and a way to log in. When only the shop is closed, the header and the footer stay.
+ * Description: What visitors see before a shop opens: the site title, a line of news and a way to log in. When only the shop is closed, the header and the footer stay.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -29,7 +29,7 @@ if ( $base_layr_store_only ) :
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","style":{"typography":{"textAlign":"center"}}} -->
-<p class="has-text-align-center is-style-lead"><?php esc_html_e( 'We are putting the last things in place. Come back in a few days.', 'base-layr' ); ?></p>
+<p class="has-text-align-center is-style-lead"><?php esc_html_e( 'We are putting the last things in place. Please come back later.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->

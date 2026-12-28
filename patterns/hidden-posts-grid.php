@@ -11,7 +11,7 @@
 
 $base_layr_no_posts = array( __( 'Nothing here yet', 'base-layr' ), __( 'New posts will show here.', 'base-layr' ) );
 if ( is_search() ) {
-	$base_layr_no_posts = array( __( 'Nothing found', 'base-layr' ), __( 'No posts matched. Try another word.', 'base-layr' ) );
+	$base_layr_no_posts = array( __( 'Nothing found', 'base-layr' ), __( 'Try another word.', 'base-layr' ) );
 }
 ?>
 <!-- wp:query {"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"align":"wide","layout":{"type":"default"}} -->
