@@ -13,7 +13,7 @@ from typing import NamedTuple
 
 from block_markup import (
     BETWEEN, CENTER, ROW, SIDES, STACK,
-    bullet_list, button, buttons, column, columns, details, grid_layout, group, heading, icon, if_block_registered, logo_array, logo_gallery,
+    bullet_list, button, buttons, class_names, column, columns, details, grid_layout, group, heading, icon, if_block_registered, logo_array, logo_gallery,
     narrow_layout, opening, paragraph, php_number, quote, self_closing, separator, spacing, table, translated, with_php_numbers, woocommerce_block,
 )
 
@@ -60,7 +60,7 @@ def shop_pattern(slug, title, description, keywords, body, **options):
 ZERO = {"top": "0", "bottom": "0"}
 
 
-def section(blocks, class_name="", size=None, gap="60", padding=None, from_shop=False):
+def section(blocks, class_name="", size=None, gap="60", padding=None, from_shop=False, padding_below=None):
     """A full-width band. Its margins are zero, so that bands with a background touch.
 
     One that is made from the shop shows only when the shop has something for it:
@@ -70,7 +70,7 @@ def section(blocks, class_name="", size=None, gap="60", padding=None, from_shop=
     if from_shop:
         class_name = (class_name + " base-layr-shop-section").strip()
     return group(blocks, class_name, align="full", layout=narrow_layout(size) if size else {"type": "constrained"},
-                 margin=ZERO, padding={"top": spacing(padding), "bottom": spacing(padding)}, gap=spacing(gap))
+                 margin=ZERO, padding={"top": spacing(padding), "bottom": spacing(padding_below or padding)}, gap=spacing(gap))
 
 
 def intro(title, text, center=False, level=2):
@@ -161,7 +161,25 @@ def product_card(level=3):
     ], "is-style-card base-layr-product", padding={side: "0" for side in SIDES}, gap="0")
 
 
-def products(count, columns, order_by="date", order="desc", collection=None, align="wide", when_empty="", **query):
+def product_row():
+    """A product with its picture at the start of the line, and its summary."""
+    return columns([
+        column([
+            "%s\n%s\n<!-- /wp:woocommerce/product-image -->" % (
+                opening("woocommerce/product-image", {"showSaleBadge": False, "imageSizing": "thumbnail", "aspectRatio": "1"}),
+                self_closing("woocommerce/product-sale-badge", {"align": "left"})),
+        ], width="36%"),
+        column([
+            self_closing("post-title", {"level": 2, "fontSize": "xl", **{key: value for key, value in PRODUCT_TITLE.items() if key != "fontSize"}}),
+            self_closing("woocommerce/product-rating"),
+            self_closing("woocommerce/product-summary", {"showDescriptionIfEmpty": True, "summaryLength": 30}),
+            group([self_closing("woocommerce/product-price"), self_closing("woocommerce/product-button", {"className": "is-style-outline"})],
+                  "base-layr-product-buy", layout={"type": "flex", "flexWrap": "wrap", "justifyContent": "space-between"}, gap=spacing("20")),
+        ], width="64%", gap=spacing("20")),
+    ], stacked=False, border_top=True, padding={"top": spacing("50")}, gap=spacing("40"))
+
+
+def products(count, columns, order_by="date", order="desc", collection=None, align="wide", when_empty="", card=None, class_name="", **query):
     attributes = {
         "query": {
             "perPage": count, "pages": 1, "offset": 0, "postType": "product", "order": order, "orderBy": order_by,
@@ -175,10 +193,11 @@ def products(count, columns, order_by="date", order="desc", collection=None, ali
         "queryContextIncludes": ["collection"],
         **({"collection": "woocommerce/product-collection/" + collection} if collection else {}),
         **({"align": align} if align else {}),
+        **({"className": class_name} if class_name else {}),
     }
     return woocommerce_block("product-collection", [
-        "<!-- wp:woocommerce/product-template -->\n%s\n<!-- /wp:woocommerce/product-template -->" % product_card(),
-    ] + ([when_empty] if when_empty else []), attributes, "align" + align if align else "")
+        "<!-- wp:woocommerce/product-template -->\n%s\n<!-- /wp:woocommerce/product-template -->" % (card or product_card()),
+    ] + ([when_empty] if when_empty else []), attributes, class_names("align" + align if align else "", class_name))
 
 
 NO_PRODUCTS_YET = "<!-- wp:woocommerce/product-collection-no-results -->\n%s\n<!-- /wp:woocommerce/product-collection-no-results -->" % group(
@@ -189,8 +208,10 @@ def shop_button(text, class_name=""):
     return button(text, class_name, href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>")
 
 
-def shop_heading(title, cta):
+def shop_heading(title, cta=None):
     """A heading with a way to the whole shop at the other end of the line."""
+    if not cta:
+        return heading(2, title, size="xxxl", align="wide")
     link = shop_button(cta, "is-style-ghost")
     return group([heading(2, title, size="xxxl"), buttons([link])], "base-layr-shop-heading", align="wide", layout={**BETWEEN, "flexWrap": "wrap"}, gap=spacing("30"))
 
@@ -537,7 +558,10 @@ def page_contact():
                      "contact, support", [contact(level=1), faq("Short answers to what we hear most.", ask=False), newsletter()])
 
 
-def shop_product_hero():
+def shop_product_hero(home=False):
+    """On a home page, one button leads to the product, where people buy it."""
+    view_product = "<!-- wp:read-more {\"content\":<?php echo serialize_block_attributes( __( 'View product', 'base-layr' ) ); ?>,\"className\":\"wp-element-button\"} /-->"
+    way_on = view_product if home else self_closing("woocommerce/add-to-cart-with-options")
     return shop_pattern("product-hero", "Product Hero", "One product at full size: a large picture beside its name, price, summary and add to cart. Starts with your newest featured product; to pick another, edit the pattern and choose Edit selected product on its Product block. Its name is the title of the page.",
          "product, hero, single product, buy, featured",
          section([woocommerce_block("single-product", [columns([
@@ -547,13 +571,13 @@ def shop_product_hero():
                      self_closing("woocommerce/product-sale-badge", {"align": "left"})),
              ], width="54%", vertical_align="center"),
              column([
-                 paragraph("The one to start with", "is-style-badge-secondary"),
-                 self_closing("post-title", {"level": 1, "isLink": True, "fontSize": "display", "__woocommerceNamespace": "woocommerce/product-title"}),
+                 *([] if home else [paragraph("The one to start with", "is-style-badge-secondary")]),
+                 self_closing("post-title", {"level": 1, "isLink": True, "fontSize": "display-lg" if home else "display", "__woocommerceNamespace": "woocommerce/product-title"}),
                  self_closing("woocommerce/product-rating"),
                  self_closing("woocommerce/product-price", {"fontSize": "xxl"}),
                  self_closing("woocommerce/product-summary", {"showDescriptionIfEmpty": True, "summaryLength": 40}),
-                 self_closing("woocommerce/add-to-cart-with-options"),
-             ], width="46%", vertical_align="center", gap=spacing("30")),
+                 way_on,
+             ], width="46%", vertical_align="center", gap=spacing("40" if home else "30")),
          ], "base-layr-product-main", align="wide", vertical_align="center", gap=spacing("70"))], {"productId": php_number("product"), "align": "wide"}, "woocommerce alignwide")], from_shop=True),
          setup="$base_layr_product = base_layr_newest_product_id();")
 
@@ -580,17 +604,17 @@ def shop_best_sellers():
                  "is-style-section-muted", gap="50", from_shop=True))
 
 
-def shop_categories():
+def shop_categories(home=False):
     return shop_pattern("categories", "Category Grid", "Your largest product categories as pictures with their names, two or four in a row.",
          "categories, departments, grid, pictures, shop",
          section([
-             shop_heading("Find your way around", "See everything"),
+             shop_heading("Find your way around", None if home else "See everything"),
              group(["""<?php foreach ( $base_layr_categories as $base_layr_category ) : ?>
 %s
 <?php endforeach; ?>""" % ("%s\n%s\n<!-- /wp:woocommerce/featured-category -->" % (
                  opening("woocommerce/featured-category", {"categoryId": php_number("category"), "dimRatio": 0, "contentAlign": "left", "imageFit": "cover", "className": "base-layr-category"}),
                  self_closing("woocommerce/category-title", {"level": 3, "isLink": True, "backgroundColor": "background", "textColor": "foreground", "fontSize": "sm"})))],
-                   "base-layr-categories", align="wide", layout=grid_layout(4, "9rem"), gap=spacing("30")),
+                   "base-layr-categories base-layr-categories-fit" if home else "base-layr-categories", align="wide", layout=grid_layout(4, "9rem"), gap=spacing("30")),
          ], gap="50", from_shop=True),
          setup="""$base_layr_categories = base_layr_top_category_ids();
 if ( ! $base_layr_categories ) {
@@ -607,7 +631,7 @@ def shop_category_band():
          ], "is-style-section-muted", gap="50", from_shop=True))
 
 
-def shop_sale_banner():
+def shop_sale_banner(home=False):
     return shop_pattern("sale-banner", "Sale Banner", "An inverted section for the products on sale, beside two of them. Shows only while something is on sale.",
          "sale, discount, offer, banner, promotion, shop",
          section([columns([
@@ -615,7 +639,7 @@ def shop_sale_banner():
                  paragraph("On sale", "is-style-badge"),
                  heading(2, "Some prices are down", size="display"),
                  paragraph("The price you see is already the lower one. No code to remember.", "is-style-lead", size="lg"),
-                 buttons([shop_button("Shop the sale"), button("How returns work", "is-style-ghost")]),
+                 buttons([shop_button("Shop the sale")] + ([] if home else [button("How returns work", "is-style-ghost")])),
              ], width="42%", vertical_align="center", gap=spacing("40")),
              column([products(2, 2, order_by="popularity", collection="on-sale", align=None, woocommerceOnSale=True)], width="58%", vertical_align="center"),
          ], align="wide", vertical_align="center", gap=spacing("60"))], "is-style-section-inverted", from_shop=True))
@@ -630,7 +654,7 @@ def shop_reviews():
          ], from_shop=True))
 
 
-def shop_help():
+def shop_help(home=False):
     # Terms in brackets, so that a shop cannot publish invented ones as its own.
     promises = [
         ("payment", "Free over [amount]", "[What standard shipping costs below that amount.]"),
@@ -644,41 +668,57 @@ def shop_help():
         ("Which ways to pay do you take?", "[The ways to pay you accept.]"),
     ]
 
+    promise_grid = group([group([icon(i), group([heading(3, t, size="base"), paragraph(d, "is-style-muted")], layout=STACK, gap=spacing("10"))], layout=STACK, gap=spacing("30")) for i, t, d in promises],
+                         "is-style-hairline-grid", align="wide", layout=grid_layout(3, "16rem"), gap="1px")
+    answers = columns([
+        column([group([
+            heading(2, "Shipping and returns", size="display-sm"),
+            paragraph("[Who answers other questions, and how soon.]", "is-style-lead", size="base"),
+            buttons([button("Contact us", "is-style-outline")]),
+        ], gap=spacing("30"))], width="38%"),
+        column([group([details(q, a, i == 0) for i, (q, a) in enumerate(questions)], gap="0")], width="62%"),
+    ], align="wide", gap=spacing("70"))
+
     return shop_pattern("help", "Shipping and Returns", "Three promises about shipping and returns above a list of questions that open to show their answers. The text in brackets is a placeholder: put your own terms there before you publish.",
          "shipping, returns, faq, questions, delivery, help, shop",
-         section([
-             group([group([icon(i), group([heading(3, t, size="base"), paragraph(d, "is-style-muted")], layout=STACK, gap=spacing("10"))], layout=STACK, gap=spacing("30")) for i, t, d in promises],
-                   "is-style-hairline-grid", align="wide", layout=grid_layout(3, "16rem"), gap="1px"),
-             columns([
-                 column([group([
-                     heading(2, "Shipping and returns", size="display-sm"),
-                     paragraph("[Who answers other questions, and how soon.]", "is-style-lead", size="base"),
-                     buttons([button("Contact us", "is-style-outline")]),
-                 ], gap=spacing("30"))], width="38%"),
-                 column([group([details(q, a, i == 0) for i, (q, a) in enumerate(questions)], gap="0")], width="62%"),
-             ], align="wide", gap=spacing("70")),
-         ]))
+         section([answers, promise_grid], "is-style-section-muted") if home else section([promise_grid, answers]))
+
+
+def shop_page(slug, title, description, keywords, sections, **options):
+    return shop_pattern(slug, title, description, "shop, store, home, front page, landing, full page" + keywords,
+                        "\n\n".join(section if isinstance(section, str) else section.body for section in sections),
+                        setup="\n\n".join(section.setup for section in sections if not isinstance(section, str) and section.setup), page=True, **options)
 
 
 def shop_home():
-    sections = [shop_product_hero(), shop_category_band(), shop_new_arrivals()]
-    return shop_pattern("home", "Shop Home Page", "A front page for a store: one product at full size, the categories and the newest products. Add the other shop patterns when you need them.",
-                        "shop, store, home, front page, landing, full page",
-                        "\n\n".join(section.body for section in sections),
-                        setup="\n\n".join(section.setup for section in sections if section.setup), page=True)
+    return shop_page("home", "Shop Home Page", "A front page for a store that leads with one product: its picture, name and price with a button to its page, then the categories and the newest products.",
+                     ", one product", [shop_product_hero(home=True), shop_category_band(), shop_new_arrivals()])
 
 
 def shop_home_categories():
-    opening_section = section([group([
+    welcome = section([group([
         heading(1, "Welcome to the shop", size="display-lg", center=True),
         paragraph("Have a look around, or go straight to the full list of products.", "is-style-lead", center=True),
         buttons([shop_button("See all products")], CENTER),
-    ], align="wide", layout=narrow_layout("46rem"), gap=spacing("40"))], gap="50")
-    sections = [shop_categories(), shop_new_arrivals(), shop_best_sellers(), shop_reviews(), shop_sale_banner()]
-    return shop_pattern("home-categories", "Shop Home Page, Categories", "A front page for a store with many products: a welcome, the categories and the newest products, then best sellers, reviews and a sale once your shop has them.",
-                        "shop, store, home, front page, landing, categories, full page",
-                        "\n\n".join([opening_section] + [section.body for section in sections]),
-                        setup="\n\n".join(section.setup for section in sections if section.setup), page=True, since="1.1.0")
+    ], align="wide", layout=narrow_layout("46rem"), gap=spacing("40"))], padding_below="50")
+    return shop_page("home-categories", "Shop Home Page, Categories", "A front page for a store with many products: a welcome and the categories as pictures, then a sale, best sellers and reviews once your shop has them.",
+                     ", categories", [welcome, shop_categories(home=True), shop_sale_banner(home=True), shop_best_sellers(), shop_reviews()], since="1.1.0")
+
+
+def shop_home_story():
+    # Terms in brackets, so that a shop cannot publish an invented story as its own.
+    facts = [("Run by", "[Your name]"), ("Based in", "[Your town]"), ("Since", "[Year]")]
+    story = section([columns([
+        column([group([
+            heading(1, "Get to know the shop", size="display-lg"),
+            paragraph("[What you sell, who it is for, and why you started.]", "is-style-lead"),
+            group([group([paragraph(name, "is-style-muted"), strong_line(fact)], "base-layr-name-value", layout=BETWEEN, border_top=True, padding={"top": "0.75rem"}) for name, fact in facts], layout=STACK, gap="0.75rem"),
+            buttons([shop_button("See all products")]),
+        ], "base-layr-sticky", gap=spacing("40"))], width="38%"),
+        column([products(4, 1, order_by="menu_order", order="asc", align=None, when_empty=NO_PRODUCTS_YET, card=product_row(), class_name="base-layr-product-list")], width="62%"),
+    ], align="wide", gap=spacing("70"))])
+    return shop_page("home-story", "Shop Home Page, Story", "A front page for a small store: who you are and what you sell stay beside a list of your products, with shipping and returns below. The text in brackets is a placeholder: put your own words there before you publish.",
+                     ", about, story, list", [story, shop_help(home=True)], since="1.1.0")
 
 
 PATTERNS = [
@@ -713,6 +753,7 @@ PATTERNS = [
     shop_help,
     shop_home,
     shop_home_categories,
+    shop_home_story,
 ]
 
 # The heading level of the product cards in the patterns written by hand.

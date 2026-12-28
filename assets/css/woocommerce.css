@@ -1689,6 +1689,18 @@
 	background-color: var(--wp--preset--color--muted);
 }
 
+.base-layr-product-list .wc-block-product-template:has(> .wc-block-product) ~ .wc-block-product-collection-no-results:not(.is-selected, .has-child-selected) {
+	display: none;
+}
+
+:root .base-layr-categories-fit {
+	grid-template-columns: repeat(auto-fit, minmax(max(9rem, (100% - 3 * var(--wp--preset--spacing--30)) / 4), 1fr));
+}
+
+.base-layr-categories-fit > .base-layr-category {
+	max-height: 22.5rem;
+}
+
 :root .base-layr-category.base-layr-category.base-layr-category .wc-block-featured-category__wrapper {
 	display: flex;
 	flex-flow: column nowrap;

@@ -139,11 +139,11 @@ def column(blocks, class_name="", width=None, vertical_align=None, **options):
     return "%s\n<div%s>%s</div>\n<!-- /wp:column -->" % (opening("column", attributes), block.html(), "\n\n".join(blocks))
 
 
-def columns(blocks, class_name="", vertical_align=None, **options):
+def columns(blocks, class_name="", vertical_align=None, stacked=True, **options):
     if options.get("gap"):
         options["gap"] = {"top": options["gap"], "left": options["gap"]}
-    block = BlockStyle(class_names("wp-block-columns", "are-vertically-aligned-" + vertical_align if vertical_align else ""), class_name, **options)
-    attributes = {**({"verticalAlignment": vertical_align} if vertical_align else {}), **block.attributes}
+    block = BlockStyle(class_names("wp-block-columns", "are-vertically-aligned-" + vertical_align if vertical_align else "", "" if stacked else "is-not-stacked-on-mobile"), class_name, **options)
+    attributes = {**({"verticalAlignment": vertical_align} if vertical_align else {}), **({} if stacked else {"isStackedOnMobile": False}), **block.attributes}
     return "%s\n<div%s>%s</div>\n<!-- /wp:columns -->" % (opening("columns", attributes), block.html(), "\n\n".join(blocks))
 
 

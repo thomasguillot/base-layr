@@ -23,14 +23,15 @@ A section with nothing to show stays hidden from visitors. The editor always sho
 | Shop by Category | A band of categories | A category has products. The default one counts once you rename it |
 | Category Grid | Your four largest categories as pictures | A category has products. The default one counts once you rename it |
 | Shipping and Returns | Three promises and questions | Always |
-| Shop Home Page | Product Hero, Shop by Category and New Arrivals | Each part follows its own rule |
-| Shop Home Page, Categories | A welcome, Category Grid, New Arrivals, Best Sellers, Customer Reviews and Sale Banner | The welcome always shows. Each other part follows its own rule |
+| Shop Home Page | Product Hero with a View product button in place of add to cart, Shop by Category and New Arrivals | Each part follows its own rule |
+| Shop Home Page, Categories | A welcome, Category Grid, Sale Banner, Best Sellers and Customer Reviews | The welcome always shows. Each other part follows its own rule |
+| Shop Home Page, Story | Words about you beside four products, and Shipping and Returns | Always. An empty shop says **No products yet** |
 
 A hidden section shows by itself once there is something for it. If you replace its product block or add a block of your own to it, it always shows.
 
 **Category Grid** picks the categories when you add it. If you have none yet, it shows your largest ones once you do, and the editor asks you to choose a category until then. To change a choice made when you added it, delete the pattern and add it again.
 
-**Shipping and Returns** holds placeholders in square brackets, such as **Free over [amount]**. Put your own terms in their place before you publish. The section always shows, brackets and all.
+**Shipping and Returns** holds placeholders in square brackets, such as **Free over [amount]**. Put your own terms in their place before you publish. The section always shows, brackets and all. **Shop Home Page, Story** has the same ones, and more for the words about you.
 
 To show another product in **Product Hero**, choose **Edit pattern**, open **Document Overview** and select **Product**. Choose **Edit selected product** in the toolbar, pick a product and choose **Done**.
 

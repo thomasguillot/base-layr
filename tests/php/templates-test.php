@@ -255,7 +255,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	public function test_patterns_that_open_a_page_bring_its_title() {
 		$openers = array( 'hero', 'hero-split', 'page-home', 'page-about', 'page-pricing', 'page-contact' );
 		if ( class_exists( 'WooCommerce' ) ) {
-			array_push( $openers, 'shop-product-hero', 'shop-home', 'shop-home-categories' );
+			array_push( $openers, 'shop-product-hero', 'shop-home', 'shop-home-categories', 'shop-home-story' );
 		}
 
 		foreach ( $openers as $opener ) {
@@ -269,7 +269,11 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	 * A level left out sounds like a missing part to a screen reader.
 	 */
 	public function test_full_pages_skip_no_heading_level() {
-		foreach ( array( 'page-home', 'page-about', 'page-pricing', 'page-contact' ) as $page ) {
+		$pages = array( 'page-home', 'page-about', 'page-pricing', 'page-contact' );
+		if ( class_exists( 'WooCommerce' ) ) {
+			array_push( $pages, 'shop-home', 'shop-home-categories', 'shop-home-story' );
+		}
+		foreach ( $pages as $page ) {
 			$above = 0;
 			foreach ( $this->heading_levels( $this->with_patterns_and_parts( '<!-- wp:pattern {"slug":"base-layr/' . $page . '"} /-->' ) ) as $level ) {
 				$this->assertLessThanOrEqual( $above + 1, $level, $page );
@@ -461,6 +465,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 				'shop-home'            => 'for screen readers',
 				'shop-product-hero'    => 'shown',
 				'shop-home-categories' => 'left out',
+				'shop-home-story'      => 'left out',
 			);
 		}
 
@@ -785,7 +790,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 
 		$pages = array( 'base-layr/page-about', 'base-layr/page-contact', 'base-layr/page-home', 'base-layr/page-pricing' );
 		if ( class_exists( 'WooCommerce' ) ) {
-			array_push( $pages, 'base-layr/shop-home', 'base-layr/shop-home-categories' );
+			array_push( $pages, 'base-layr/shop-home', 'base-layr/shop-home-categories', 'base-layr/shop-home-story' );
 		}
 		$this->assertEqualsCanonicalizing( $pages, $offered );
 	}

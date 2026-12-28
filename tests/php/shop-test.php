@@ -349,11 +349,10 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	 */
 	public function test_a_category_home_page_made_in_an_empty_shop_fills_up_later() {
 		$saved    = $this->inserted_pattern( 'shop-home-categories' );
-		$headings = array( 'Find your way around', 'What people buy most', 'What customers say', 'Some prices are down' );
+		$headings = array( 'Find your way around', 'Some prices are down', 'What people buy most', 'What customers say' );
 
 		$empty = $this->shown_pattern( 'shop-home-categories', $saved );
 		$this->assertStringContainsString( 'Welcome to the shop</h1>', $empty );
-		$this->assertStringContainsString( 'No products yet', $empty );
 		foreach ( $headings as $heading ) {
 			$this->assertStringNotContainsString( $heading, $empty );
 		}
@@ -372,11 +371,46 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 			)
 		);
 
-		$filled = $this->shown_pattern( 'shop-home-categories', $saved );
-		$this->assertStringNotContainsString( 'No products yet', $filled );
+		$filled   = $this->shown_pattern( 'shop-home-categories', $saved );
+		$position = 0;
 		foreach ( $headings as $heading ) {
-			$this->assertStringContainsString( $heading, $filled );
+			$found = strpos( $filled, $heading );
+			$this->assertGreaterThan( $position, $found, $heading );
+			$position = $found;
 		}
+	}
+
+	/**
+	 * People buy on the page of the product, where they can also pick its options.
+	 */
+	public function test_a_home_page_links_to_its_product_instead_of_selling_it() {
+		$product = new WC_Product_Variable();
+		$product->set_name( 'Brass holder' );
+		$product->save();
+
+		$home = $this->shown_pattern( 'shop-home' );
+		$link = '#<a class="[^"]*wp-element-button[^"]*" href="' . preg_quote( esc_url( get_permalink( $product->get_id() ) ), '#' ) . '"[^>]*>View product<span class="screen-reader-text">: Brass holder</span></a>#';
+		$this->assertMatchesRegularExpression( $link, $home );
+		$this->assertStringNotContainsString( 'add-to-cart-with-options', $home );
+
+		$this->create_product( array( 'featured' => true ) );
+		$this->assertStringContainsString( 'add-to-cart-with-options', $this->shown_pattern( 'shop-product-hero' ) );
+	}
+
+	/**
+	 * The words about the shop are there before the first product is.
+	 */
+	public function test_a_story_home_page_made_in_an_empty_shop_fills_up_later() {
+		$saved = $this->inserted_pattern( 'shop-home-story' );
+		$empty = $this->shown_pattern( 'shop-home-story', $saved );
+		$this->assertStringContainsString( 'Get to know the shop</h1>', $empty );
+		$this->assertStringContainsString( 'No products yet', $empty );
+
+		$this->create_product();
+
+		$filled = $this->shown_pattern( 'shop-home-story', $saved );
+		$this->assertStringContainsString( 'Brass holder', $filled );
+		$this->assertStringNotContainsString( 'No products yet', $filled );
 	}
 
 	/**

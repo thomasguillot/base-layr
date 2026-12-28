@@ -3,11 +3,11 @@
  * Title: Shop Home Page
  * Slug: base-layr/shop-home
  * Categories: base-layr, base-layr-shop
- * Keywords: shop, store, home, front page, landing, full page
+ * Keywords: shop, store, home, front page, landing, full page, one product
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1280
- * Description: A front page for a store: one product at full size, the categories and the newest products. Add the other shop patterns when you need them.
+ * Description: A front page for a store that leads with one product: its picture, name and price with a button to its page, then the categories and the newest products.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -25,12 +25,8 @@ $base_layr_product = base_layr_newest_product_id();
 <!-- /wp:woocommerce/product-image --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"verticalAlignment":"center","width":"46%","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:46%"><!-- wp:paragraph {"className":"is-style-badge-secondary"} -->
-<p class="is-style-badge-secondary"><?php esc_html_e( 'The one to start with', 'base-layr' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:post-title {"level":1,"isLink":true,"fontSize":"display","__woocommerceNamespace":"woocommerce/product-title"} /-->
+<!-- wp:column {"verticalAlignment":"center","width":"46%","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:46%"><!-- wp:post-title {"level":1,"isLink":true,"fontSize":"display-lg","__woocommerceNamespace":"woocommerce/product-title"} /-->
 
 <!-- wp:woocommerce/product-rating /-->
 
@@ -38,7 +34,7 @@ $base_layr_product = base_layr_newest_product_id();
 
 <!-- wp:woocommerce/product-summary {"showDescriptionIfEmpty":true,"summaryLength":40} /-->
 
-<!-- wp:woocommerce/add-to-cart-with-options /--></div>
+<!-- wp:read-more {"content":<?php echo serialize_block_attributes( __( 'View product', 'base-layr' ) ); ?>,"className":"wp-element-button"} /--></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:woocommerce/single-product --></div>

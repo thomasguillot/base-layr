@@ -119,6 +119,7 @@ The sections of the shop patterns that need something from the shop carry the cl
 - Buttons and fields show focus with a shadow and keep a transparent outline. Forced-colors mode drops the shadow and paints the outline.
 - The logo and site title in the header take at most 40% of the row from 600px, and the title shows three lines at most, so that a long name leaves the search, account, cart and menu in reach.
 - The search field in the small-screen menu has the class `base-layr-sheet-search`. It is hidden while the header has a search icon, and shows for a header saved without one.
+- The editor shows the message for a shop without products below every list of products. The rule for `base-layr-product-list` hides it there while the list has products, unless the message is selected, so that it can still be changed.
 - The header rules for `base-layr-header-search` and `base-layr-header-shop` are for headers saved with an earlier version, which have a search field.
 - Below 960px the menu button comes last in the header, by `order`. `reading-flow` makes the Tab key follow, in the browsers that have it.
 - The header has no backdrop filter while the small-screen menu is open. A filter would confine the fixed sheet to the header’s box.

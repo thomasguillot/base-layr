@@ -41,7 +41,7 @@ The contact and newsletter patterns use links and buttons, not a form. Put a for
 The theme works without WooCommerce. With it, the shop is designed in the same style, in every palette, in Light and Dark and with every corner option. Tested with WooCommerce 11.4.1.
 
 * Templates: product catalog, product categories, tags, brands and attributes, product search, single product, cart, checkout, order confirmation, my account and coming soon. The mini cart and the checkout header are template parts.
-* Patterns, in the Base Layr Shop category: a product hero, featured products, new arrivals, best sellers, a category grid, shop by category, a sale banner, customer reviews, shipping and returns, and two shop home pages. They fill themselves with your products, categories and reviews. A section about a sale, featured products, best sellers or reviews shows once your shop has them.
+* Patterns, in the Base Layr Shop category: a product hero, featured products, new arrivals, best sellers, a category grid, shop by category, a sale banner, customer reviews, shipping and returns, and three shop home pages. They fill themselves with your products, categories and reviews. A section about a sale, featured products, best sellers or reviews shows once your shop has them.
 * The shop page has filters for the first three product attributes. You can add more in the Site Editor.
 * Both headers show an account link and the cart. The search finds products too, with their prices.
 
@@ -69,7 +69,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 = 1.1.0 =
 * A new page offers four full pages to start from: Home Page, About Page, Pricing Page and Contact Page.
-* A shop has a second home page to start from, Shop Home Page, Categories, which leads with the categories.
+* A shop has three home pages to start from. Shop Home Page leads with one product and a button to its page, Shop Home Page, Categories with your categories, and Shop Home Page, Story with words about you beside your products.
 * A page that starts with a full-width section with a heading of its own shows no page title above it. This changes pages you already have too.
 * The page title lines up with a full-width section below it.
 * With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos.
