@@ -79,6 +79,9 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * The page title lines up with a full-width section below it.
 * With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos.
 * The screenshot shows the homepage of the demo.
+* The checkout, the order confirmation and the product page use the words of WooCommerce, such as Order details and You may also like.
+* A search without results suggests another word in the search box too, and the coming soon page no longer promises a day.
+* The sample texts of the patterns agree with each other and are in US English throughout.
 
 = 1.0.2 =
 * Seven palettes instead of 24: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. The other grays are gone, Red is new and Rose is a pink now. A site that uses an earlier palette keeps its colors.
