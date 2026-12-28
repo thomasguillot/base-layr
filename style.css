@@ -419,6 +419,26 @@ mark {
 	padding: 0.5rem;
 }
 
+.base-layr-latest-posts .wp-block-post-template:has(> .wp-block-post) ~ .wp-block-query-no-results:not(.is-selected, .has-child-selected) {
+	display: none;
+}
+
+.base-layr-picture-row {
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--70);
+}
+
+.base-layr-picture-row > .wp-block-media-text__content {
+	padding: 0;
+}
+
+.base-layr-picture-row > .wp-block-media-text__media :is(img, video) {
+	aspect-ratio: 4 / 3;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--preset--border-radius--xl);
+	box-sizing: border-box;
+	object-fit: cover;
+}
+
 .base-layr-timeline > .wp-block-columns {
 	position: relative;
 	margin-block: 0;

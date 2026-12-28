@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="#808080">
+	<mask id="m0" fill="#000"><path fill="#fff" d="M0 0h1200v900H0z"/><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/></mask>
+	<mask id="m1" fill="#000"><path fill="#fff" d="M0 0h1200v900H0z"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/></mask>
+	<mask id="m2" fill="#000"><path fill="#fff" d="M0 0h1200v900H0z"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/></mask>
+	<mask id="m3" fill="#000"><path fill="#fff" d="M0 0h1200v900H0z"/><use href="#s4"/><use href="#s5"/><use href="#s6"/></mask>
+	<mask id="m4" fill="#000"><path fill="#fff" d="M0 0h1200v900H0z"/><use href="#s5"/><use href="#s6"/></mask>
+	<mask id="m5" fill="#000"><path fill="#fff" d="M0 0h1200v900H0z"/><use href="#s6"/></mask>
+	<g fill-opacity="0.1" mask="url(#m0)"><g id="s0"><path d="M0 0h1200v900H0z"/></g></g>
+	<g fill-opacity="0.32" mask="url(#m1)"><g id="s1"><circle cx="860" cy="280" r="130"/></g></g>
+	<g fill-opacity="0.2" mask="url(#m2)"><g id="s2"><path d="M0 560Q300 330 640 520T1200 430v470H0z"/></g></g>
+	<g fill-opacity="0.52" mask="url(#m3)"><g id="s3"><path fill-rule="evenodd" d="M330 640V440l130-110 130 110v200zM430 640V500h60v140z"/></g></g>
+	<g fill-opacity="0.3" mask="url(#m4)"><g id="s4"><path d="M0 640Q330 500 700 640T1200 610v290H0z"/></g></g>
+	<g fill-opacity="0.42" mask="url(#m5)"><g id="s5"><path d="M0 800Q420 640 1200 790v110H0z"/></g></g>
+	<g fill-opacity="0.7"><g id="s6"><g transform="translate(1056 769.2) scale(1.1)"><path fill-rule="evenodd" d="M12 0h56a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12H12A12 12 0 0 1 0 56V12A12 12 0 0 1 12 0zM8 50l18-20 14 15 10-10 22 21V12a4 4 0 0 0-4-4H12a4 4 0 0 0-4 4zM54 16a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></g></g></g>
+</svg>

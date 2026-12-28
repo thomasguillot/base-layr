@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="#808080">
+	<mask id="m0" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s12"/></mask>
+	<mask id="m1" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s12"/></mask>
+	<mask id="m2" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s12"/></mask>
+	<mask id="m3" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s4"/><use href="#s5"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s12"/></mask>
+	<mask id="m4" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s5"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s12"/></mask>
+	<mask id="m5" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s6"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s12"/></mask>
+	<mask id="m6" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s7"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s12"/></mask>
+	<mask id="m7" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s8"/><use href="#s9"/><use href="#s10"/><use href="#s12"/></mask>
+	<mask id="m8" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s9"/><use href="#s10"/><use href="#s12"/></mask>
+	<mask id="m9" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s10"/><use href="#s12"/></mask>
+	<mask id="m10" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s12"/></mask>
+	<mask id="m11" fill="#000"><path fill="#fff" d="M0 0h1600v900H0z"/><use href="#s12"/></mask>
+	<g fill-opacity="0.1" mask="url(#m0)"><g id="s0"><path d="M0 0h1600v900H0z"/></g></g>
+	<g fill-opacity="0.3" mask="url(#m1)"><g id="s1"><circle cx="1225" cy="270" r="165"/></g></g>
+	<g fill-opacity="0.17" mask="url(#m2)"><g id="s2"><path d="M0 520Q300 350 760 500T1600 420v280H0z"/></g></g>
+	<g fill-opacity="0.42" mask="url(#m3)"><g id="s3"><ellipse cx="205" cy="520" rx="62" ry="165"/><ellipse cx="330" cy="570" rx="46" ry="120"/><ellipse cx="1420" cy="545" rx="56" ry="145"/></g></g>
+	<g fill-opacity="0.04" mask="url(#m4)"><g id="s4"><path d="M510 440h120v260H510zM765 340h170v360H765zM1060 470h120v180h-120z"/></g></g>
+	<g fill-opacity="0.42" mask="url(#m5)"><g id="s5"><path fill-rule="evenodd" d="M420 700V420l150-130 150 130v280zM520 700V500a50 50 0 0 1 100 0v200z"/></g></g>
+	<g fill-opacity="0.42" mask="url(#m6)"><g id="s6"><path fill-rule="evenodd" d="M980 700V460l140-120 140 120v240zM1070 640V530a50 50 0 0 1 100 0v110z"/></g></g>
+	<g fill-opacity="0.58" mask="url(#m7)"><g id="s7"><path fill-rule="evenodd" d="M700 700V360l150-160 150 160v340zM775 700V430a75 75 0 0 1 150 0v270z"/></g></g>
+	<g fill-opacity="0.34" mask="url(#m8)"><g id="s8"><path d="M755 640h190v30H755zM735 670h230v30H735z"/></g></g>
+	<g fill-opacity="0.46" mask="url(#m9)"><g id="s9"><path d="M0 700h1600v26H0z"/></g></g>
+	<g fill-opacity="0.22" mask="url(#m10)"><g id="s10"><path d="M0 726h1600v174H0z"/></g></g>
+	<g fill-opacity="0.2" mask="url(#m11)"><g id="s11"><path d="M440 750h270v14H440zM720 750h260v14H720zM1000 750h240v14h-240zM500 790h180v12H500zM760 790h180v12H760zM1050 790h150v12h-150zM790 826h120v10H790zM1290 780h120v10h-120zM150 780h140v10H150z"/></g></g>
+	<g fill-opacity="0.7"><g id="s12"><g transform="translate(1464 776) scale(1)"><path fill-rule="evenodd" d="M12 0h56a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12H12A12 12 0 0 1 0 56V12A12 12 0 0 1 12 0zM8 50l18-20 14 15 10-10 22 21V12a4 4 0 0 0-4-4H12a4 4 0 0 0-4 4zM54 16a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></g></g></g>
+</svg>

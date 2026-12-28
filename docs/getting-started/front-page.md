@@ -18,7 +18,7 @@ Home Page is a whole page with its own main heading, so no page title shows abov
    <!-- site: Shot name="front-page-1" alt="The block inserter open on the Patterns tab, with the Base Layr category chosen and previews of the patterns" -->
 
 3. Click **Hero, Centered** or **Hero, Split**. It appears on the page.
-4. Add more sections under it from the same list. See [the patterns](../patterns/add-a-pattern.md#which-pattern).
+4. Add more sections under it from the same list, such as **Selected Work** or **Latest Posts**. See [the patterns](../patterns/add-a-pattern.md#which-pattern).
 5. [Change the text](../patterns/change-a-pattern.md). The words, names and prices are examples. Give each button a link.
 6. Choose **Publish**, then **Publish** again.
 7. Go to **Settings**, **Reading**. Under **Your homepage displays**, choose **A static page**, pick your page as **Homepage** and choose **Save Changes**.

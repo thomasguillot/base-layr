@@ -22,7 +22,7 @@ Under Appearance, Editor, Styles:
 
 Pick the style first, then the palette. A style replaces the palette; a palette leaves the style alone.
 
-Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testimonial wall and a large testimonial, questions and answers, pricing cards, a comparison table, a changelog, a team grid, contact, a newsletter band, a call to action, and a showcase of the block styles. There are two headers and two footers. A new page offers full pages to start from, such as Home Page, About Page, Pricing Page and Contact Page.
+Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testimonial wall and a large testimonial, questions and answers, pricing cards, a comparison table, a changelog, a team grid, contact, a newsletter band, a call to action, a text with a picture, steps, selected work, the latest posts, and a showcase of the block styles. There are two headers and two footers. A new page offers full pages to start from, such as Home Page, About Page, Pricing Page and Contact Page. Gray drawings hold the place for your pictures: select one and choose Replace.
 
 With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos. The theme does not need the plugin.
 
@@ -69,6 +69,8 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 = 1.1.0 =
 * A new page offers full pages to start from, such as Home Page, About Page, Pricing Page and Contact Page.
+* New patterns: Text and Picture, Steps, Selected Work and Latest Posts. Their pictures are drawings that follow light and dark, until you replace them with your own.
+* The button of Latest Posts finds the page of your posts by itself, and does not show while there is none.
 * A shop has three home pages to start from. Shop Home Page leads with one product and a button to its page, Shop Home Page, Categories with your categories, and Shop Home Page, Story with words about you beside your products.
 * Shop patterns are listed under Base Layr Shop only, no longer under Base Layr too.
 * A page that starts with a full-width section with a heading of its own shows no page title above it. This changes pages you already have too.
@@ -153,6 +155,11 @@ Source: https://wordpress.org/themes/ipsum/
 
 The six placeholder logos in assets/logos/, of made-up companies
 Drawn for this theme. The lettering is outlines of the Geist font, see above.
+Copyright 2026 Thomas Guillot
+License: GNU General Public License v2 or later
+
+The placeholder drawings in assets/pictures/
+Drawn for this theme.
 Copyright 2026 Thomas Guillot
 License: GNU General Public License v2 or later
 

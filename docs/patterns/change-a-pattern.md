@@ -9,7 +9,7 @@ Put your words in a pattern, and move or remove parts of it.
 
    <!-- site: Shot name="change-a-pattern-1" alt="A pattern selected, with the list of its heading, paragraph and buttons in the sidebar" -->
 
-The names, prices, numbers and addresses are made up. Replace all of them.
+The names, prices, numbers and addresses are made up. Replace all of them. A gray drawing holds the place for [a picture of yours](pictures.md#put-your-picture-in).
 
 ## Move, add or remove blocks
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200" fill="#808080">
+	<mask id="m0" fill="#000"><path fill="#fff" d="M0 0h960v1200H0z"/><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/><use href="#s7"/></mask>
+	<mask id="m1" fill="#000"><path fill="#fff" d="M0 0h960v1200H0z"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/><use href="#s7"/></mask>
+	<mask id="m2" fill="#000"><path fill="#fff" d="M0 0h960v1200H0z"/><use href="#s3"/><use href="#s4"/><use href="#s5"/><use href="#s6"/><use href="#s7"/></mask>
+	<mask id="m3" fill="#000"><path fill="#fff" d="M0 0h960v1200H0z"/><use href="#s4"/><use href="#s5"/><use href="#s6"/><use href="#s7"/></mask>
+	<mask id="m4" fill="#000"><path fill="#fff" d="M0 0h960v1200H0z"/><use href="#s5"/><use href="#s6"/><use href="#s7"/></mask>
+	<mask id="m5" fill="#000"><path fill="#fff" d="M0 0h960v1200H0z"/><use href="#s6"/><use href="#s7"/></mask>
+	<mask id="m6" fill="#000"><path fill="#fff" d="M0 0h960v1200H0z"/><use href="#s7"/></mask>
+	<g fill-opacity="0.1" mask="url(#m0)"><g id="s0"><path d="M0 0h960v1200H0z"/></g></g>
+	<g fill-opacity="0.32" mask="url(#m1)"><g id="s1"><circle cx="575" cy="480" r="105"/></g></g>
+	<g fill-opacity="0.26" mask="url(#m2)"><g id="s2"><path d="M180 760Q420 620 780 770v130H180z"/></g></g>
+	<g fill-opacity="0.34" mask="url(#m3)"><g id="s3"><path fill-rule="evenodd" d="M0 0h960v1060H0zM220 880V500a260 260 0 0 1 520 0v380z"/></g></g>
+	<g fill-opacity="0.2" mask="url(#m4)"><g id="s4"><path d="M160 880h640v80H160z"/></g></g>
+	<g fill-opacity="0.28" mask="url(#m5)"><g id="s5"><path d="M90 960h780v100H90z"/></g></g>
+	<g fill-opacity="0.46" mask="url(#m6)"><g id="s6"><path d="M0 1060h960v140H0z"/></g></g>
+	<g fill-opacity="0.7"><g id="s7"><g transform="translate(816 1069.2) scale(1.1)"><path fill-rule="evenodd" d="M12 0h56a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12H12A12 12 0 0 1 0 56V12A12 12 0 0 1 12 0zM8 50l18-20 14 15 10-10 22 21V12a4 4 0 0 0-4-4H12a4 4 0 0 0-4 4zM54 16a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></g></g></g>
+</svg>

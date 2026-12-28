@@ -22,6 +22,7 @@ Written by hand: `style.css`, `assets/css/`, `assets/js/`, `functions.php`, `inc
 - **A color, font, size, space or block style:** `bin/build-theme-json.py`.
 - **The blocks on a page:** the pattern behind the template. Most templates are one line that points to a `hidden-*` pattern.
 - **A section pattern:** its function in `bin/build-patterns.py`.
+- **A drawing in a pattern:** `assets/pictures/`.
 - **What `theme.json` cannot express:** `style.css` and `assets/css/`.
 - **PHP:** `functions.php` and `inc/`. Each function is only defined if it does not exist yet.
 
@@ -80,6 +81,14 @@ Times and curves are in `MOTION` in `bin/build-theme-json.py`, which writes them
 
 `assets/js/back-to-top.js` is a script module for the **Back to top** link. It loads only on pages whose footer has a link to `#` or `#top`: `base_layr_enqueue_back_to_top()` in `functions.php` looks for one. The browser makes its own jump first, so the address is as without the script. The next press of the Tab key goes to the first link of the page. The script then covers the last two screens in the time `large`. A wheel, a touch or a key stops it. With less motion, only the jump is left.
 
+## Drawings
+
+The patterns with pictures use the SVG files in `assets/pictures/`. Each is drawn in one middle gray, `#808080`, at different strengths and without a background, so it takes its tone from what is behind it: dark on light, and light on dark. A shape in front is cut out of the ones behind it with a mask, or they would show through. The small picture mark in the corner says that the drawing is a placeholder.
+
+## Latest Posts
+
+`base_layr_link_to_posts()` in `functions.php` links the button of the pattern when a page is shown, or leaves it out. The page for posts is often chosen after the pattern is added, so a saved link would go wrong. It looks for the class `base-layr-all-posts` and leaves a button with a link of its own alone. A child theme can replace `base_layr_posts_url()` to send it elsewhere.
+
 ## Page titles
 
 `base_layr_leave_out_page_title()` in `inc/page-title.php` looks at the finished markup of the `main` group of a page. It acts when the title comes first in it, the content comes next, and the content opens with a full-width section:
@@ -125,6 +134,7 @@ The sections of the shop patterns that need something from the shop carry the cl
 - The header rules for `base-layr-header-search` and `base-layr-header-shop` are for headers saved with an earlier version, which have a search field.
 - Below 960px the menu button comes last in the header, by `order`. `reading-flow` makes the Tab key follow, in the browsers that have it.
 - The header has no backdrop filter while the small-screen menu is open. A filter would confine the fixed sheet to the header’s box.
+- The editor shows the message for a list without posts below the posts as well. The rule for `base-layr-latest-posts` hides it there, like the one for `base-layr-product-list` in a shop.
 - The indent of lists and the line of quotes are set here because `theme.json` can only say left or right, not the side reading starts from.
 
 ## Checks

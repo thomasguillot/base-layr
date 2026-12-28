@@ -12,9 +12,9 @@ import sys
 from typing import NamedTuple
 
 from block_markup import (
-    BETWEEN, CENTER, ROW, SIDES, STACK,
-    bullet_list, button, buttons, class_names, column, columns, details, grid_layout, group, heading, icon, if_block_registered, logo_array, logo_gallery,
-    narrow_layout, opening, paragraph, php_number, quote, self_closing, separator, spacing, table, translated, with_php_numbers, woocommerce_block,
+    BETWEEN, CENTER, FLOW, ROW, SIDES, STACK,
+    bullet_list, button, buttons, class_names, column, columns, details, grid_layout, group, heading, icon, if_block_registered, image, logo_array, logo_gallery,
+    media_text, narrow_layout, opening, paragraph, php_number, quote, self_closing, separator, spacing, table, translated, with_php_numbers, woocommerce_block,
 )
 
 
@@ -374,18 +374,19 @@ def testimonial_wall():
         ]))
 
 
-def testimonial_large():
+def testimonial_large(text="We booked forty more jobs this spring with the same three vans. The difference is that nobody spends the morning on the phone.",
+                      who=("DR", "Dele Rowan", "Founder, Brightside Heating")):
     return section_pattern("testimonial-large", "Testimonial, Large", "One quote set large on an inverted section, with the person who said it.",
         ["testimonials"], "testimonial, quote, review, customer story",
         section([
             icon("quote", "", "2.5rem", "muted-foreground"),
-            quote("We booked forty more jobs this spring with the same three vans. The difference is that nobody spends the morning on the phone.", size="display-sm", weight="500"),
-            person("DR", "Dele Rowan", "Founder, Brightside Heating"),
+            quote(text, size="display-sm", weight="500"),
+            person(*who),
         ], "is-style-section-inverted", size="56rem", gap="50"))
 
 
-def faq(lead="Something else on your mind? A person answers, usually within the hour.", ask=True, answers=None):
-    faqs = [
+def faq(lead="Something else on your mind? A person answers, usually within the hour.", ask=True, answers=None, questions=None):
+    faqs = questions or [
         ("Can I try it with real jobs?", "Yes. The trial is the full product for 30 days. Anything you enter stays when you pick a plan."),
         ("Do my customers need an account?", "No. They get a link by text or email, where they can accept a quote, pay or change a time."),
         ("What happens to my data if I leave?", "You can export customers, jobs and invoices as spreadsheets at any time. We delete our copy 60 days after you close the account."),
@@ -516,20 +517,126 @@ def newsletter():
         ], align="wide", vertical_align="center", gap=spacing("60"))], "is-style-section-inset", padding="80"))
 
 
-def cta():
+def cta(title="Your next job could already be in the calendar", text="Set it up tonight, use it tomorrow. The first 30 days are free.", links=("Start a free trial", "Talk to us")):
     return section_pattern("cta", "Call to Action", "A large closing line and two buttons on an inverted section.",
         ["call-to-action", "banner"], "cta, call to action, banner, signup, closing",
         section([
-            heading(2, "Your next job could already be in the calendar", size="display", center=True),
-            paragraph("Set it up tonight, use it tomorrow. The first 30 days are free.", "is-style-lead", center=True),
-            buttons([button("Start a free trial"), button("Talk to us", "is-style-outline")], CENTER),
+            heading(2, title, size="display", center=True),
+            paragraph(text, "is-style-lead", center=True),
+            buttons([button(links[0]), button(links[1], "is-style-outline")], CENTER),
         ], "is-style-section-inverted", size="44rem", gap="40"))
 
 
+# The sections with pictures. Their drawings are in assets/pictures/: one gray at
+# different strengths, so that they take the tone of any background, light or dark.
+
+def picture_row(picture, title, text, side="right", level=2, items=None, links=None):
+    """The picture comes first on a phone, whatever its side, so that rows under each other keep their order."""
+    return media_text(*picture, [group([
+        heading(level, title, size="display-lg" if level == 1 else "display-sm"),
+        paragraph(text, "is-style-lead", **({} if level == 1 else {"size": "lg"})),
+        *([bullet_list(items)] if items else []),
+        *([buttons(links)] if links else []),
+    ], gap=spacing("40" if level == 1 else "30"))], side, "base-layr-picture-row")
+
+
+ROOM = ("room", "Placeholder drawing of a room with a window, a lamp and a table")
+
+
+def text_picture():
+    return section_pattern("text-picture", "Text and Picture", "A heading, a paragraph and a button beside a large picture. The drawing is a placeholder: select it and choose Replace. Show media on left puts the picture on the other side.",
+        ["about", "featured", "services"], "text, picture, image, photo, media, split, side by side",
+        section([picture_row(ROOM, "We look at the place before we name a price",
+                             "Tell us what you need, and we come by to see it. You get one plan and one price, both in writing, and all the time you want to think about it.",
+                             links=[button("How a visit works", "is-style-outline")])]), since="1.1.0")
+
+
+def steps():
+    stages = [
+        ("20 minutes", "A first call", "You say what you have in mind and by when. We say whether we are the right people for it, and who is if we are not."),
+        ("Within a week", "A visit and a price", "We come by, measure and ask questions. A few days later you have a plan and one price in writing."),
+        ("On the days we agreed", "The work", "The same people come from the first day to the last. Each evening you get a short note on what is done and what is next."),
+        ("On the last day", "A walk through it", "We go through everything together. What is not right gets fixed before you pay the last part."),
+    ]
+    return section_pattern("steps", "Steps", "How it works, in four numbered steps from the first call to the last day, each with how long it takes, on a muted section.",
+        ["services", "about"], "steps, process, how it works, timeline, numbers",
+        section([
+            intro("From the first call to the last day", "Four steps, whatever the size of the job. You always know which one comes next."),
+            group([columns([
+                column([large_number(str(number))], width="12%"),
+                column([heading(3, title, size="xxl"), paragraph(when, "is-style-muted")], width="45%", gap=spacing("20")),
+                column([paragraph(text, color="muted-foreground")], width="43%"),
+            ], border_top=True, padding={"top": spacing("40")}, gap={"top": spacing("20"), "left": spacing("40")}) for number, (when, title, text) in enumerate(stages, 1)], align="wide", layout=STACK, gap=spacing("50")),
+        ], "is-style-section-muted"), since="1.1.0")
+
+
+def project(level, picture, ratio, title, text, kind, size="xl", wide=False):
+    name = heading(level, title, size=size, href="#")
+    about = [paragraph(text, color="muted-foreground"), paragraph(kind, "is-style-muted")]
+    if wide:
+        words = columns([column([name], width="58%"), column(about, width="42%", gap=spacing("20"))], gap={"top": spacing("20"), "left": spacing("60")})
+    else:
+        words = group([name, *about], gap=spacing("20"))
+    return group([image(*picture, ratio), words], gap=spacing("40" if wide else "30"))
+
+
+def selected_work(level=2):
+    if level == 1:
+        opening_words = group([
+            heading(1, "A few jobs we are glad to show", size="display-lg"),
+            paragraph("Homes, gardens and public places from the last three years. Most of them we still look after.", "is-style-lead"),
+        ], align="wide", layout=narrow_layout("46rem", "left"), gap=spacing("30"))
+    else:
+        opening_words = group([heading(2, "Selected work", size="display-sm"), buttons([button("See all projects", "is-style-outline")])],
+                              align="wide", layout={**BETWEEN, "flexWrap": "wrap"}, gap=spacing("30"))
+    return section_pattern("selected-work", "Selected Work", "Three projects with large pictures: one across the whole width, then two of different shapes. The drawings are placeholders: select one and choose Replace.",
+        ["portfolio", "featured"], "work, portfolio, projects, case studies, gallery, pictures",
+        section([
+            opening_words,
+            group([
+                project(level + 1, ("houses", "Placeholder drawing of three houses by the water"), "16/9", "Three houses by the water",
+                        "One roof was leaking and two were about to. We rebuilt all three in one summer, and the families stayed in.", "New roofs and windows, 2026", "xxl", wide=True),
+                columns([
+                    column([project(level + 1, ("hills", "Placeholder drawing of a small house on a hill"), "4/3", "A cabin that stays warm",
+                                    "Thicker walls, one new door and a stove that heats all of it.", "Renovation, 2025")], width="58%"),
+                    column([project(level + 1, ("arch", "Placeholder drawing of steps that lead up to an arch"), "4/5", "The old garden gate",
+                                    "The arch was worth keeping. The steps are new.", "Repair, 2025")], width="42%"),
+                ], gap=spacing("60")),
+            ], align="wide", layout=STACK, gap=spacing("60")),
+        ], gap="50"), since="1.1.0")
+
+
+def latest_posts():
+    """The button gets its link, or goes, when the page is shown: see base_layr_link_to_posts()."""
+    card = group([
+        self_closing("post-featured-image", {"isLink": True, "aspectRatio": "16/9"}),
+        self_closing("post-date", {"isLink": True}),
+        self_closing("post-title", {"level": 3, "isLink": True, "fontSize": "lg"}),
+        self_closing("post-excerpt", {"excerptLength": 24}),
+    ], "is-style-card")
+    query = {"perPage": 3, "pages": 0, "offset": 0, "postType": "post", "order": "desc", "orderBy": "date", "author": "", "search": "", "exclude": [], "sticky": "ignore", "inherit": False}
+    posts = '%s\n<div class="wp-block-query alignwide base-layr-latest-posts">%s\n%s\n<!-- /wp:post-template -->\n\n<!-- wp:query-no-results -->\n%s\n<!-- /wp:query-no-results --></div>\n<!-- /wp:query -->' % (
+        opening("query", {"query": query, "align": "wide", "className": "base-layr-latest-posts", "layout": FLOW}),
+        opening("post-template", {"layout": grid_layout(3, "17rem")}), card,
+        group([paragraph("Nothing here yet"), paragraph("New posts will show here.")], "is-style-alert"))
+    return section_pattern("latest-posts", "Latest Posts", "Your three newest posts as cards, with a button to all of them. The button finds the page of your posts by itself, and does not show while there is none.",
+        ["posts"], "posts, blog, news, latest, articles, recent",
+        section([
+            group([heading(2, "Latest posts", size="display-sm"), buttons([button("See all posts", "is-style-outline base-layr-all-posts")])],
+                  align="wide", layout={**BETWEEN, "flexWrap": "wrap"}, gap=spacing("30")),
+            posts,
+        ], gap="50"), since="1.1.0")
+
+
+def joined(sections):
+    """The body and the setup of a page. A section is a pattern, or markup made for that page alone."""
+    return ("\n\n".join(section if isinstance(section, str) else section.body for section in sections),
+            "\n\n".join(section.setup for section in sections if not isinstance(section, str) and section.setup))
+
+
 def full_page(slug, title, description, keywords, sections):
-    return section_pattern("page-" + slug, title, description, [], keywords + ", full page",
-                           "\n\n".join(section.body for section in sections),
-                           setup="\n\n".join(section.setup for section in sections if section.setup), page=True, since="1.1.0")
+    body, setup = joined(sections)
+    return section_pattern("page-" + slug, title, description, [], keywords + ", full page", body, setup=setup, page=True, since="1.1.0")
 
 
 def page_home():
@@ -685,9 +792,8 @@ def shop_help(home=False):
 
 
 def shop_page(slug, title, description, keywords, sections, **options):
-    return shop_pattern(slug, title, description, "shop, store, home, front page, landing, full page" + keywords,
-                        "\n\n".join(section if isinstance(section, str) else section.body for section in sections),
-                        setup="\n\n".join(section.setup for section in sections if not isinstance(section, str) and section.setup), page=True, **options)
+    body, setup = joined(sections)
+    return shop_pattern(slug, title, description, "shop, store, home, front page, landing, full page" + keywords, body, setup=setup, page=True, **options)
 
 
 def shop_home():
@@ -738,6 +844,10 @@ PATTERNS = [
     contact,
     newsletter,
     cta,
+    text_picture,
+    steps,
+    selected_work,
+    latest_posts,
     page_home,
     page_about,
     page_pricing,

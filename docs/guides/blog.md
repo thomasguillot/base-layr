@@ -12,4 +12,6 @@ Show your posts on their own page when the front page is a page you built.
 
 4. [Add the page to your menu](../getting-started/menu.md).
 
+To show the three newest posts on another page, add the pattern [Latest Posts](../patterns/pictures.md#latest-posts). Its button leads to this page by itself.
+
 A card shows the picture you set with **Set featured image** on the post. How many posts show on one page is under **Settings**, **Reading**.

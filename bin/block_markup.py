@@ -96,6 +96,8 @@ class BlockStyle:
             styles["layout"] = {"columnSpan": column_span}
         if style:
             styles.update(style)
+        if "elements" in styles:
+            classes.append("has-link-color")
         if styles:
             attributes["style"] = styles
         classes.append(class_name)
@@ -121,10 +123,14 @@ def paragraph(text, class_name="", raw=False, **options):
     return "%s\n<p%s>%s</p>\n<!-- /wp:paragraph -->" % (opening("paragraph", block.attributes), block.html(), text if raw else translated(text))
 
 
-def heading(level, text, class_name="", **options):
+def heading(level, text, class_name="", href=None, **options):
+    """With an address the text is a link, in the color of the text around it."""
+    if href:
+        options["style"] = {"elements": {"link": {"color": {"text": "var:preset|color|foreground"}}}}
     block = BlockStyle("wp-block-heading", class_name, **options)
     attributes = {"level": level, **block.attributes} if level != 2 else block.attributes
-    return "%s\n<h%d%s>%s</h%d>\n<!-- /wp:heading -->" % (opening("heading", attributes), level, block.html(), translated(text), level)
+    words = '<a href="%s">%s</a>' % (href, translated(text)) if href else translated(text)
+    return "%s\n<h%d%s>%s</h%d>\n<!-- /wp:heading -->" % (opening("heading", attributes), level, block.html(), words, level)
 
 
 def group(blocks, class_name="", layout=None, **options):
@@ -140,7 +146,7 @@ def column(blocks, class_name="", width=None, vertical_align=None, **options):
 
 
 def columns(blocks, class_name="", vertical_align=None, stacked=True, **options):
-    if options.get("gap"):
+    if isinstance(options.get("gap"), str):
         options["gap"] = {"top": options["gap"], "left": options["gap"]}
     block = BlockStyle(class_names("wp-block-columns", "are-vertically-aligned-" + vertical_align if vertical_align else "", "" if stacked else "is-not-stacked-on-mobile"), class_name, **options)
     attributes = {**({"verticalAlignment": vertical_align} if vertical_align else {}), **({} if stacked else {"isStackedOnMobile": False}), **block.attributes}
@@ -200,6 +206,26 @@ def icon(name, class_name="is-style-tile", width=None, color=None):
 
 def separator():
     return '<!-- wp:separator -->\n<hr class="wp-block-separator has-alpha-channel-opacity"/>\n<!-- /wp:separator -->'
+
+
+def picture_attributes(file, text):
+    """The address and the alternative text of a drawing in assets/pictures/."""
+    return """src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/%s.svg' ) ); ?>" alt="<?php esc_attr_e( %s, 'base-layr' ); ?>\"""" % (file, php_string(text))
+
+
+def image(file, text, ratio, class_name="is-style-bordered"):
+    attributes = {"aspectRatio": ratio, "scale": "cover", "sizeSlug": "full", "linkDestination": "none", "className": class_name}
+    return '%s\n<figure class="%s"><img %s style="aspect-ratio:%s;object-fit:cover"/></figure>\n<!-- /wp:image -->' % (
+        opening("image", attributes), class_names("wp-block-image size-full", class_name), picture_attributes(file, text), ratio)
+
+
+def media_text(file, text, blocks, side="right", class_name=""):
+    """A picture and blocks beside each other. The picture comes first in the markup when it is on the left."""
+    attributes = {"align": "wide", **({"mediaPosition": "right"} if side == "right" else {}), "mediaType": "image", "verticalAlignment": "center", "className": class_name}
+    classes = class_names("wp-block-media-text alignwide", "has-media-on-the-right" if side == "right" else "", "is-stacked-on-mobile is-vertically-aligned-center", class_name)
+    parts = ['<div class="wp-block-media-text__content">%s</div>' % "\n\n".join(blocks),
+             '<figure class="wp-block-media-text__media"><img %s/></figure>' % picture_attributes(file, text)]
+    return '%s\n<div class="%s">%s</div>\n<!-- /wp:media-text -->' % (opening("media-text", attributes), classes, "".join(parts if side == "right" else reversed(parts)))
 
 
 def logo_gallery(variable, align=None, gap=32, layout="wrap"):

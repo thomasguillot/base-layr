@@ -461,16 +461,20 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	 */
 	public function test_pages_made_of_the_patterns_show_one_main_heading() {
 		$patterns = array(
-			'page-home'    => 'left out',
-			'page-about'   => 'left out',
-			'page-pricing' => 'left out',
-			'page-contact' => 'left out',
-			'team'         => 'for screen readers',
-			'pricing'      => 'for screen readers',
-			'contact'      => 'for screen readers',
-			'stats'        => 'for screen readers',
-			'faq'          => 'for screen readers',
-			'logo-cloud'   => 'shown',
+			'page-home'     => 'left out',
+			'page-about'    => 'left out',
+			'page-pricing'  => 'left out',
+			'page-contact'  => 'left out',
+			'team'          => 'for screen readers',
+			'pricing'       => 'for screen readers',
+			'contact'       => 'for screen readers',
+			'stats'         => 'for screen readers',
+			'faq'           => 'for screen readers',
+			'text-picture'  => 'for screen readers',
+			'steps'         => 'for screen readers',
+			'selected-work' => 'for screen readers',
+			'latest-posts'  => 'for screen readers',
+			'logo-cloud'    => 'shown',
 		);
 		if ( class_exists( 'WooCommerce' ) ) {
 			// The shop is empty: Product Hero has nothing to show, and the section after it has a heading of level 2.
@@ -856,6 +860,102 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 
 		$this->go_to( add_query_arg( 's', 'nothing', home_url( '/' ) ) );
 		$this->assertStringContainsString( 'Try another word.', $shown() );
+	}
+
+	/**
+	 * Show the pattern Latest Posts.
+	 *
+	 * @param string $link Address that the owner gave the button.
+	 * @return string
+	 */
+	private function latest_posts( $link = '#' ) {
+		ob_start();
+		include get_theme_file_path( 'patterns/latest-posts.php' );
+		return do_blocks( str_replace( 'href="#"', 'href="' . $link . '"', ob_get_clean() ) );
+	}
+
+	/**
+	 * The newest three show, and a sticky post does not go before them.
+	 */
+	public function test_latest_posts_are_the_three_newest() {
+		$posts = array();
+		foreach ( array( 'Oldest', 'Second', 'Third', 'Newest' ) as $i => $title ) {
+			$posts[] = self::factory()->post->create(
+				array(
+					'post_title' => $title,
+					'post_date'  => '2026-01-0' . ( $i + 1 ) . ' 10:00:00',
+				)
+			);
+		}
+		stick_post( $posts[0] );
+		$html = $this->latest_posts();
+
+		preg_match_all( '#<h3[^>]*><a[^>]*>(.*?)</a></h3>#', $html, $titles );
+		$this->assertSame( array( 'Newest', 'Third', 'Second' ), $titles[1] );
+		$this->assertStringNotContainsString( 'Nothing here yet', $html );
+	}
+
+	/**
+	 * Without posts there is a word about it, and no way to a page without any.
+	 */
+	public function test_latest_posts_say_so_when_there_are_none() {
+		self::factory()->post->create( array( 'post_status' => 'draft' ) );
+		$html = $this->latest_posts();
+
+		$this->assertStringContainsString( 'Nothing here yet', $html );
+		$this->assertStringNotContainsString( 'See all posts', $html );
+	}
+
+	/**
+	 * The page for posts is often chosen, changed or deleted after the pattern is added.
+	 */
+	public function test_the_button_of_latest_posts_finds_the_page_for_posts() {
+		self::factory()->post->create();
+		$this->assertStringContainsString( 'href="' . home_url( '/' ) . '"', $this->latest_posts(), 'posts on the homepage' );
+
+		$this->set_home( $this->create_page( 'welcome' ) );
+		$this->assertStringNotContainsString( 'See all posts', $this->latest_posts(), 'no page for posts' );
+		$this->assertStringContainsString( 'href="https://example.com/news"', $this->latest_posts( 'https://example.com/news' ), 'a link of the owner' );
+
+		$blog = $this->create_page( 'journal' );
+		update_option( 'page_for_posts', $blog );
+		$this->assertStringContainsString( 'href="' . get_permalink( $blog ) . '"', $this->latest_posts(), 'a page for posts' );
+
+		wp_update_post(
+			array(
+				'ID'          => $blog,
+				'post_status' => 'draft',
+			)
+		);
+		$this->assertStringNotContainsString( 'See all posts', $this->latest_posts(), 'a page that is not public' );
+	}
+
+	/**
+	 * Other buttons keep the link they have, also one that leads nowhere yet.
+	 */
+	public function test_other_buttons_keep_their_link() {
+		$button = '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Words</a></div>';
+
+		$this->assertSame( $button, trim( do_blocks( '<!-- wp:button -->' . $button . '<!-- /wp:button -->' ) ) );
+	}
+
+	/**
+	 * A picture in a pattern is a file of the theme, so a page loads nothing from another server.
+	 */
+	public function test_pictures_in_patterns_are_files_of_the_theme() {
+		$pictures = array();
+		foreach ( glob( get_theme_file_path( 'patterns/*.php' ) ) as $file ) {
+			preg_match_all( '#assets/pictures/[^\']+#', implode( '', file( $file ) ), $found );
+			$pictures = array_merge( $pictures, $found[0] );
+		}
+		$files = array_map(
+			static function ( $file ) {
+				return 'assets/pictures/' . basename( $file );
+			},
+			glob( get_theme_file_path( 'assets/pictures/*' ) )
+		);
+
+		$this->assertEqualsCanonicalizing( $files, array_values( array_unique( $pictures ) ) );
 	}
 
 	/**

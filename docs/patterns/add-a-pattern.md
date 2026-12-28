@@ -15,7 +15,8 @@ Put a ready-made section on a page.
 | You want to | Patterns |
 | --- | --- |
 | Open a page | [Openings](openings.md) |
-| Show what you offer | [Offer](offer.md) |
+| Show what you offer, and how it works | [Offer](offer.md) |
+| Show pictures, projects or your newest posts | [Pictures and posts](pictures.md) |
 | Show why to trust you | [Trust](trust.md) |
 | Answer questions and be contacted | [Contact and sign-up](contact.md) |
 | Sell | [Shop sections](../shop/shop-sections.md) |

@@ -167,6 +167,58 @@ if ( ! function_exists( 'base_layr_enqueue_back_to_top' ) ) :
 endif;
 add_filter( 'render_block_core/template-part', 'base_layr_enqueue_back_to_top' );
 
+if ( ! function_exists( 'base_layr_posts_url' ) ) :
+	/**
+	 * Returns the address of the page with all posts.
+	 *
+	 * @since Base Layr 1.1.0
+	 *
+	 * @return string The address, or nothing when no page shows them or there are no posts.
+	 */
+	function base_layr_posts_url() {
+		if ( ! wp_count_posts()->publish ) {
+			return '';
+		}
+		if ( 'page' !== get_option( 'show_on_front' ) ) {
+			return home_url( '/' );
+		}
+		$page = (int) get_option( 'page_for_posts' );
+
+		return $page && 'publish' === get_post_status( $page ) ? (string) get_permalink( $page ) : '';
+	}
+endif;
+
+if ( ! function_exists( 'base_layr_link_to_posts' ) ) :
+	/**
+	 * Links the button of the pattern Latest Posts to the page with all posts,
+	 * or leaves it out while there is none.
+	 *
+	 * The page is often chosen after the pattern is added, so the link is not
+	 * saved in the pattern. A button with a link of its own keeps it.
+	 *
+	 * @since Base Layr 1.1.0
+	 *
+	 * @param string $block_content Markup of the Button block.
+	 * @return string Markup with the link, or nothing.
+	 */
+	function base_layr_link_to_posts( $block_content ) {
+		if ( ! str_contains( $block_content, 'base-layr-all-posts' ) ) {
+			return $block_content;
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		if ( ! $tags->next_tag( array( 'class_name' => 'base-layr-all-posts' ) ) || ! $tags->next_tag( 'a' ) || ! in_array( $tags->get_attribute( 'href' ), array( null, true, '', '#' ), true ) ) {
+			return $block_content;
+		}
+
+		$url = base_layr_posts_url();
+		$tags->set_attribute( 'href', $url );
+
+		return $url ? $tags->get_updated_html() : '';
+	}
+endif;
+add_filter( 'render_block_core/button', 'base_layr_link_to_posts' );
+
 require get_parent_theme_file_path( 'inc/page-title.php' );
 require get_parent_theme_file_path( 'inc/search.php' );
 

@@ -24,6 +24,7 @@ Base Layr is a quiet, neutral WordPress block theme for small software products 
 | `bin/build-theme-json.py` | Writes `theme.json` and everything in `styles/` |
 | `bin/build-patterns.py` | Writes the section and page patterns in `patterns/`, and the product cards in `hidden-shop-products.php` and `hidden-single-product.php` |
 | `bin/block_markup.py` | The blocks that the patterns are made of |
+| `assets/pictures/` | The drawings that hold the place for a picture in a pattern. See [How the theme is built](docs/developers/structure.md#drawings) |
 | `style.css`, `assets/`, `functions.php`, `inc/`, `templates/`, `parts/` | By hand |
 | `patterns/header*.php`, `footer*.php`, `hidden-*.php`, `navigation-overlay.php`, `components.php` | By hand, apart from the product cards |
 | `docs/` | The documentation, which the website shows |
