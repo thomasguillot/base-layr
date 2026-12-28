@@ -68,6 +68,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 == Changelog ==
 
 = 1.0.2 =
+* With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos.
 * Seven palettes instead of 24: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. The other grays are gone, Red is new and Rose is a pink now. A site that uses an earlier palette keeps its colors.
 * The search in the header is an icon that opens a search box, with results while you type. The Search block has a new style for it, Icon. Header with a Button has the icon too.
 * The small-screen menu hides its search field while the header has the search icon. Headers and menus you have saved stay as they are, with their search field.
