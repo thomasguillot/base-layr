@@ -147,7 +147,7 @@ In one pull request:
 | The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/`. `demo/blueprint-no-shop-local.json` leaves out WooCommerce and the shop seed |
 | The markup of a pattern | Its copies in `demo/`. Search there for a class or a word of the pattern. Change their markup, and keep their own text |
 | A typeface, picture or library | Its credit and license in `readme.txt` |
-| The look of the front page | `screenshot.png`, see [below](#the-screenshot-of-the-theme) |
+| The look of the front page, or the home page of the demo | `screenshot.png`, see [below](#the-screenshot-of-the-theme) |
 | A tool or a command | `README.md`, and this file |
 
 - Every fact has one home. Link to it instead of writing it again.
@@ -273,7 +273,7 @@ Keep the second one a draft until the release. Merged earlier, the website would
 
 `screenshot.png` is what WordPress shows under Appearance, Themes, and on WordPress.org.
 
-- It shows a page with the pattern Hero, Centered and nothing else, on a site with WooCommerce and four links in the menu, signed out, 1200 x 900, density 1. That is the size WordPress.org asks for, and the only exception to the size above.
+- It shows the homepage of the demo with its shop, signed out, 1200 x 900, density 1. Take it again when that page changes. That is the size WordPress.org asks for, and the only exception to the size above.
 - The title of the site is the name of the theme, Base Layr, in the default style, as it is right after activation.
 - Take it with a script, never by hand. It needs port 9472, or the one in `BASE_LAYR_SCREENSHOT_PORT`:
 

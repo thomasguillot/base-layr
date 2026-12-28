@@ -23,7 +23,7 @@ The link works once this repository is public and `demo/` and `blueprint.json` a
 
 `bin/`, `demo/`, `docs/`, `tests/`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
-`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It shows only what the theme holds: a page with the Hero, Centered pattern and nothing else, set as the homepage of a site with WooCommerce and four links in its menu, signed out. The screenshot must show the name of the theme as the site title, and the theme's default style as it is right after activation. Here that is Base Layr. Retake it when the design changes, with `node bin/screenshot.mjs`, and compress it losslessly. It serves the site on port 9472; set `BASE_LAYR_SCREENSHOT_PORT` to use another.
+`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It shows the homepage of the demo with its shop, signed out, so it looks like the demo that people can try. The screenshot must show the name of the theme as the site title, and the theme's default style as it is right after activation. Here that is Base Layr. Retake it when the design changes, with `node bin/screenshot.mjs`, and compress it losslessly. It serves the site on port 9472; set `BASE_LAYR_SCREENSHOT_PORT` to use another.
 
 ## Development
 

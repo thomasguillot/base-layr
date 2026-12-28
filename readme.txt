@@ -78,6 +78,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * A page that starts with a full-width section with a heading of its own shows no page title above it. This changes pages you already have too.
 * The page title lines up with a full-width section below it.
 * With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos.
+* The screenshot shows the homepage of the demo.
 
 = 1.0.2 =
 * Seven palettes instead of 24: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. The other grays are gone, Red is new and Rose is a pink now. A site that uses an earlier palette keeps its colors.
@@ -165,4 +166,6 @@ Made for this theme, without pictures, models or textures of others. The letteri
 Copyright 2026 Thomas Guillot
 License: GNU General Public License v2 or later
 
-The picture in screenshot.png is a capture of the theme's Hero, Centered pattern. It holds no image.
+screenshot.png shows the homepage of the demo site of the theme. Its text and the picture of a website in it were made for the demo, and do not come with the theme.
+Copyright 2026 Thomas Guillot
+License: GNU General Public License v2 or later
