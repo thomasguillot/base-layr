@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1280
- * Description: A front page for a store whose names speak for themselves: every product from A to Z in very large letters, with its price and a small picture. The text in brackets is a placeholder: put your own words there before you publish.
+ * Description: A front page for a shop whose product names say enough: every product from A to Z in very large letters, with its price and a small picture. The text in brackets is a placeholder: put your own words there before you publish.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0

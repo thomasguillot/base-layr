@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1280
- * Description: A front page for a store with something new every few weeks. The newest product fills the window, and the ones before it get smaller row by row, from edge to edge.
+ * Description: A front page for a shop with something new every few weeks. The newest product fills the window, and the ones before it get smaller row by row, from edge to edge.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0

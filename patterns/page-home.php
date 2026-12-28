@@ -229,7 +229,7 @@ $base_layr_logos = array(
 
 <!-- wp:group {"className":"base-layr-name-value","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group base-layr-name-value"><!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'Consumer unit', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'Breaker panel', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontWeight":"500","lineHeight":"1.4"}},"fontSize":"sm"} -->
@@ -239,7 +239,7 @@ $base_layr_logos = array(
 
 <!-- wp:group {"className":"base-layr-name-value","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group base-layr-name-value"><!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'Sockets and cable', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'Outlets and cable', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontWeight":"500","lineHeight":"1.4"}},"fontSize":"sm"} -->
@@ -267,7 +267,7 @@ $base_layr_logos = array(
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'Up 12% on April', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'Up 12% from April', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -579,7 +579,7 @@ $base_layr_logos = array(
 
 <!-- wp:column {"verticalAlignment":"bottom","width":"42%"} -->
 <div class="wp-block-column is-vertically-aligned-bottom" style="flex-basis:42%"><!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Numbers from the past twelve months, updated each quarter.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'The numbers so far, updated each quarter.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->

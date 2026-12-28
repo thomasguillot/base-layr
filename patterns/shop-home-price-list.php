@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1280
- * Description: A front page for a small store people come back to: what you have in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. A list holds up to 100 products, and a button leads to the whole shop. The text in brackets is a placeholder: put your own terms there before you publish.
+ * Description: A front page for a small shop people come back to: what you have in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. A list holds up to 100 products, and a button leads to the whole shop. The text in brackets is a placeholder: put your own terms there before you publish.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0

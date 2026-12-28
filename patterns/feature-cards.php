@@ -22,7 +22,7 @@
 
 <!-- wp:column {"verticalAlignment":"bottom","width":"42%"} -->
 <div class="wp-block-column is-vertically-aligned-bottom" style="flex-basis:42%"><!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Included in every plan, with nothing to install.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Ready from the first day, with nothing to install.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->

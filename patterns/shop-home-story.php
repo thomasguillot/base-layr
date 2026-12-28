@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1280
- * Description: A front page for a small store: who you are and what you sell stay beside a list of your products, with shipping and returns below. The text in brackets is a placeholder: put your own words there before you publish.
+ * Description: A front page for a small shop: who you are and what you sell stay beside a list of your products, with shipping and returns below. The text in brackets is a placeholder: put your own words there before you publish.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0

@@ -122,7 +122,7 @@
 
 <!-- wp:column {"verticalAlignment":"bottom","width":"42%"} -->
 <div class="wp-block-column is-vertically-aligned-bottom" style="flex-basis:42%"><!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Numbers from the past twelve months, updated each quarter.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'The numbers so far, updated each quarter.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -314,7 +314,7 @@
 <div class="wp-block-column"><!-- wp:group {"className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group is-style-card"><!-- wp:quote {"className":"is-style-plain","fontSize":"base"} -->
 <blockquote class="wp-block-quote is-style-plain has-base-font-size"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Two of my crew are in their sixties and were not keen. They had it working by lunch on the first day, and one of them now corrects me when I book things wrong.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'Two of my crew are in their sixties and had their doubts. They had it working by lunch on the first day, and one of them now corrects me when I book things wrong.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></blockquote>
 <!-- /wp:quote -->
 
@@ -353,7 +353,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'Joiner, Lund & Daughter', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'Carpenter, Lund & Daughter', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

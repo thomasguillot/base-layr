@@ -19,7 +19,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","style":{"typography":{"textAlign":"center"}},"fontSize":"lg"} -->
-<p class="has-text-align-center is-style-lead has-lg-font-size"><?php esc_html_e( 'Every plan starts with 30 free days. Change or cancel at any time.', 'base-layr' ); ?></p>
+<p class="has-text-align-center is-style-lead has-lg-font-size"><?php esc_html_e( 'Paid plans start with 30 free days. Change or cancel at any time.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

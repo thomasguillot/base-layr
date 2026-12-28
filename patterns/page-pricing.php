@@ -219,7 +219,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"base"} -->
-<p class="is-style-lead has-base-font-size"><?php esc_html_e( 'Something else on your mind? A person answers, usually within the hour.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-base-font-size"><?php esc_html_e( 'Something else on your mind? A person answers the same working day.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

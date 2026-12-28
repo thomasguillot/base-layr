@@ -182,7 +182,7 @@
 
 <!-- wp:group {"className":"base-layr-name-value","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group base-layr-name-value"><!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'Consumer unit', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'Breaker panel', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontWeight":"500","lineHeight":"1.4"}},"fontSize":"sm"} -->
@@ -192,7 +192,7 @@
 
 <!-- wp:group {"className":"base-layr-name-value","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group base-layr-name-value"><!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'Sockets and cable', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'Outlets and cable', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontWeight":"500","lineHeight":"1.4"}},"fontSize":"sm"} -->
@@ -220,7 +220,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'Up 12% on April', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'Up 12% from April', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

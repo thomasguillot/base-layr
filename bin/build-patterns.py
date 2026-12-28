@@ -124,7 +124,7 @@ def shot_bookings():
 
 
 def shot_invoice():
-    lines = [("Labor, 14 hours", "$1,330.00"), ("Consumer unit", "$410.00"), ("Sockets and cable", "$100.00")]
+    lines = [("Labor, 14 hours", "$1,330.00"), ("Breaker panel", "$410.00"), ("Outlets and cable", "$100.00")]
     return group([
         group([label("Invoice 1042", "Kitchen wiring, Hale Street"), paragraph("Paid", "is-style-badge")], layout=BETWEEN),
         large_number("$1,840.00"),
@@ -138,7 +138,7 @@ def shot_note(title, text, **options):
 
 
 def shot_total():
-    return group([paragraph("Collected this month", "is-style-muted"), large_number("$18,240", "xxxl"), paragraph("Up 12% on April", "is-style-muted")],
+    return group([paragraph("Collected this month", "is-style-muted"), large_number("$18,240", "xxxl"), paragraph("Up 12% from April", "is-style-muted")],
                  "is-style-card", layout=STACK, gap=spacing("10"))
 
 
@@ -325,7 +325,7 @@ def feature_cards():
     return section_pattern("feature-cards", "Feature Grid", "Six short features in a grid of hairlines, each with an icon, a title and a sentence.",
         ["featured", "services"], "features, icons, grid, services, list",
         section([
-            intro("The small things that save an afternoon", "Included in every plan, with nothing to install."),
+            intro("The small things that save an afternoon", "Ready from the first day, with nothing to install."),
             group([group([icon(i), group([heading(3, t, size="base"), paragraph(d, "is-style-muted")], layout=STACK, gap=spacing("10"))], layout=STACK, gap=spacing("40")) for i, t, d in feats],
                   "is-style-hairline-grid", align="wide", layout=grid_layout(3, "16rem")),
         ]))
@@ -336,7 +336,7 @@ def stats():
     return section_pattern("stats", "Stats Row", "Four large numbers in a row, each with a label and a line of context, on a muted band.",
         ["about", "featured"], "stats, numbers, metrics, results",
         section([
-            intro("Six years of early mornings", "Numbers from the past twelve months, updated each quarter."),
+            intro("Six years of early mornings", "The numbers so far, updated each quarter."),
             group([group([large_number(n, "display"), label(title, d, "base")], layout=STACK, gap=spacing("30")) for n, title, d in stats],
                   "is-style-hairline-grid", align="wide", layout=grid_layout(4, "13rem")),
         ], "is-style-section-muted"))
@@ -374,8 +374,8 @@ def testimonial_wall():
          ("The gate codes alone were worth it.", "JO", "June Okada", "Owner, Okada Pools")],
         [("We went from a whiteboard and four group chats to one calendar in a week.", "SB", "Sofia Brandt", "Operations, Millworks"),
          ("Customers stopped calling to ask where we are. The text goes out when the van does, and that is the end of it. My office manager has her mornings back.", "DR", "Dele Rowan", "Founder, Brightside Heating")],
-        [("Two of my crew are in their sixties and were not keen. They had it working by lunch on the first day, and one of them now corrects me when I book things wrong.", "AP", "Ana Pires", "Manager, Fernhill Gardens"),
-         ("Quotes look like they came from a bigger company.", "HL", "Henry Lund", "Joiner, Lund & Daughter")],
+        [("Two of my crew are in their sixties and had their doubts. They had it working by lunch on the first day, and one of them now corrects me when I book things wrong.", "AP", "Ana Pires", "Manager, Fernhill Gardens"),
+         ("Quotes look like they came from a bigger company.", "HL", "Henry Lund", "Carpenter, Lund & Daughter")],
     ]
 
     return section_pattern("testimonial-wall", "Testimonial Wall", "Six short quotes of different lengths in three columns, each with a name and a role.",
@@ -397,7 +397,7 @@ def testimonial_large(text="We booked forty more jobs this spring with the same 
         ], "is-style-section-inverted", size="56rem", gap="50"))
 
 
-def faq(lead="Something else on your mind? A person answers, usually within the hour.", ask=True, answers=None, questions=None):
+def faq(lead="Something else on your mind? A person answers the same working day.", ask=True, answers=None, questions=None):
     faqs = questions or [
         ("Can I try it with real jobs?", "Yes. The trial is the full product for 30 days. Anything you enter stays when you pick a plan."),
         ("Do my customers need an account?", "No. They get a link by text or email, where they can accept a quote, pay or change a time."),
@@ -418,7 +418,7 @@ def faq(lead="Something else on your mind? A person answers, usually within the 
         ], align="wide", gap=spacing("70"))]))
 
 
-def pricing(note="Every plan starts with 30 free days. Change or cancel at any time.", level=2):
+def pricing(note="Paid plans start with 30 free days. Change or cancel at any time.", level=2):
     plans = [
         ("Solo", "", "$0", "For one person and one van.", ["20 jobs a month", "Quotes and invoices", "Email support"], "Start for free", "is-style-outline", "is-style-card"),
         ("Crew", "Most popular", "$39", "For teams that share a calendar.", ["Unlimited jobs", "Up to 10 people", "Text message reminders", "Card payments", "Phone support"], "Start a free trial", "", "is-style-card-highlighted"),
@@ -785,13 +785,13 @@ def shop_featured():
 def shop_new_arrivals():
     return shop_pattern("new-arrivals", "New Arrivals", "The six newest products in three columns, with a link to the whole shop.",
          "products, new, latest, arrivals, grid, shop",
-         section([shop_heading("New in the shop", "See everything"), products(6, 3, when_empty=NO_PRODUCTS_YET)], gap="50"))
+         section([shop_heading("New in the shop", "See all products"), products(6, 3, when_empty=NO_PRODUCTS_YET)], gap="50"))
 
 
 def shop_best_sellers():
     return shop_pattern("best-sellers", "Best Sellers", "The four products that sell most, in one row on a muted section. Shows once something is sold.",
          "products, popular, best sellers, bestselling, row, shop",
-         section([shop_heading("What people buy most", "See everything"), products(4, 4, order_by="popularity", collection="best-sellers")],
+         section([shop_heading("What people buy most", "See all products"), products(4, 4, order_by="popularity", collection="best-sellers")],
                  "is-style-section-muted", gap="50", from_shop=True))
 
 
@@ -799,7 +799,7 @@ def shop_categories():
     return shop_pattern("categories", "Category Grid", "Your largest product categories as pictures with their names, up to four in a row.",
          "categories, departments, grid, pictures, shop",
          section([
-             shop_heading("Find your way around", "See everything"),
+             shop_heading("Find your way around", "See all products"),
              group(["""<?php foreach ( $base_layr_categories as $base_layr_category ) : ?>
 %s
 <?php endforeach; ?>""" % ("%s\n%s\n<!-- /wp:woocommerce/featured-category -->" % (
@@ -881,7 +881,7 @@ def shop_page(slug, title, description, keywords, sections, **options):
 
 
 def shop_home():
-    return shop_page("home", "Shop Home Page", "A front page for a store that leads with one product: its picture, name and price with a button to its page, then the categories and the newest products.",
+    return shop_page("home", "Shop Home Page", "A front page for a shop that leads with one product: its picture, name and price with a button to its page, then the categories and the newest products.",
                      ", one product", [shop_product_hero(home=True), shop_category_band(), shop_new_arrivals()])
 
 
@@ -897,7 +897,7 @@ def shop_home_story():
         ], "base-layr-sticky", gap=spacing("40"))], width="38%"),
         column([products(4, 1, order_by="menu_order", order="asc", align=None, when_empty=NO_PRODUCTS_YET, card=product_row(), class_name="base-layr-product-list")], width="62%"),
     ], align="wide", gap=spacing("70"))])
-    return shop_page("home-story", "Shop Home Page, Story", "A front page for a small store: who you are and what you sell stay beside a list of your products, with shipping and returns below. The text in brackets is a placeholder: put your own words there before you publish.",
+    return shop_page("home-story", "Shop Home Page, Story", "A front page for a small shop: who you are and what you sell stay beside a list of your products, with shipping and returns below. The text in brackets is a placeholder: put your own words there before you publish.",
                      ", about, story, list", [story, shop_help(home=True)], since="1.1.0")
 
 
@@ -920,7 +920,7 @@ def shop_home_index():
         ], layout={"type": "flex", "flexWrap": "wrap", "justifyContent": "space-between"}, gap=spacing("20"), style={"layout": {"selfStretch": "fill", "flexSize": None}}),
         small_picture("clamp(3.5rem, 6vw, 5rem)"),
     ], "base-layr-index-row base-layr-linked", layout=ROW, gap=spacing("30"), border_top=True, padding={"top": "0.75rem", "bottom": "0.75rem"})
-    return shop_page("home-index", "Shop Home Page, Index", "A front page for a store whose names speak for themselves: every product from A to Z in very large letters, with its price and a small picture. The text in brackets is a placeholder: put your own words there before you publish.",
+    return shop_page("home-index", "Shop Home Page, Index", "A front page for a shop whose product names say enough: every product from A to Z in very large letters, with its price and a small picture. The text in brackets is a placeholder: put your own words there before you publish.",
                      ", index, names, list, large text", [section([
                          group([heading(1, "Everything in the shop, A to Z", size="lg"), paragraph("[What you make, in one line.]", "is-style-muted")], align="wide", layout={**BETWEEN, "flexWrap": "wrap"}),
                          # base_layr_show_whole_list() makes it 30.
@@ -994,7 +994,7 @@ def shop_home_price_list():
         ], "base-layr-price-columns"),
         buttons([shop_button("See all products", "is-style-ghost")], layout={"type": "flex", "justifyContent": "right"}, class_name="base-layr-shop-link"),
     ], "is-style-card", align="wide", gap=spacing("50"), padding={side: "clamp(1.25rem, 5vw, 4rem)" for side in SIDES})
-    return shop_page("home-price-list", "Shop Home Page, Price List", "A front page for a small store people come back to: what you have in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. A list holds up to 100 products, and a button leads to the whole shop. The text in brackets is a placeholder: put your own terms there before you publish.",
+    return shop_page("home-price-list", "Shop Home Page, Price List", "A front page for a small shop people come back to: what you have in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. A list holds up to 100 products, and a button leads to the whole shop. The text in brackets is a placeholder: put your own terms there before you publish.",
                      ", price list, order form, table, trade, wholesale", [Pattern("", "", section([sheet], "is-style-section-muted", padding="60"), """// The editor makes requests for every list, so only the largest categories get one.
 $base_layr_families = base_layr_category_families( 8 );
 $base_layr_listed   = array_merge( ...array_values( $base_layr_families ) );
@@ -1009,7 +1009,7 @@ def shop_home_newest():
         group([product_name(2, "sm"), self_closing("woocommerce/product-price", {"fontSize": "sm"})], "base-layr-newest-label",
               layout={"type": "flex", "flexWrap": "wrap", "verticalAlignment": "center"}, gap="0 0.75rem", background="background", radius="var:preset|border-radius|md", padding={"top": "0.375rem", "right": "0.75rem", "bottom": "0.375rem", "left": "0.75rem"}),
     ], "base-layr-newest-tile base-layr-linked")
-    return shop_page("home-newest", "Shop Home Page, Newest Largest", "A front page for a store with something new every few weeks. The newest product fills the window, and the ones before it get smaller row by row, from edge to edge.",
+    return shop_page("home-newest", "Shop Home Page, Newest Largest", "A front page for a shop with something new every few weeks. The newest product fills the window, and the ones before it get smaller row by row, from edge to edge.",
                      ", new, pictures, wall, edge to edge", [group([
                          group([heading(1, "The newest is the largest", size="lg"), buttons([shop_button("See all products", "is-style-ghost")])], "base-layr-shop-heading", align="wide", layout={**BETWEEN, "flexWrap": "wrap"}, padding={"top": spacing("30"), "bottom": spacing("30")}),
                          products(10, 4, align="full", when_empty=no_products_yet(from_edge_to_edge=True), card=tile, class_name="base-layr-newest base-layr-product-list"),
