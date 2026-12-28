@@ -70,6 +70,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 = 1.1.0 =
 * A new page offers four full pages to start from: Home Page, About Page, Pricing Page and Contact Page.
 * A shop has three home pages to start from. Shop Home Page leads with one product and a button to its page, Shop Home Page, Categories with your categories, and Shop Home Page, Story with words about you beside your products.
+* Shop patterns are listed under Base Layr Shop only, no longer under Base Layr too.
 * A page that starts with a full-width section with a heading of its own shows no page title above it. This changes pages you already have too.
 * The page title lines up with a full-width section below it.
 * With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos.

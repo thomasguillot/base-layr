@@ -12,7 +12,7 @@ Base Layr is a quiet, neutral WordPress block theme for small software products 
 | Palette: Neutral, Blue, Violet, Rose, Red, Orange, Emerald | `theme.json`, `styles/colors/` | The accent color on the same grays, for light and for dark. Neutral is the default, and WordPress lists it as Default. Pick a palette after the style |
 | Block styles, such as Card or Ghost | `styles/blocks/` | The look of one block |
 | Section, Inverted, Section, Muted and Section, Inset | `section-*` | Block styles of a Group that color everything inside |
-| Pattern | `patterns/` | A section to insert, under Base Layr in the inserter |
+| Pattern | `patterns/` | A section to insert, under Base Layr in the inserter, or under Base Layr Shop when it is for a shop |
 
 - Say pattern for what somebody inserts, and section for the place on a page.
 - Say shop for WooCommerce, in docs for the people who use the theme.

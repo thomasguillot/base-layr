@@ -2,7 +2,7 @@
 /**
  * Title: Product Hero
  * Slug: base-layr/shop-product-hero
- * Categories: base-layr, base-layr-shop
+ * Categories: base-layr-shop
  * Keywords: product, hero, single product, buy, featured
  * Viewport width: 1280
  * Description: One product at full size: a large picture beside its name, price, summary and add to cart. Starts with your newest featured product; to pick another, edit the pattern and choose Edit selected product on its Product block. Its name is the title of the page.

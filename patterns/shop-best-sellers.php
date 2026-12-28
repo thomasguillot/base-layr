@@ -2,7 +2,7 @@
 /**
  * Title: Best Sellers
  * Slug: base-layr/shop-best-sellers
- * Categories: base-layr, base-layr-shop
+ * Categories: base-layr-shop
  * Keywords: products, popular, best sellers, bestselling, row, shop
  * Viewport width: 1280
  * Description: The four products that sell most, in one row on a muted section. Shows once something is sold.

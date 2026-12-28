@@ -2,7 +2,7 @@
 /**
  * Title: Customer Reviews
  * Slug: base-layr/shop-reviews
- * Categories: base-layr, base-layr-shop
+ * Categories: base-layr-shop
  * Keywords: reviews, ratings, testimonials, customers, stars, shop
  * Viewport width: 1280
  * Description: The three latest product reviews as cards, with the product each one is about. Shows once there is a review.

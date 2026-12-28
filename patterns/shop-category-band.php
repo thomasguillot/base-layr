@@ -2,7 +2,7 @@
 /**
  * Title: Shop by Category
  * Slug: base-layr/shop-category-band
- * Categories: base-layr, base-layr-shop
+ * Categories: base-layr-shop
  * Keywords: categories, navigation, links, band, shop
  * Viewport width: 1280
  * Description: A band of product categories with their descriptions and the number of products in each, divided by hairlines.

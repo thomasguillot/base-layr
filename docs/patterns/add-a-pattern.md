@@ -5,7 +5,7 @@ Put a ready-made section on a page.
 ## Steps
 
 1. Open the page and choose the plus button at the top of the editor.
-2. Choose **Patterns**, then **Base Layr**. With WooCommerce there is **Base Layr Shop** too.
+2. Choose **Patterns**, then **Base Layr**. With WooCommerce the shop patterns are under **Base Layr Shop**.
 3. Click a pattern. It is added where your cursor was.
 
    <!-- site: Shot name="add-a-pattern-1" alt="A page with the Call to Action pattern just added, a dark band with a heading and two buttons" -->
@@ -37,4 +37,4 @@ A new page opens the window **Choose a pattern**. Click a page to start from it.
 
 Each of these pages brings the main heading of the page, so [no page title shows above it](../guides/page-title.md). Home Page makes a good [front page](../getting-started/front-page.md).
 
-With WooCommerce the window offers [three home pages for a shop](../shop/shop-front-page.md) too: Shop Home Page, Shop Home Page, Categories and Shop Home Page, Story. They bring the main heading of the page as well.
+With WooCommerce the window offers [three home pages for a shop](../shop/shop-front-page.md) too: Shop Home Page, Shop Home Page, Categories and Shop Home Page, Story. You find them under **Base Layr Shop**. They bring the main heading of the page as well.

@@ -2,7 +2,7 @@
 /**
  * Title: Shop Home Page, Categories
  * Slug: base-layr/shop-home-categories
- * Categories: base-layr, base-layr-shop
+ * Categories: base-layr-shop
  * Keywords: shop, store, home, front page, landing, full page, categories
  * Block Types: core/post-content
  * Post Types: page

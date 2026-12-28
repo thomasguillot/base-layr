@@ -2,7 +2,7 @@
 /**
  * Title: New Arrivals
  * Slug: base-layr/shop-new-arrivals
- * Categories: base-layr, base-layr-shop
+ * Categories: base-layr-shop
  * Keywords: products, new, latest, arrivals, grid, shop
  * Viewport width: 1280
  * Description: The six newest products in three columns, with a link to the whole shop.

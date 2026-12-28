@@ -2,7 +2,7 @@
 /**
  * Title: Shipping and Returns
  * Slug: base-layr/shop-help
- * Categories: base-layr, base-layr-shop
+ * Categories: base-layr-shop
  * Keywords: shipping, returns, faq, questions, delivery, help, shop
  * Viewport width: 1280
  * Description: Three promises about shipping and returns above a list of questions that open to show their answers. The text in brackets is a placeholder: put your own terms there before you publish.

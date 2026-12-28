@@ -2,7 +2,7 @@
 /**
  * Title: Featured Products
  * Slug: base-layr/shop-featured
- * Categories: base-layr, base-layr-shop
+ * Categories: base-layr-shop
  * Keywords: products, featured, collection, grid, shop
  * Viewport width: 1280
  * Description: Four products you marked as featured, under a heading and a line of text. Shows once a product is featured.

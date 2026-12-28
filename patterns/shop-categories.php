@@ -2,7 +2,7 @@
 /**
  * Title: Category Grid
  * Slug: base-layr/shop-categories
- * Categories: base-layr, base-layr-shop
+ * Categories: base-layr-shop
  * Keywords: categories, departments, grid, pictures, shop
  * Viewport width: 1280
  * Description: Your largest product categories as pictures with their names, two or four in a row.

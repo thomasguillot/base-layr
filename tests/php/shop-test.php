@@ -328,6 +328,24 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * In both categories they would make Base Layr the same list as All.
+	 */
+	public function test_shop_patterns_are_in_the_category_of_the_shop_only() {
+		$shop = array();
+		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
+			if ( str_starts_with( $pattern['name'], 'base-layr/shop-' ) ) {
+				$shop[ $pattern['name'] ] = $pattern['categories'];
+			}
+		}
+
+		$this->assertCount( count( glob( get_theme_file_path( 'patterns/shop-*.php' ) ) ), $shop );
+		foreach ( $shop as $name => $categories ) {
+			$this->assertContains( 'base-layr-shop', $categories, $name );
+			$this->assertNotContains( 'base-layr', $categories, $name );
+		}
+	}
+
+	/**
 	 * A home page is often made before the first product, and is saved without one.
 	 */
 	public function test_a_home_page_made_in_an_empty_shop_fills_up_later() {

@@ -54,7 +54,7 @@ def section_pattern(slug, title, description, categories, keywords, body, **opti
 # inc/no-woocommerce.php takes every pattern whose slug starts with "shop-" out
 # while WooCommerce is not active.
 def shop_pattern(slug, title, description, keywords, body, **options):
-    return pattern("shop-" + slug, title, description, ["base-layr", "base-layr-shop"], keywords, with_php_numbers(body), **options)
+    return pattern("shop-" + slug, title, description, ["base-layr-shop"], keywords, with_php_numbers(body), **options)
 
 
 ZERO = {"top": "0", "bottom": "0"}

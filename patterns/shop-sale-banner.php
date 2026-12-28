@@ -2,7 +2,7 @@
 /**
  * Title: Sale Banner
  * Slug: base-layr/shop-sale-banner
- * Categories: base-layr, base-layr-shop
+ * Categories: base-layr-shop
  * Keywords: sale, discount, offer, banner, promotion, shop
  * Viewport width: 1280
  * Description: An inverted section for the products on sale, beside two of them. Shows only while something is on sale.
