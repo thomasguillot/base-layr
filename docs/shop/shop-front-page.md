@@ -11,7 +11,7 @@ Visitors get the shop page with its filters.
 
 ## A home page for the shop
 
-1. Go to **Pages**, **Add Page**. In the window **Choose a pattern**, click one of the seven pages below.
+1. Go to **Pages**, **Add Page**. In the window **Choose a pattern**, click one of the six pages below.
 2. Change the words. Put your own in place of those in square brackets.
 3. Publish it and pick it as **Homepage** under **Settings**, **Reading**.
 
@@ -20,16 +20,17 @@ Start with what matters most to the people who visit:
 | They come for | Pattern | What it shows |
 | --- | --- | --- |
 | One product | Shop Home Page | That product with a button to its page, your categories and your newest products |
-| Something in a category | Shop Home Page, Categories | A welcome and your categories as pictures, then a sale, best sellers and reviews once your shop has them |
 | What is new | Shop Home Page, Newest Largest | Your ten newest products as pictures from edge to edge. The newest fills the window, and the others get smaller row by row |
 | A name they know | Shop Home Page, Index | Every product from A to Z in very large letters, with its price and a small picture |
 | The same order as last time | Shop Home Page, Price List | Every product by category on one sheet, with its number, price and a way to buy it. No pictures |
 | You, and what you make | Shop Home Page, Story | Words about you beside four of your products, then shipping and returns |
 | You, in your own words | Shop Home Page, Letter | A letter from you, with your newest products, your best seller and your categories as words in it, and prices below |
 
-Without good pictures, pick Index, Letter or Price List. With fewer than five products, pick Shop Home Page, Story or Letter.
+Without good pictures, pick Index, Letter or Price List. With fewer than five products, pick Story or Letter.
 
-All seven bring the main heading of the page, so [no page title shows above it](../guides/page-title.md). Shop Home Page needs a product to lead with. It has none in a shop without products, or when its product becomes private, a draft or goes to the trash. Then the page title is the main heading for screen readers. As your homepage it has no main heading then, until you publish the product or pick another one as below.
+With many products, start with Shop Home Page and add **Category Grid**, **Sale Banner**, **Best Sellers** or **Customer Reviews** from [Shop sections](shop-sections.md).
+
+All six bring the main heading of the page, so [no page title shows above it](../guides/page-title.md). Shop Home Page needs a product to lead with. It has none in a shop without products, or when its product becomes private, a draft or goes to the trash. Then the page title is the main heading for screen readers. As your homepage it has no main heading then, until you publish the product or pick another one as below.
 
 **Shop Home Page** picks your newest featured product, or the newest one. To show another, open **Document Overview** and select **Product**. Choose **Edit selected product** in the toolbar, pick a product and choose **Done**.
 

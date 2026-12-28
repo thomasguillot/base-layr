@@ -42,4 +42,4 @@ Services Page and Work Page hold gray drawings. [Put your pictures in their plac
 
 Each of these pages brings the main heading of the page, so [no page title shows above it](../guides/page-title.md). Home Page makes a good [front page](../getting-started/front-page.md).
 
-With WooCommerce the window offers [seven home pages for a shop](../shop/shop-front-page.md) too: Shop Home Page and its versions Categories, Story, Index, Letter, Price List and Newest Largest. You find them under **Base Layr Shop**. They bring the main heading of the page as well.
+With WooCommerce the window offers [six home pages for a shop](../shop/shop-front-page.md) too: Shop Home Page and its versions Story, Index, Letter, Price List and Newest Largest. You find them under **Base Layr Shop**. They bring the main heading of the page as well.

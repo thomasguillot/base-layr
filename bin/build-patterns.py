@@ -60,7 +60,7 @@ def shop_pattern(slug, title, description, keywords, body, **options):
 ZERO = {"top": "0", "bottom": "0"}
 
 
-def section(blocks, class_name="", size=None, gap="60", padding=None, from_shop=False, padding_below=None):
+def section(blocks, class_name="", size=None, gap="60", padding=None, from_shop=False):
     """A full-width band. Its margins are zero, so that bands with a background touch.
 
     One that is made from the shop shows only when the shop has something for it:
@@ -70,7 +70,7 @@ def section(blocks, class_name="", size=None, gap="60", padding=None, from_shop=
     if from_shop:
         class_name = (class_name + " base-layr-shop-section").strip()
     return group(blocks, class_name, align="full", layout=narrow_layout(size) if size else {"type": "constrained"},
-                 margin=ZERO, padding={"top": spacing(padding), "bottom": spacing(padding_below or padding)}, gap=spacing(gap))
+                 margin=ZERO, padding={"top": spacing(padding), "bottom": spacing(padding)}, gap=spacing(gap))
 
 
 def intro(title, text, center=False, level=2):
@@ -214,10 +214,8 @@ def shop_button(text, class_name=""):
     return button(text, class_name, href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>")
 
 
-def shop_heading(title, cta=None):
+def shop_heading(title, cta):
     """A heading with a way to the whole shop at the other end of the line."""
-    if not cta:
-        return heading(2, title, size="xxxl", align="wide")
     link = shop_button(cta, "is-style-ghost")
     return group([heading(2, title, size="xxxl"), buttons([link])], "base-layr-shop-heading", align="wide", layout={**BETWEEN, "flexWrap": "wrap"}, gap=spacing("30"))
 
@@ -762,17 +760,17 @@ def shop_best_sellers():
                  "is-style-section-muted", gap="50", from_shop=True))
 
 
-def shop_categories(home=False):
-    return shop_pattern("categories", "Category Grid", "Your largest product categories as pictures with their names, two or four in a row.",
+def shop_categories():
+    return shop_pattern("categories", "Category Grid", "Your largest product categories as pictures with their names, up to four in a row.",
          "categories, departments, grid, pictures, shop",
          section([
-             shop_heading("Find your way around", None if home else "See everything"),
+             shop_heading("Find your way around", "See everything"),
              group(["""<?php foreach ( $base_layr_categories as $base_layr_category ) : ?>
 %s
 <?php endforeach; ?>""" % ("%s\n%s\n<!-- /wp:woocommerce/featured-category -->" % (
                  opening("woocommerce/featured-category", {"categoryId": php_number("category"), "dimRatio": 0, "contentAlign": "left", "imageFit": "cover", "className": "base-layr-category"}),
                  self_closing("woocommerce/category-title", {"level": 3, "isLink": True, "backgroundColor": "background", "textColor": "foreground", "fontSize": "sm"})))],
-                   "base-layr-categories base-layr-categories-fit" if home else "base-layr-categories", align="wide", layout=grid_layout(4, "9rem"), gap=spacing("30")),
+                   "base-layr-categories base-layr-categories-fit", align="wide", layout=grid_layout(4, "9rem"), gap=spacing("30")),
          ], gap="50", from_shop=True),
          setup="""$base_layr_categories = base_layr_top_category_ids();
 if ( ! $base_layr_categories ) {
@@ -789,7 +787,7 @@ def shop_category_band():
          ], "is-style-section-muted", gap="50", from_shop=True))
 
 
-def shop_sale_banner(home=False):
+def shop_sale_banner():
     return shop_pattern("sale-banner", "Sale Banner", "An inverted section for the products on sale, beside two of them. Shows only while something is on sale.",
          "sale, discount, offer, banner, promotion, shop",
          section([columns([
@@ -797,7 +795,7 @@ def shop_sale_banner(home=False):
                  paragraph("On sale", "is-style-badge"),
                  heading(2, "Some prices are down", size="display"),
                  paragraph("The price you see is already the lower one. No code to remember.", "is-style-lead", size="lg"),
-                 buttons([shop_button("Shop the sale")] + ([] if home else [button("How returns work", "is-style-ghost")])),
+                 buttons([shop_button("Shop the sale"), button("How returns work", "is-style-ghost")]),
              ], width="42%", vertical_align="center", gap=spacing("40")),
              column([products(2, 2, order_by="popularity", collection="on-sale", align=None, woocommerceOnSale=True)], width="58%", vertical_align="center"),
          ], align="wide", vertical_align="center", gap=spacing("60"))], "is-style-section-inverted", from_shop=True))
@@ -850,16 +848,6 @@ def shop_page(slug, title, description, keywords, sections, **options):
 def shop_home():
     return shop_page("home", "Shop Home Page", "A front page for a store that leads with one product: its picture, name and price with a button to its page, then the categories and the newest products.",
                      ", one product", [shop_product_hero(home=True), shop_category_band(), shop_new_arrivals()])
-
-
-def shop_home_categories():
-    welcome = section([group([
-        heading(1, "Welcome to the shop", size="display-lg", center=True),
-        paragraph("Have a look around, or go straight to the full list of products.", "is-style-lead", center=True),
-        buttons([shop_button("See all products")], CENTER),
-    ], align="wide", layout=narrow_layout("46rem"), gap=spacing("40"))], padding_below="50")
-    return shop_page("home-categories", "Shop Home Page, Categories", "A front page for a store with many products: a welcome and the categories as pictures, then a sale, best sellers and reviews once your shop has them.",
-                     ", categories", [welcome, shop_categories(home=True), shop_sale_banner(home=True), shop_best_sellers(), shop_reviews()], since="1.1.0")
 
 
 def shop_home_story():
@@ -1035,7 +1023,6 @@ PATTERNS = [
     shop_reviews,
     shop_help,
     shop_home,
-    shop_home_categories,
     shop_home_story,
     shop_home_index,
     shop_home_letter,

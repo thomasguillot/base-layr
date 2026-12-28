@@ -5,7 +5,7 @@
  * Categories: base-layr-shop
  * Keywords: categories, departments, grid, pictures, shop
  * Viewport width: 1280
- * Description: Your largest product categories as pictures with their names, two or four in a row.
+ * Description: Your largest product categories as pictures with their names, up to four in a row.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -30,8 +30,8 @@ if ( ! $base_layr_categories ) {
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","className":"base-layr-categories","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"9rem"}} -->
-<div class="wp-block-group alignwide base-layr-categories"><?php foreach ( $base_layr_categories as $base_layr_category ) : ?>
+<!-- wp:group {"align":"wide","className":"base-layr-categories base-layr-categories-fit","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"9rem"}} -->
+<div class="wp-block-group alignwide base-layr-categories base-layr-categories-fit"><?php foreach ( $base_layr_categories as $base_layr_category ) : ?>
 <!-- wp:woocommerce/featured-category {"categoryId":<?php echo (int) $base_layr_category; ?>,"dimRatio":0,"contentAlign":"left","imageFit":"cover","className":"base-layr-category"} -->
 <!-- wp:woocommerce/category-title {"level":3,"isLink":true,"backgroundColor":"background","textColor":"foreground","fontSize":"sm"} /-->
 <!-- /wp:woocommerce/featured-category -->

@@ -24,7 +24,6 @@ A section with nothing to show stays hidden from visitors. The editor always sho
 | Category Grid | Your four largest categories as pictures | A category has products. The default one counts once you rename it |
 | Shipping and Returns | Three promises and questions | Always |
 | Shop Home Page | Product Hero with a View product button in place of add to cart, Shop by Category and New Arrivals | Each part follows its own rule |
-| Shop Home Page, Categories | A welcome, Category Grid, Sale Banner, Best Sellers and Customer Reviews | The welcome always shows. Each other part follows its own rule |
 | Shop Home Page, Story | Words about you beside four products, and Shipping and Returns | Always. An empty shop says **No products yet** |
 | Shop Home Page, Index | Every product by name, 30 on a page | Always. An empty shop says **No products yet** |
 | Shop Home Page, Letter | A letter with your newest products, best seller and categories in it, and the four newest products with prices | Always. Each sentence about the shop shows once there is something for it |

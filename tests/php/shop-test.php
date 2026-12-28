@@ -363,42 +363,6 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * This home page starts with its own words, so it has its title in an empty shop too.
-	 */
-	public function test_a_category_home_page_made_in_an_empty_shop_fills_up_later() {
-		$saved    = $this->inserted_pattern( 'shop-home-categories' );
-		$headings = array( 'Find your way around', 'Some prices are down', 'What people buy most', 'What customers say' );
-
-		$empty = $this->shown_pattern( 'shop-home-categories', $saved );
-		$this->assertStringContainsString( 'Welcome to the shop</h1>', $empty );
-		foreach ( $headings as $heading ) {
-			$this->assertStringNotContainsString( $heading, $empty );
-		}
-
-		$product = $this->create_product(
-			array(
-				'category_ids' => array( self::factory()->term->create( array( 'taxonomy' => 'product_cat' ) ) ),
-				'sale_price'   => 20,
-				'total_sales'  => 3,
-			)
-		);
-		self::factory()->comment->create(
-			array(
-				'comment_post_ID' => $product,
-				'comment_type'    => 'review',
-			)
-		);
-
-		$filled   = $this->shown_pattern( 'shop-home-categories', $saved );
-		$position = 0;
-		foreach ( $headings as $heading ) {
-			$found = strpos( $filled, $heading );
-			$this->assertGreaterThan( $position, $found, $heading );
-			$position = $found;
-		}
-	}
-
-	/**
 	 * People buy on the page of the product, where they can also pick its options.
 	 */
 	public function test_a_home_page_links_to_its_product_instead_of_selling_it() {
