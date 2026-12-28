@@ -252,7 +252,7 @@ const setUp = ( dialog ) => {
 		return option;
 	};
 
-	const show = ( results ) => {
+	const show = ( results, isAnswer = false ) => {
 		const groups = [];
 		for ( const [ type, name ] of Object.entries( types ) ) {
 			const items = results
@@ -285,15 +285,18 @@ const setUp = ( dialog ) => {
 			);
 		}
 		choose( -1 );
-		list.replaceChildren( ...groups, all );
+		// The search page has nothing to add to an empty answer.
+		const isEmpty = isAnswer && ! groups.length;
+		list.replaceChildren( ...groups, ...( isEmpty ? [] : [ all ] ) );
 		options = [ ...list.querySelectorAll( '[role="option"]' ) ];
+		field.setAttribute( 'aria-expanded', String( ! isEmpty ) );
 		scroller.scrollTop = 0;
-		return options.length - 1;
+		return isEmpty ? 0 : options.length - 1;
 	};
 
 	const answer = ( results ) => {
 		settle();
-		const count = show( results );
+		const count = show( results, true );
 		failed = false;
 		say( count ? '' : text.none );
 		announce( count ? text.count.replace( '%d', () => count ) : text.none );
@@ -347,12 +350,12 @@ const setUp = ( dialog ) => {
 		stop();
 		status.textContent = '';
 		choose( -1 );
-		field.setAttribute( 'aria-expanded', String( !! query ) );
 		if ( ! query ) {
 			settle();
 			say( '' );
 			list.replaceChildren();
 			options = [];
+			field.setAttribute( 'aria-expanded', 'false' );
 			return;
 		}
 
@@ -368,7 +371,8 @@ const setUp = ( dialog ) => {
 		} else if ( known.has( query ) ) {
 			answer( known.get( query ) );
 		} else {
-			if ( ! all.isConnected ) {
+			// After a word that found nothing, the link waits for the next answer.
+			if ( ! all.isConnected && message.hidden ) {
 				show( [] );
 			}
 			pause = setTimeout( () => {

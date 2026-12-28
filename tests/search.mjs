@@ -366,6 +366,32 @@ const tests = {
 		await page.click( ICON );
 		await page.keyboard.type( 'nothing' );
 		await message.getByText( 'Nothing found. Try another word.' ).waitFor();
+		const isEmpty = async () => {
+			const options = page.locator( '[open] [role="option"]' );
+			assert.equal( await options.count(), 0 );
+			assert.equal(
+				await page.locator( FIELD ).getAttribute( 'aria-expanded' ),
+				'false'
+			);
+		};
+		await isEmpty();
+		await page.keyboard.press( 'ArrowDown' );
+		assert.equal( await lit( page ), null );
+		await page.keyboard.type( ' more' );
+		await isEmpty();
+		await page.fill( FIELD, 'a' );
+		assert.equal(
+			await page.locator( '[open] [role="option"]' ).textContent(),
+			'See all results for “a”'
+		);
+		assert.equal( await message.isVisible(), false );
+		assert.equal(
+			await page.locator( FIELD ).getAttribute( 'aria-expanded' ),
+			'true'
+		);
+		await page.fill( FIELD, 'nothing' );
+		await message.waitFor();
+		await isEmpty();
 		await page.fill( FIELD, 'broken' );
 		await message.getByText( 'did not load' ).waitFor();
 		assert.equal(
