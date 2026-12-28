@@ -22,7 +22,7 @@ Under Appearance, Editor, Styles:
 
 Pick the style first, then the palette. A style replaces the palette; a palette leaves the style alone.
 
-Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testimonial wall and a large testimonial, questions and answers, pricing cards, a comparison table, a changelog, a team grid, contact, a newsletter band, a call to action, and a showcase of the block styles. There are two headers and two footers. A new page offers four full pages to start from: Home Page, About Page, Pricing Page and Contact Page.
+Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testimonial wall and a large testimonial, questions and answers, pricing cards, a comparison table, a changelog, a team grid, contact, a newsletter band, a call to action, and a showcase of the block styles. There are two headers and two footers. A new page offers full pages to start from, such as Home Page, About Page, Pricing Page and Contact Page.
 
 With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos. The theme does not need the plugin.
 
@@ -68,7 +68,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 == Changelog ==
 
 = 1.1.0 =
-* A new page offers four full pages to start from: Home Page, About Page, Pricing Page and Contact Page.
+* A new page offers full pages to start from, such as Home Page, About Page, Pricing Page and Contact Page.
 * A shop has three home pages to start from. Shop Home Page leads with one product and a button to its page, Shop Home Page, Categories with your categories, and Shop Home Page, Story with words about you beside your products.
 * Shop patterns are listed under Base Layr Shop only, no longer under Base Layr too.
 * A page that starts with a full-width section with a heading of its own shows no page title above it. This changes pages you already have too.

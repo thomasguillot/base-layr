@@ -21,7 +21,7 @@ Visitors get the shop page with its filters.
 | Shop Home Page, Categories | You sell many products, in several categories | A welcome and your categories as pictures, then a sale, best sellers and reviews once your shop has them |
 | Shop Home Page, Story | You sell a few products, and people want to know who you are | Words about you beside four of your products, then shipping and returns |
 
-All three bring the main heading of the page, so [no page title shows above it](../guides/page-title.md). In a shop without products, Shop Home Page has no product to lead with yet, and the page title is the main heading for screen readers. As your homepage it has no main heading until your first product is there.
+All three bring the main heading of the page, so [no page title shows above it](../guides/page-title.md). Shop Home Page needs a product to lead with. It has none in a shop without products, or when its product becomes private, a draft or goes to the trash. Then the page title is the main heading for screen readers. As your homepage it has no main heading then, until you publish the product or pick another one as below.
 
 **Shop Home Page** picks your newest featured product, or the newest one. To show another, open **Document Overview** and select **Product**. Choose **Edit selected product** in the toolbar, pick a product and choose **Done**.
 

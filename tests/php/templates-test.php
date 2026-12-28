@@ -387,7 +387,20 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 
 		$cover = '<!-- wp:cover {"url":"https://example.com/a.png","align":"full"} --><div class="wp-block-cover alignfull"><img class="wp-block-cover__image-background" alt="" src="https://example.com/a.png" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim"></span><div class="wp-block-cover__inner-container">INSIDE</div></div><!-- /wp:cover -->';
 
+		$fixed = '<div class="wp-block-cover WIDTH has-parallax"><div role="img" aria-label="Words" class="wp-block-cover__image-background has-parallax" style="background-image:url(https://example.com/a.png)"></div><div class="wp-block-cover__inner-container">INSIDE</div></div>';
+
 		return array(
+			'after an empty widget'           => array( $html( '<div id="widget" style="min-height:700px"></div>' ) . $this->section(), 'shown' ),
+			'after a widget in a paragraph'   => array( $html( '<p><span id="widget"></span></p>' ) . $this->section(), 'shown' ),
+			'after reviews that load later'   => array( $html( '<div class="wp-block-woocommerce-all-reviews wc-block-all-reviews" data-orderby="most-recent"></div>' ) . $this->section( $this->heading( 2 ) ), 'shown' ),
+			'after a wide picture that stays' => array( $html( str_replace( array( 'WIDTH', 'INSIDE' ), array( 'alignwide', '' ), $fixed ) ) . $this->section(), 'shown' ),
+			'after a full picture that stays' => array( $html( str_replace( array( 'WIDTH', 'INSIDE' ), array( 'alignfull', '' ), $fixed ) ) . $this->section(), 'shown' ),
+			'a level 2 on a picture'          => array( $html( str_replace( array( 'WIDTH', 'INSIDE' ), array( 'alignfull', '<h2>Words</h2>' ), $fixed ) ), 'for screen readers' ),
+			'a drawing above the level 2'     => array( $this->section( $html( '<div role="img" aria-label="Words"></div>' ) . $this->heading( 2 ) ), 'shown' ),
+			'after a spacer'                  => array( '<!-- wp:spacer {"height":"40px"} --><div style="height:40px" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->' . $this->section(), 'left out' ),
+			'after a script'                  => array( $html( '<script>let words;</script>' ) . $this->section(), 'left out' ),
+			'after a style'                   => array( $html( '<style>p { color: inherit; }</style>' ) . $this->section(), 'left out' ),
+			'after a stylesheet'              => array( $html( '<link rel="preload" as="style" href="https://example.com/a.css">' ) . $this->section(), 'left out' ),
 			'a section with the main heading' => array( $this->section(), 'left out' ),
 			'text above the heading in it'    => array( $this->section( $text . $this->heading() ), 'left out' ),
 			'after a part hidden on phones'   => array( $this->section( str_replace( 'wp:paragraph -->', 'wp:paragraph {"metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} -->', '<!-- wp:paragraph --><p>Words</p>' ) . '<!-- /wp:paragraph -->' . $this->heading() ), 'left out' ),

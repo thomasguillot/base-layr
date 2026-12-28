@@ -90,7 +90,9 @@ Times and curves are in `MOTION` in `bin/build-theme-json.py`, which writes them
 | Starts with a level 2 heading | Gets the class `screen-reader-text` and loses its link, if it is level 1 itself |
 | Has neither | Stays |
 
-In the first two cases the padding at the top of the group goes too. `base_layr_opening_heading_level()` finds the heading. A level 2 heading is that of the section when no picture, no other heading and at most 80 characters come before it, and when it is not in a list, such as the title of a post. The picture of a Cover block is behind the heading, so it does not count as before it. What is empty or hidden everywhere is skipped, and a heading hidden on some screen sizes does not count.
+In the first two cases the padding at the top of the group goes too. `base_layr_opening_heading_level()` finds the heading. A level 2 heading is that of the section when no picture, no other heading and at most 80 characters come before it, and when it is not in a list, such as the title of a post. The picture of a Cover block is behind the heading, so it does not count as before it. A heading hidden on some screen sizes does not count.
+
+Before the section only what shows nothing may come: something hidden everywhere, an empty paragraph, a Spacer block, a script, a style or a full-width block without text or a picture. Before any other element the title stays, also when the element is empty, because a script or a stylesheet can fill it.
 
 The template stays the same, also a changed one, one picked by hand or one of a child theme. In any other arrangement the title stays, because two main headings are better than none. `style.css` hides the title without the block library too, and takes away the gap below it.
 

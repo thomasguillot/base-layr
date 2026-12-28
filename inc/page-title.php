@@ -15,6 +15,10 @@ if ( ! function_exists( 'base_layr_opening_heading_level' ) ) :
 	 * A level 2 heading is that of the section when no picture, no other heading
 	 * and at most 80 characters come before it, and when it is not in a list.
 	 *
+	 * Of what is not full width, only a few things that show nothing may come before
+	 * the section. An element without text can still be filled by a script or a
+	 * stylesheet.
+	 *
 	 * @since Base Layr 1.1.0
 	 *
 	 * @param string $content Markup of the Content block.
@@ -61,14 +65,14 @@ if ( ! function_exists( 'base_layr_opening_heading_level' ) ) :
 				}
 				$is_full = (bool) $html->has_class( 'alignfull' );
 			}
+			if ( $tag && ! $is_full && $depth > $root && ! in_array( $tag, array( 'P', 'SCRIPT', 'STYLE', 'LINK' ), true ) && ! $html->has_class( 'wp-block-spacer' ) ) {
+				return 0;
+			}
 
-			$is_media = in_array( $tag, $media, true );
+			$is_media = in_array( $tag, $media, true ) || 'img' === $html->get_attribute( 'role' );
 			$text     = '#text' === $html->get_token_type() ? $html->get_modifiable_text() : '';
 			if ( ! $is_media && ! preg_match( '/\S/u', $text ) ) {
 				continue;
-			}
-			if ( ! $is_full ) {
-				return 0;
 			}
 			$is_shown = true;
 
