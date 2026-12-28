@@ -439,6 +439,45 @@ mark {
 	object-fit: cover;
 }
 
+:root .base-layr-dates {
+	grid-template-columns: repeat(auto-fit, minmax(min(9rem, 45%), 1fr));
+	row-gap: 0;
+}
+
+:root .base-layr-dates > .wp-block-group {
+	display: grid;
+	grid-row: span 6;
+	grid-template-rows: subgrid;
+	padding-block-end: var(--wp--preset--spacing--40);
+}
+
+.base-layr-dates .wp-block-heading {
+	align-self: end;
+	container-type: inline-size;
+}
+
+.base-layr-dates .wp-block-heading strong {
+	display: block;
+	margin-inline-start: -0.04em;
+	font-size: min(76cqi, 30rem);
+	font-weight: inherit;
+	letter-spacing: -0.06em;
+	line-height: 0.9;
+}
+
+.base-layr-dates .wp-block-heading:dir(rtl) strong {
+	margin-inline-start: 0.02em;
+}
+
+.base-layr-dates s {
+	color: var(--wp--preset--color--muted-foreground);
+	text-decoration: none;
+}
+
+.base-layr-dates :is(s strong, strong s) {
+	text-decoration: line-through 0.05em var(--wp--preset--color--foreground);
+}
+
 .base-layr-timeline > .wp-block-columns {
 	position: relative;
 	margin-block: 0;

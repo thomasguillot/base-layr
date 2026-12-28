@@ -14,7 +14,7 @@ from typing import NamedTuple
 from block_markup import (
     BETWEEN, CENTER, FLOW, ROW, SIDES, STACK,
     bullet_list, button, buttons, class_names, column, columns, details, grid_layout, group, heading, icon, if_block_registered, image, logo_array, logo_gallery,
-    media_text, narrow_layout, opening, paragraph, php_json, php_number, php_text, quote, self_closing, separator, spacing, table, translated, with_php_values, woocommerce_block,
+    media_text, narrow_layout, opening, paragraph, php_json, php_number, php_string, php_text, quote, self_closing, separator, spacing, table, translated, with_php_values, woocommerce_block,
 )
 
 
@@ -715,6 +715,36 @@ def page_work():
                       cta("Yours could be the next one", "Tell us where it is and what you would like to change. The first visit is free.", ("Start a project", "How we work"))])
 
 
+def event_date(date, time, tickets=None):
+    """A date reads as one sentence. The bold part of it is the large number, and a crossed out one is over."""
+    words = "<?php /* translators: The strong tag holds the large number: the day in one or two digits. */ echo wp_kses_data( __( %s, 'base-layr' ) ); ?>" % php_string(date)
+    link = paragraph('<a href="#">%s</a>' % translated(tickets), raw=True) if tickets else paragraph("Sold out")
+    return group([heading(2, words, size="base", raw=True), paragraph(time), link], layout=STACK, gap=spacing("20"))
+
+
+def page_event():
+    dates = [
+        ("Friday, March <strong><s>12</s></strong>", "2 PM to 6 PM"),
+        ("Saturday, March <strong>13</strong>", "10 AM to 4 PM", "Tickets for Saturday, March 13"),
+        ("Sunday, March <strong>14</strong>", "10 AM to 4 PM", "Tickets for Sunday, March 14"),
+        ("Friday, March <strong>19</strong>", "2 PM to 9 PM", "Tickets for Friday, March 19"),
+    ]
+    facts = [
+        ("Tickets", "[Price], or [price] for children. [Until when people can return a ticket, and how.]"),
+        ("What to expect", "Doors open at [time]. Stay for ten minutes or until we close. There is [coffee, music, a table for children]."),
+        ("Getting here", "[Street and number], near [stop or parking]. The way in is [without steps]. Questions? Call [phone number]."),
+    ]
+    return full_page("event", "Event Page", "A page for one event: every date is a very large number with its time and its tickets. Duplicate a date, or delete one. A date that is sold out or over is crossed out.",
+                     "event, dates, tickets, theater, concert, workshop, market, open day",
+                     [section([
+                         group([heading(1, "Open Workshop", size="display-lg"), paragraph("Come in, look around and try a tool. [Place and town]", size="lg")],
+                               align="wide", layout={"type": "flex", "flexWrap": "wrap", "justifyContent": "space-between", "verticalAlignment": "bottom"}, gap=spacing("30")),
+                         group([event_date(*date) for date in dates], "base-layr-dates", align="wide", layout={"type": "grid", "minimumColumnWidth": "9rem"}),
+                         paragraph("Bring something that is broken. We look at it together, and some of it goes home mended.", align="wide", size="display-sm", weight="600"),
+                         columns([column([heading(2, title, size="base"), paragraph(text)], gap=spacing("10")) for title, text in facts], align="wide", gap=spacing("50")),
+                     ])])
+
+
 def shop_product_hero(home=False):
     """On a home page, one button leads to the product, where people buy it."""
     view_product = "<!-- wp:read-more {\"content\":<?php echo serialize_block_attributes( __( 'View product', 'base-layr' ) ); ?>,\"className\":\"wp-element-button\"} /-->"
@@ -1008,6 +1038,7 @@ PATTERNS = [
     page_work,
     page_pricing,
     page_contact,
+    page_event,
     shop_product_hero,
     shop_featured,
     shop_new_arrivals,

@@ -37,8 +37,11 @@ A new page opens the window **Choose a pattern**. Click a page to start from it.
 | Work Page | Three projects with large pictures, a quote, a picture beside text and a call to action |
 | Pricing Page | Plans, a comparison, questions and a call to action |
 | Contact Page | Contact details, questions and a newsletter |
+| Event Page | One event with every date as a very large number, its time and its tickets, and what a visitor needs to know |
 
 Services Page and Work Page hold gray drawings. [Put your pictures in their place](pictures.md#put-your-picture-in).
+
+Event Page suits a play, a workshop, a market or an open day. [Change its dates](event-page.md) for yours.
 
 Each of these pages brings the main heading of the page, so [no page title shows above it](../guides/page-title.md). Home Page makes a good [front page](../getting-started/front-page.md).
 

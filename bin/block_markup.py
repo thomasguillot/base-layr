@@ -123,13 +123,14 @@ def paragraph(text, class_name="", raw=False, **options):
     return "%s\n<p%s>%s</p>\n<!-- /wp:paragraph -->" % (opening("paragraph", block.attributes), block.html(), text if raw else translated(text))
 
 
-def heading(level, text, class_name="", href=None, **options):
+def heading(level, text, class_name="", href=None, raw=False, **options):
     """With an address the text is a link, in the color of the text around it."""
     if href:
         options["style"] = {"elements": {"link": {"color": {"text": "var:preset|color|foreground"}}}}
     block = BlockStyle("wp-block-heading", class_name, **options)
     attributes = {"level": level, **block.attributes} if level != 2 else block.attributes
-    words = '<a href="%s">%s</a>' % (href, translated(text)) if href else translated(text)
+    words = text if raw else translated(text)
+    words = '<a href="%s">%s</a>' % (href, words) if href else words
     return "%s\n<h%d%s>%s</h%d>\n<!-- /wp:heading -->" % (opening("heading", attributes), level, block.html(), words, level)
 
 

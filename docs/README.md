@@ -30,6 +30,7 @@ How to set up, build and change a site with Base Layr.
 - [Openings](patterns/openings.md)
 - [What you offer](patterns/offer.md)
 - [Pictures and posts](patterns/pictures.md)
+- [Dates of an event](patterns/event-page.md)
 - [Why to trust you](patterns/trust.md)
 - [Contact and sign-up](patterns/contact.md)
 
