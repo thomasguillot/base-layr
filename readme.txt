@@ -73,7 +73,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * The button of Latest Posts finds the page of your posts by itself, and does not show while there is none.
 * A shop has six home pages to start from: Shop Home Page, which leads with one product and a button to its page, and Story, Index, Letter, Price List and Newest Largest.
 * Category Grid fills its row when your shop has fewer than four categories.
-* While WooCommerce is turned off, shop sections on your pages do not show, instead of showing the title of the page as a product.
+* While WooCommerce is turned off, shop sections on your pages do not show, instead of showing the title of the page as a product. What you added to them yourself stays.
 * Shop patterns are listed under Base Layr Shop only, no longer under Base Layr too.
 * A page that starts with a full-width section with a heading of its own shows no page title above it. This changes pages you already have too.
 * The page title lines up with a full-width section below it.

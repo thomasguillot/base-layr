@@ -113,13 +113,16 @@ Where the title does show above a full-width section, `style.css` gives it the w
 | --- | --- |
 | `inc/woocommerce.php` | Loaded with WooCommerce: theme support, the stylesheets, the templates for the account page and for a shop used as the homepage, hiding of empty shop sections, and a few additions to the account pages |
 | `inc/no-woocommerce.php` | Loaded without it: takes the shop patterns and templates out, apart from templates the site owner edited, and the shop sections and lists of products out of saved pages |
+| `inc/shop-sections.php` | Always loaded: tells a shop section as the pattern made it from one that the site owner changed |
 | `assets/css/woocommerce.css` | Account and cart links in the header, mini cart, notices and product blocks. On every page |
 | `assets/css/woocommerce-checkout.css` | Cart, checkout and order confirmation. On those pages only |
 | `assets/css/woocommerce-account.css` | The account, and the forms, tables and addresses WooCommerce prints there and on order pages. On the account, cart and checkout pages, and where an order can be tracked |
 
 `templates/single-product.html` names the header and footer itself. WooCommerce wraps the rest of that template in a group, and the header has to stay outside it to stick to the top. In `patterns/hidden-single-product.php` the thumbnails come before the large picture. The other way around, the Tab key goes in circles between the two.
 
-The sections of the shop patterns that need something from the shop carry the class `base-layr-shop-section`. `inc/woocommerce.php` leaves such a section out while there is nothing for it. A section in which the site owner replaced the shop block, or added a block, always shows. The sentences of `shop-home-letter.php` work the same way. Without WooCommerce, `inc/no-woocommerce.php` leaves out every section with that class or `base-layr-shop-heading`, apart from an h1 in it. A section of a shop pattern that is always there with WooCommerce, but means nothing without it, has the class too.
+The sections of the shop patterns that need something from the shop carry the class `base-layr-shop-section`. `inc/woocommerce.php` leaves such a section out while there is nothing for it. A section in which the site owner replaced the shop block, or added a block, always shows. The sentences of `shop-home-letter.php` work the same way. Without WooCommerce, `inc/no-woocommerce.php` leaves out every such section that the site owner did not change, apart from an h1 in it. In a changed one only the blocks with products, categories and reviews go. A section of a shop pattern that is always there with WooCommerce, but means nothing without it, has the class too.
+
+A group with the class `base-layr-shop-heading` and buttons with the class `base-layr-shop-link` also go without WooCommerce, when they still lead to the shop page and stand beside a list that is gone. In a changed sentence of a letter the words of the theme before the list go. They are repeated in `base_layr_mark_words_about_shop()`, so change them in both places.
 
 Shop Home Page, Price List knows the categories of the moment it was added. Its last list has every product outside of them. The query says so twice, because WordPress reads `taxQuery` on the site, and the editor of WooCommerce passes `product_cat_exclude` on to the REST API.
 

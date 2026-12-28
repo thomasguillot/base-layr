@@ -997,7 +997,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		};
 		$sentence = $group( $words( 'What people buy most:' ) . $list, 'base-layr-letter-line base-layr-shop-section' );
 
-		$latest = $group( $this->heading( 2 ), 'base-layr-shop-heading' ) . $list;
+		$latest = $group( $this->heading( 2 ) . $this->button_to( home_url( '/' ) ), 'base-layr-shop-heading' ) . $list;
 
 		$html = $this->assert_title( 'left out', $this->page_with( $group( $this->heading() . $words( 'Owner' ) . $sentence . $terms . $latest, 'letter' ) ) );
 		$this->assertStringNotContainsString( 'base-layr-shop-heading', $html );
@@ -1011,5 +1011,96 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		$html = $this->assert_title( 'left out', $this->page_with( $hero ) );
 		$this->assertSame( 1, substr_count( $html, '<h1' ) );
 		$this->assertStringNotContainsString( 'Buy it now', $html );
+	}
+
+	/**
+	 * The markup of a button.
+	 *
+	 * @param string $url        Address.
+	 * @param string $class_name Class of the block around it.
+	 * @return string
+	 */
+	private function button_to( $url, $class_name = '' ) {
+		return '<!-- wp:buttons {"className":"' . $class_name . '"} --><div class="wp-block-buttons ' . $class_name . '"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="' . $url . '">See all products</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
+	}
+
+	/**
+	 * Data for test_the_words_of_the_owner_stay_without_a_shop().
+	 *
+	 * @return array[]
+	 */
+	public function data_sections_without_a_shop() {
+		$group   = static function ( $inside, $class_name ) {
+			return '<!-- wp:group {"className":"' . $class_name . '"} --><div class="wp-block-group ' . $class_name . '">' . $inside . '</div><!-- /wp:group -->';
+		};
+		$text    = static function ( $words ) {
+			return "<!-- wp:paragraph --><p>$words</p><!-- /wp:paragraph -->";
+		};
+		$list    = static function ( $collection = '' ) {
+			$attributes = $collection ? ' {"collection":"woocommerce/product-collection/' . $collection . '"}' : '';
+			return "<!-- wp:woocommerce/product-collection$attributes -->" . '<div class="wp-block-woocommerce-product-collection"><!-- wp:post-title {"level":3} /--></div><!-- /wp:woocommerce/product-collection -->';
+		};
+		$title   = $this->heading( 2 );
+		$own     = $text( 'Owner' );
+		$picture = '<!-- wp:image --><figure class="wp-block-image"><img src="https://example.com/oak.jpg" alt="Oak"/></figure><!-- /wp:image -->';
+		$link    = $this->button_to( '/the-shop/' );
+		$heading = $group( $title . $link, 'base-layr-shop-heading' );
+		$letter  = 'base-layr-letter-line base-layr-shop-section';
+		$hero    = '<!-- wp:woocommerce/single-product {"productId":5} --><div class="wp-block-woocommerce-single-product"><!-- wp:post-title {"level":1,"isLink":true} /-->' . $text( 'Buy it now' ) . '</div><!-- /wp:woocommerce/single-product -->';
+
+		return array(
+			'products replaced'             => array( $group( $title . $text( 'Intro' ) . $title . $own . $picture, 'base-layr-shop-section' ), array( 'Words', 'Owner', 'oak.jpg' ), array() ),
+			'a paragraph beside products'   => array( $group( $title . $text( 'Intro' ) . $list( 'featured' ) . $own, 'base-layr-shop-section' ), array( 'Words', 'Intro', 'Owner' ), array( '<h3' ) ),
+			'a section as it was'           => array( $group( $title . $text( 'Intro' ) . $list( 'featured' ), 'base-layr-shop-section' ), array(), array( 'Words', 'Intro', '<h3' ) ),
+			'the list below a letter'       => array( $group( $heading . $list(), 'base-layr-shop-section' ), array(), array( 'Words', 'See all products', '<h3' ) ),
+			'a paragraph below a heading'   => array( $group( $heading . $list( 'best-sellers' ) . $own, 'base-layr-shop-section' ), array( 'Owner' ), array( 'Words', 'See all products', '<h3' ) ),
+			'a heading without a list'      => array( $group( $heading . $own, 'more' ), array( 'Words', 'See all products', 'Owner' ), array() ),
+			'a heading with another button' => array( $group( $group( $title . $this->button_to( '/visit/' ), 'base-layr-shop-heading' ) . $list(), 'more' ), array( 'Words', 'See all products' ), array( '<h3' ) ),
+			'a heading without its button'  => array( $group( $group( $title, 'base-layr-shop-heading' ) . $list(), 'more' ), array( 'Words' ), array( '<h3' ) ),
+			'a heading with a paragraph'    => array( $group( $group( $title . $link . $own, 'base-layr-shop-heading' ) . $list(), 'more' ), array( 'Words', 'Owner' ), array( '<h3' ) ),
+			'a button below a list'         => array( $group( $group( $list(), 'columns' ) . $this->button_to( '/the-shop/', 'base-layr-shop-link' ) . $own, 'more' ), array( 'Owner' ), array( 'See all products', '<h3' ) ),
+			'a sentence of a letter'        => array( $group( $text( 'What people buy most:' ) . $list( 'best-sellers' ), $letter ), array(), array( 'What people', '<h3' ) ),
+			'a sentence with more words'    => array( $group( $text( 'What people buy most:' ) . $list( 'best-sellers' ) . $own, $letter ), array( 'Owner' ), array( 'What people', '<h3' ) ),
+			'a hero with more words'        => array( $group( $hero . $own, 'base-layr-shop-section' ), array( '<h1', 'Owner' ), array( 'Buy it now' ) ),
+		);
+	}
+
+	/**
+	 * Only what the theme says about the shop goes with the shop.
+	 *
+	 * @group no-shop
+	 * @dataProvider data_sections_without_a_shop
+	 *
+	 * @param string   $saved Saved markup.
+	 * @param string[] $stays What shows.
+	 * @param string[] $goes  What does not show.
+	 */
+	public function test_the_words_of_the_owner_stay_without_a_shop( $saved, $stays, $goes ) {
+		$this->set_permalink_structure( '/%postname%/' );
+		update_option( 'woocommerce_shop_page_id', $this->create_page( 'the-shop' ) );
+		$this->go_to( get_permalink( $this->page_with( $saved ) ) );
+		the_post();
+		$html = do_blocks( $saved );
+
+		foreach ( $stays as $words ) {
+			$this->assertStringContainsString( $words, $html );
+		}
+		foreach ( $goes as $words ) {
+			$this->assertStringNotContainsString( $words, $html );
+		}
+	}
+
+	/**
+	 * Without the shop its pattern cannot be read, so the theme knows the start of
+	 * each sentence by heart.
+	 */
+	public function test_the_sentences_of_a_letter_start_with_known_words() {
+		$letter = file_get_contents( get_theme_file_path( 'patterns/shop-home-letter.php' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$code   = file_get_contents( get_theme_file_path( 'inc/no-woocommerce.php' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		preg_match_all( "#base-layr-letter-line[^\"]*\">.*?esc_html_e\( ('[^']+'), 'base-layr' \)#s", $letter, $starts );
+		$this->assertCount( 3, $starts[1] );
+		foreach ( $starts[1] as $start ) {
+			$this->assertStringContainsString( "__( $start, 'base-layr' )", $code );
+		}
 	}
 }

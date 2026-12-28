@@ -221,6 +221,7 @@ add_filter( 'render_block_core/button', 'base_layr_link_to_posts' );
 
 require get_parent_theme_file_path( 'inc/page-title.php' );
 require get_parent_theme_file_path( 'inc/search.php' );
+require get_parent_theme_file_path( 'inc/shop-sections.php' );
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require get_parent_theme_file_path( 'inc/woocommerce.php' );
