@@ -10,7 +10,7 @@
  * Description: A front page for a store with many products: a welcome, the categories and the newest products, then best sellers, reviews and a sale once your shop has them.
  *
  * @package Base_Layr
- * @since Base Layr 1.0.0
+ * @since Base Layr 1.1.0
  */
 
 $base_layr_categories = base_layr_top_category_ids();

@@ -25,7 +25,7 @@ class Pattern(NamedTuple):
     setup: str
 
 
-def pattern(slug, title, description, categories, keywords, body, width=1280, setup="", page=False):
+def pattern(slug, title, description, categories, keywords, body, width=1280, setup="", page=False, since="1.0.0"):
     """A pattern file. The setup is PHP that runs before the markup."""
     return Pattern(slug, """<?php
 /**
@@ -37,14 +37,14 @@ def pattern(slug, title, description, categories, keywords, body, width=1280, se
  * Description: %s
  *
  * @package Base_Layr
- * @since Base Layr 1.0.0
+ * @since Base Layr %s
  */
 
 %s?>
 %s
 """ % (title, slug, ", ".join(categories), keywords,
        " * Block Types: core/post-content\n * Post Types: page\n" if page else "",
-       width, description, setup + "\n\n" if setup else "", body), body, setup)
+       width, description, since, setup + "\n\n" if setup else "", body), body, setup)
 
 
 def section_pattern(slug, title, description, categories, keywords, body, **options):
@@ -508,7 +508,7 @@ def cta():
 def full_page(slug, title, description, keywords, sections):
     return section_pattern("page-" + slug, title, description, [], keywords + ", full page",
                            "\n\n".join(section.body for section in sections),
-                           setup="\n\n".join(section.setup for section in sections if section.setup), page=True)
+                           setup="\n\n".join(section.setup for section in sections if section.setup), page=True, since="1.1.0")
 
 
 def page_home():
@@ -678,7 +678,7 @@ def shop_home_categories():
     return shop_pattern("home-categories", "Shop Home Page, Categories", "A front page for a store with many products: a welcome, the categories and the newest products, then best sellers, reviews and a sale once your shop has them.",
                         "shop, store, home, front page, landing, categories, full page",
                         "\n\n".join([opening_section] + [section.body for section in sections]),
-                        setup="\n\n".join(section.setup for section in sections if section.setup), page=True)
+                        setup="\n\n".join(section.setup for section in sections if section.setup), page=True, since="1.1.0")
 
 
 PATTERNS = [

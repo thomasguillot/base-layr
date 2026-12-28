@@ -10,7 +10,7 @@
  * Description: A front page: a hero, customer logos, features, a quote, numbers and a closing call to action. Its heading is the title of the page.
  *
  * @package Base_Layr
- * @since Base Layr 1.0.0
+ * @since Base Layr 1.1.0
  */
 
 $base_layr_logos = array(

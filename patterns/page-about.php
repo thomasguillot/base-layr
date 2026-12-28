@@ -10,7 +10,7 @@
  * Description: A page about your company: the team, numbers, what customers say and a closing call to action.
  *
  * @package Base_Layr
- * @since Base Layr 1.0.0
+ * @since Base Layr 1.1.0
  */
 
 ?>

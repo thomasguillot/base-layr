@@ -10,7 +10,7 @@
  * Description: A page to get in touch: contact details, common questions and a newsletter sign-up.
  *
  * @package Base_Layr
- * @since Base Layr 1.0.0
+ * @since Base Layr 1.1.0
  */
 
 ?>

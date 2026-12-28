@@ -67,12 +67,14 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 == Changelog ==
 
-= 1.0.2 =
+= 1.1.0 =
 * A new page offers four full pages to start from: Home Page, About Page, Pricing Page and Contact Page.
 * A shop has a second home page to start from, Shop Home Page, Categories, which leads with the categories.
 * A page that starts with a full-width section with a heading of its own shows no page title above it. This changes pages you already have too.
 * The page title lines up with a full-width section below it.
 * With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos.
+
+= 1.0.2 =
 * Seven palettes instead of 24: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. The other grays are gone, Red is new and Rose is a pink now. A site that uses an earlier palette keeps its colors.
 * The search in the header is an icon that opens a search box, with results while you type. The Search block has a new style for it, Icon. Header with a Button has the icon too.
 * The small-screen menu hides its search field while the header has the search icon. Headers and menus you have saved stay as they are, with their search field.

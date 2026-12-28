@@ -10,7 +10,7 @@
  * Description: A page for your plans: pricing cards, a comparison table, questions and a closing call to action.
  *
  * @package Base_Layr
- * @since Base Layr 1.0.0
+ * @since Base Layr 1.1.0
  */
 
 ?>
