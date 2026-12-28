@@ -92,8 +92,8 @@ function base_layr_demo_content( $path, $urls = array(), $images = array() ) {
 }
 
 /**
- * Returns what the demo says in the Event Page pattern: a workshop on the second
- * Friday of each of the next four months, the first of them full.
+ * Returns what the demo says in the Event Page pattern: a workshop on the next
+ * four second Fridays, the first of them full.
  *
  * @param string $contact Contact page URL.
  * @return array Texts of the pattern and their replacements.
@@ -216,6 +216,12 @@ if ( $avatar_plugin ) {
 	}
 }
 
+// WordPress leaves a draft of a privacy page, which WooCommerce links to. It becomes the demo's.
+$draft = get_page_by_path( 'privacy-policy' );
+if ( $draft && ! base_layr_demo_find( 'page', 'page-privacy-policy' ) ) {
+	update_post_meta( $draft->ID, BASE_LAYR_DEMO_META, 'page-privacy-policy' );
+}
+
 $pages = array();
 $urls  = array();
 foreach ( $data['pages'] as $slug => $title ) {
@@ -250,6 +256,7 @@ foreach ( $pages as $slug => $id ) {
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $pages['home'] );
 update_option( 'page_for_posts', $pages['blog'] );
+update_option( 'wp_page_for_privacy_policy', $pages['privacy-policy'] );
 
 $posts = array();
 foreach ( $data['posts'] as $slug => $post ) {

@@ -10,7 +10,7 @@ add_filter(
 	'get_avatar_data',
 	static function ( $args ) {
 		if ( ! empty( $args['url'] ) && str_contains( $args['url'], 'gravatar.com' ) ) {
-			$args['url'] = get_theme_file_uri( 'demo/media/avatars/visitor.svg' );
+			$args['url'] = content_url( 'themes/base-layr/demo/media/avatars/visitor.svg' );
 		}
 		return $args;
 	},

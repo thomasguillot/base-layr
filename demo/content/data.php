@@ -37,14 +37,15 @@ return array(
 		'lena'  => array( 'Lena', 'Ortiz', 'Content strategist at Base Layr.' ),
 	),
 	'pages'    => array(
-		'home'      => 'Home',
-		'work'      => 'Work',
-		'services'  => 'Services',
-		'pricing'   => 'Pricing',
-		'about'     => 'About',
-		'workshops' => 'Workshops',
-		'blog'      => 'Blog',
-		'contact'   => 'Contact',
+		'home'           => 'Home',
+		'work'           => 'Work',
+		'services'       => 'Services',
+		'pricing'        => 'Pricing',
+		'about'          => 'About',
+		'workshops'      => 'Workshops',
+		'blog'           => 'Blog',
+		'contact'        => 'Contact',
+		'privacy-policy' => 'Privacy',
 	),
 	// Top-level pages, each with the pages of its submenu.
 	'menu'     => array(
@@ -130,7 +131,7 @@ return array(
 		),
 	),
 	'comments' => array(
-		'outline-1' => array( 'write-the-page-outline-first', '', 'Sam Keller', '2026-12-09 12:20:00', 'We tried this on our volunteer signup page and found we had never said what the shifts were. Thank you.' ),
+		'outline-1' => array( 'write-the-page-outline-first', '', 'Sam Ostrander', '2026-12-09 12:20:00', 'We tried this on our volunteer signup page and found we had never said what the shifts were. Thank you.' ),
 		'outline-2' => array( 'write-the-page-outline-first', 'outline-1', 'lena', '2026-12-09 15:05:00', 'That is a very common one. The thing everyone inside knows is often the thing that is missing.' ),
 		'outline-3' => array( 'write-the-page-outline-first', '', 'Joanne Pratt', '2026-12-14 08:40:00', 'Who should write the outline when three departments share a page?' ),
 		'alt-1'     => array( 'alt-text-that-helps', '', 'Theo Brandt', '2026-11-13 17:10:00', 'The poster example is us. We are going through our events page this week.' ),

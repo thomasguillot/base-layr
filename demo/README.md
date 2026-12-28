@@ -12,7 +12,7 @@ docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/theme
 
 The first command is for setting the site up. To seed again, run only the second: on a site with the shop, the first would deactivate WooCommerce.
 
-The seed also puts two files in `wp-content/mu-plugins/`: [`static-export-switch.php`](static-export-switch.php), for the [static copy](#static-copy), and [`demo-site.php`](demo-site.php). The second shows a drawing in place of every Gravatar, so that no page loads anything from another server. It also keeps WooCommerce from scaling images: the demo images have one size each, because scaling them is the slowest part of a start in Playground.
+The seed also puts two files in `wp-content/mu-plugins/`: [`static-export-switch.php`](static-export-switch.php), for the [static copy](#static-copy), and [`demo-site.php`](demo-site.php). The second shows a drawing in place of every Gravatar, so that no page of the site asks Gravatar for one. It also keeps WooCommerce from scaling images: the demo images have one size each, because scaling them is the slowest part of a start in Playground.
 
 Running the seed again restores the demo content and creates no duplicates. It overwrites edits made in wp-admin to the items it created, so make lasting changes in the files here.
 
@@ -62,7 +62,7 @@ The seed activates it, imports the photos and assigns them. Without the plugin, 
 ## What the site contains
 
 - Title, tagline, `/%postname%/` permalinks and six posts per page, so the blog has two pages.
-- Pages: Home (front page), Work, Services, Pricing, About, Workshops, Contact and Blog (posts page). Workshops is below About in the menu.
+- Pages: Home (front page), Work, Services, Pricing, About, Workshops, Contact, Privacy and Blog (posts page). Workshops is below About in the menu.
 - With the shop, six pages from the Shop Home Page patterns, below Shop in the menu.
 - 8 posts in 4 categories, with tags, excerpts and featured images.
 - 3 authors with photos: Dana Okafor, Miles Harding and Lena Ortiz.
@@ -92,7 +92,7 @@ Latest Posts on the homepage, Workshops and the shop pages from patterns are rea
 
 ## Dates
 
-The dates in the content files are of 2026. The seed moves those of posts, comments, products and reviews forward by whole weeks, so that the newest is recent and every weekday stays. The workshop dates are the second Friday of each of the next four months, and the price list shows the current month.
+The dates in the content files are of 2026. The seed moves those of posts, comments, products and reviews forward by whole weeks, so that the newest is recent and every weekday stays. The workshop dates are the next four second Fridays, and the price list shows the current month.
 
 ## Images
 
