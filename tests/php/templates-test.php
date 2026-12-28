@@ -951,7 +951,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	/**
 	 * A picture in a pattern is a file of the theme, so a page loads nothing from another server.
 	 *
-	 * Version 1.1.0 had drawings. Pages made with it hold their addresses, so they have to stay.
+	 * The first release of 1.1.0 had drawings. Pages made with it point to them, so they have to stay.
 	 */
 	public function test_pictures_in_patterns_are_files_of_the_theme() {
 		$pictures = array();

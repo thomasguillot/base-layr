@@ -3,8 +3,8 @@
  * Renders the placeholder pictures in assets/pictures/ from the scenes in scenes.mjs.
  *
  * Each file holds two scenes, one by day and one by evening. The day shows on
- * white and the evening on the background of the style Dark: see "Pictures" in
- * docs/developers/structure.md.
+ * white and the evening on the background of the style Dark: see "Pictures in
+ * patterns" in docs/developers/structure.md.
  *
  * Needs the Chromium of Playwright, a graphics card and avifenc of libavif.
  *
@@ -24,8 +24,6 @@ import { scenes } from './scenes.mjs';
 const here = import.meta.dirname;
 const root = path.join( here, '../..' );
 const quick = process.argv.includes( '--quick' );
-const work = fs.mkdtempSync( path.join( os.tmpdir(), 'base-layr-pictures-' ) );
-const target = quick ? work : path.join( root, 'assets/pictures' );
 
 // Exposure by day and by evening, grain, and the largest file in bytes.
 const settings = {
@@ -43,11 +41,14 @@ const DARK = 10 / 255;
 const asked = process.argv.slice( 2 ).filter( ( name ) => name !== '--quick' );
 const names = asked.length ? asked : Object.keys( settings );
 for ( const name of names ) {
-	if ( ! settings[ name ] ) {
+	if ( ! Object.hasOwn( settings, name ) ) {
 		console.error( `No scene called ${ name }.` );
 		process.exit( 1 );
 	}
 }
+
+const work = fs.mkdtempSync( path.join( os.tmpdir(), 'base-layr-pictures-' ) );
+const target = quick ? work : path.join( root, 'assets/pictures' );
 
 const defaults = {
 	'#define EPS': '#define EPS .0008',

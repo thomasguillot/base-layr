@@ -106,7 +106,7 @@ node bin/pictures/render.mjs boxes
 
 The words in a picture are part of it and cannot be translated, so keep them few.
 
-The SVG files in the same folder are the drawings of version 1.1.0. No pattern uses them, but pages made with that version hold their addresses, so they stay.
+The SVG files in the same folder are the drawings of the first release of 1.1.0, before these pictures replaced them. No pattern uses them, but pages made with that release point to them, so they stay.
 
 ## Latest Posts
 

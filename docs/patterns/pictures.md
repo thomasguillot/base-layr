@@ -46,4 +46,4 @@ Without any posts, the section says that new ones will show there.
 
    <!-- site: Shot name="pictures-5" alt="A placeholder picture selected in the editor, with Replace in the toolbar" -->
 
-The picture is cropped to the shape of the placeholder. One that you leave in is described as a placeholder to people who use a screen reader, so replace all of them before you publish.
+The picture is cropped to the shape of the placeholder. One that you leave in is described as a placeholder to people who use a screen reader, so replace all of them before you publish. Do not choose **Upload to Media Library** for a placeholder: the copy no longer follows light and dark on a colored section.
