@@ -475,7 +475,7 @@ mark {
 }
 
 .base-layr-dates :is(s strong, strong s) {
-	text-decoration: line-through 0.05em var(--wp--preset--color--foreground);
+	text-decoration: line-through 0.05em;
 }
 
 .base-layr-timeline > .wp-block-columns {
