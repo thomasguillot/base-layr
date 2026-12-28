@@ -17,8 +17,8 @@
 <!-- wp:group {"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"verticalAlignment":"bottom","align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-bottom alignwide"><!-- wp:column {"verticalAlignment":"bottom","width":"58%"} -->
-<div class="wp-block-column is-vertically-aligned-bottom" style="flex-basis:58%"><!-- wp:heading {"fontSize":"display-sm"} -->
-<h2 class="wp-block-heading has-display-sm-font-size"><?php esc_html_e( 'The people who pick up the phone', 'base-layr' ); ?></h2>
+<div class="wp-block-column is-vertically-aligned-bottom" style="flex-basis:58%"><!-- wp:heading {"level":1,"fontSize":"display-sm"} -->
+<h1 class="wp-block-heading has-display-sm-font-size"><?php esc_html_e( 'The people who pick up the phone', 'base-layr' ); ?></h1>
 <!-- /wp:heading --></div>
 <!-- /wp:column -->
 
@@ -36,8 +36,8 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
-<h3 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Nadia Amari', 'base-layr' ); ?></h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"base"} -->
+<h2 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Nadia Amari', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
@@ -56,8 +56,8 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
-<h3 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Caleb Boyd', 'base-layr' ); ?></h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"base"} -->
+<h2 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Caleb Boyd', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
@@ -76,8 +76,8 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
-<h3 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Ines Moreau', 'base-layr' ); ?></h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"base"} -->
+<h2 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Ines Moreau', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
@@ -96,8 +96,8 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
-<h3 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Owen Tate', 'base-layr' ); ?></h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"base"} -->
+<h2 class="wp-block-heading has-base-font-size"><?php esc_html_e( 'Owen Tate', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->

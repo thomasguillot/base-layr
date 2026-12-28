@@ -24,7 +24,7 @@ A template is the layout around your content. The change shows everywhere the te
 | Search Results | What a search found |
 | Single Posts | A post, with its comments |
 | Pages | A page, with its title |
-| Page, No Title | A page with its own heading. [You pick this one](page-title.md) |
+| Page, No Title | A page with its own heading further down. [You pick this one](page-title.md) |
 | Page: 404 | An address that does not exist |
 
 With WooCommerce there are more:

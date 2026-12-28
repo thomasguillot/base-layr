@@ -35,6 +35,6 @@ A new page opens the window **Choose a pattern**. Click a page to start from it.
 | Pricing Page | Plans, a comparison, questions and a call to action |
 | Contact Page | Contact details, questions and a newsletter |
 
-Home Page brings the main heading of the page. Make it your [front page](../getting-started/front-page.md), or [hide the page title](../guides/page-title.md). The other three go under the page title.
+Each of these pages brings the main heading of the page, so [no page title shows above it](../guides/page-title.md). Home Page makes a good [front page](../getting-started/front-page.md).
 
-With WooCommerce the window offers [Shop Home Page and Shop Home Page, Categories](../shop/shop-front-page.md) too. Both bring the main heading of the page.
+With WooCommerce the window offers [Shop Home Page and Shop Home Page, Categories](../shop/shop-front-page.md) too. They bring the main heading of the page as well.

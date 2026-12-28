@@ -253,7 +253,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	 * These patterns open a page on a template without a title.
 	 */
 	public function test_patterns_that_open_a_page_bring_its_title() {
-		$openers = array( 'hero', 'hero-split', 'page-home' );
+		$openers = array( 'hero', 'hero-split', 'page-home', 'page-about', 'page-pricing', 'page-contact' );
 		if ( class_exists( 'WooCommerce' ) ) {
 			array_push( $openers, 'shop-product-hero', 'shop-home', 'shop-home-categories' );
 		}
@@ -266,18 +266,510 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * These pages are shown under their title, which is the level 1 heading.
+	 * A level left out sounds like a missing part to a screen reader.
 	 */
-	public function test_pages_under_a_title_carry_on_from_it() {
-		foreach ( array( 'page-about', 'page-pricing', 'page-contact' ) as $page ) {
-			$levels = $this->heading_levels( $this->with_patterns_and_parts( '<!-- wp:pattern {"slug":"base-layr/' . $page . '"} /-->' ) );
-			$this->assertNotContains( 1, $levels, $page );
-			$above = 1;
-			foreach ( $levels as $level ) {
+	public function test_full_pages_skip_no_heading_level() {
+		foreach ( array( 'page-home', 'page-about', 'page-pricing', 'page-contact' ) as $page ) {
+			$above = 0;
+			foreach ( $this->heading_levels( $this->with_patterns_and_parts( '<!-- wp:pattern {"slug":"base-layr/' . $page . '"} /-->' ) ) as $level ) {
 				$this->assertLessThanOrEqual( $above + 1, $level, $page );
 				$above = $level;
 			}
 		}
+	}
+
+	/**
+	 * The markup of a full-width section.
+	 *
+	 * @param string $inside     What it holds, or nothing for a level 1 heading.
+	 * @param string $attributes More attributes of the block, as JSON.
+	 * @return string
+	 */
+	private function section( $inside = '', $attributes = '' ) {
+		return '<!-- wp:group {"align":"full"' . $attributes . '} --><div class="wp-block-group alignfull">' . ( $inside ? $inside : $this->heading() ) . '</div><!-- /wp:group -->';
+	}
+
+	/**
+	 * The markup of a heading.
+	 *
+	 * @param int    $level      Level of the heading.
+	 * @param string $attributes More attributes of the block, as JSON.
+	 * @return string
+	 */
+	private function heading( $level = 1, $attributes = '' ) {
+		return sprintf( '<!-- wp:heading {"level":%1$d%2$s} --><h%1$d class="wp-block-heading">Words</h%1$d><!-- /wp:heading -->', $level, $attributes );
+	}
+
+	/**
+	 * Create a page.
+	 *
+	 * @param string $content Its content.
+	 * @param array  $more    More of the post.
+	 * @return int Page ID.
+	 */
+	private function page_with( $content, $more = array() ) {
+		return self::factory()->post->create(
+			$more + array(
+				'post_type'    => 'page',
+				'post_title'   => 'The page',
+				'post_content' => wp_slash( $content ),
+			)
+		);
+	}
+
+	/**
+	 * Save a template with a main group, the way the Site Editor does.
+	 *
+	 * @param string $slug   Slug.
+	 * @param string $inside What the main group holds.
+	 */
+	private function save_main( $slug, $inside ) {
+		$saved = get_block_template( get_stylesheet() . '//' . $slug );
+		if ( empty( $saved->wp_id ) ) {
+			$this->save_template( $slug );
+			$saved = get_block_template( get_stylesheet() . '//' . $slug );
+		}
+		wp_update_post(
+			array(
+				'ID'           => $saved->wp_id,
+				'post_content' => wp_slash( '<!-- wp:paragraph --><p>Sidebar</p><!-- /wp:paragraph --><!-- wp:group {"tagName":"main"} --><main class="wp-block-group">' . $inside . '</main><!-- /wp:group -->' ),
+			)
+		);
+	}
+
+	/**
+	 * Visit a page and return its markup.
+	 *
+	 * @param int|string $page Page ID, or an address.
+	 * @return string
+	 */
+	private function visited_markup( $page ) {
+		$this->visited_template( is_int( $page ) ? get_permalink( $page ) : $page );
+		return get_the_block_template_html();
+	}
+
+	/**
+	 * Check what becomes of the title of a page, and that it has a main heading.
+	 *
+	 * @param string     $title   Shown, left out, or for screen readers.
+	 * @param int|string $page    Page ID, or an address.
+	 * @param string     $message What is tested.
+	 * @return string Markup of the page.
+	 */
+	private function assert_title( $title, $page, $message = '' ) {
+		$html  = $this->visited_markup( $page );
+		$found = 'left out';
+		if ( preg_match( '#<h1([^>]*)>The page</h1>#', $html, $heading ) ) {
+			$found = str_contains( $heading[1], 'screen-reader-text' ) ? 'for screen readers' : 'shown';
+		}
+		$this->assertSame( $title, $found, $message );
+		$this->assertStringContainsString( '<h1', $html, $message );
+		$this->assertSame( 'shown' !== $title, str_contains( $html, 'padding-top:0 !important' ), $message );
+		return $html;
+	}
+
+	/**
+	 * Data for test_the_title_goes_above_a_section_with_a_heading_of_its_own().
+	 *
+	 * @return array[]
+	 */
+	public function data_content_and_its_title() {
+		$text   = '<!-- wp:paragraph --><p>Words</p><!-- /wp:paragraph -->';
+		$hidden = ',"metadata":{"blockVisibility":false}';
+		$phone  = ',"metadata":{"blockVisibility":{"viewport":{"mobile":false}}}';
+		$html   = static function ( $markup ) {
+			return '<!-- wp:html -->' . $markup . '<!-- /wp:html -->';
+		};
+
+		$cover = '<!-- wp:cover {"url":"https://example.com/a.png","align":"full"} --><div class="wp-block-cover alignfull"><img class="wp-block-cover__image-background" alt="" src="https://example.com/a.png" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim"></span><div class="wp-block-cover__inner-container">INSIDE</div></div><!-- /wp:cover -->';
+
+		return array(
+			'a section with the main heading' => array( $this->section(), 'left out' ),
+			'text above the heading in it'    => array( $this->section( $text . $this->heading() ), 'left out' ),
+			'after a part hidden on phones'   => array( $this->section( str_replace( 'wp:paragraph -->', 'wp:paragraph {"metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} -->', '<!-- wp:paragraph --><p>Words</p>' ) . '<!-- /wp:paragraph -->' . $this->heading() ), 'left out' ),
+			'a pattern reference'             => array( '<!-- wp:pattern {"slug":"base-layr/hero"} /-->', 'left out' ),
+			'after an empty paragraph'        => array( '<!-- wp:paragraph --><p></p><!-- /wp:paragraph -->' . $this->section(), 'left out' ),
+			'after a space that never breaks' => array( '<!-- wp:paragraph --><p>&nbsp;</p><!-- /wp:paragraph -->' . $this->section(), 'left out' ),
+			'after a comment'                 => array( $html( '<!-- Words -->' ) . $this->section(), 'left out' ),
+			'after a hidden group'            => array( $this->section( $text, $hidden ) . $this->section(), 'left out' ),
+			'after hidden markup'             => array( $html( '<div hidden><p>Words</p>Words</div>' ) . $this->section(), 'left out' ),
+			'after markup without a display'  => array( $html( '<div style="display: none">Words</div>' ) . $this->section(), 'left out' ),
+			'after a template element'        => array( $html( '<template><p>Words</p></template>' ) . $this->section(), 'left out' ),
+			'a section with a level 2'        => array( $this->section( $this->heading( 2 ) ), 'for screen readers' ),
+			'a badge above the level 2'       => array( $this->section( $text . $this->heading( 2 ) ), 'for screen readers' ),
+			'text above the level 2'          => array( $this->section( str_replace( 'Words', str_repeat( 'Words ', 20 ), $text ) . $this->heading( 2 ) ), 'shown' ),
+			'an image above the level 2'      => array( $this->section( $html( '<img src="a.png" alt="">' ) . $this->heading( 2 ) ), 'shown' ),
+			'a level 3 above the level 2'     => array( $this->section( $this->heading( 3 ) . $this->heading( 2 ) ), 'shown' ),
+			'a level 2 hidden on phones'      => array( $this->section( $this->heading( 2, $phone ) ), 'shown' ),
+			'a level 2 in a list'             => array( $this->section( $html( '<ul><li><h2>Words</h2></li></ul>' ) ), 'shown' ),
+			'a level 2 above a level 1'       => array( $this->section( $this->heading( 2 ) . $this->heading() ), 'left out' ),
+			'a level 2 outside a section'     => array( $this->heading( 2 ), 'shown' ),
+			'a level 2 in a later section'    => array( $this->section( $text ) . $this->section( $this->heading( 2 ) ), 'shown' ),
+			'a level 1 in a later section'    => array( $this->section( $this->heading( 2 ) ) . $this->section(), 'for screen readers' ),
+			'a cover with a level 2'          => array( str_replace( 'INSIDE', $this->heading( 2 ), $cover ), 'for screen readers' ),
+			'a cover without a heading'       => array( str_replace( 'INSIDE', $text, $cover ), 'shown' ),
+			'a full-width image'              => array( '<!-- wp:image {"align":"full"} --><figure class="wp-block-image alignfull"><img src="https://example.com/a.png" alt=""/></figure><!-- /wp:image -->', 'shown' ),
+			'the heading in a later section'  => array( $this->section( $text ) . $this->section(), 'shown' ),
+			'an empty heading'                => array( $this->section( '<!-- wp:heading {"level":1} --><h1 class="wp-block-heading"></h1><!-- /wp:heading -->' . $text ), 'shown' ),
+			'text before the section'         => array( $text . $this->section(), 'shown' ),
+			'loose text before the section'   => array( $html( 'Words' ) . $this->section(), 'shown' ),
+			'an image before the section'     => array( $html( '<img src="a.png" alt="">' ) . $this->section(), 'shown' ),
+			'a heading outside a section'     => array( $this->heading(), 'shown' ),
+			'a section of normal width'       => array( str_replace( array( '"align":"full"', ' alignfull' ), '', $this->section() ), 'shown' ),
+			'a hidden section'                => array( $this->section( '', $hidden ), 'shown' ),
+			'a section hidden on phones'      => array( $this->section( '', $phone ), 'shown' ),
+			'a heading hidden on phones'      => array( $this->section( $this->heading( 1, $phone ) ), 'shown' ),
+			'a heading in hidden markup'      => array( $this->section( $html( '<div hidden><h1>Words</h1></div>' ) ), 'shown' ),
+			'a list of posts without results' => array( $this->section( '<!-- wp:query {"query":{"perPage":1,"postType":"post","search":"nothing","inherit":false}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title {"level":1} /--><!-- /wp:post-template --></div><!-- /wp:query -->' ), 'shown' ),
+			'plain text'                      => array( $text, 'shown' ),
+			'nothing'                         => array( '', 'shown' ),
+		);
+	}
+
+	/**
+	 * A page needs one level 1 heading, and shows one title: its own, or that of the section.
+	 *
+	 * @dataProvider data_content_and_its_title
+	 *
+	 * @param string $content Content of a page.
+	 * @param string $title   What becomes of its title.
+	 */
+	public function test_the_title_goes_above_a_section_with_a_heading_of_its_own( $content, $title ) {
+		$this->assert_title( $title, $this->page_with( $content ) );
+		$this->assertStringEndsWith( '//page', $GLOBALS['_wp_current_template_id'] );
+	}
+
+	/**
+	 * The patterns of the theme, as a page saves them.
+	 */
+	public function test_pages_made_of_the_patterns_show_one_main_heading() {
+		$patterns = array(
+			'page-home'    => 'left out',
+			'page-about'   => 'left out',
+			'page-pricing' => 'left out',
+			'page-contact' => 'left out',
+			'team'         => 'for screen readers',
+			'pricing'      => 'for screen readers',
+			'contact'      => 'for screen readers',
+			'stats'        => 'for screen readers',
+			'faq'          => 'for screen readers',
+			'logo-cloud'   => 'shown',
+		);
+		if ( class_exists( 'WooCommerce' ) ) {
+			// The shop is empty: Product Hero has nothing to show, and the section after it has a heading of level 2.
+			$patterns += array(
+				'shop-home'            => 'for screen readers',
+				'shop-product-hero'    => 'shown',
+				'shop-home-categories' => 'left out',
+			);
+		}
+
+		foreach ( $patterns as $pattern => $title ) {
+			ob_start();
+			include get_theme_file_path( "patterns/$pattern.php" );
+			$html = $this->assert_title( $title, $this->page_with( ob_get_clean() ), $pattern );
+			$this->assertSame( 1, substr_count( $html, '<h1' ), $pattern );
+		}
+	}
+
+	/**
+	 * The product hero brings the title only while it has a product, also through a
+	 * pattern reference and a synced pattern.
+	 *
+	 * @group shop
+	 */
+	public function test_a_product_hero_takes_the_place_of_the_title_while_it_has_a_product() {
+		ob_start();
+		include get_theme_file_path( 'patterns/shop-product-hero.php' );
+		$hero   = ob_get_clean();
+		$synced = self::factory()->post->create(
+			array(
+				'post_type'    => 'wp_block',
+				'post_content' => wp_slash( $hero ),
+			)
+		);
+		$pages  = array(
+			$this->page_with( $hero ),
+			$this->page_with( '<!-- wp:pattern {"slug":"base-layr/shop-product-hero"} /-->' ),
+			$this->page_with( '<!-- wp:block {"ref":' . $synced . '} /-->' ),
+		);
+		foreach ( $pages as $page ) {
+			$this->assert_title( 'shown', $page, 'empty shop' );
+		}
+
+		$product = new WC_Product_Simple();
+		$product->set_props(
+			array(
+				'name'          => 'Brass holder',
+				'regular_price' => 32,
+			)
+		);
+		$product->save();
+		foreach ( $pages as $page ) {
+			$this->assert_title( 'left out', $page, 'product' );
+		}
+
+		$product->set_status( 'draft' );
+		$product->save();
+		foreach ( $pages as $page ) {
+			$this->assert_title( 'shown', $page, 'draft' );
+		}
+	}
+
+	/**
+	 * A synced pattern counts as the blocks it shows, where it shows them.
+	 */
+	public function test_a_synced_pattern_counts_as_what_it_shows() {
+		$synced = array();
+		foreach ( array( 1, 2 ) as $level ) {
+			$synced[ $level ] = self::factory()->post->create(
+				array(
+					'post_type'    => 'wp_block',
+					'post_content' => wp_slash( $this->section( $this->heading( $level ) ) ),
+				)
+			);
+		}
+
+		$this->assert_title( 'left out', $this->page_with( '<!-- wp:block {"ref":' . $synced[1] . '} /-->' ) );
+		$this->assert_title( 'for screen readers', $this->page_with( '<!-- wp:block {"ref":' . $synced[2] . '} /-->' ) );
+		$this->assert_title( 'shown', $this->page_with( '<!-- wp:block {"ref":' . $synced[1] . ',"metadata":{"blockVisibility":false}} /-->' ), 'hidden' );
+		// WordPress shows a synced pattern on every screen size, whatever its setting says. Only the group inside can be hidden on one.
+		$this->assert_title( 'left out', $this->page_with( '<!-- wp:block {"ref":' . $synced[1] . ',"metadata":{"blockVisibility":{"viewport":{"desktop":false}}}} /-->' ), 'not hidden on desktop' );
+		wp_update_post(
+			array(
+				'ID'           => $synced[1],
+				'post_content' => wp_slash( $this->section( '', ',"metadata":{"blockVisibility":{"viewport":{"desktop":false}}}' ) ),
+			)
+		);
+		$this->assert_title( 'shown', $this->page_with( '<!-- wp:block {"ref":' . $synced[1] . '} /-->' ), 'hidden on desktop' );
+	}
+
+	/**
+	 * Every part of a page with page breaks has a heading of its own.
+	 */
+	public function test_each_part_of_a_page_with_page_breaks_is_looked_at() {
+		$page = $this->page_with( $this->section() . '<!-- wp:nextpage --><!--nextpage--><!-- /wp:nextpage --><!-- wp:paragraph --><p>Words</p><!-- /wp:paragraph -->' );
+
+		$this->assert_title( 'left out', $page );
+		$this->assert_title( 'shown', add_query_arg( 'page', 2, get_permalink( $page ) ) );
+	}
+
+	/**
+	 * Plugins for members put a note in the place of the content.
+	 */
+	public function test_content_that_a_plugin_replaces_keeps_the_title() {
+		$page = $this->page_with( $this->section() );
+		$note = static function () {
+			return '<p>Members only</p>';
+		};
+		add_filter( 'the_content', $note, 99 );
+
+		$this->assert_title( 'shown', $page );
+	}
+
+	/**
+	 * A preview shows what is not saved yet.
+	 */
+	public function test_a_preview_goes_by_what_it_shows() {
+		$text = '<!-- wp:paragraph --><p>Words</p><!-- /wp:paragraph -->';
+		foreach ( array( array( $text, $this->section(), 'shown', 'left out' ), array( $this->section(), $text, 'left out', 'shown' ) ) as list( $saved, $autosaved, $before, $after ) ) {
+			$page = $this->page_with( $saved, array( 'post_author' => get_current_user_id() ) );
+			wp_create_post_autosave(
+				array(
+					'post_ID'      => $page,
+					'post_type'    => 'page',
+					'post_title'   => 'The page',
+					'post_content' => wp_slash( $autosaved ),
+					'post_excerpt' => '',
+				)
+			);
+
+			$this->assert_title( $before, $page );
+			$_GET['preview_id']    = $page;
+			$_GET['preview_nonce'] = wp_create_nonce( 'post_preview_' . $page );
+			_show_post_preview();
+			$this->assert_title( $after, add_query_arg( 'preview', 'true', get_permalink( $page ) ) );
+			remove_filter( 'the_preview', '_set_preview' );
+			unset( $_GET['preview_id'], $_GET['preview_nonce'] );
+		}
+	}
+
+	/**
+	 * Behind a password the content, and so its heading, is not there.
+	 */
+	public function test_a_page_behind_a_password_keeps_its_title() {
+		$page = $this->page_with( $this->section(), array( 'post_password' => 'open' ) );
+		$html = $this->visited_markup( $page );
+
+		$this->assertMatchesRegularExpression( '#<h1[^>]*>[^<]*The page</h1>#', $html );
+		$this->assertStringNotContainsString( 'padding-top:0 !important', $html );
+	}
+
+	/**
+	 * A template that the owner changed or picked is the one that shows. Its title
+	 * goes only where the content is right below it.
+	 */
+	public function test_templates_of_the_owner_are_kept() {
+		$title   = '<!-- wp:post-title {"level":1} /-->';
+		$content = '<!-- wp:post-content /-->';
+		$text    = '<!-- wp:paragraph --><p>Between</p><!-- /wp:paragraph -->';
+		$page    = $this->page_with( $this->section() );
+
+		$this->save_main( 'page', $title . $content . $text );
+		$html = $this->assert_title( 'left out', $page );
+		$this->assertStringContainsString( 'Sidebar', $html );
+		$this->assertStringContainsString( 'Between', $html );
+
+		$picked = $this->page_with( $this->section() );
+		update_post_meta( $picked, '_wp_page_template', 'wide' );
+		foreach ( array(
+			'text between'               => $title . $text . $content,
+			'a heading between'          => $title . $this->heading() . $content,
+			'text above'                 => $text . $title . $content,
+			'the content in a group'     => $title . '<!-- wp:group --><div class="wp-block-group">' . $content . '</div><!-- /wp:group -->',
+			'a page after empty content' => $title . '<!-- wp:post-content {"metadata":{"blockVisibility":false}} /-->' . $this->section(),
+			'content hidden on phones'   => $title . '<!-- wp:post-content {"metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} /-->',
+		) as $message => $inside ) {
+			$this->save_main( 'wide', $inside );
+			$html = $this->assert_title( 'shown', $picked, $message );
+			$this->assertStringContainsString( 'Sidebar', $html, $message );
+		}
+
+		$this->save_main( 'wide', $title . $content );
+		$this->assert_title( 'left out', $picked, 'picked' );
+	}
+
+	/**
+	 * Empty content leaves the title alone, whatever comes after it.
+	 */
+	public function test_what_follows_the_content_does_not_count() {
+		$this->save_main( 'page', '<!-- wp:post-title {"level":1} /--><!-- wp:post-content /--><!-- wp:group --><div class="wp-block-group">' . $this->section() . '</div><!-- /wp:group -->' );
+
+		$this->assert_title( 'shown', $this->page_with( '<!-- wp:paragraph --><p></p><!-- /wp:paragraph -->' ) );
+	}
+
+	/**
+	 * Without a title, the first one in the content is the heading of the section.
+	 */
+	public function test_a_page_without_a_title_keeps_the_titles_in_its_content() {
+		self::factory()->post->create( array( 'post_title' => 'A post' ) );
+		$list = '<!-- wp:query {"query":{"perPage":1,"postType":"post","inherit":false}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title {"level":1} /--><!-- /wp:post-template --></div><!-- /wp:query -->';
+
+		$this->assertMatchesRegularExpression( '#<h1[^>]*>A post</h1>#', $this->visited_markup( $this->page_with( $this->section( $list ), array( 'post_title' => '' ) ) ) );
+	}
+
+	/**
+	 * A page without its title looks like one with Page, No Title: no space above
+	 * the content, and its images load the same way.
+	 */
+	public function test_a_page_without_its_title_is_like_page_no_title() {
+		$images = '';
+		for ( $i = 1; $i < 6; $i++ ) {
+			$images .= '<!-- wp:image --><figure class="wp-block-image"><img src="https://example.com/' . $i . '.png" alt="" width="900" height="600"/></figure><!-- /wp:image -->';
+		}
+		$page        = $this->page_with( $this->section( $this->heading() . $images ) );
+		$start_again = static function () {
+			wp_increase_content_media_count( -wp_increase_content_media_count( 0 ) );
+			wp_high_priority_element_flag( true );
+		};
+
+		$start_again();
+		$own = $this->assert_title( 'left out', $page );
+		update_post_meta( $page, '_wp_page_template', 'page-no-title' );
+		$start_again();
+		$picked = $this->visited_markup( $page );
+		$this->assertStringEndsWith( '//page-no-title', $GLOBALS['_wp_current_template_id'] );
+
+		$this->assertMatchesRegularExpression( '#<main [^>]*style="margin-top:0;padding-top:var\(--wp--preset--spacing--60\);padding-top:0 !important"[^>]*><div [^>]*wp-block-post-content#', $own );
+		preg_match_all( '#<img[^>]*>#', $own, $own_images );
+		preg_match_all( '#<img[^>]*>#', $picked, $picked_images );
+		$this->assertStringContainsString( 'loading="lazy"', implode( '', $picked_images[0] ) );
+		$this->assertStringContainsString( 'fetchpriority="high"', implode( '', $picked_images[0] ) );
+		$this->assertSame( $picked_images, $own_images );
+	}
+
+	/**
+	 * The title that only screen readers get has no link, and a template whose
+	 * title is not the main heading keeps it.
+	 */
+	public function test_the_title_for_screen_readers_is_a_main_heading_without_a_link() {
+		$page = $this->page_with( $this->section( $this->heading( 2 ) ) );
+
+		$this->save_main( 'page', '<!-- wp:post-title {"level":1,"isLink":true} /--><!-- wp:post-content /-->' );
+		$this->assert_title( 'for screen readers', $page );
+
+		$this->save_main( 'page', '<!-- wp:post-title {"level":2} /--><!-- wp:post-content /-->' );
+		$html = $this->visited_markup( $page );
+		$this->assertMatchesRegularExpression( '#<h2[^>]*>The page</h2>#', $html );
+		$this->assertStringNotContainsString( 'padding-top:0 !important', $html );
+	}
+
+	/**
+	 * Lists of pages, posts and feeds keep every title.
+	 */
+	public function test_only_the_page_itself_loses_its_title() {
+		$template = '<!-- wp:group {"tagName":"%s"} --><%1$s class="wp-block-group"><!-- wp:post-title {"level":1} /--><!-- wp:post-content /--></%1$s><!-- /wp:group -->';
+		$page     = $this->page_with( $this->section() );
+		$other    = $this->page_with( $this->section(), array( 'post_title' => 'Another page' ) );
+		$post     = $this->page_with( $this->section(), array( 'post_type' => 'post' ) );
+		$list     = '<!-- wp:query {"query":{"perPage":9,"postType":"page","inherit":false}} --><div class="wp-block-query"><!-- wp:post-template -->%s<!-- /wp:post-template --></div><!-- /wp:query -->';
+
+		$this->go_to( get_permalink( $page ) );
+		the_post();
+		$this->assertStringNotContainsString( 'The page', do_blocks( sprintf( $template, 'main' ) ) );
+		$this->assertStringContainsString( 'The page', do_blocks( sprintf( $list, sprintf( $template, 'div' ) ) ) );
+		$this->assertStringContainsString( 'Another page', do_blocks( sprintf( $list, sprintf( $template, 'main' ) ) ) );
+
+		$this->go_to( get_permalink( $post ) );
+		the_post();
+		$this->assertStringContainsString( 'The page', do_blocks( sprintf( $template, 'main' ) ) );
+
+		$this->go_to( add_query_arg( 'feed', 'rss2', get_permalink( $page ) ) );
+		the_post();
+		$this->assertTrue( is_page() );
+		$this->assertStringContainsString( 'The page', do_blocks( sprintf( $template, 'main' ) ) );
+	}
+
+	/**
+	 * A static front page has its own template, without a title.
+	 */
+	public function test_the_front_page_keeps_its_template() {
+		$this->set_home( $this->page_with( $this->section() ) );
+		$html = $this->visited_markup( home_url( '/' ) );
+
+		$this->assertStringEndsWith( '//front-page', $GLOBALS['_wp_current_template_id'] );
+		$this->assertSame( 1, substr_count( $html, '<h1' ) );
+		$this->assertStringNotContainsString( 'padding-top:0 !important', $html );
+	}
+
+	/**
+	 * The Pages template of a child theme is the one that shows.
+	 */
+	public function test_a_child_theme_keeps_its_pages_template() {
+		$with_section = $this->page_with( $this->section() );
+		$with_text    = $this->page_with( '<!-- wp:paragraph --><p>Words</p><!-- /wp:paragraph -->' );
+		register_theme_directory( __DIR__ . '/themes' );
+		foreach ( array(
+			'stylesheet'      => 'base-layr-child',
+			'stylesheet_root' => __DIR__ . '/themes',
+		) as $option => $value ) {
+			add_filter(
+				'pre_option_' . $option,
+				static function () use ( $value ) {
+					return $value;
+				},
+				20
+			);
+		}
+		wp_set_template_globals();
+		$this->assertTrue( is_child_theme() );
+
+		$this->assertStringContainsString( 'From the child theme', $this->assert_title( 'left out', $with_section ) );
+		$this->assertStringContainsString( 'From the child theme', $this->assert_title( 'shown', $with_text ) );
+
+		remove_all_filters( 'pre_option_stylesheet', 20 );
+		remove_all_filters( 'pre_option_stylesheet_root', 20 );
+		wp_set_template_globals();
 	}
 
 	/**

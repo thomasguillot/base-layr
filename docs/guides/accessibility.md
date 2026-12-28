@@ -26,8 +26,8 @@ Base Layr aims for WCAG 2.2 level AA. It is tested by its author with automated 
 ## What is yours to do
 
 - Give each image a description in **Alternative text**.
-- Keep one main heading per page, and do not skip heading levels. A page with the **Page, No Title** template, and a static front page, print no title, so their content needs the main heading. The two heroes, Home Page, Product Hero and both Shop Home Page patterns bring one. If another pattern comes first, set its first heading to level 1.
-- On a page with the **Pages** template, the title is the main heading. Set the heading of a hero on it to level 2.
+- Keep one main heading per page, and do not skip heading levels. A page with the **Page, No Title** template, and a static front page, print no title, so their content needs the main heading. The two heroes, the full pages, Product Hero and both Shop Home Page patterns bring one. If another pattern comes first there, set its first heading to level 1.
+- A page that opens with a full-width section with a level 1 heading prints no title. On all other pages with the **Pages** template, the title is the main heading, also where [only screen readers get it](page-title.md). Set the heading of a hero further down to level 2.
 - Write link and button text that makes sense on its own.
 - Check the colors you choose yourself.
 - In the **Single Product** template, keep the thumbnails before the large picture. The other way around, the Tab key goes in circles.

@@ -17,8 +17,8 @@
 <!-- wp:group {"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|70","left":"var:preset|spacing|70"}}}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"46%","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
-<div class="wp-block-column" style="flex-basis:46%"><!-- wp:heading {"fontSize":"display-sm"} -->
-<h2 class="wp-block-heading has-display-sm-font-size"><?php esc_html_e( 'Talk to a person', 'base-layr' ); ?></h2>
+<div class="wp-block-column" style="flex-basis:46%"><!-- wp:heading {"level":1,"fontSize":"display-sm"} -->
+<h1 class="wp-block-heading has-display-sm-font-size"><?php esc_html_e( 'Talk to a person', 'base-layr' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
@@ -73,8 +73,8 @@
 <!-- wp:column {"width":"54%"} -->
 <div class="wp-block-column" style="flex-basis:54%"><!-- wp:group {"className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group is-style-card"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lg"} -->
-<h3 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'What is it about?', 'base-layr' ); ?></h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"lg"} -->
+<h2 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'What is it about?', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->

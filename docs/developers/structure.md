@@ -80,6 +80,22 @@ Times and curves are in `MOTION` in `bin/build-theme-json.py`, which writes them
 
 `assets/js/back-to-top.js` is a script module for the **Back to top** link. It loads only on pages whose footer has a link to `#` or `#top`: `base_layr_enqueue_back_to_top()` in `functions.php` looks for one. The browser makes its own jump first, so the address is as without the script. The next press of the Tab key goes to the first link of the page. The script then covers the last two screens in the time `large`. A wheel, a touch or a key stops it. With less motion, only the jump is left.
 
+## Page titles
+
+`base_layr_leave_out_page_title()` in `inc/page-title.php` looks at the finished markup of the `main` group of a page. It acts when the title comes first in it, the content comes next, and the content opens with a full-width section:
+
+| The section | The title |
+| --- | --- |
+| Has a level 1 heading | Is taken out |
+| Starts with a level 2 heading | Gets the class `screen-reader-text` and loses its link, if it is level 1 itself |
+| Has neither | Stays |
+
+In the first two cases the padding at the top of the group goes too. `base_layr_opening_heading_level()` finds the heading. A level 2 heading is that of the section when no picture, no other heading and at most 80 characters come before it, and when it is not in a list, such as the title of a post. The picture of a Cover block is behind the heading, so it does not count as before it. What is empty or hidden everywhere is skipped, and a heading hidden on some screen sizes does not count.
+
+The template stays the same, also a changed one, one picked by hand or one of a child theme. In any other arrangement the title stays, because two main headings are better than none. `style.css` hides the title without the block library too, and takes away the gap below it.
+
+Where the title does show above a full-width section, `style.css` gives it the wide width, unless the title is set to full width.
+
 ## WooCommerce
 
 | File | What it holds |

@@ -32,7 +32,7 @@ Set a logo in the Site Editor under Design, Identity, and both headers show it b
 
 The search icon in the header opens a search box, also with Ctrl+K or ⌘K. It shows pages, posts and products while you type. The results come from your own site, no other service is involved. The icon is the Search block with the Icon style. Pick the Default style to have a field instead.
 
-The Page, No Title template is for pages whose content brings its own heading. On small screens the menu opens as a sheet, which is the Navigation Overlay template part and can be edited in the Site Editor. Both headers switch to this overlay menu from 600 to 959 pixels wide as well.
+The Page, No Title template is for pages whose content brings its own heading. A page that opens with a full-width section with a heading of its own needs no other template: the Pages template shows no title there. On small screens the menu opens as a sheet, which is the Navigation Overlay template part and can be edited in the Site Editor. Both headers switch to this overlay menu from 600 to 959 pixels wide as well.
 
 The contact and newsletter patterns use links and buttons, not a form. Put a form block from a plugin in their place if you have one.
 
@@ -51,7 +51,7 @@ While WooCommerce is not active, its styles do not load and its templates and pa
 
 = My page shows its title above a pattern. How do I hide it? =
 
-Open the page settings and choose the Page, No Title template. The two heroes, Home Page, Product Hero and both Shop Home Page patterns bring the title of the page themselves. A page set as the homepage never shows its title.
+A page that opens with a full-width section with a heading of its own shows no title by itself, such as with the heroes, the full pages, Team Grid or Pricing Cards. Put a paragraph before the section to show the title. For other pages, open the page settings and choose the Page, No Title template. A page set as the homepage never shows its title.
 
 = I picked a palette and nothing changed. Why? =
 
@@ -70,6 +70,8 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 = 1.0.2 =
 * A new page offers four full pages to start from: Home Page, About Page, Pricing Page and Contact Page.
 * A shop has a second home page to start from, Shop Home Page, Categories, which leads with the categories.
+* A page that starts with a full-width section with a heading of its own shows no page title above it. This changes pages you already have too.
+* The page title lines up with a full-width section below it.
 * With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos.
 * Seven palettes instead of 24: Neutral, Blue, Violet, Rose, Red, Orange and Emerald. The other grays are gone, Red is new and Rose is a pink now. A site that uses an earlier palette keeps its colors.
 * The search in the header is an icon that opens a search box, with results while you type. The Search block has a new style for it, Icon. Header with a Button has the icon too.

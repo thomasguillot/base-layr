@@ -384,14 +384,14 @@ def faq(lead="Something else on your mind? A person answers, usually within the 
         ], align="wide", gap=spacing("70"))]))
 
 
-def pricing(note="Every plan starts with 30 free days. Change or cancel at any time."):
+def pricing(note="Every plan starts with 30 free days. Change or cancel at any time.", level=2):
     plans = [
         ("Solo", "", "$0", "For one person and one van.", ["20 jobs a month", "Quotes and invoices", "Email support"], "Start for free", "is-style-outline", "is-style-card"),
         ("Crew", "Most popular", "$39", "For teams that share a calendar.", ["Unlimited jobs", "Up to 10 people", "Text message reminders", "Card payments", "Phone support"], "Start a free trial", "", "is-style-card-highlighted"),
         ("Company", "", "$119", "For several crews and an office.", ["Everything in Crew", "Unlimited people", "Accounting sync", "A named contact"], "Talk to sales", "is-style-outline", "is-style-card"),
     ]
     def plan(name, tag, price, note, items, cta, style, card):
-        head = [heading(3, name, size="lg")] + ([paragraph(tag, "is-style-badge")] if tag else [])
+        head = [heading(level + 1, name, size="lg")] + ([paragraph(tag, "is-style-badge")] if tag else [])
         return column([
             group(head, layout=BETWEEN),
             group([group([large_number(price, "display"), paragraph("per month", "is-style-muted")], layout={**ROW, "verticalAlignment": "bottom"}, gap=spacing("20")), paragraph(note, "is-style-muted")], gap=spacing("20")),
@@ -403,7 +403,7 @@ def pricing(note="Every plan starts with 30 free days. Change or cancel at any t
     return section_pattern("pricing", "Pricing Cards", "Three plans as cards with a price, a button and what is included. The middle plan is highlighted.",
         ["call-to-action", "services"], "pricing, plans, cards, subscription, tiers",
         section([
-            intro("Pay for the crew you have", note, center=True),
+            intro("Pay for the crew you have", note, center=True, level=level),
             columns([plan(*x) for x in plans], align="wide", gap=spacing("30")),
         ]))
 
@@ -444,18 +444,18 @@ def changelog():
         ]))
 
 
-def team():
+def team(level=2):
     team = [("NA", "Nadia Amari", "Founder", "Ran a heating company for eleven years first."), ("CB", "Caleb Boyd", "Engineering", "Keeps the calendar quick and the nights quiet."), ("IM", "Ines Moreau", "Design", "Tests everything with gloves on."), ("OT", "Owen Tate", "Support", "The voice on the phone, most mornings.")]
     return section_pattern("team", "Team Grid", "Four people in a grid, each with initials or a photo, a name, a role and a line about them.",
         ["team", "about"], "team, people, staff, about us",
         section([
-            intro("The people who pick up the phone", "Twelve of us work on this. These four will probably be the ones you talk to."),
-            group([group([initials(letters), group([heading(3, n, size="base"), paragraph(r, "is-style-muted")], layout=STACK, gap="0"), paragraph(d, size="sm")], "is-style-card", layout=STACK, gap=spacing("30")) for letters, n, r, d in team],
+            intro("The people who pick up the phone", "Twelve of us work on this. These four will probably be the ones you talk to.", level=level),
+            group([group([initials(letters), group([heading(level + 1, n, size="base"), paragraph(r, "is-style-muted")], layout=STACK, gap="0"), paragraph(d, size="sm")], "is-style-card", layout=STACK, gap=spacing("30")) for letters, n, r, d in team],
                   align="wide", layout=grid_layout(4, "14rem"), gap=spacing("30")),
         ]))
 
 
-def contact():
+def contact(level=2):
     def detail(i, title, text):
         return group([icon(i), label(title, text, "base")], layout={**ROW, "verticalAlignment": "center"}, gap=spacing("30"))
 
@@ -466,12 +466,12 @@ def contact():
         ["contact"], "contact, address, email, phone, form, support",
         section([columns([
             column([
-                heading(2, "Talk to a person", size="display-sm"),
+                heading(level, "Talk to a person", size="display-sm"),
                 paragraph("The office is open Monday to Friday, 7:00 to 5:00. Outside those hours, email is best.", "is-style-lead", size="lg"),
                 group([detail("envelope", "hello@example.com", "We reply the same working day"), detail("mobile", "(555) 010-0118", "Press 1 for urgent job problems"), detail("map-marker", "48 Foundry Lane, Unit 3", "Visitors welcome, coffee provided")], layout=STACK, gap=spacing("40")),
             ], width="46%", gap=spacing("40")),
             column([group([
-                group([heading(3, "What is it about?", size="lg"), paragraph("Pick the closest one, so your message reaches the right desk.", "is-style-muted")], layout=STACK, gap=spacing("10")),
+                group([heading(level + 1, "What is it about?", size="lg"), paragraph("Pick the closest one, so your message reaches the right desk.", "is-style-muted")], layout=STACK, gap=spacing("10")),
                 topic("Trying it out", "A 20 minute call with a demo of your own jobs", "Book a call"),
                 topic("Help with an account", "Billing, access and importing data", "Get help"),
                 topic("Something is broken", "We check this inbox around the clock", "Report it"),
@@ -518,7 +518,7 @@ def page_home():
 
 def page_about():
     return full_page("about", "About Page", "A page about your company: the team, numbers, what customers say and a closing call to action.",
-                     "about, company, team", [team(), stats(), testimonial_wall(), cta()])
+                     "about, company, team", [team(level=1), stats(), testimonial_wall(), cta()])
 
 
 def page_pricing():
@@ -528,13 +528,13 @@ def page_pricing():
         "Does it work with my accounting software?": "Yes, on the Company plan. It sends invoices and payments to the common accounting packages every night. On any plan you can download them.",
     }
     return full_page("pricing", "Pricing Page", "A page for your plans: pricing cards, a comparison table, questions and a closing call to action.",
-                     "pricing, plans", [pricing("Paid plans start with 30 free days. Change or cancel at any time."), comparison(), faq(answers=answers), cta()])
+                     "pricing, plans", [pricing("Paid plans start with 30 free days. Change or cancel at any time.", level=1), comparison(), faq(answers=answers), cta()])
 
 
 def page_contact():
     # The contact section already says how to reach somebody, and how fast.
     return full_page("contact", "Contact Page", "A page to get in touch: contact details, common questions and a newsletter sign-up.",
-                     "contact, support", [contact(), faq("Short answers to what we hear most.", ask=False), newsletter()])
+                     "contact, support", [contact(level=1), faq("Short answers to what we hear most.", ask=False), newsletter()])
 
 
 def shop_product_hero():

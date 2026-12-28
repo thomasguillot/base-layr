@@ -19,6 +19,6 @@ Visitors get the shop page with its filters.
 | Shop Home Page | One product leads your shop | That product, your categories and your newest products |
 | Shop Home Page, Categories | You sell many products | A welcome, your categories and your newest products, then best sellers, reviews and a sale once your shop has them |
 
-Both bring the main heading of the page. On a page that is not the front page, [hide the page title](../guides/page-title.md).
+Both bring the main heading of the page, so [no page title shows above it](../guides/page-title.md). In a shop without products, Product Hero has nothing to show yet, and the page title is the main heading for screen readers.
 
 <!-- site: Shot name="shop-front-page-1" alt="A shop home page with one large product, a band of categories and six new products" -->

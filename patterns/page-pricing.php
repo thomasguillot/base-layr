@@ -16,8 +16,8 @@
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"constrained","contentSize":"40rem"}} -->
-<div class="wp-block-group alignwide"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}},"fontSize":"display-sm"} -->
-<h2 class="wp-block-heading has-text-align-center has-display-sm-font-size"><?php esc_html_e( 'Pay for the crew you have', 'base-layr' ); ?></h2>
+<div class="wp-block-group alignwide"><!-- wp:heading {"level":1,"style":{"typography":{"textAlign":"center"}},"fontSize":"display-sm"} -->
+<h1 class="wp-block-heading has-text-align-center has-display-sm-font-size"><?php esc_html_e( 'Pay for the crew you have', 'base-layr' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","style":{"typography":{"textAlign":"center"}},"fontSize":"lg"} -->
@@ -28,8 +28,8 @@
 <!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|30","left":"var:preset|spacing|30"}}}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"className":"is-style-card"} -->
 <div class="wp-block-column is-style-card"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lg"} -->
-<h3 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Solo', 'base-layr' ); ?></h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"lg"} -->
+<h2 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Solo', 'base-layr' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
@@ -76,8 +76,8 @@
 
 <!-- wp:column {"className":"is-style-card-highlighted"} -->
 <div class="wp-block-column is-style-card-highlighted"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lg"} -->
-<h3 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Crew', 'base-layr' ); ?></h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"lg"} -->
+<h2 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Crew', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-badge"} -->
@@ -136,8 +136,8 @@
 
 <!-- wp:column {"className":"is-style-card"} -->
 <div class="wp-block-column is-style-card"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lg"} -->
-<h3 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Company', 'base-layr' ); ?></h3>
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"lg"} -->
+<h2 class="wp-block-heading has-lg-font-size"><?php esc_html_e( 'Company', 'base-layr' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 

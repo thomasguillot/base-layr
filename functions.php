@@ -167,6 +167,7 @@ if ( ! function_exists( 'base_layr_enqueue_back_to_top' ) ) :
 endif;
 add_filter( 'render_block_core/template-part', 'base_layr_enqueue_back_to_top' );
 
+require get_parent_theme_file_path( 'inc/page-title.php' );
 require get_parent_theme_file_path( 'inc/search.php' );
 
 if ( class_exists( 'WooCommerce' ) ) {

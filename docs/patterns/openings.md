@@ -2,7 +2,7 @@
 
 The two heroes, for the top of a page.
 
-Both bring the main heading of the page. Use one per page, at the top. On a page that is not the front page, [hide the page title](../guides/page-title.md).
+Both bring the main heading of the page. Use one per page, at the top. A page that starts with one [shows no title above it](../guides/page-title.md).
 
 ## Hero, Centered
 
