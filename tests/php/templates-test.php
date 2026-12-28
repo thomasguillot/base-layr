@@ -977,4 +977,38 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		$this->assertContains( 'base-layr/hero', $names );
 		$this->assertSame( array(), preg_grep( '#^base-layr/shop-#', $names ) );
 	}
+
+	/**
+	 * Saved pages keep their shop blocks when WooCommerce is turned off. WordPress
+	 * then prints the title of the page in the place of a product.
+	 *
+	 * @group no-shop
+	 */
+	public function test_saved_shop_pages_say_nothing_untrue_without_a_shop() {
+		$name     = '<!-- wp:post-title {"level":2,"isLink":true} /-->';
+		$list     = '<!-- wp:woocommerce/product-collection {"className":"base-layr-index"} --><div class="wp-block-woocommerce-product-collection base-layr-index"><!-- wp:woocommerce/product-template -->' . $name . '<!-- /wp:woocommerce/product-template --></div><!-- /wp:woocommerce/product-collection -->';
+		$terms    = '<!-- wp:terms-query {"termQuery":{"perPage":4,"taxonomy":"product_cat","order":"desc","orderBy":"count","include":[7],"hideEmpty":true,"showNested":false,"inherit":false}} --><div class="wp-block-terms-query"><!-- wp:term-template --><!-- wp:term-name /-->' . $list . '<!-- /wp:term-template --></div><!-- /wp:terms-query -->';
+		$words    = static function ( $text ) {
+			return "<!-- wp:paragraph --><p>$text</p><!-- /wp:paragraph -->";
+		};
+		$group    = static function ( $inside, $class_name ) {
+			return '<!-- wp:group {"align":"full","className":"' . $class_name . '"} --><div class="wp-block-group alignfull ' . $class_name . '">' . $inside . '</div><!-- /wp:group -->';
+		};
+		$sentence = $group( $words( 'What people buy most:' ) . $list, 'base-layr-letter-line base-layr-shop-section' );
+
+		$latest = $group( $this->heading( 2 ), 'base-layr-shop-heading' ) . $list;
+
+		$html = $this->assert_title( 'left out', $this->page_with( $group( $this->heading() . $words( 'Owner' ) . $sentence . $terms . $latest, 'letter' ) ) );
+		$this->assertStringNotContainsString( 'base-layr-shop-heading', $html );
+		$this->assertStringContainsString( 'Owner', $html );
+		$this->assertStringNotContainsString( 'What people buy most', $html );
+		$this->assertStringNotContainsString( '<h2 class="wp-block-post-title', $html );
+		$this->assertStringNotContainsString( 'wp-block-terms-query', $html );
+
+		// The product hero of an earlier version, with the title of the product as the main heading.
+		$hero = $group( '<!-- wp:woocommerce/single-product {"productId":5} --><div class="wp-block-woocommerce-single-product"><!-- wp:post-title {"level":1,"isLink":true} /-->' . $words( 'Buy it now' ) . '</div><!-- /wp:woocommerce/single-product -->', 'base-layr-shop-section' );
+		$html = $this->assert_title( 'left out', $this->page_with( $hero ) );
+		$this->assertSame( 1, substr_count( $html, '<h1' ) );
+		$this->assertStringNotContainsString( 'Buy it now', $html );
+	}
 }

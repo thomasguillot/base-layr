@@ -70,3 +70,36 @@ if ( ! function_exists( 'base_layr_hide_shop_templates' ) ) :
 	}
 endif;
 add_filter( 'get_block_templates', 'base_layr_hide_shop_templates' );
+
+if ( ! function_exists( 'base_layr_hide_shop_content' ) ) :
+	/**
+	 * Leaves the lists of products and categories, their headings and the shop
+	 * sections out of saved pages.
+	 *
+	 * Without WooCommerce, WordPress prints what is inside them once, with the page
+	 * in the place of the product: its title under "What people buy most". The main
+	 * heading of a section stays, because the page may have no other.
+	 *
+	 * @since Base Layr 1.1.0
+	 *
+	 * @param string $block_content Markup of the block.
+	 * @param array  $block         The parsed block.
+	 * @return string The markup, the main heading in its section, or nothing.
+	 */
+	function base_layr_hide_shop_content( $block_content, $block ) {
+		if ( 'woocommerce/product-collection' === $block['blockName'] ) {
+			return '';
+		}
+		if ( 'core/terms-query' === $block['blockName'] ) {
+			return 'product_cat' === ( $block['attrs']['termQuery']['taxonomy'] ?? '' ) ? '' : $block_content;
+		}
+
+		$class_name = isset( $block['attrs']['className'] ) && is_string( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+		if ( 'core/group' !== $block['blockName'] || ! array_intersect( array( 'base-layr-shop-section', 'base-layr-shop-heading' ), explode( ' ', $class_name ) ) ) {
+			return $block_content;
+		}
+
+		return preg_match( '#^\s*(<(\w+)\b[^>]*>).*?(<h1\b.*?</h1>)#s', $block_content, $parts ) ? $parts[1] . $parts[3] . "</$parts[2]>" : '';
+	}
+endif;
+add_filter( 'render_block', 'base_layr_hide_shop_content', 10, 2 );
