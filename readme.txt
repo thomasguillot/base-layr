@@ -67,13 +67,9 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 == Changelog ==
 
-= 1.1.1 =
-* New placeholder pictures in Text and Picture, Selected Work, Services Page and Work Page: a letter with business cards, a book, a poster, a screen, a magazine and boxes, with texts to match. They follow light and dark. Pages you already have keep their drawings and texts.
-* The texts of Steps fit more kinds of work.
-
 = 1.1.0 =
 * A new page offers full pages to start from, such as Home Page, About Page, Services Page, Work Page, Pricing Page, Contact Page and Event Page.
-* New patterns: Text and Picture, Steps, Selected Work and Latest Posts. Their pictures are drawings that follow light and dark, until you replace them with your own.
+* New patterns: Text and Picture, Steps, Selected Work and Latest Posts. Their pictures show made-up work, such as a book, a poster and business cards, and follow light and dark, until you replace them with your own.
 * The button of Latest Posts finds the page of your posts by itself, and does not show while there is none.
 * A shop has six home pages to start from: Shop Home Page, which leads with one product and a button to its page, and Story, Index, Letter, Price List and Newest Largest.
 * Category Grid fills its row when your shop has fewer than four categories.
