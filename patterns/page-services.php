@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1280
- * Description: A page for what you do: three services, each beside a picture, the steps from the first call to the last day, questions and a closing call to action. The drawings are placeholders: select one and choose Replace.
+ * Description: A page for what you do: three services, each beside a picture, the steps from the first call to the last day, questions and a closing call to action. The pictures are placeholders: select one and choose Replace.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0
@@ -22,36 +22,36 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead"} -->
-<p class="is-style-lead"><?php esc_html_e( 'For homes, shops and small offices. One team from the first visit to the last check, and after it.', 'base-layr' ); ?></p>
+<p class="is-style-lead"><?php esc_html_e( 'Design for shops, makers and small offices. One team from the first call to the last check, and after it.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Ask for a visit', 'base-layr' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Book a first call', 'base-layr' ); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-ghost"} -->
 <div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'See our work', 'base-layr' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
-<!-- /wp:group --></div><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/hills.svg' ) ); ?>" alt="<?php esc_attr_e( 'Placeholder drawing of a small house on a hill', 'base-layr' ); ?>"/></figure></div>
+<!-- /wp:group --></div><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/book.avif' ) ); ?>" alt="<?php esc_attr_e( 'Placeholder picture of two copies of a black book with a floor plan on the cover', 'base-layr' ); ?>"/></figure></div>
 <!-- /wp:media-text --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|80"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:media-text {"align":"wide","mediaType":"image","verticalAlignment":"center","className":"base-layr-picture-row"} -->
-<div class="wp-block-media-text alignwide is-stacked-on-mobile is-vertically-aligned-center base-layr-picture-row"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/plan.svg' ) ); ?>" alt="<?php esc_attr_e( 'Placeholder drawing of the plan of four rooms', 'base-layr' ); ?>"/></figure><div class="wp-block-media-text__content"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
+<div class="wp-block-media-text alignwide is-stacked-on-mobile is-vertically-aligned-center base-layr-picture-row"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/magazine.avif' ) ); ?>" alt="<?php esc_attr_e( 'Placeholder picture of an open magazine', 'base-layr' ); ?>"/></figure><div class="wp-block-media-text__content"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading {"fontSize":"display-sm"} -->
 <h2 class="wp-block-heading has-display-sm-font-size"><?php esc_html_e( 'Plans you can read', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Drawings with real sizes and no secret language. You see what changes, what stays and what each part costs.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Sketches at their real size and no secret language. You see what changes, what stays and what each part costs.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"is-style-check"} -->
 <ul class="wp-block-list is-style-check"><!-- wp:list-item -->
-<li><?php esc_html_e( 'A visit and measurements', 'base-layr' ); ?></li>
+<li><?php esc_html_e( 'A call and a visit', 'base-layr' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -72,7 +72,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Nobody has to explain your job to the next team. The person who drew the window is there when it goes in.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Nobody has to explain your job to the next team. The person who drew the screen is there when it goes live.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"is-style-check"} -->
@@ -81,24 +81,24 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'A clean room every evening', 'base-layr' ); ?></li>
+<li><?php esc_html_e( 'A short note every Friday', 'base-layr' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
 <li><?php esc_html_e( 'Dates that we keep, or call about', 'base-layr' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
-<!-- /wp:group --></div><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/room.svg' ) ); ?>" alt="<?php esc_attr_e( 'Placeholder drawing of a room with a window, a lamp and a table', 'base-layr' ); ?>"/></figure></div>
+<!-- /wp:group --></div><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/screen.avif' ) ); ?>" alt="<?php esc_attr_e( 'Placeholder picture of a tablet that shows the visits of the day', 'base-layr' ); ?>"/></figure></div>
 <!-- /wp:media-text -->
 
 <!-- wp:media-text {"align":"wide","mediaType":"image","verticalAlignment":"center","className":"base-layr-picture-row"} -->
-<div class="wp-block-media-text alignwide is-stacked-on-mobile is-vertically-aligned-center base-layr-picture-row"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/garden.svg' ) ); ?>" alt="<?php esc_attr_e( 'Placeholder drawing of three trees', 'base-layr' ); ?>"/></figure><div class="wp-block-media-text__content"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
+<div class="wp-block-media-text alignwide is-stacked-on-mobile is-vertically-aligned-center base-layr-picture-row"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/boxes.avif' ) ); ?>" alt="<?php esc_attr_e( 'Placeholder picture of a white box and a black box with large numbers', 'base-layr' ); ?>"/></figure><div class="wp-block-media-text__content"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading {"fontSize":"display-sm"} -->
 <h2 class="wp-block-heading has-display-sm-font-size"><?php esc_html_e( 'Looked after once it is done', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Wood moves and paint wears. We come back once a year, check everything we made and fix what needs it.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Prices change and labels run out. We come back once a year, check everything we made and fix what needs it.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"is-style-check"} -->
@@ -107,11 +107,11 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Small repairs included', 'base-layr' ); ?></li>
+<li><?php esc_html_e( 'Small changes included', 'base-layr' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Photos and notes of every visit', 'base-layr' ); ?></li>
+<li><?php esc_html_e( 'New files, ready to print', 'base-layr' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group --></div></div>
@@ -177,7 +177,7 @@
 
 <!-- wp:column {"width":"43%"} -->
 <div class="wp-block-column" style="flex-basis:43%"><!-- wp:paragraph {"textColor":"muted-foreground"} -->
-<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We come by, measure and ask questions. A few days later you have a plan and one price in writing.', 'base-layr' ); ?></p>
+<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We come by, look at what you have and ask questions. A few days later you have a plan and one price in writing.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -201,7 +201,7 @@
 
 <!-- wp:column {"width":"43%"} -->
 <div class="wp-block-column" style="flex-basis:43%"><!-- wp:paragraph {"textColor":"muted-foreground"} -->
-<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'The same people come from the first day to the last. Each evening you get a short note on what is done and what is next.', 'base-layr' ); ?></p>
+<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'The same people come from the first day to the last. Every Friday you get a short note on what is done and what is next.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -262,13 +262,13 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'How soon can you start?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Usually four to six weeks after you say yes. If something is leaking, call us and we come sooner.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'Usually four to six weeks after you say yes. If the printer needs it sooner, call us and we look for a gap.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary><?php esc_html_e( 'Can we stay in while you work?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Mostly, yes. The plan says on which days there is no water, no power or too much dust.', 'base-layr' ); ?></p>
+<details class="wp-block-details"><summary><?php esc_html_e( 'Who owns the files?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'You do. After the last payment you get all of them, also the ones we worked in.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -293,7 +293,7 @@
 
 <!-- wp:buttons {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Ask for a visit', 'base-layr' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Book a first call', 'base-layr' ); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->

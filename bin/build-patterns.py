@@ -539,8 +539,7 @@ def cta(title="Your next job could already be in the calendar", text="Set it up 
         ], "is-style-section-inverted", size="44rem", gap="40"))
 
 
-# The sections with pictures. Their drawings are in assets/pictures/: one gray at
-# different strengths, so that they take the tone of any background, light or dark.
+# The sections with pictures. They are in assets/pictures/, and bin/pictures/ makes them.
 
 def picture_row(picture, title, text, side="right", level=2, items=None, links=None):
     """The picture comes first on a phone, whatever its side, so that rows under each other keep their order."""
@@ -552,22 +551,27 @@ def picture_row(picture, title, text, side="right", level=2, items=None, links=N
     ], gap=spacing("40" if level == 1 else "30"))], side, "base-layr-picture-row")
 
 
-ROOM = ("room", "Placeholder drawing of a room with a window, a lamp and a table")
+STATIONERY = ("stationery", "Placeholder picture of a folder, a letter and business cards with one logo")
+BOOK = ("book", "Placeholder picture of two copies of a black book with a floor plan on the cover")
+POSTER = ("poster", "Placeholder picture of a poster with a large number 19")
+SCREEN = ("screen", "Placeholder picture of a tablet that shows the visits of the day")
+MAGAZINE = ("magazine", "Placeholder picture of an open magazine")
+BOXES = ("boxes", "Placeholder picture of a white box and a black box with large numbers")
 
 
 def text_picture():
-    return section_pattern("text-picture", "Text and Picture", "A heading, a paragraph and a button beside a large picture. The drawing is a placeholder: select it and choose Replace. Show media on left puts the picture on the other side.",
+    return section_pattern("text-picture", "Text and Picture", "A heading, a paragraph and a button beside a large picture. The picture is a placeholder: select it and choose Replace. Show media on left puts the picture on the other side.",
         ["about", "featured", "services"], "text, picture, image, photo, media, split, side by side",
-        section([picture_row(ROOM, "We look at the place before we name a price",
-                             "Tell us what you need, and we come by to see it. You get one plan and one price, both in writing, and all the time you want to think about it.",
-                             links=[button("How a visit works", "is-style-outline")])]), since="1.1.0")
+        section([picture_row(SCREEN, "We look at how you work before we name a price",
+                             "Show us what you use today and what gets in the way. You get one plan and one price, both in writing, and all the time you want to think about it.",
+                             links=[button("How a project works", "is-style-outline")])]), since="1.1.0")
 
 
 def steps():
     stages = [
         ("20 minutes", "A first call", "You say what you have in mind and by when. We say whether we are the right people for it, and who is if we are not."),
-        ("Within a week", "A visit and a price", "We come by, measure and ask questions. A few days later you have a plan and one price in writing."),
-        ("On the days we agreed", "The work", "The same people come from the first day to the last. Each evening you get a short note on what is done and what is next."),
+        ("Within a week", "A visit and a price", "We come by, look at what you have and ask questions. A few days later you have a plan and one price in writing."),
+        ("On the days we agreed", "The work", "The same people come from the first day to the last. Every Friday you get a short note on what is done and what is next."),
         ("On the last day", "A walk through it", "We go through everything together. What is not right gets fixed before you pay the last part."),
     ]
     return section_pattern("steps", "Steps", "How it works, in four numbered steps from the first call to the last day, each with how long it takes, on a muted section.",
@@ -596,23 +600,23 @@ def selected_work(level=2):
     if level == 1:
         opening_words = group([
             heading(1, "A few jobs we are glad to show", size="display-lg"),
-            paragraph("Homes, gardens and public places from the last three years. Most of them we still look after.", "is-style-lead"),
+            paragraph("Books, boxes, posters and screens from the last three years. Most of them are still in use.", "is-style-lead"),
         ], align="wide", layout=narrow_layout("46rem", "left"), gap=spacing("30"))
     else:
         opening_words = group([heading(2, "Selected work", size="display-sm"), buttons([button("See all projects", "is-style-outline")])],
                               align="wide", layout={**BETWEEN, "flexWrap": "wrap"}, gap=spacing("30"))
-    return section_pattern("selected-work", "Selected Work", "Three projects with large pictures: one across the whole width, then two of different shapes. The drawings are placeholders: select one and choose Replace.",
+    return section_pattern("selected-work", "Selected Work", "Three projects with large pictures: one across the whole width, then two of different shapes. The pictures are placeholders: select one and choose Replace.",
         ["portfolio", "featured"], "work, portfolio, projects, case studies, gallery, pictures",
         section([
             opening_words,
             group([
-                project(level + 1, ("houses", "Placeholder drawing of three houses by the water"), "16/9", "Three houses by the water",
-                        "One roof was leaking and two were about to. We rebuilt all three in one summer, and the families stayed in.", "New roofs and windows, 2026", "xxl", wide=True),
+                project(level + 1, STATIONERY, "16/9", "A new face for Keystone",
+                        "The old logo came in four versions, and nobody knew which was right. Now there is one, on every letter and card.", "Logo and stationery, 2026", "xxl", wide=True),
                 columns([
-                    column([project(level + 1, ("hills", "Placeholder drawing of a small house on a hill"), "4/3", "A cabin that stays warm",
-                                    "Thicker walls, one new door and a stove that heats all of it.", "Renovation, 2025")], width="58%"),
-                    column([project(level + 1, ("arch", "Placeholder drawing of steps that lead up to an arch"), "4/5", "The old garden gate",
-                                    "The arch was worth keeping. The steps are new.", "Repair, 2025")], width="42%"),
+                    column([project(level + 1, BOOK, "4/3", "Small Rooms, the book",
+                                    "Forty homes with less space than most garages, each with its floor plan.", "Book design, 2025")], width="58%"),
+                    column([project(level + 1, POSTER, "4/5", "Open days at Millworks",
+                                    "One number, large enough to read from a bus.", "Poster, 2025")], width="42%"),
                 ], gap=spacing("60")),
             ], align="wide", layout=STACK, gap=spacing("60")),
         ], gap="50"), since="1.1.0")
@@ -678,41 +682,41 @@ def page_contact():
 
 
 def page_services():
-    opening_row = picture_row(("hills", "Placeholder drawing of a small house on a hill"), "Planned, made and looked after",
-                              "For homes, shops and small offices. One team from the first visit to the last check, and after it.",
-                              level=1, links=[button("Ask for a visit"), button("See our work", "is-style-ghost")])
+    opening_row = picture_row(BOOK, "Planned, made and looked after",
+                              "Design for shops, makers and small offices. One team from the first call to the last check, and after it.",
+                              level=1, links=[button("Book a first call"), button("See our work", "is-style-ghost")])
     services = [
-        (("plan", "Placeholder drawing of the plan of four rooms"), "Plans you can read", "Drawings with real sizes and no secret language. You see what changes, what stays and what each part costs.",
-         ["A visit and measurements", "Two versions to compare", "One price in writing"]),
-        (ROOM, "Built by the people who planned it", "Nobody has to explain your job to the next team. The person who drew the window is there when it goes in.",
-         ["One person to call", "A clean room every evening", "Dates that we keep, or call about"]),
-        (("garden", "Placeholder drawing of three trees"), "Looked after once it is done", "Wood moves and paint wears. We come back once a year, check everything we made and fix what needs it.",
-         ["A visit every spring", "Small repairs included", "Photos and notes of every visit"]),
+        (MAGAZINE, "Plans you can read", "Sketches at their real size and no secret language. You see what changes, what stays and what each part costs.",
+         ["A call and a visit", "Two versions to compare", "One price in writing"]),
+        (SCREEN, "Built by the people who planned it", "Nobody has to explain your job to the next team. The person who drew the screen is there when it goes live.",
+         ["One person to call", "A short note every Friday", "Dates that we keep, or call about"]),
+        (BOXES, "Looked after once it is done", "Prices change and labels run out. We come back once a year, check everything we made and fix what needs it.",
+         ["A visit every spring", "Small changes included", "New files, ready to print"]),
     ]
     questions = [
         ("Do you take small jobs?", "Yes. About half of our jobs take less than a week. Small ones often fit between two large ones."),
-        ("How soon can you start?", "Usually four to six weeks after you say yes. If something is leaking, call us and we come sooner."),
-        ("Can we stay in while you work?", "Mostly, yes. The plan says on which days there is no water, no power or too much dust."),
+        ("How soon can you start?", "Usually four to six weeks after you say yes. If the printer needs it sooner, call us and we look for a gap."),
+        ("Who owns the files?", "You do. After the last payment you get all of them, also the ones we worked in."),
         ("What if the price changes?", "It does not, unless you change the plan. Then you get the new price first and decide."),
     ]
     rows = [picture_row(picture, title, text, side="left" if i % 2 == 0 else "right", items=items) for i, (picture, title, text, items) in enumerate(services)]
-    return full_page("services", "Services Page", "A page for what you do: three services, each beside a picture, the steps from the first call to the last day, questions and a closing call to action. The drawings are placeholders: select one and choose Replace.",
+    return full_page("services", "Services Page", "A page for what you do: three services, each beside a picture, the steps from the first call to the last day, questions and a closing call to action. The pictures are placeholders: select one and choose Replace.",
                      "services, what we do, agency, studio, process",
                      [section([opening_row]), section(rows, gap="80"), steps(),
                       faq("Something else on your mind? Ask, and a person answers.", questions=questions),
-                      cta("Tell us what needs doing", "A few words and a photo are enough to start. We call back within two days.", ("Ask for a visit", "See our work"))])
+                      cta("Tell us what needs doing", "A few words and a photo are enough to start. We call back within two days.", ("Book a first call", "See our work"))])
 
 
 def page_work():
-    small_jobs = picture_row(("garden", "Placeholder drawing of three trees"), "Not every job makes a nice picture",
-                             "A stair that no longer creaks, a door that closes, a wall that stays dry. Half of what we do takes less than a week, and we like that half too.",
+    small_jobs = picture_row(BOXES, "Not every job makes a nice picture",
+                             "A label that says what is in the box, a form that fits on one page, a sign people can find. Half of what we do takes less than a week, and we like that half too.",
                              side="left", links=[button("Ask about a small job", "is-style-outline")])
-    return full_page("work", "Work Page", "A page for your projects: three of them with large pictures, a quote on an inverted section, a picture beside a few words and a closing call to action. The drawings are placeholders: select one and choose Replace.",
+    return full_page("work", "Work Page", "A page for your projects: three of them with large pictures, a quote on an inverted section, a picture beside a few words and a closing call to action. The pictures are placeholders: select one and choose Replace.",
                      "work, portfolio, projects, case studies, agency, studio",
                      [selected_work(level=1),
-                      testimonial_large("They told us which walls to leave alone. That saved us a month and most of the garden.", ("JO", "June Okada", "Owner, Okada Pools")),
+                      testimonial_large("They told us which parts to leave alone. That saved us a month and most of the budget.", ("JO", "June Okada", "Owner, Okada Pools")),
                       section([small_jobs]),
-                      cta("Yours could be the next one", "Tell us where it is and what you would like to change. The first visit is free.", ("Start a project", "How we work"))])
+                      cta("Yours could be the next one", "Tell us what you have and what you would like to change. The first call is free.", ("Start a project", "How we work"))])
 
 
 def event_date(date, time, tickets=None):

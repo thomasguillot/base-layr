@@ -423,6 +423,10 @@ mark {
 	display: none;
 }
 
+img[src*="/assets/pictures/"][src*=".avif"] {
+	background-color: light-dark(oklch(1 0 0), oklch(0.145 0 0));
+}
+
 .base-layr-picture-row {
 	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--70);
 }

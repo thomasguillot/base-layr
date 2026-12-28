@@ -210,8 +210,8 @@ def separator():
 
 
 def picture_attributes(file, text):
-    """The address and the alternative text of a drawing in assets/pictures/."""
-    return """src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/%s.svg' ) ); ?>" alt="<?php esc_attr_e( %s, 'base-layr' ); ?>\"""" % (file, php_string(text))
+    """The address and the alternative text of a picture in assets/pictures/."""
+    return """src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/%s.avif' ) ); ?>" alt="<?php esc_attr_e( %s, 'base-layr' ); ?>\"""" % (file, php_string(text))
 
 
 def image(file, text, ratio, class_name="is-style-bordered"):

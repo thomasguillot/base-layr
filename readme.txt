@@ -22,7 +22,7 @@ Under Appearance, Editor, Styles:
 
 Pick the style first, then the palette. A style replaces the palette; a palette leaves the style alone.
 
-Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testimonial wall and a large testimonial, questions and answers, pricing cards, a comparison table, a changelog, a team grid, contact, a newsletter band, a call to action, a text with a picture, steps, selected work, the latest posts, and a showcase of the block styles. There are two headers and two footers. A new page offers full pages to start from, such as Home Page, About Page, Services Page, Work Page, Pricing Page, Contact Page and Event Page. Gray drawings hold the place for your pictures: select one and choose Replace.
+Patterns: two heroes, a bento grid, a feature grid, stats, a logo cloud, a testimonial wall and a large testimonial, questions and answers, pricing cards, a comparison table, a changelog, a team grid, contact, a newsletter band, a call to action, a text with a picture, steps, selected work, the latest posts, and a showcase of the block styles. There are two headers and two footers. A new page offers full pages to start from, such as Home Page, About Page, Services Page, Work Page, Pricing Page, Contact Page and Event Page. Gray pictures hold the place for yours: select one and choose Replace.
 
 With the plugin Simple Logo Gallery active, the Logo Cloud pattern inserts its block with six placeholder logos. The theme does not need the plugin.
 
@@ -66,6 +66,10 @@ Both headers switch to the overlay menu from 600 to 959 pixels wide, where a row
 Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120 and Safari 17.5 and later support.
 
 == Changelog ==
+
+= 1.1.1 =
+* New placeholder pictures in Text and Picture, Selected Work, Services Page and Work Page: a letter with business cards, a book, a poster, a screen, a magazine and boxes, with texts to match. They follow light and dark. Pages you already have keep their drawings and texts.
+* The texts of Steps fit more kinds of work.
 
 = 1.1.0 =
 * A new page offers full pages to start from, such as Home Page, About Page, Services Page, Work Page, Pricing Page, Contact Page and Event Page.
@@ -160,8 +164,8 @@ Drawn for this theme. The lettering is outlines of the Geist font, see above.
 Copyright 2026 Thomas Guillot
 License: GNU General Public License v2 or later
 
-The placeholder drawings in assets/pictures/
-Drawn for this theme.
+The placeholder pictures and drawings in assets/pictures/, of made-up work and places
+Made for this theme, without pictures, models or textures of others. The lettering in them is set in the Geist font, see above.
 Copyright 2026 Thomas Guillot
 License: GNU General Public License v2 or later
 

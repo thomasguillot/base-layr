@@ -2,13 +2,13 @@
 
 Patterns with large pictures, and your newest posts.
 
-The pictures in these patterns are gray drawings that hold the place for yours. They are part of the theme and follow light and dark.
+The pictures in these patterns hold the place for yours. They show the made-up work of a design studio, are part of the theme and follow light and dark. The words in them are in English only.
 
 ## Text and Picture
 
 A heading, a paragraph and a button beside a picture.
 
-<!-- site: Shot name="pictures-1" alt="A heading, a paragraph and a button on the left, a gray drawing of a room on the right" -->
+<!-- site: Shot name="pictures-1" alt="A heading, a paragraph and a button on the left, a gray picture of a tablet on the right" -->
 
 To put the picture on the other side:
 
@@ -26,7 +26,7 @@ When a page starts with this pattern and the picture is on the left, [the page t
 
 Three projects with large pictures: one across the whole width, then two of different shapes. Each has a title with a link, a line of text and a year.
 
-<!-- site: Shot name="pictures-3" alt="A wide drawing of three houses above two smaller ones, each with a title, a line of text and a year" -->
+<!-- site: Shot name="pictures-3" alt="A wide picture of a letter and business cards above a book and a poster, each with a title, a line of text and a year" -->
 
 ## Latest Posts
 
@@ -40,10 +40,10 @@ Without any posts, the section says that new ones will show there.
 
 ## Put your picture in
 
-1. Click the drawing.
+1. Click the picture.
 2. Choose **Replace** in the toolbar, then **Open Media Library**, and pick or upload a picture.
 3. Write what it shows under **Alternative Text** on the right, and choose **Select**.
 
-   <!-- site: Shot name="pictures-5" alt="A drawing selected in the editor, with Replace in the toolbar" -->
+   <!-- site: Shot name="pictures-5" alt="A placeholder picture selected in the editor, with Replace in the toolbar" -->
 
-The picture is cropped to the shape of the drawing. A drawing that you leave in is described as a placeholder to people who use a screen reader, so replace all of them before you publish.
+The picture is cropped to the shape of the placeholder. One that you leave in is described as a placeholder to people who use a screen reader, so replace all of them before you publish.

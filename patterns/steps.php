@@ -71,7 +71,7 @@
 
 <!-- wp:column {"width":"43%"} -->
 <div class="wp-block-column" style="flex-basis:43%"><!-- wp:paragraph {"textColor":"muted-foreground"} -->
-<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We come by, measure and ask questions. A few days later you have a plan and one price in writing.', 'base-layr' ); ?></p>
+<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We come by, look at what you have and ask questions. A few days later you have a plan and one price in writing.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -95,7 +95,7 @@
 
 <!-- wp:column {"width":"43%"} -->
 <div class="wp-block-column" style="flex-basis:43%"><!-- wp:paragraph {"textColor":"muted-foreground"} -->
-<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'The same people come from the first day to the last. Each evening you get a short note on what is done and what is next.', 'base-layr' ); ?></p>
+<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'The same people come from the first day to the last. Every Friday you get a short note on what is done and what is next.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
