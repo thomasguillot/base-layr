@@ -5,8 +5,8 @@ Put your own name, tagline and logo in the header and the footer.
 ## Steps
 
 1. Go to **Appearance**, **Editor** and choose **Identity**.
-2. Fill in **Site title** and **Site tagline**. The title shows in the header and the footer, the tagline in the footer.
-3. Under **Site logo**, choose **Choose logo** and pick or upload a picture. It shows before the title in the header and at the checkout.
+2. Fill in **Site Title** and **Site Tagline**. The title shows in the header and the footer, the tagline in the footer.
+3. Under **Site Logo**, choose **Choose logo** and pick or upload a picture. It shows before the title in the header and at the checkout.
 
    <!-- site: Shot name="name-and-logo-1" alt="The Identity screen with a site title, a tagline and a logo filled in" -->
 
