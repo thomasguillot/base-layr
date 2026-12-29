@@ -67,6 +67,9 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 == Changelog ==
 
+= 1.1.1 =
+* In the Site Editor, the headers show a logo without a set width at the size it has on your site. A square or tall logo no longer has an empty box around it that pushes the site title away. Set the first width under Image width in the sidebar: the handles to drag show after that.
+
 = 1.1.0 =
 * A new page offers full pages to start from, such as Home Page, About Page, Services Page, Work Page, Pricing Page, Contact Page and Event Page.
 * New patterns: Text and Picture, Steps, Selected Work and Latest Posts. Their pictures show made-up work, such as a book, a poster and business cards, and follow light and dark, until you replace them with your own.
