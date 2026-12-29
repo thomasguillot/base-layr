@@ -2217,12 +2217,13 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	:root :is(.wc-block-components-drawer, .wc-block-components-drawer__screen-overlay, .wc-block-product-filters__overlay, .wc-block-product-filters__overlay-dialog, .wc-block-components-skeleton__element, .wc-block-components-button, .wc-block-components-notice-banner .wc-forward, .wc-block-woocommerce-product-gallery-large-image__image),
-	:root .wc-block-components-skeleton__element::after,
-	:root .wc-block-components-spinner::after {
+	:root :is([class*="wc-block-"], .wp-block-woocommerce-accordion-item, .accordion-item__toggle-icon, .woocommerce-product-gallery__wrapper),
+	:root :is([class*="wc-block-"], .blockOverlay, .loader, .woocommerce .button.loading)::before,
+	:root :is([class*="wc-block-"], .blockOverlay, .loader, .woocommerce .button.loading)::after {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+		transition-duration: 0s !important;
 	}
 }
 

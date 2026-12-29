@@ -1,6 +1,8 @@
 /**
  * Checks the shop in a browser. With the filters open on a phone, every filter can be
- * seen and pressed. With text at 200% the shop page does not scroll sideways.
+ * seen and pressed. With text at 200% the shop page does not scroll sideways. For
+ * people who ask for less motion nothing of WooCommerce moves, and what waits for
+ * the end of an animation still happens.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -55,6 +57,33 @@ echo wc_get_page_permalink( 'shop' );`;
 
 const OPEN = '.wc-block-product-filters__open-overlay';
 const DIALOG = '.wc-block-product-filters__overlay-dialog';
+const CART = '.wp-site-blocks > header .wc-block-mini-cart__button';
+const ADD = '.wc-block-product-template .add_to_cart_button';
+
+// Runs in the page. Names what moves for longer than the eye can see.
+const moving = () => {
+	const longest = ( value ) =>
+		Math.max( ...value.split( ',' ).map( window.parseFloat ) );
+	const found = new Set();
+	for ( const element of document.querySelectorAll( 'body *' ) ) {
+		for ( const pseudo of [ null, '::before', '::after' ] ) {
+			const style = window.getComputedStyle( element, pseudo );
+			const runs =
+				style.animationName !== 'none' &&
+				( longest( style.animationDuration ) > 0.001 ||
+					style.animationIterationCount === 'infinite' );
+			const slides =
+				longest( style.transitionDuration ) > 0.001 ||
+				longest( style.transitionDelay ) > 0.001;
+			if ( runs || slides ) {
+				found.add(
+					`${ element.localName }.${ element.className }${ pseudo ?? '' }`
+				);
+			}
+		}
+	}
+	return [ ...found ];
+};
 
 const tests = {
 	async 'shows every filter after opening them'( { page, shop } ) {
@@ -121,6 +150,44 @@ const tests = {
 			}
 		}
 	},
+
+	async 'keeps still for people who ask for less motion'( {
+		browser,
+		shop,
+	} ) {
+		const page = await browser.newPage( {
+			reducedMotion: 'reduce',
+			viewport: { width: 390, height: 844 },
+		} );
+		await page.goto( shop );
+		assert.deepEqual( await page.evaluate( moving ), [] );
+		const label = page.locator( `${ ADD } span` ).first();
+		// The classes stay for a tenth of a second, so they are put there by hand too.
+		for ( const name of [ 'wc-block-slide-in', 'wc-block-slide-out' ] ) {
+			await label.evaluate( ( span, added ) => {
+				span.classList.add( added );
+			}, name );
+			assert.deepEqual( await page.evaluate( moving ), [], name );
+			await label.evaluate( ( span, added ) => {
+				span.classList.remove( added );
+			}, name );
+		}
+		await page.locator( ADD ).first().click();
+		await label.getByText( '1 in cart' ).waitFor();
+		await page.click( CART );
+		await page.waitForSelector(
+			'.wc-block-mini-cart__drawer[aria-modal="true"]'
+		);
+		assert.deepEqual( await page.evaluate( moving ), [] );
+		await page.waitForSelector(
+			'.wc-block-mini-cart__drawer:focus-within'
+		);
+		await page.keyboard.press( 'Escape' );
+		await page
+			.locator( '.wc-block-mini-cart__drawer[aria-hidden="true"]' )
+			.waitFor();
+		await page.close();
+	},
 };
 
 const stop = await serve();
@@ -133,7 +200,7 @@ try {
 		const page = await browser.newPage();
 		page.setDefaultTimeout( 10000 );
 		try {
-			await test( { page, shop } );
+			await test( { browser, page, shop } );
 			console.log( `ok, ${ name }` );
 		} catch ( error ) {
 			console.error( `FAILED, ${ name }\n${ error.stack }` );

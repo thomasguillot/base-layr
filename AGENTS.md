@@ -86,7 +86,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:theme-check` | The rules of the WordPress.org theme directory |
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:layout` | Long names and words fit in both headers and in three shop home pages, from 320 to 1440 pixels, the title and the buttons of a header fit on a phone with text at 200%, and a logo takes the same room in the Site Editor and saves the width it is dragged to |
-| `npm run test:shop` | Every filter can be seen after opening them on a phone, and the shop page fits with text at 200% |
+| `npm run test:shop` | Every filter can be seen after opening them on a phone, the shop page fits with text at 200%, and nothing of WooCommerce moves for people who ask for less motion |
 | `npm run test:search` | The search dialog: what it finds, its keys, a slow connection, and the page without JavaScript |
 | `npm run test:back-to-top` | The link in the footer goes to the top, for the mouse and the keyboard |
 | `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, in light and in dark, at 1280, 390 and 320 pixels. `npm run test:axe -- stats /sample-page/` takes patterns and addresses |
