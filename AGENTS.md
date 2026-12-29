@@ -132,6 +132,17 @@ These names are saved in the posts and settings of sites. Add new ones, and neve
 
 File names in `styles/` may change. The slug inside may not.
 
+## Decisions to keep
+
+These are on purpose. Do not undo one along the way.
+
+- **Search in the header.** It is an icon, not a field, and comes after the account and the cart. It opens a box that shows results while somebody types. On a touch screen the box closes with a cross, elsewhere the button says Esc.
+- **Shop home pages.** There are six: Shop Home Page, and Story, Index, Letter, Price List and Newest Largest.
+- **Shop patterns.** A shop pattern has one category, Base Layr Shop, and never gets a second one.
+- **New pages and posts.** A new page offers the full pages, those of the shop too. A new post offers no patterns, so every pattern for `core/post-content` also says `Post Types: page`.
+- **Page title.** In the Pages template, a page that starts with a full-width section with a heading of its own shows no page title above it. Nobody has to pick another template for that. `inc/page-title.php` says what counts as such a heading.
+- **Back to top.** The page moves over the last part only, and in a short time, however long it is. [How the theme is built](docs/developers/structure.md#motion) explains it.
+
 ## What changes together
 
 In one pull request:
