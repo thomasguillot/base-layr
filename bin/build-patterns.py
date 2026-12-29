@@ -25,7 +25,7 @@ class Pattern(NamedTuple):
     setup: str
 
 
-def pattern(slug, title, description, categories, keywords, body, width=1280, setup="", page=False, since="1.0.0"):
+def pattern(slug, title, description, categories, keywords, body, setup="", page=False, since="1.0.0"):
     """A pattern file. The setup is PHP that runs before the markup."""
     return Pattern(slug, """<?php
 /**
@@ -33,7 +33,7 @@ def pattern(slug, title, description, categories, keywords, body, width=1280, se
  * Slug: base-layr/%s
  * Categories: %s
  * Keywords: %s
-%s * Viewport width: %d
+%s * Viewport width: 1280
  * Description: %s
  *
  * @package Base_Layr
@@ -44,7 +44,7 @@ def pattern(slug, title, description, categories, keywords, body, width=1280, se
 %s
 """ % (title, slug, ", ".join(categories), keywords,
        " * Block Types: core/post-content\n * Post Types: page\n" if page else "",
-       width, description, since, setup + "\n\n" if setup else "", body), body, setup)
+       description, since, setup + "\n\n" if setup else "", body), body, setup)
 
 
 def section_pattern(slug, title, description, categories, keywords, body, **options):

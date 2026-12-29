@@ -123,11 +123,11 @@ def paragraph(text, class_name="", raw=False, **options):
     return "%s\n<p%s>%s</p>\n<!-- /wp:paragraph -->" % (opening("paragraph", block.attributes), block.html(), text if raw else translated(text))
 
 
-def heading(level, text, class_name="", href=None, raw=False, **options):
+def heading(level, text, href=None, raw=False, **options):
     """With an address the text is a link, in the color of the text around it."""
     if href:
         options["style"] = {"elements": {"link": {"color": {"text": "var:preset|color|foreground"}}}}
-    block = BlockStyle("wp-block-heading", class_name, **options)
+    block = BlockStyle("wp-block-heading", **options)
     attributes = {"level": level, **block.attributes} if level != 2 else block.attributes
     words = text if raw else translated(text)
     words = '<a href="%s">%s</a>' % (href, words) if href else words
@@ -165,8 +165,8 @@ def buttons(items, layout=None, class_name=""):
     return '%s\n<div class="%s">%s</div>\n<!-- /wp:buttons -->' % (opening("buttons", attributes), class_names("wp-block-buttons", class_name), "\n\n".join(items))
 
 
-def bullet_list(items, class_name="is-style-check", **options):
-    block = BlockStyle("wp-block-list", class_name, **options)
+def bullet_list(items, **options):
+    block = BlockStyle("wp-block-list", "is-style-check", **options)
     inner = "\n\n".join("<!-- wp:list-item -->\n<li>%s</li>\n<!-- /wp:list-item -->" % translated(item) for item in items)
     return "%s\n<ul%s>%s</ul>\n<!-- /wp:list -->" % (opening("list", block.attributes), block.html(), inner)
 
@@ -182,10 +182,9 @@ def table(head, rows, class_name="", row_headers=False):
         opening("table", attributes), class_names("wp-block-table", class_name), head_html, body_html)
 
 
-def quote(text, cite=None, class_name="is-style-plain", **options):
-    block = BlockStyle("wp-block-quote", class_name, **options)
-    end = "<cite>%s</cite>" % translated(cite) if cite else ""
-    return "%s\n<blockquote%s>%s%s</blockquote>\n<!-- /wp:quote -->" % (opening("quote", block.attributes), block.html(), paragraph(text), end)
+def quote(text, **options):
+    block = BlockStyle("wp-block-quote", "is-style-plain", **options)
+    return "%s\n<blockquote%s>%s</blockquote>\n<!-- /wp:quote -->" % (opening("quote", block.attributes), block.html(), paragraph(text))
 
 
 def details(summary, text, opened=False):
@@ -214,10 +213,10 @@ def picture_attributes(file, text):
     return """src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/%s.avif' ) ); ?>" alt="<?php esc_attr_e( %s, 'base-layr' ); ?>\"""" % (file, php_string(text))
 
 
-def image(file, text, ratio, class_name="is-style-bordered"):
-    attributes = {"aspectRatio": ratio, "scale": "cover", "sizeSlug": "full", "linkDestination": "none", "className": class_name}
-    return '%s\n<figure class="%s"><img %s style="aspect-ratio:%s;object-fit:cover"/></figure>\n<!-- /wp:image -->' % (
-        opening("image", attributes), class_names("wp-block-image size-full", class_name), picture_attributes(file, text), ratio)
+def image(file, text, ratio):
+    attributes = {"aspectRatio": ratio, "scale": "cover", "sizeSlug": "full", "linkDestination": "none", "className": "is-style-bordered"}
+    return '%s\n<figure class="wp-block-image size-full is-style-bordered"><img %s style="aspect-ratio:%s;object-fit:cover"/></figure>\n<!-- /wp:image -->' % (
+        opening("image", attributes), picture_attributes(file, text), ratio)
 
 
 def media_text(file, text, blocks, side="right", class_name=""):
@@ -229,9 +228,9 @@ def media_text(file, text, blocks, side="right", class_name=""):
     return '%s\n<div class="%s">%s</div>\n<!-- /wp:media-text -->' % (opening("media-text", attributes), classes, "".join(parts if side == "right" else reversed(parts)))
 
 
-def logo_gallery(variable, align=None, gap=32, layout="wrap"):
+def logo_gallery(variable, align=None):
     """The block of Simple Logo Gallery, with a logo for each set of attributes in a PHP array."""
-    attributes = {"layout": layout, "gap": gap, "marqueePauseButton": False, **({"align": align} if align else {})}
+    attributes = {"layout": "wrap", "gap": 32, "marqueePauseButton": False, **({"align": align} if align else {})}
     return """%s<?php foreach ( $%s as $base_layr_logo ) : ?>
 
 <!-- wp:simple-logo-gallery/logo <?php echo serialize_block_attributes( $base_layr_logo ); ?> /-->
