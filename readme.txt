@@ -78,7 +78,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * On a phone with larger text, the headers show the title of the site again, every button stays on the screen, and the header scrolls away with the page.
 * With larger text, the shop, the cart, the checkout, the order confirmation and the account no longer scroll sideways. Prices, buttons and tables stack where they do not fit, also in the cart that opens beside a page, and the text of the cart grows with the rest.
 * With reduced motion set on the device, the label of Add to cart changes without sliding, and nothing else of WooCommerce moves.
-* Product Hero and Shop Home Page lead with a product that can be bought. A sold out one shows only when nothing else is left.
+* Product Hero and Shop Home Page lead with a product that can be bought. One that is sold out or has no price shows only when nothing else is left.
 * While WooCommerce is turned off, the words, pictures and buttons you put beside a product or above a list of products stay on the page. Version 1.1.0 left them out.
 * Header with a Button holds a placeholder instead of made-up news.
 * Words that would bind you are in brackets in the sample texts, so that you do not publish them by accident: in Hero, Split, Steps, Text and Picture, Pricing Cards, Questions and Answers, Contact, and the Services, Work, Pricing and Contact pages.

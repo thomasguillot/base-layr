@@ -881,6 +881,34 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A product without a price has no button to buy it.
+	 */
+	public function test_a_product_hero_passes_over_a_product_without_a_price() {
+		$first = $this->create_product( array( 'date_created' => '2023-01-01' ) );
+		$free  = $this->create_product(
+			array(
+				'regular_price' => 0,
+				'date_created'  => '2024-01-01',
+			)
+		);
+		$none  = $this->create_product(
+			array(
+				'regular_price' => '',
+				'featured'      => true,
+				'date_created'  => '2025-01-01',
+			)
+		);
+		$this->assertSame( $free, base_layr_newest_product_id() );
+
+		wp_delete_post( $first, true );
+		wp_delete_post( $free, true );
+		foreach ( array( 'no', 'yes' ) as $hides ) {
+			update_option( 'woocommerce_hide_out_of_stock_items', $hides );
+			$this->assertSame( $none, base_layr_newest_product_id(), 'Alone in the shop.' );
+		}
+	}
+
+	/**
 	 * A shop that hides what is sold out has nothing to lead with then.
 	 */
 	public function test_a_product_hero_stays_out_when_everything_is_sold_out_and_hidden() {

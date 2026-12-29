@@ -14,7 +14,7 @@ A section with nothing to show stays hidden from visitors. The editor always sho
 
 | Pattern | What it shows | Shows when |
 | --- | --- | --- |
-| Product Hero | One product at full size, with add to cart | A product is listed in the shop and has no password. It takes the newest featured one that can be bought, or else the newest that can. A sold out one shows only when nothing else is left, and never while your shop hides what is out of stock |
+| Product Hero | One product at full size, with add to cart | A product is listed in the shop and has no password. It takes the newest featured one that can be bought, or else the newest that can. One that is sold out or has no price shows only when nothing else is left. A sold out one never does while your shop hides what is out of stock |
 | Featured Products | Four featured products | A product is marked with the star in **Products** |
 | New Arrivals | The six newest products | Always. An empty shop says **No products yet** |
 | Best Sellers | The four that sell most | A product in the shop, not out of stock, has been sold |
