@@ -1,6 +1,6 @@
 # Instructions for contributors and their tools
 
-Read this before you change Base Layr, also when a coding agent does the work. The [README](README.md) has the tools and the releases in depth, and [How the theme is built](docs/developers/structure.md) the code.
+Read this before you change Base Layr, also when a coding agent does the work. The [README](README.md) has the releases and the exceptions to the coding standards, and [How the theme is built](docs/developers/structure.md) the code.
 
 ## What it is
 
@@ -157,13 +157,13 @@ In one pull request:
 | A pattern | Its page in `docs/patterns/` or `docs/shop/`, and the lists in `readme.txt` when they name what you changed. For a new one, follow [Add a pattern to the theme](docs/developers/new-pattern.md) |
 | A style or a palette | [Light and dark](docs/styles/light-and-dark.md) or [Palettes](docs/styles/palettes.md), and every number of them in `docs/`, `style.css` and `readme.txt` |
 | A block style | [Block styles](docs/styles/block-styles.md), and the Component Showcase in `patterns/components.php` |
-| A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: `npm run test:axe`, and the keyboard by hand. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
+| A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: `npm run test:axe`, and the keyboard by hand. A template needs the address of a page that uses it, such as `npm run test:axe -- /sample-page/`. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
 | What the theme is or offers | The description in `style.css`, and `readme.txt` above its changelog |
 | The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/`. `demo/blueprint-no-shop-local.json` leaves out WooCommerce and the shop seed |
 | The markup of a pattern | Its copies in `demo/`. Search there for a class or a word of the pattern. Change their markup, and keep their own text |
 | A typeface, picture or library | Its credit and license in `readme.txt` |
 | The look of the front page, or the home page of the demo | `screenshot.png`, see [below](#the-screenshot-of-the-theme) |
-| A tool or a command | `README.md`, and this file |
+| A tool or a command | This file |
 
 - Every fact has one home. Link to it instead of writing it again.
 - Docs say how things are now, not what changed.
@@ -316,6 +316,7 @@ No picture of Base Layr is taken by hand. WordPress.org shows no other picture o
 - The subject has at most 72 characters, starts with a small letter and has no period at the end.
 - The subject of a `fix` or `feat` is a line in the public changelog. Write it for the people who use the theme: what they notice, not what you did.
 - One change in one commit, with its tests and docs.
+- Before you open the pull request, run `npm run lint` and `npm test`. CI runs both, and `npm test` runs no linter.
 - Open the pull request against `main` and fill in [its template](.github/PULL_REQUEST_TEMPLATE.md), also when you open it from the command line. The branch can have any name.
 - When people can see the change, attach a picture from before and one from after to the pull request. For something new, attach only the one from after. The one from before is in `images/` on the website, or comes from the same script with `main` as the branch.
 
