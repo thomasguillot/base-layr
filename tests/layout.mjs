@@ -531,6 +531,11 @@ try {
 	await admin.setViewportSize( { width: 1440, height: 900 } );
 	await admin.goto( `${ SITE }/wp-admin/site-editor.php` );
 	await admin.waitForFunction( () => window.wp?.apiFetch );
+	// A new site opens guides that lie over the canvas and take the clicks.
+	wp(
+		'eval',
+		`update_user_meta( 1, $GLOBALS['wpdb']->get_blog_prefix() . 'persisted_preferences', array( '_modified' => gmdate( 'c' ), 'core/edit-site' => array_fill_keys( array( 'welcomeGuide', 'welcomeGuidePage', 'welcomeGuideStyles', 'welcomeGuideTemplate' ), false ) ) );`
+	);
 	const patterns = await request( {
 		path: '/wp/v2/block-patterns/patterns',
 	} );
