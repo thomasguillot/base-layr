@@ -94,6 +94,7 @@ describe( 'bin/install-wordpress.sh', () => {
 	// Stand-ins for the commands that download, which write down what they were asked for.
 	const commands = folder( 'commands' );
 	const downloads = path.join( temporary, 'downloads.txt' );
+	const clock = path.join( temporary, 'clock.txt' );
 	for ( const [ name, script ] of Object.entries( {
 		curl: `echo "$*" >>"${ downloads }"`,
 		tar: 'mkdir -p wordpress/wp-content/plugins wordpress/wp-content/themes',
@@ -102,6 +103,8 @@ describe( 'bin/install-wordpress.sh', () => {
 		wp: 'exit 0',
 		php: 'exit "${DATABASE_STATUS:-0}"',
 		sleep: 'exit 0',
+		// A clock that moves 30 seconds each time it is read.
+		date: `now=$(cat "${ clock }" 2>/dev/null || echo 0); echo $((now + 30)) | tee "${ clock }"`,
 	} ) ) {
 		fs.writeFileSync(
 			path.join( commands, name ),
@@ -160,5 +163,11 @@ describe( 'bin/install-wordpress.sh', () => {
 
 	it( 'gives up with a message when no database answers', () => {
 		assert.match( install( {}, 1 ), /No answer from the database/ );
+	} );
+
+	it( 'does not wait when the database refuses', () => {
+		fs.rmSync( clock, { force: true } );
+		assert.match( install( {}, 2 ), /refuses/ );
+		assert.ok( ! fs.existsSync( clock ) );
 	} );
 } );

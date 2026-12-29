@@ -68,22 +68,35 @@ sed \
 
 ln -sfn "$root/release/base-layr" "wordpress/wp-content/themes/base-layr"
 
-# A database in a new container takes some seconds to answer.
+# A database in a new container takes some seconds to answer. An answer that
+# refuses the login or does not know the database will not change by waiting.
 # DB_HOST is a host, with a port or the path of a socket after a colon.
 # shellcheck disable=SC2016 # The variables are of PHP.
 connect='mysqli_report( MYSQLI_REPORT_OFF );
 list( $host, $at ) = explode( ":", $argv[1], 2 ) + array( 1 => "" );
 $socket = str_starts_with( $at, "/" ) ? $at : null;
 $port = $socket || ! $at ? null : (int) $at;
-if ( ! @mysqli_connect( $host, $argv[2], $argv[3], $argv[4], $port, $socket ) ) {
+$db = mysqli_init();
+$db->options( MYSQLI_OPT_CONNECT_TIMEOUT, 5 );
+$db->options( MYSQLI_OPT_READ_TIMEOUT, 5 );
+if ( ! @$db->real_connect( $host, $argv[2], $argv[3], $argv[4], $port, $socket ) ) {
 	fwrite( STDERR, mysqli_connect_error() . PHP_EOL );
-	exit( 1 );
+	exit( in_array( mysqli_connect_errno(), array( 1044, 1045, 1049, 1130, 1698 ), true ) ? 2 : 1 );
 }'
-tries=0
+started=""
 until error="$(php -r "$connect" -- "$db_host" "$db_user" "$db_password" "$db_name" 2>&1)"; do
-	tries=$((tries + 1))
-	if [ "$tries" -ge 60 ]; then
-		echo "No answer from the database $db_name at $db_host after 60 seconds. Start one, or check DB_HOST, DB_NAME, DB_USER and DB_PASSWORD." >&2
+	status=$?
+	if [ "$status" -eq 2 ]; then
+		echo "The database at $db_host refuses. Check DB_HOST, DB_NAME, DB_USER and DB_PASSWORD." >&2
+		echo "$error" >&2
+		exit 1
+	fi
+	now="$(date +%s)"
+	if [ -z "$started" ]; then
+		started="$now"
+		echo "Waiting for the database at $db_host, for up to 60 seconds."
+	elif [ $((now - started)) -ge 60 ]; then
+		echo "No answer from the database at $db_host after 60 seconds. Start one, or check DB_HOST." >&2
 		echo "$error" >&2
 		exit 1
 	fi
