@@ -1049,10 +1049,24 @@ header:has(.wp-block-search.is-style-icon:not([class*="wp-block-hidden-"])) .bas
 
 	.base-layr-brand ~ .wp-block-group {
 		flex-shrink: 0;
+		flex-wrap: wrap;
+		max-width: 100%;
 	}
 
-	.wp-block-group:has(> .base-layr-header-menu) {
+	.wp-block-group > .base-layr-brand ~ .wp-block-group:not(.base-layr-header-menu) {
+		margin-inline-start: auto;
+	}
+
+	.wp-block-group:has(> .base-layr-brand ~ .wp-block-group) {
 		flex-wrap: wrap;
+	}
+
+	.wp-block-group:has(> .base-layr-brand ~ .wp-block-group:not(.base-layr-header-menu)) {
+		row-gap: 0.625rem;
+	}
+
+	:where(.wp-block-group:has(> .base-layr-brand ~ .wp-block-group:not(.base-layr-header-menu))) > .base-layr-brand {
+		flex: 1 1 5rem;
 	}
 
 	.wp-block-group:has(> .base-layr-header-menu) > .base-layr-brand {
@@ -1061,6 +1075,11 @@ header:has(.wp-block-search.is-style-icon:not([class*="wp-block-hidden-"])) .bas
 
 	.base-layr-brand ~ .base-layr-header-menu {
 		flex-grow: 0;
+	}
+
+	:root .base-layr-brand ~ .wp-block-group:not(.base-layr-header-menu) :is(.wc-block-customer-account__link, .wc-block-mini-cart__button, .is-style-icon .wp-block-search__button) {
+		min-width: 0;
+		padding-inline: min(0.5rem, (100vw - 10rem) / 6);
 	}
 
 	.wp-block-group:has(> .base-layr-brand > .wp-block-site-logo) {
@@ -1110,9 +1129,21 @@ header:has(.wp-block-search.is-style-icon:not([class*="wp-block-hidden-"])) .bas
 	}
 
 	:root .base-layr-header-menu :is(.wc-block-customer-account__link, .wc-block-mini-cart__button, .is-style-icon .wp-block-search__button, .wp-block-navigation__responsive-container-open) {
-		min-width: 2rem;
-		width: 2rem;
+		min-width: 0;
+		width: min(2rem, (100vw - 3rem) / 4);
 		padding-inline: 0.25rem;
+	}
+}
+
+@media (max-width: 19.99em) {
+
+	.wp-block-group:has(> .base-layr-brand) {
+		flex-wrap: wrap;
+		row-gap: 0.625rem;
+	}
+
+	.wp-block-group:has(> .base-layr-brand ~ .wc-block-cart-link) > .base-layr-brand {
+		flex: 1 1 5rem;
 	}
 }
 

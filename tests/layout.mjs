@@ -3,7 +3,8 @@
  * a logo as well: the search, the account, the cart and the menu of both
  * headers stay in reach, with and without WooCommerce, and no page scrolls
  * sideways. A logo of any shape stays large enough to read, and takes the same room
- * in the Site Editor, where a drag saves the width on the screen. The lines of three
+ * in the Site Editor, where a drag saves the width on the screen. With text at 200%
+ * the title and the rest of every header stay in reach on a phone. The lines of three
  * shop home pages keep their columns with a long name, a long number and no picture.
  *
  * Run bin/install-wordpress.sh first.
@@ -16,7 +17,16 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { LAUNCH, SITE, SLUG, serve, signIn, startOver, wp } from './site.mjs';
+import {
+	LAUNCH,
+	SITE,
+	SLUG,
+	serve,
+	setTextSize,
+	signIn,
+	startOver,
+	wp,
+} from './site.mjs';
 
 // 640 pixels is a window of 1280 at 200% zoom, 320 the same window at 400%.
 const WIDTHS = [ 320, 390, 599, 600, 640, 782, 959, 960, 1280, 1440 ];
@@ -116,6 +126,7 @@ const outOfReach = () => {
 		'.wp-block-button__link',
 		'.wc-block-customer-account__link',
 		'.wc-block-mini-cart__button',
+		'.wc-block-cart-link',
 	].filter( ( selector ) => {
 		const element = header.querySelector( selector );
 		if ( ! element?.checkVisibility() ) {
@@ -236,6 +247,8 @@ try {
 	const request = ( options ) =>
 		admin.evaluate( ( args ) => window.wp.apiFetch( args ), options );
 	const visitor = await ( await browser.newContext() ).newPage();
+	const reader = await ( await browser.newContext() ).newPage();
+	await setTextSize( reader, 200 );
 	const logos = {};
 	for ( const [ shape, size ] of Object.entries( LOGOS ) ) {
 		logos[ shape ] = await importLogo( admin, size );
@@ -272,6 +285,26 @@ try {
 			if ( found.length ) {
 				problems.push(
 					`${ name } at ${ width }: ${ found.join( ', ' ) }`
+				);
+			}
+		}
+	};
+	// The title keeps the room for its first words, and the rest of the header stays in reach.
+	const checkLargeText = async ( name ) => {
+		await reader.goto( SITE );
+		for ( const width of [ 320, 390, 599 ] ) {
+			await reader.setViewportSize( { width, height: 844 } );
+			const found = await reader.evaluate( outOfReach );
+			const title = await reader
+				.locator( '.wp-site-blocks > header .wp-block-site-title a' )
+				.first()
+				.boundingBox();
+			if ( title.width < 80 ) {
+				found.push( `a title of ${ title.width }px` );
+			}
+			if ( found.length ) {
+				problems.push(
+					`${ name } text at 200% at ${ width }: ${ found.join( ', ' ) }`
 				);
 			}
 		}
@@ -372,10 +405,11 @@ try {
 						method: 'POST',
 						data: { title: name, site_logo: siteLogo },
 					} );
-					await check(
-						`"${ name }", ${ header }, ${ siteLogo ? 'with' : 'without' } a logo, ${ store ? 'with' : 'without' } a store,`,
-						page.link
-					);
+					const label = `"${ name }", ${ header }, ${ siteLogo ? 'with' : 'without' } a logo, ${ store ? 'with' : 'without' } a store,`;
+					await check( label, page.link );
+					if ( ! siteLogo ) {
+						await checkLargeText( label );
+					}
 				}
 			}
 			const { content } = (
@@ -426,6 +460,26 @@ try {
 				problems.push(
 					`${ header }: the Tab key goes to ${ stops.join( ', ' ) }`
 				);
+			}
+			await request( { path: `${ part }?force=true`, method: 'DELETE' } );
+		}
+
+		if ( store ) {
+			const part = `/wp/v2/template-parts/${ SLUG }//header`;
+			await request( {
+				path: part,
+				method: 'POST',
+				data: {
+					content: `<!-- wp:pattern {"slug":"${ SLUG }/hidden-checkout-header"} /-->`,
+				},
+			} );
+			for ( const name of NAMES ) {
+				await request( {
+					path: '/wp/v2/settings',
+					method: 'POST',
+					data: { title: name },
+				} );
+				await checkLargeText( `"${ name }", the checkout header,` );
 			}
 			await request( { path: `${ part }?force=true`, method: 'DELETE' } );
 		}

@@ -156,6 +156,20 @@ export async function serve( folder = wordpress, port = PORT ) {
 export const LAUNCH = { handleSIGINT: false, handleSIGTERM: false };
 
 /**
+ * Sets the size of text in the settings of the browser, as people do who need
+ * larger text. Chromium only.
+ *
+ * @param {Object} page    Page.
+ * @param {number} percent Size, 100 is the usual one.
+ */
+export async function setTextSize( page, percent ) {
+	const session = await page.context().newCDPSession( page );
+	await session.send( 'Page.setFontSizes', {
+		fontSizes: { standard: ( 16 * percent ) / 100 },
+	} );
+}
+
+/**
  * Signs in as the administrator of the site.
  *
  * @param {Object} browser Browser.
