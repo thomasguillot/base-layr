@@ -45,7 +45,7 @@ The theme works without WooCommerce. The shop needs WooCommerce 11.4 or later: t
 * The shop page has filters for the first three product attributes. You can add more in the Site Editor.
 * Both headers show an account link and the cart. The search finds products too, with their prices.
 
-While WooCommerce is not active, its styles do not load and its templates and patterns do not show in the editor, apart from any templates you have edited.
+While WooCommerce is not active, its styles do not load and its templates and patterns do not show in the editor, apart from any templates you have edited. On saved pages the products do not show then, and neither does the message for a list without products. What you put there yourself stays. A shop section that has only the texts of the theme goes whole. When something of your own is in it, its headings and texts stay with it, and only the buttons See all products and Shop the sale go.
 
 == Documentation ==
 
@@ -80,7 +80,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * On a narrow phone, a long price no longer pushes the cart sideways, and the cart that opens beside a page no longer cuts it off.
 * With reduced motion set on the device, the label of Add to cart changes without sliding, and nothing else of WooCommerce moves.
 * Product Hero and Shop Home Page lead with a product that can be bought. One that is sold out or has no price shows only when nothing else is left.
-* While WooCommerce is turned off, the words, pictures and buttons you put beside a product or above a list of products stay on the page. Version 1.1.0 left them out.
+* While WooCommerce is turned off, what you put in a shop section or beside a product yourself stays on the page, also a text you changed. Version 1.1.0 left it out.
 * Header with a Button holds a placeholder instead of made-up news.
 * Words that would bind you are in brackets in the sample texts, so that you do not publish them by accident: in Hero, Split, Steps, Text and Picture, Pricing Cards, Questions and Answers, Contact, and the Services, Work, Pricing and Contact pages.
 * Component Showcase holds every block style.

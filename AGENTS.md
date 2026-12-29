@@ -149,6 +149,7 @@ These are on purpose. Do not undo one along the way.
 
 - **Search in the header.** It is an icon, not a field, and comes after the account and the cart. It opens a box that shows results while somebody types. On a touch screen the box closes with a cross, elsewhere the button says Esc.
 - **WooCommerce.** The theme is for modern versions, 11.4 or later. Write no fallback for an older one.
+- **Saved pages without WooCommerce.** When in doubt, a block stays. A text of the theme that is left is a small mistake, and words of a person that are gone are a large one. [How the theme is built](docs/developers/structure.md#woocommerce) has the rule. `inc/no-woocommerce.php` reads like the file of that name in [Plastc](https://github.com/thomasguillot/plastc), so a fault found in one is a fault in both.
 - **Shop home pages.** There are six: Shop Home Page, and Story, Index, Letter, Price List and Newest Largest.
 - **Shop patterns.** A shop pattern has one category, Base Layr Shop, and never gets a second one.
 - **New pages and posts.** A new page offers the full pages, those of the shop too. A new post offers no patterns, so every pattern for `core/post-content` also says `Post Types: page`.

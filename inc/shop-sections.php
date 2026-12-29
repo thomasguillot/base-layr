@@ -1,7 +1,7 @@
 <?php
 /**
  * Tells the shop sections of the theme from those the site owner changed.
- * Loaded with and without WooCommerce.
+ * Loaded only while WooCommerce is active.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0

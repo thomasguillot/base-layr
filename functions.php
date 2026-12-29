@@ -221,9 +221,26 @@ add_filter( 'render_block_core/button', 'base_layr_link_to_posts' );
 
 require get_parent_theme_file_path( 'inc/page-title.php' );
 require get_parent_theme_file_path( 'inc/search.php' );
-require get_parent_theme_file_path( 'inc/shop-sections.php' );
+
+if ( ! function_exists( 'base_layr_block_has_class' ) ) :
+	/**
+	 * Says whether a block was given a class.
+	 *
+	 * @since Base Layr 1.1.1
+	 *
+	 * @param array  $block      The parsed block.
+	 * @param string $class_name Class.
+	 * @return bool
+	 */
+	function base_layr_block_has_class( $block, $class_name ) {
+		$classes = $block['attrs']['className'] ?? '';
+
+		return is_string( $classes ) && in_array( $class_name, explode( ' ', $classes ), true );
+	}
+endif;
 
 if ( class_exists( 'WooCommerce' ) ) {
+	require get_parent_theme_file_path( 'inc/shop-sections.php' );
 	require get_parent_theme_file_path( 'inc/woocommerce.php' );
 } else {
 	require get_parent_theme_file_path( 'inc/no-woocommerce.php' );

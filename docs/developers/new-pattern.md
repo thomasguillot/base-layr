@@ -11,6 +11,7 @@ Read the list in `PATTERNS` at the end of `bin/build-patterns.py`, and the pages
 Write a function in `bin/build-patterns.py` and add it to `PATTERNS`. Copy the pattern that is most like yours: `text_picture()` is a short one.
 
 - **Which helper.** Return `section_pattern()`, or `shop_pattern()` when it needs WooCommerce. For a whole page made of sections, return `full_page()`, or `shop_page()` for a shop.
+- **Shop.** Use `from_shop=True` in `section()` around the blocks of WooCommerce when the section means nothing without them, and add every new text in it to `base_layr_shop_words()` in `inc/no-woocommerce.php`.
 - **Blocks.** Build them with the helpers in `bin/block_markup.py`, with `section()` around them. They make every text translatable.
 - **Heading.** A section without a heading is fine. When it has one, it is level 2, and what is under it uses level 3. Only a pattern that opens a page has a level 1 heading.
 - **Category.** The script puts the pattern under Base Layr. Add one to three of these, the best one first: `banner` for what opens a page, `featured`, `services`, `about`, `team`, `testimonials`, `portfolio`, `posts`, `text`, `contact` and `call-to-action`. They are categories of WordPress, and their names show in the inserter. Pick what somebody would look under. A pattern of `shop_pattern()`, `shop_page()` or `full_page()` gets no category from you.
