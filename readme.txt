@@ -173,6 +173,17 @@ Copyright (c) 2023 shadcn
 License: MIT License
 Source: https://github.com/shadcn-ui/ui
 
+Lucide: the check mark of lists and the chevron of questions, menus and lists to choose from, both in style.css. Both come from Feather.
+Copyright (c) 2026 Lucide Icons and Contributors
+Copyright (c) 2013-present Cole Bemis (Feather)
+License: ISC License, and MIT License for the icons from Feather
+Source: https://lucide.dev
+
+WordPress icons: the search icon and the close icon of the search box, in inc/search.php and assets/css/search.css
+Copyright 2016-2026 by the contributors to Gutenberg
+License: GNU General Public License v2 or later
+Source: https://github.com/WordPress/gutenberg/tree/trunk/packages/icons
+
 The file structure follows Ipsum, the WordPress 7.2 default theme
 Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
