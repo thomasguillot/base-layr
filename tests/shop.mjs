@@ -35,6 +35,8 @@ foreach ( $everywhere->get_shipping_methods() as $id => $method ) {
 // Products that give every filter something to choose, and an order. Prints the addresses.
 const CONTENT = `${ REMOVE }
 update_option( 'woocommerce_coming_soon', 'no' );
+// WooCommerce would count the attributes later, in a job of its own.
+add_filter( 'pre_option_woocommerce_attribute_lookup_direct_updates', static fn() => 'yes' );
 $attributes = array();
 foreach ( array( '${ ATTRIBUTES.join( "', '" ) }' ) as $name ) {
 	$slug = 'shop-test-' . strtolower( $name );
