@@ -74,6 +74,25 @@ if ( ! function_exists( 'base_layr_enqueue_woocommerce_styles' ) ) :
 endif;
 add_action( 'wp_enqueue_scripts', 'base_layr_enqueue_woocommerce_styles', 20 );
 
+if ( ! function_exists( 'base_layr_smallscreen_breakpoint' ) ) :
+	/**
+	 * Loads the stylesheet of WooCommerce for small screens for larger text too.
+	 *
+	 * Its tables stack below 768 pixels. In em that is the same width with text of
+	 * the usual size, and a wider one with larger text. WooCommerce puts the value
+	 * between "only screen and (max-width: " and ")".
+	 *
+	 * @since Base Layr 1.1.1
+	 *
+	 * @param string $breakpoint Width, 768px unless something changed it.
+	 * @return string
+	 */
+	function base_layr_smallscreen_breakpoint( $breakpoint ) {
+		return '768px' === $breakpoint ? '768px), only screen and (max-width: 48em' : $breakpoint;
+	}
+endif;
+add_filter( 'woocommerce_style_smallscreen_breakpoint', 'base_layr_smallscreen_breakpoint' );
+
 if ( ! function_exists( 'base_layr_header_patterns_with_shop_links' ) ) :
 	/**
 	 * Keeps WooCommerce from adding a second account link to the headers.

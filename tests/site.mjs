@@ -62,7 +62,7 @@ if ( $before ) {
 const WRITE_DOWN = `
 global $wpdb;
 $options = array();
-foreach ( array( 'blogname', 'site_logo', 'wc_downloads_approved_directories_mode', 'woocommerce_calc_taxes', 'woocommerce_coming_soon', 'woocommerce_price_display_suffix' ) as $name ) {
+foreach ( array( 'blogname', 'site_logo', 'wc_downloads_approved_directories_mode', 'woocommerce_calc_taxes', 'woocommerce_cod_settings', 'woocommerce_coming_soon', 'woocommerce_price_display_suffix' ) as $name ) {
 	$options[ $name ] = get_option( $name, null );
 }
 update_option(

@@ -80,6 +80,7 @@ Round ten, with WooCommerce 11.4.1. Tools: axe-core 4.14.1 with the same rule ta
 * axe-core and horizontal scrolling on every pattern that the inserter offers, each on a page of its own, at 1280, 390 and 320 wide in Default, in light and in dark.
 * The same on the search dialog with results, the shop with one filter and the open cart with a product at those widths, on the open small-screen menu at 390 and 320, and on the open filters at 390.
 * Text at 200%, set in the browser: the three headers at 320, 390 and 599 wide, each with a short name, a long name and one long word, and the shop page at 320, 390, 600 and 782.
+* Text at 150% and 200% at 390 and 320 wide, and at 200% at 1024 and 1280: the empty and the filled cart, on its page and open beside a page, the checkout, the order confirmation, and the account with its orders, an order, downloads, addresses and details.
 * Tabbing forwards and backwards in Default: a page with each of the two headers at 390 and 320 wide with text at 200%, and the Component Showcase at 1280 and 390.
 * Reduced motion on the shop page, with a product added to the cart and the cart open: how long every transition and animation takes.
 * Right to left on a page and the shop page at 1280, 390 and 320 wide, with text at 100% and 200%, for horizontal scrolling and at 390 by eye.
@@ -103,14 +104,13 @@ Results:
 * Shop Home Page and Shop Home Page, Story: no rule failed. axe-core could not decide the contrast of the ratings.
 * Category Grid, Sale Banner and Best Sellers: no rule failed. axe-core could not decide the contrast of the ratings and prices on the product cards. Computed, the prices are 5.04:1 or more and the stars 17.18:1 or more.
 * Customer Reviews: two rules failed. "aria-prohibited-attr" failed on the stars, as above, and "region" on a hidden line of text that WordPress's script for screen reader announcements adds.
-* Round ten: no rule failed on the patterns and on what opens over a page, apart from "aria-prohibited-attr" on the stars and "region" on the hidden line, as above. axe-core could not decide the contrast of six elements in the open cart and three in the filters. With text at 200% the title, the buttons and the icons of the headers stay on the screen, and the shop page does not scroll sideways. Every stop of the Tab key had a visible indicator and was not covered.
+* Round ten: no rule failed on the patterns and on what opens over a page, apart from "aria-prohibited-attr" on the stars and "region" on the hidden line, as above. axe-core could not decide the contrast of six elements in the open cart and three in the filters. With text at 200% the title, the buttons and the icons of the headers stay on the screen, and no page of the shop, cart, checkout and account scrolls sideways. The table of downloads on the order confirmation scrolls on its own there. Every stop of the Tab key had a visible indicator and was not covered.
 * No skipped heading level in the templates and patterns. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
 * No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard.
 * With reduced motion, no transition or animation remains.
 
 == Known Limitations ==
 
-* On a phone with text at 150% or more, the cart page scrolls sideways, and so does the checkout at 320 wide with text at 200%.
 * On shop pages, the colors of hovered and pressed controls and of focus rings were not measured again. Most use values measured in round two.
 * Below 960 pixels the menu button is last in the header but comes earlier in the markup. The Tab key follows the order on the screen in browsers that support the CSS property reading-flow, such as Chrome and Edge. In the others it goes from the site title to the menu button, and then back to the account, the cart and the search.
 * A site name that takes more than three lines in the header is cut off there with an ellipsis. Screen readers still read all of it.

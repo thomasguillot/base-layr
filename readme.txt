@@ -76,7 +76,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 = 1.1.1 =
 * In the Site Editor, the headers show a logo without a set width at the size it has on your site. A square or tall logo no longer has an empty box around it that pushes the site title away. Set the first width under Image width in the sidebar: the handles to drag show after that.
 * On a phone with larger text, the headers show the title of the site again, every button stays on the screen, and the header scrolls away with the page.
-* On a phone with larger text, the shop page no longer scrolls sideways.
+* With larger text, the shop, the cart, the checkout, the order confirmation and the account no longer scroll sideways. Prices, buttons and tables stack where they do not fit, also in the cart that opens beside a page, and the text of the cart grows with the rest.
 * With reduced motion set on the device, the label of Add to cart changes without sliding, and nothing else of WooCommerce moves.
 * Product Hero and Shop Home Page lead with a product that can be bought. A sold out one shows only when nothing else is left.
 * Header with a Button holds a placeholder instead of made-up news.

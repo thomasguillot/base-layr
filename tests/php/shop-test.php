@@ -126,6 +126,19 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * WooCommerce puts the value into a media query. A site may have set its own.
+	 */
+	public function test_tables_stack_for_larger_text_too() {
+		$media = static function () {
+			return WC_Frontend_Scripts::get_styles()['woocommerce-smallscreen']['media'];
+		};
+		$this->assertSame( 'only screen and (max-width: 768px), only screen and (max-width: 48em)', $media() );
+
+		add_filter( 'woocommerce_style_smallscreen_breakpoint', static fn() => '600px', 5 );
+		$this->assertSame( 'only screen and (max-width: 600px)', $media() );
+	}
+
+	/**
 	 * Create a product.
 	 *
 	 * @param array $props Properties besides the name and the price.
