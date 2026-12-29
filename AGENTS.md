@@ -51,13 +51,13 @@ The scripts in `assets/js/` are written by hand and load only where something ne
 
 ## Install, build and check
 
-Needs Node 22.22 or later (CI has the version in `.nvmrc`), PHP 8.3 or later with Composer, Python 3.10 or later, ShellCheck, WP-CLI, rsync and zip.
+Needs Node 22.23 or later (CI uses the version in `.nvmrc`), PHP 8.3 or later with Composer, Python 3.10 or later, ShellCheck, WP-CLI, rsync and zip.
 
 Keep the checkout in a folder called `base-layr`. WordPress and the PHP tests use the name of the folder.
 
 ```sh
 npm ci && composer install
-python3 -m venv ~/.venvs/base-layr && . ~/.venvs/base-layr/bin/activate   # a place for Ruff
+python3 -m venv .venv && . .venv/bin/activate   # a place for Ruff, which Git ignores
 pip install -r requirements-dev.txt
 npx playwright install chromium
 ```
@@ -88,6 +88,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:layout` | Long names and words fit in both headers and in three shop home pages, from 320 to 1440 pixels, and a logo takes the same room in the Site Editor and saves the width it is dragged to |
 | `npm run test:search` | The search dialog: what it finds, its keys, a slow connection, and the page without JavaScript |
 | `npm run test:back-to-top` | The link in the footer goes to the top, for the mouse and the keyboard |
+| `npm run test:axe` | axe-core and sideways scrolling on every pattern, in light and in dark, at 1280, 390 and 320 pixels. `npm run test:axe -- stats /sample-page/` takes patterns and addresses |
 | `npm test` | All tests, also those above |
 
 - `test:search` and `test:back-to-top` take the names of browsers: `npm run test:search -- chromium firefox webkit`. Install them once with `npx playwright install`.
@@ -95,6 +96,8 @@ npm run release:archive && bin/install-wordpress.sh
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `BASE_LAYR_TESTS_DIR` to use another folder than `/tmp/base-layr-tests`, and `BASE_LAYR_TESTS_PORT` to use another port than 8889, for the script and for the tests.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
+
+With PHP 8.6, WP-CLI 2.12 prints `Deprecated` notices about files in `wp-cli.phar`. They are its own, so look for the results between them.
 
 When you are done: `docker rm -f -v base-layr-db`. The database is kept in memory, so it leaves nothing behind.
 
@@ -150,11 +153,11 @@ In one pull request:
 | When you change | Also change |
 | --- | --- |
 | What people see or do | Its page in `docs/`, and the pictures it makes untrue |
-| Something that `llms.txt` says: the lowest versions of WordPress and PHP, the version of WordPress it is tested up to, or the title or first sentence of a page in `docs/` | Say in the pull request that `llms.txt` changes. The website makes the file when it is built after the release, from `style.css` and the pages, so never edit it. Its other facts are in [the repository of the website](https://github.com/thomasguillot/base-layr-site), and change there in a pull request of their own: the tagline in `family.json`, and what else is needed, the license and the group and order of the pages in `site.config.mjs` |
-| A pattern | [Its page](docs/patterns/add-a-pattern.md) in `docs/patterns/` or `docs/shop/`, and the lists in `readme.txt` when they name what you changed |
+| Something that `llms.txt` says: the lowest versions of WordPress and PHP, the version of WordPress it is tested up to, or the title or first sentence of a page in `docs/` | Say in the pull request that `llms.txt` changes, and never edit it. Its other facts are in [the repository of the website](https://github.com/thomasguillot/base-layr-site), and change there in a pull request of their own: the tagline in `family.json`, and the sentence that the theme works without WooCommerce, the license and the group and order of the pages in `site.config.mjs` |
+| A pattern | Its page in `docs/patterns/` or `docs/shop/`, and the lists in `readme.txt` when they name what you changed. For a new one, follow [Add a pattern to the theme](docs/developers/new-pattern.md) |
 | A style or a palette | [Light and dark](docs/styles/light-and-dark.md) or [Palettes](docs/styles/palettes.md), and every number of them in `docs/`, `style.css` and `readme.txt` |
 | A block style | [Block styles](docs/styles/block-styles.md), and the Component Showcase in `patterns/components.php` |
-| A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: axe-core at 1280 and 390 pixels, the keyboard, and 320 pixels, in the default style and one other. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
+| A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: `npm run test:axe`, and the keyboard by hand. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
 | What the theme is or offers | The description in `style.css`, and `readme.txt` above its changelog |
 | The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/`. `demo/blueprint-no-shop-local.json` leaves out WooCommerce and the shop seed |
 | The markup of a pattern | Its copies in `demo/`. Search there for a class or a word of the pattern. Change their markup, and keep their own text |
@@ -166,7 +169,7 @@ In one pull request:
 - Docs say how things are now, not what changed.
 - Docs are in US English, in short and plain sentences, with labels exactly as they are on the screen. No em dashes and no praise.
 - The website is https://base-layr-wp.space.fast. It shows `docs/` of the latest release, with pictures of its own. It has [a repository of its own](https://github.com/thomasguillot/base-layr-site), with the scripts that take its pictures. It follows after a release, so the docs of your change go live with your change.
-- The website also writes every page as Markdown, and [llms.txt](https://base-layr-wp.space.fast/llms.txt) to find them, for programs that read the docs. Its build makes them from the pages and the settings of the website, so there is nothing to write by hand.
+- The website also writes every page as Markdown, and [llms.txt](https://base-layr-wp.space.fast/llms.txt) to find them, for programs that read the docs. Its build makes them after the release from `style.css`, the pages and the settings of the website, so there is nothing to write by hand.
 - The website refuses a page in `docs/` that hides something: tag characters, marks that turn the direction of text, or a link without words. They can carry text that nobody sees in a review. Take them out. To check a page, run `npm run docs` in [the folder of the website](#take-a-picture), after `npm run sources`. It names the page and the line.
 
 ## Pictures
@@ -233,7 +236,7 @@ The docs name a picture in a comment that GitHub hides, on a line of its own, be
 
 ### Take a picture
 
-The scripts are in [the repository of the website](https://github.com/thomasguillot/base-layr-site). They start a throwaway WordPress with your change, take the picture and stop it. Needs Node 22.23 or later, and no account.
+The scripts are in [the repository of the website](https://github.com/thomasguillot/base-layr-site). They start a throwaway WordPress with your change, take the picture and stop it. They need no account.
 
 Commit your change first, because the scripts read a commit and not your files. Then, in the folder of this repository:
 
@@ -305,15 +308,16 @@ No picture of Base Layr is taken by hand. WordPress.org shows no other picture o
 | --- | --- |
 | `fix:`, `perf:` | A patch |
 | `feat:` | A minor version |
-| `feat!:`, or `BREAKING CHANGE:` in the footer | A major version |
+| `feat!:` | A major version |
 | `docs:`, `test:`, `refactor:`, `style:`, `build:`, `ci:`, `chore:` | Nothing |
 | Any type with the scope `demo` or `site` | Nothing |
 
+- A commit has a subject line only, without a body or trailers.
 - The subject has at most 72 characters, starts with a small letter and has no period at the end.
 - The subject of a `fix` or `feat` is a line in the public changelog. Write it for the people who use the theme: what they notice, not what you did.
 - One change in one commit, with its tests and docs.
-- Open the pull request against `main`. Say what changes for people, and list what you did not test. The branch can have any name.
-- When people can see the change, attach a picture from before and one from after to the pull request. The one from before is in `images/` on the website, or comes from the same script with `main` as the branch.
+- Open the pull request against `main` and fill in [its template](.github/PULL_REQUEST_TEMPLATE.md), also when you open it from the command line. The branch can have any name.
+- When people can see the change, attach a picture from before and one from after to the pull request. For something new, attach only the one from after. The one from before is in `images/` on the website, or comes from the same script with `main` as the branch.
 
 [Releasing](README.md#releasing) is for the maintainers.
 

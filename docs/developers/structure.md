@@ -180,4 +180,4 @@ A picture with the class `base-layr-small-picture` stands beside the name of its
 
 ## Checks
 
-The [README](../../README.md#development) lists the commands, the tests and how releases work.
+[Install, build and check](../../AGENTS.md#install-build-and-check) lists the commands and tests, and the [README](../../README.md#releasing) says how releases work.

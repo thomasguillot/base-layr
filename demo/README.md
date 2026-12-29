@@ -40,7 +40,7 @@ To take screenshots in another style, pick it under Appearance, Editor, Styles. 
 [`blueprint-local.json`](blueprint-local.json) does what `../blueprint.json` does, but uses your checkout in place of GitHub. It needs Node.js. From the repository root, run:
 
 ```sh
-npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/base-layr
+npx @wp-playground/cli@latest server --port=9482 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/base-layr
 ```
 
 Open the address it prints. The mount is writable, so changes made to theme files inside Playground change your checkout. A change to the steps in `../blueprint.json` needs the same change here.

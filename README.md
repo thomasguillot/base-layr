@@ -27,38 +27,7 @@ The link works once this repository is public and `demo/` and `blueprint.json` a
 
 ## Development
 
-The theme has no build step of its own. The tools below only check it, and none of them ship. They need Node 22.22 or later, PHP 8.3 with Composer, Python 3, ShellCheck, WP-CLI and rsync.
-
-```sh
-npm install
-composer install
-pip install -r requirements-dev.txt   # Ruff
-npx playwright install chromium
-
-npm run build                         # write the generated files again
-npm run lint                          # CSS, JavaScript, PHP, Python and shell scripts
-npm run test:js                       # the scripts for releases and for these checks
-npm run test:generated                # generated files match the scripts in bin/, and none is left over
-npm run test:schemas                  # theme.json, styles and blueprints are valid
-npm run test:contrast                 # text and focus colors of every style, in light and in dark
-npm run release:archive               # release/base-layr.zip, with a list of its files
-```
-
-The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/base-layr-tests`; set `BASE_LAYR_TESTS_DIR` to use another folder and `BASE_LAYR_TESTS_PORT` to use a port other than 8889, for the script and for the tests. Run it again after changing a version at its top. The site there runs the theme from `release/`, so build the archive again after a change.
-
-```sh
-docker run --rm -d --name base-layr-db --tmpfs /var/lib/mysql -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
-npm run release:archive && bin/install-wordpress.sh
-
-npm run test:php                      # PHPUnit, without and with WooCommerce
-npm run test:theme-check              # the checks of the WordPress.org theme directory
-npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
-npm run test:search                   # the search dialog; add chromium, firefox or webkit to pick browsers
-npm run test:back-to-top              # the link in the footer scrolls to the top; add browsers in the same way
-npm run test:layout                   # names and words of any length fit, in both headers and three shop home pages, from 320 to 1440 pixels, and a logo takes the same room in the Site Editor and saves the width it is dragged to
-```
-
-`DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
+The theme has no build step of its own. The tools in this repository only check it, and none of them ship. [Install, build and check](AGENTS.md#install-build-and-check) says what they need, how to set them up and what every command does.
 
 `accessibility.txt` says what was tested for accessibility, with which tools, and what still needs a person with a screen reader. Update it when a template, a pattern or a color changes.
 
