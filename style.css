@@ -1137,6 +1137,11 @@ header:has(.wp-block-search.is-style-icon:not([class*="wp-block-hidden-"])) .bas
 
 @media (max-width: 19.99em) {
 
+	.wp-site-blocks > header.wp-block-template-part {
+		position: relative;
+		top: auto;
+	}
+
 	.wp-block-group:has(> .base-layr-brand) {
 		flex-wrap: wrap;
 		row-gap: 0.625rem;

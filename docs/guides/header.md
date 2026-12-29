@@ -21,7 +21,7 @@ Swap the header for the one with a button, and put your own words in it.
 
    <!-- site: Shot name="header-2" alt="The site header with a line of news above the logo, title, menu, button and search icon" -->
 
-The header stays at the top while you scroll. With WooCommerce, both designs also show the account link and the cart, before the search icon.
+The header stays at the top while you scroll, apart from phones with larger text, where it would cover too much. With WooCommerce, both designs also show the account link and the cart, before the search icon.
 
 ## The search
 

@@ -302,6 +302,17 @@ try {
 			if ( title.width < 80 ) {
 				found.push( `a title of ${ title.width }px` );
 			}
+			const covered = await reader.evaluate( () => {
+				window.scrollTo( 0, 400 );
+				const { bottom } = document
+					.querySelector( '.wp-site-blocks > header' )
+					.getBoundingClientRect();
+				window.scrollTo( 0, 0 );
+				return bottom;
+			} );
+			if ( covered > 144 ) {
+				found.push( `a header over ${ covered }px of the text` );
+			}
 			if ( found.length ) {
 				problems.push(
 					`${ name } text at 200% at ${ width }: ${ found.join( ', ' ) }`
