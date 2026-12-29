@@ -12,7 +12,7 @@ Write a function in `bin/build-patterns.py` and add it to `PATTERNS`. Copy the p
 - **Title, description and keywords.** The title is in Title Case, such as **Stats Row**. The description is one or two sentences on what the pattern holds and what to replace. Keywords are words that somebody types in the inserter, with commas between them.
 - **Slug.** It is saved in the posts of sites, so it never changes. `full_page()` puts `page-` in front of it, and `shop_pattern()` and `shop_page()` put `shop-`.
 - **Sample text.** Write about a made-up business, such as the booking app for trades and the studio in the other patterns. Invent every name, and search the web for a new one first. In a shop, put in brackets what a shop could publish as its own, such as its terms.
-- **Since.** Leave the `@since` line as the script writes it, and say in the pull request that the pattern is new.
+- **Since.** Say in the pull request that the pattern is new. A maintainer sets the version in the `@since` line before the release.
 
 Then run `npm run build`.
 
@@ -35,7 +35,7 @@ npm run test:blocks
 npm run test:axe -- my-pattern
 ```
 
-`my-pattern` is the name of its file in `patterns/` without `.php`, such as `stats` or `page-work`. When you changed a stylesheet, run `npm run test:layout` too.
+`my-pattern` is the name of its file in `patterns/` without `.php`, such as `stats` or `page-work`. When you changed a stylesheet, run `npm run test:layout` too. A new full page also goes in the list in `test_a_new_page_is_offered_full_pages()` in `tests/php/templates-test.php`, and then `npm run test:php` checks it.
 
 ## Document it
 

@@ -96,6 +96,7 @@ npm run release:archive && bin/install-wordpress.sh
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `BASE_LAYR_TESTS_DIR` to use another folder than `/tmp/base-layr-tests`, and `BASE_LAYR_TESTS_PORT` to use another port than 8889, for the script and for the tests.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
+- When `test:axe` was stopped the hard way, run it once more. It puts the site back in order for the other tests.
 
 With PHP 8.6, WP-CLI 2.12 prints `Deprecated` notices about files in `wp-cli.phar`. They are its own, so look for the results between them.
 
@@ -107,7 +108,7 @@ A site to look at, with the demo content and your checkout. It needs Node only:
 npx @wp-playground/cli@latest server --port=9482 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/base-layr
 ```
 
-The start says "WordPress latest", but the blueprint picks 7.2. The demo has the shop. To see the theme without WooCommerce, use `--blueprint=demo/blueprint-no-shop-local.json`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in light and in dark.
+The start says "WordPress latest", but the blueprint picks 7.2. The demo has the shop. To see the theme without WooCommerce, use `--blueprint=demo/blueprint-no-shop-local.json`. Sign in at `/wp-admin/` as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in light and in dark.
 
 ## Rules for a change
 
