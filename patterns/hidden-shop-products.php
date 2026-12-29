@@ -97,7 +97,7 @@ if ( function_exists( 'base_layr_newest_product_id' ) && base_layr_newest_produc
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"base-layr-shop-bar","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-column"><!-- wp:group {"className":"base-layr-shop-bar","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group base-layr-shop-bar"><!-- wp:woocommerce/product-results-count /-->
 
 <!-- wp:woocommerce/catalog-sorting /--></div>

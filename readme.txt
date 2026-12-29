@@ -76,6 +76,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 = 1.1.1 =
 * In the Site Editor, the headers show a logo without a set width at the size it has on your site. A square or tall logo no longer has an empty box around it that pushes the site title away. Set the first width under Image width in the sidebar: the handles to drag show after that.
 * On a phone with larger text, the headers show the title of the site again, and every button stays on the screen.
+* On a phone with larger text, the shop page no longer scrolls sideways.
 * The readme links to the documentation.
 
 = 1.1.0 =

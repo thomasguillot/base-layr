@@ -771,10 +771,23 @@
 	}
 }
 
+.wp-block-group.base-layr-shop-bar {
+	flex-wrap: wrap;
+}
+
+.base-layr-shop-bar > .wp-block-woocommerce-product-results-count {
+	flex: 1 1 4rem;
+}
+
+.base-layr-shop-bar > .wp-block-woocommerce-catalog-sorting,
+.base-layr-shop-bar .woocommerce-ordering select.orderby {
+	max-width: 100%;
+}
+
 @media (max-width: 599px) {
 
-	.base-layr-shop-bar .woocommerce-ordering select.orderby {
-		max-width: 11rem;
+	.base-layr-shop-bar > .wp-block-woocommerce-catalog-sorting {
+		max-width: min(11rem, 100%);
 	}
 }
 
