@@ -2,8 +2,9 @@
  * Checks in a browser that names and words of any length fit on the screen, next to
  * a logo as well: the search, the account, the cart and the menu of both
  * headers stay in reach, with and without WooCommerce, and no page scrolls
- * sideways. A logo of any shape stays large enough to read. The lines of three shop
- * home pages keep their columns with a long name, a long number and no picture.
+ * sideways. A logo of any shape stays large enough to read, and takes the same room
+ * in the Site Editor, where a drag saves the width on the screen. The lines of three
+ * shop home pages keep their columns with a long name, a long number and no picture.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -274,6 +275,62 @@ try {
 			}
 		}
 	};
+	const checkEditor = async ( name, shape, width ) => {
+		const { width: naturalWidth, height: naturalHeight } = LOGOS[ shape ];
+		const expected =
+			width || ( naturalWidth * LOGO_HEIGHT ) / naturalHeight;
+		await admin.goto(
+			`${ SITE }/wp-admin/site-editor.php?postType=wp_template_part&postId=${ SLUG }%2F%2Fheader&canvas=edit`
+		);
+		const canvas = admin.frameLocator( 'iframe[name="editor-canvas"]' );
+		// The editor moves the picture into this box once it knows its size.
+		await canvas
+			.locator(
+				'.wp-block-site-logo .components-resizable-box__container img'
+			)
+			.evaluate( ( image ) => image.decode() );
+		const logo = await canvas
+			.locator( '.wp-block-site-logo' )
+			.boundingBox();
+		const title = await canvas
+			.locator( '.wp-block-site-title' )
+			.boundingBox();
+		const gap = title.x - logo.x - logo.width;
+		if (
+			Math.abs( logo.width - expected ) > 0.5 ||
+			( ! width && logo.height > LOGO_HEIGHT + 0.5 ) ||
+			Math.abs( gap - 12 ) > 0.5
+		) {
+			problems.push(
+				`${ name } in the editor, ${ width || 'no' } width set: a ${ shape } logo in a box of ${ logo.width } by ${ logo.height }, ${ gap } before the title`
+			);
+		}
+	};
+	// Without a width there is nothing to drag: WordPress would count from 120 pixels, whatever the logo measures.
+	const checkDrag = async ( shape, width ) => {
+		const box = admin
+			.frameLocator( 'iframe[name="editor-canvas"]' )
+			.locator(
+				'.wp-block-site-logo .components-resizable-box__container'
+			);
+		await box.click();
+		const { x, y, width: shown, height } = await box.boundingBox();
+		await admin.mouse.move( x + shown, y + height / 2 );
+		await admin.mouse.down();
+		await admin.mouse.move( x + shown + 20, y + height / 2, { steps: 4 } );
+		await admin.mouse.up();
+		const saved = await admin.evaluate( () => {
+			const { getBlocksByName, getBlockAttributes } =
+				window.wp.data.select( 'core/block-editor' );
+			const [ logo ] = getBlocksByName( 'core/site-logo' );
+			return getBlockAttributes( logo ).width ?? 0;
+		} );
+		if ( saved !== ( width && width + 20 ) ) {
+			problems.push(
+				`A ${ shape } logo with ${ width || 'no' } width set, dragged from ${ shown } to ${ shown + 20 }, saves ${ saved || 'no width' }`
+			);
+		}
+	};
 	const pressTab = async ( times ) => {
 		const stops = [];
 		for ( let i = 0; i < times; i++ ) {
@@ -470,6 +527,50 @@ try {
 			);
 		}
 	}
+
+	await admin.setViewportSize( { width: 1440, height: 900 } );
+	await admin.goto( `${ SITE }/wp-admin/site-editor.php` );
+	await admin.waitForFunction( () => window.wp?.apiFetch );
+	const patterns = await request( {
+		path: '/wp/v2/block-patterns/patterns',
+	} );
+	const headerPart = `/wp/v2/template-parts/${ SLUG }//header`;
+	for ( const header of [ ...HEADERS, 'hidden-checkout-header' ] ) {
+		const { content } = patterns.find(
+			( { name } ) => name === `${ SLUG }/${ header }`
+		);
+		for ( const width of [ 0, 160 ] ) {
+			await request( {
+				path: headerPart,
+				method: 'POST',
+				data: {
+					content: width
+						? content.replace(
+								'wp:site-logo',
+								`wp:site-logo {"width":${ width }}`
+							)
+						: content,
+				},
+			} );
+			for ( const [ shape, logo ] of Object.entries( logos ) ) {
+				await request( {
+					path: '/wp/v2/settings',
+					method: 'POST',
+					data: { site_logo: Number( logo ) },
+				} );
+				await checkEditor( header, shape, width );
+				if ( header === 'header' && shape !== 'tall' ) {
+					await checkDrag( shape, width );
+				}
+			}
+		}
+	}
+	await request( { path: `${ headerPart }?force=true`, method: 'DELETE' } );
+	await request( {
+		path: '/wp/v2/settings',
+		method: 'POST',
+		data: { site_logo: 0 },
+	} );
 	wp( 'post', 'delete', ...Object.values( logos ), '--force' );
 } finally {
 	await browser.close();

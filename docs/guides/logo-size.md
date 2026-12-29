@@ -12,4 +12,4 @@ Set the width of your logo, or show the logo alone.
 3. If your logo holds your name, click the site title, open **Options** in the toolbar and choose **Delete**.
 4. Choose **Save**.
 
-Until you set a width, the logo is at most 36 pixels tall.
+Until you set a width, the logo is at most 36 pixels tall and has no handles to drag. After that, you can also drag its handles to change the size.
