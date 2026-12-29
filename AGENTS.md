@@ -96,7 +96,7 @@ npm run release:archive && bin/install-wordpress.sh
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `BASE_LAYR_TESTS_DIR` to use another folder than `/tmp/base-layr-tests`, and `BASE_LAYR_TESTS_PORT` to use another port than 8889, for the script and for the tests.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
-- When `test:axe` was stopped the hard way, run it once more. It puts the site back in order for the other tests.
+- When `test:axe` was killed, such as with `kill -9`, stop the PHP server that it left on the port and run it once more. It puts the site back in order for the other tests.
 
 With PHP 8.6, WP-CLI 2.12 prints `Deprecated` notices about files in `wp-cli.phar`. They are its own, so look for the results between them.
 
