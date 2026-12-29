@@ -4,14 +4,16 @@
  *
  * A pattern is put alone on a page of its own, between the header and the footer.
  * A header, a footer or the small-screen menu takes the place of the part it is
- * made for. An address is opened as it is. Without a name, every pattern that the
- * inserter offers is checked. What the script adds to the site, it removes again.
+ * made for. An address is opened as it is. The name "opened" takes what opens over a
+ * page: the menu, the search, the filters of the shop and the cart. Without a name,
+ * every pattern that the inserter offers is checked, and what opens. What the script
+ * adds to the site, it removes again.
  *
  * Run bin/install-wordpress.sh first. It needs no other setup, and nothing for an
  * address of another site.
  *
- * Usage: node tests/axe.mjs [pattern or address...]
- * Such as: node tests/axe.mjs hero shop-reviews /sample-page/
+ * Usage: node tests/axe.mjs [pattern, address or opened...]
+ * Such as: node tests/axe.mjs hero opened /sample-page/
  */
 
 /* eslint-disable no-console -- command-line script. */
@@ -129,19 +131,95 @@ echo wp_json_encode( array( $id, home_url( '/' ) ) );`;
 
 const isAddress = ( name ) => name.startsWith( '/' ) || name.includes( '://' );
 
+const press = async ( tab, selector ) => {
+	const button = tab.locator( selector );
+	if ( await button.isVisible() ) {
+		await button.click();
+	}
+};
+
+const openMenu = async ( tab ) => {
+	await press(
+		tab,
+		'header .wp-block-navigation__responsive-container-open'
+	);
+};
+
+const openFilters = async ( tab ) => {
+	await press( tab, '.wc-block-product-filters__open-overlay' );
+};
+
+// What opens over a page, or changes it, after a click.
+const OPENED = [
+	{
+		name: 'The menu, open',
+		path: '/',
+		widths: [ 390, 320 ],
+		open: async ( tab ) => {
+			await openMenu( tab );
+			await tab.waitForSelector( '[aria-modal="true"]' );
+		},
+	},
+	{
+		name: 'The search, open with results',
+		path: '/',
+		open: async ( tab ) => {
+			await tab.click( 'header [data-base-layr-search]' );
+			await tab.keyboard.type( 'Taper' );
+			await tab.waitForSelector( '[open] [role="group"]' );
+		},
+	},
+	{
+		name: 'The filters of the shop, open',
+		path: '/shop/',
+		widths: [ 390 ],
+		open: async ( tab ) => {
+			await openFilters( tab );
+			await tab.waitForSelector( '.is-overlay-opened' );
+		},
+	},
+	{
+		name: 'The shop with one filter',
+		path: '/shop/',
+		open: async ( tab ) => {
+			await openFilters( tab );
+			await tab
+				.locator( '.wc-block-product-filter-checkbox-list__input' )
+				.first()
+				.check();
+			await tab.waitForSelector(
+				'.wc-block-product-filter-removable-chips__item'
+			);
+		},
+	},
+	{
+		name: 'The cart, open with a product',
+		path: '/shop/',
+		open: async ( tab ) => {
+			await tab.locator( '.add_to_cart_button' ).first().click();
+			await tab.getByText( '1 in cart' ).first().waitFor();
+			await tab.click( 'header .wc-block-mini-cart__button' );
+			await tab.waitForSelector(
+				'.wc-block-mini-cart__drawer[aria-modal="true"] .wc-block-cart-items__row'
+			);
+		},
+	},
+];
+
 /**
  * Checks one address at every width and in both modes.
  *
- * @param {Object}  browser Browser.
- * @param {string}  url     Address.
- * @param {boolean} menu    Whether to open the small-screen menu first.
+ * @param {Object}                         browser Browser.
+ * @param {string}                         url     Address.
+ * @param {(tab: Object) => Promise<void>} open    Opens something on the page first. Gets the page.
+ * @param {number[]}                       widths  Widths of the window.
  * @return {Promise<Object>} The status of the page, what is wrong, each with the
  *                           places it was found, how many elements each rule could
  *                           not decide, and why the check stopped early, if it did.
  */
-async function audit( browser, url, menu ) {
+async function audit( browser, url, open, widths = WIDTHS ) {
 	const found = new Map();
-	const open = new Map();
+	const undecided = new Map();
 	let status;
 	let failed;
 	const add = ( key, place, nodes = [] ) => {
@@ -156,11 +234,30 @@ async function audit( browser, url, menu ) {
 		found.set( key, report );
 	};
 
-	const visit = async ( width ) => {
+	// What the style Dark sets, and its opposite.
+	const schemeStyles = ( scheme ) =>
+		`--wp--custom--color-scheme:${ scheme };--wp--custom--color-scheme-inverse:${
+			scheme === 'dark' ? 'light' : 'dark'
+		};color-scheme:${ scheme }`;
+
+	const visit = async ( width, schemes ) => {
 		const tab = await browser.newPage( {
 			viewport: { width, height: width > 600 ? 900 : 844 },
 			reducedMotion: 'reduce',
 		} );
+		if ( open ) {
+			// The cart reads the background of the page while it loads, so the scheme has to be there.
+			await tab.route( url, async ( route ) => {
+				const response = await route.fetch();
+				await route.fulfill( {
+					response,
+					body: ( await response.text() ).replace(
+						'<html',
+						`<html style="${ schemeStyles( schemes[ 0 ] ) }"`
+					),
+				} );
+			} );
+		}
 		const response = await tab.goto( url, { waitUntil: 'load' } );
 		status = response.status();
 		if ( status >= 400 && status !== 404 ) {
@@ -168,25 +265,13 @@ async function audit( browser, url, menu ) {
 		}
 		await tab.evaluate( () => window.document.fonts.ready );
 		await tab.waitForLoadState( 'networkidle' );
-		const button = tab.locator(
-			'header .wp-block-navigation__responsive-container-open'
-		);
-		if ( menu && ( await button.isVisible() ) ) {
-			await button.click();
-		}
+		await open?.( tab );
 		await tab.addScriptTag( { path: AXE } );
 
-		for ( const scheme of SCHEMES ) {
-			// What the style Dark sets, and its opposite.
-			await tab.evaluate( ( mode ) => {
-				const { style } = window.document.documentElement;
-				style.setProperty( '--wp--custom--color-scheme', mode );
-				style.setProperty(
-					'--wp--custom--color-scheme-inverse',
-					mode === 'dark' ? 'light' : 'dark'
-				);
-				style.colorScheme = mode;
-			}, scheme );
+		for ( const scheme of schemes ) {
+			await tab.evaluate( ( styles ) => {
+				window.document.documentElement.style.cssText = styles;
+			}, schemeStyles( scheme ) );
 			const place = `${ width } ${ scheme }`;
 			const { violations, incomplete, sideways } = await tab.evaluate(
 				async ( tags ) => {
@@ -225,9 +310,9 @@ async function audit( browser, url, menu ) {
 				add( `${ id }: ${ help }`, place, nodes );
 			}
 			for ( const { id, targets } of incomplete ) {
-				open.set(
+				undecided.set(
 					id,
-					new Set( [ ...( open.get( id ) ?? [] ), ...targets ] )
+					new Set( [ ...( undecided.get( id ) ?? [] ), ...targets ] )
 				);
 			}
 			if ( sideways > 0 ) {
@@ -237,28 +322,34 @@ async function audit( browser, url, menu ) {
 		await tab.close();
 	};
 	try {
-		for ( const width of WIDTHS ) {
-			await visit( width );
+		for ( const width of widths ) {
+			const rounds = open
+				? SCHEMES.map( ( scheme ) => [ scheme ] )
+				: [ SCHEMES ];
+			for ( const schemes of rounds ) {
+				await visit( width, schemes );
+			}
 		}
 	} catch ( error ) {
 		failed = error.message.split( '\n' )[ 0 ];
 	}
-	return { status, failed, found, open };
+	return { status, failed, found, undecided, widths };
 }
 
 /**
  * Says what was found, and returns how many reports are not expected.
  *
- * @param {string}  name          Pattern or address.
- * @param {Object}  result        Result of audit().
- * @param {number}  result.status Status of the page.
- * @param {string}  result.failed Why the check stopped early.
- * @param {Map}     result.found  What is wrong.
- * @param {Map}     result.open   What could not be decided.
- * @param {boolean} closed        Whether it is a pattern that does not open a page.
+ * @param {string}   name             Pattern or address.
+ * @param {Object}   result           Result of audit().
+ * @param {number}   result.status    Status of the page.
+ * @param {string}   result.failed    Why the check stopped early.
+ * @param {Map}      result.found     What is wrong.
+ * @param {Map}      result.undecided What could not be decided.
+ * @param {number[]} result.widths    Widths of the window.
+ * @param {boolean}  closed           Whether it is a pattern that does not open a page.
  * @return {number} Reports that are not expected.
  */
-function print( name, { status, failed, found, open }, closed ) {
+function print( name, { status, failed, found, undecided, widths }, closed ) {
 	let count = 0;
 	const lines = [];
 	if ( failed ) {
@@ -283,7 +374,7 @@ function print( name, { status, failed, found, open }, closed ) {
 		}
 		count++;
 		const where =
-			places.size === WIDTHS.length * SCHEMES.length
+			places.size === widths.length * SCHEMES.length
 				? 'everywhere'
 				: [ ...places ].join( ', ' );
 		lines.push( `  ${ key } (${ where })` );
@@ -293,7 +384,7 @@ function print( name, { status, failed, found, open }, closed ) {
 				.map( ( target ) => `    ${ target }` )
 		);
 	}
-	for ( const [ rule, targets ] of open ) {
+	for ( const [ rule, targets ] of undecided ) {
 		const unit = targets.size === 1 ? 'element' : 'elements';
 		lines.push( `  not decided, ${ rule }: ${ targets.size } ${ unit }` );
 	}
@@ -304,9 +395,10 @@ function print( name, { status, failed, found, open }, closed ) {
 
 const args = process.argv.slice( 2 );
 const addresses = args.filter( isAddress );
-let names = args.filter( ( name ) => ! isAddress( name ) );
+const withOpened = ! args.length || args.includes( 'opened' );
+let names = args.filter( ( name ) => ! isAddress( name ) && name !== 'opened' );
 const local =
-	! args.length ||
+	withOpened ||
 	names.length ||
 	addresses.some(
 		( url ) => url.startsWith( '/' ) || url.startsWith( SITE )
@@ -383,13 +475,23 @@ try {
 			closed: ! opens( pattern ),
 		} );
 	}
+	if ( withOpened ) {
+		queue.push(
+			...OPENED.map( ( { path, ...item } ) => ( {
+				url: `${ SITE }${ path }`,
+				closed: true,
+				...item,
+			} ) )
+		);
+	}
 	const results = new Array( queue.length );
 	let next = 0;
 	await Promise.all(
 		Array.from( { length: PAGES_AT_ONCE }, async () => {
 			while ( next < queue.length ) {
 				const index = next++;
-				results[ index ] = await audit( browser, queue[ index ].url );
+				const { url, open, widths } = queue[ index ];
+				results[ index ] = await audit( browser, url, open, widths );
 			}
 		} )
 	);
@@ -406,7 +508,7 @@ try {
 		const result = await audit(
 			browser,
 			url,
-			area === 'navigation-overlay'
+			area === 'navigation-overlay' ? openMenu : undefined
 		);
 		wp( 'post', 'delete', String( id ), '--force' );
 		reports += print( pattern.name, result, true );

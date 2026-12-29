@@ -91,7 +91,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:shop` | Every filter can be seen after opening them on a phone, the shop page fits with text at 200%, and nothing of WooCommerce moves for people who ask for less motion |
 | `npm run test:search` | The search dialog: what it finds, its keys, a slow connection, and the page without JavaScript |
 | `npm run test:back-to-top` | The link in the footer goes to the top, for the mouse and the keyboard |
-| `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, in light and in dark, at 1280, 390 and 320 pixels. `npm run test:axe -- stats /sample-page/` takes patterns and addresses |
+| `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, in light and in dark, at 1280, 390 and 320 pixels, and on what opens over a page: the menu, the search, the filters of the shop and the cart. `npm run test:axe -- stats opened /sample-page/` takes patterns, what opens, and addresses |
 | `npm test` | All tests, also those above |
 
 - `test:search` and `test:back-to-top` take the names of browsers: `npm run test:search -- chromium firefox webkit`. Install them once with `npx playwright install`.
@@ -99,7 +99,7 @@ npm run release:archive && bin/install-wordpress.sh
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `BASE_LAYR_TESTS_DIR` to use another folder than `/tmp/base-layr-tests`, and `BASE_LAYR_TESTS_PORT` to use another port than 8889, for the script and for the tests.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
-- `test:axe` leaves out the patterns that the inserter does not offer, such as `hidden-404`. They need the address of a page that shows them, such as `/missing/`. The checkout and its header show only with something in the cart: add a product to the test site, and use `/checkout/?add-to-cart=12` with its ID. The test clicks only the menu button, so open the cart drawer (`hidden-mini-cart`) and check it by hand.
+- `test:axe` leaves out the patterns that the inserter does not offer, such as `hidden-404`. They need the address of a page that shows them, such as `/missing/`. The checkout and its header show only with something in the cart: add a product to the test site, and use `/checkout/?add-to-cart=12` with its ID.
 - `test:axe` has to see an address signed out, because the admin bar has reports of its own. The Playground site below signs you in, so use the test site, with an address that starts with `/`.
 - When `test:axe` was killed, such as with `kill -9`, stop the PHP server that it left on the port and run it once more. It puts the site back in order for the other tests.
 
