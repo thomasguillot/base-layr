@@ -29,17 +29,20 @@ const TAGS = [
 	'wcag22aa',
 	'best-practice',
 ];
+// The patterns that open a page without being a full page. Like the full pages,
+// which are for core/post-content, they have to bring a level 1 heading.
+const OPENERS = [ 'hero', 'hero-split', 'shop-product-hero' ];
 const WIDTHS = [ 1280, 390, 320 ];
 const SCHEMES = [ 'light', 'dark' ];
 const PAGES_AT_ONCE = 4;
 
 // Reports that do not come from the theme. A selector limits one to the elements
-// whose markup matches.
+// whose markup matches, and closed to patterns that do not open a page.
 const EXPECTED = [
 	{
 		rule: 'page-has-heading-one',
-		pattern: true,
-		why: 'a pattern alone brings no level 1 heading, unless it opens a page',
+		closed: true,
+		why: 'a pattern that does not open a page brings no level 1 heading',
 	},
 	{
 		rule: 'aria-prohibited-attr',
@@ -64,6 +67,12 @@ if ( taxonomy_exists( 'product_cat' ) ) {
 		wp_delete_term( $category->term_id, 'product_cat' );
 	}
 }
+$links = get_option( 'base_layr_axe_permalinks' );
+if ( false !== $links ) {
+	update_option( 'permalink_structure', $links );
+	delete_option( 'rewrite_rules' );
+	delete_option( 'base_layr_axe_permalinks' );
+}
 $soon = get_option( 'base_layr_axe_coming_soon' );
 if ( false !== $soon ) {
 	update_option( 'woocommerce_coming_soon', $soon );
@@ -75,6 +84,10 @@ const SETUP = `${ CLEAN }
 $mark = array( '_base_layr_axe' => 1 );
 $link = '<!-- wp:navigation-link {"label":"%s","url":"#","kind":"custom"} /-->';
 wp_insert_post( wp_slash( array( 'post_type' => 'wp_navigation', 'post_status' => 'publish', 'post_title' => 'Menu', 'post_content' => sprintf( $link, 'Work' ) . sprintf( $link, 'Contact' ), 'meta_input' => $mark ) ) );
+// With plain permalinks, an address such as /sample-page/ opens the front page.
+update_option( 'base_layr_axe_permalinks', get_option( 'permalink_structure' ) );
+update_option( 'permalink_structure', '/%postname%/' );
+delete_option( 'rewrite_rules' );
 update_option( 'base_layr_axe_coming_soon', get_option( 'woocommerce_coming_soon', 'no' ) );
 update_option( 'woocommerce_coming_soon', 'no' );
 $category = wp_insert_term( 'Candles', 'product_cat', array( 'slug' => 'axe-test' ) );
@@ -90,7 +103,6 @@ foreach ( array( 'Taper', 'Holder', 'Match box', 'Wick trimmer' ) as $i => $name
 }`;
 
 const LIST = `
-wp_get_theme()->delete_pattern_cache();
 $list = array();
 foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
 	if ( str_starts_with( $pattern['name'], '${ SLUG }/' ) ) {
@@ -122,10 +134,14 @@ const isAddress = ( name ) => name.startsWith( '/' ) || name.includes( '://' );
  * @param {Object}  browser Browser.
  * @param {string}  url     Address.
  * @param {boolean} menu    Whether to open the small-screen menu first.
- * @return {Promise<Map>} What is wrong, each with the places it was found.
+ * @return {Promise<Object>} The status of the page, what is wrong, each with the
+ *                           places it was found, and how many elements each rule
+ *                           could not decide.
  */
 async function audit( browser, url, menu ) {
 	const found = new Map();
+	const open = new Map();
+	let status;
 	const add = ( key, place, nodes = [] ) => {
 		const report = found.get( key ) ?? {
 			places: new Set(),
@@ -144,8 +160,9 @@ async function audit( browser, url, menu ) {
 			reducedMotion: 'reduce',
 		} );
 		const response = await tab.goto( url, { waitUntil: 'load' } );
-		if ( ! response.ok() && response.status() !== 404 ) {
-			throw new Error( `${ url } answered ${ response.status() }.` );
+		status = response.status();
+		if ( status >= 400 && status !== 404 ) {
+			throw new Error( `${ url } answered ${ status }.` );
 		}
 		await tab.evaluate( () => window.document.fonts.ready );
 		await tab.waitForLoadState( 'networkidle' );
@@ -169,12 +186,12 @@ async function audit( browser, url, menu ) {
 				style.colorScheme = mode;
 			}, scheme );
 			const place = `${ width } ${ scheme }`;
-			const { violations, sideways } = await tab.evaluate(
+			const { violations, incomplete, sideways } = await tab.evaluate(
 				async ( tags ) => {
 					const { axe, document } = window;
 					const results = await axe.run( document, {
 						runOnly: { type: 'tag', values: tags },
-						resultTypes: [ 'violations' ],
+						resultTypes: [ 'violations', 'incomplete' ],
 					} );
 					const { clientWidth, scrollWidth } =
 						document.documentElement;
@@ -189,6 +206,14 @@ async function audit( browser, url, menu ) {
 								] ),
 							} )
 						),
+						incomplete: results.incomplete.map(
+							( { id, nodes } ) => ( {
+								id,
+								targets: nodes.map( ( { target } ) =>
+									target.join( ' ' )
+								),
+							} )
+						),
 						sideways: scrollWidth - clientWidth,
 					};
 				},
@@ -197,31 +222,40 @@ async function audit( browser, url, menu ) {
 			for ( const { id, help, nodes } of violations ) {
 				add( `${ id }: ${ help }`, place, nodes );
 			}
+			for ( const { id, targets } of incomplete ) {
+				open.set(
+					id,
+					new Set( [ ...( open.get( id ) ?? [] ), ...targets ] )
+				);
+			}
 			if ( sideways > 0 ) {
 				add( 'sideways scrolling', place );
 			}
 		}
 		await tab.close();
 	}
-	return found;
+	return { status, found, open };
 }
 
 /**
  * Says what was found, and returns how many reports are not expected.
  *
- * @param {string}  name    Pattern or address.
- * @param {Map}     found   Result of audit().
- * @param {boolean} pattern Whether it is a pattern.
+ * @param {string}  name          Pattern or address.
+ * @param {Object}  result        Result of audit().
+ * @param {number}  result.status Status of the page.
+ * @param {Map}     result.found  What is wrong.
+ * @param {Map}     result.open   What could not be decided.
+ * @param {boolean} closed        Whether it is a pattern that does not open a page.
  * @return {number} Reports that are not expected.
  */
-function print( name, found, pattern ) {
+function print( name, { status, found, open }, closed ) {
 	let count = 0;
 	const lines = [];
 	for ( const [ key, { places, nodes } ] of found ) {
 		const expected = EXPECTED.find(
 			( item ) =>
 				key.startsWith( `${ item.rule }:` ) &&
-				( ! item.pattern || pattern ) &&
+				( ! item.closed || closed ) &&
 				( ! item.selector ||
 					[ ...nodes.values() ].every( ( html ) =>
 						item.selector.test( html )
@@ -245,7 +279,12 @@ function print( name, found, pattern ) {
 				.map( ( target ) => `    ${ target }` )
 		);
 	}
-	console.log( [ `${ name }: ${ count || 'ok' }`, ...lines ].join( '\n' ) );
+	for ( const [ rule, targets ] of open ) {
+		const unit = targets.size === 1 ? 'element' : 'elements';
+		lines.push( `  not decided, ${ rule }: ${ targets.size } ${ unit }` );
+	}
+	const title = status === 200 ? name : `${ name } (${ status })`;
+	console.log( [ `${ title }: ${ count || 'ok' }`, ...lines ].join( '\n' ) );
 	return count;
 }
 
@@ -262,6 +301,15 @@ const local =
 const started = Date.now();
 let stop;
 let browser;
+let added = false;
+const remove = () => {
+	if ( added ) {
+		added = false;
+		wp( 'eval', CLEAN );
+	}
+};
+// Also runs when Ctrl+C ends the script, which skips the finally block below.
+process.once( 'exit', remove );
 let reports = 0;
 try {
 	if ( local ) {
@@ -271,6 +319,9 @@ try {
 
 	let patterns = [];
 	if ( names.length || ! args.length ) {
+		// WordPress registers the cached patterns before the code of an eval runs,
+		// so the list has to come from a run of its own.
+		wp( 'eval', 'wp_get_theme()->delete_pattern_cache();' );
 		const all = JSON.parse( lastLine( wp( 'eval', LIST ) ) );
 		names = names.map( ( name ) => name.replace( `${ SLUG }/`, '' ) );
 		const unknown = names.filter(
@@ -288,9 +339,16 @@ try {
 		);
 	}
 	if ( local ) {
+		added = true;
 		wp( 'eval', SETUP );
 	}
-	browser = await chromium.launch();
+	// Playwright would end the script itself, before the server is stopped.
+	browser = await chromium.launch( {
+		handleSIGINT: false,
+		handleSIGTERM: false,
+	} );
+	const opens = ( { name, types } ) =>
+		OPENERS.includes( name ) || types.includes( 'core/post-content' );
 
 	const partOf = ( { types } ) =>
 		types
@@ -306,11 +364,15 @@ try {
 		} ) ),
 		...patterns
 			.filter( ( pattern ) => ! partOf( pattern ) )
-			.map( ( { name } ) => {
+			.map( ( pattern ) => {
 				const [ , url ] = JSON.parse(
-					lastLine( wp( 'eval', page( name ) ) )
+					lastLine( wp( 'eval', page( pattern.name ) ) )
 				);
-				return { name, url, pattern: true };
+				return {
+					name: pattern.name,
+					url,
+					closed: ! opens( pattern ),
+				};
 			} ),
 	];
 	const results = new Array( queue.length );
@@ -323,8 +385,8 @@ try {
 			}
 		} )
 	);
-	queue.forEach( ( { name, pattern }, index ) => {
-		reports += print( name, results[ index ], pattern );
+	queue.forEach( ( { name, closed }, index ) => {
+		reports += print( name, results[ index ], closed );
 	} );
 
 	// A part shows on every page, so these go one at a time.
@@ -333,13 +395,13 @@ try {
 		const [ id, url ] = JSON.parse(
 			lastLine( wp( 'eval', part( pattern.name, area ) ) )
 		);
-		const found = await audit(
+		const result = await audit(
 			browser,
 			url,
 			area === 'navigation-overlay'
 		);
 		wp( 'post', 'delete', String( id ), '--force' );
-		reports += print( pattern.name, found, true );
+		reports += print( pattern.name, result, true );
 	}
 
 	console.log(
@@ -350,8 +412,6 @@ try {
 	process.exitCode = reports ? 1 : 0;
 } finally {
 	await browser?.close();
-	if ( stop ) {
-		wp( 'eval', CLEAN );
-		stop();
-	}
+	remove();
+	stop?.();
 }
