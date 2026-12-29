@@ -27,6 +27,8 @@ The link works once this repository is public and `demo/` and `blueprint.json` a
 
 ## Development
 
+[AGENTS.md](AGENTS.md) has the rules for a change and how to open a pull request.
+
 The theme has no build step of its own. The tools in this repository only check it, and none of them ship. [Install, build and check](AGENTS.md#install-build-and-check) says what they need, how to set them up and what every command does.
 
 `accessibility.txt` says what was tested for accessibility, with which tools, and what still needs a person with a screen reader. Update it when a template, a pattern or a color changes.
@@ -48,7 +50,7 @@ git merge origin/main
 git push
 ```
 
-1. [semantic-release](https://semantic-release.gitbook.io/) picks the version from the commit messages since the last tag: `fix:` is a patch, `feat:` a minor, and `feat!:` or a `BREAKING CHANGE:` footer a major. Commits scoped `demo` or `site` do not ship with the theme, so they release nothing and stay out of the changelog in `readme.txt`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+1. [semantic-release](https://semantic-release.gitbook.io/) picks the version from the commit messages since the last tag: `fix:` is a patch, `feat:` a minor, and `feat!:` a major. Commits scoped `demo` or `site` do not ship with the theme, so they release nothing and stay out of the changelog in `readme.txt`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 2. It writes the version into `style.css`, `readme.txt` and `package.json`, updates `CHANGELOG.md` and the changelog in `readme.txt`, tags the commit and attaches the theme zip to a GitHub release.
 3. The release is merged back into `main`. Once it is switched on, the deploy to WordPress.org runs as well.
 
