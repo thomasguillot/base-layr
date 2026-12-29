@@ -1464,8 +1464,37 @@
 	}
 }
 
+@media (min-width: 360px) and (max-width: 371.98px) {
+
+	:root .wc-block-cart table.wc-block-cart-items .wc-block-cart-items__row {
+		grid-template-columns: 60px minmax(0, 1fr) auto;
+	}
+
+	:root .wc-block-cart {
+		overflow-wrap: anywhere;
+	}
+}
+
 :root .wc-block-mini-cart__items {
-	container-type: inline-size;
+	container: base-layr-open-cart / inline-size;
+}
+
+@container base-layr-open-cart (width < 20.25rem) {
+
+	:root table.wc-block-mini-cart-items.wc-block-cart-items .wc-block-cart-items__row {
+		grid-template-columns: 60px minmax(0, 1fr);
+		row-gap: var(--wp--preset--spacing--20);
+	}
+
+	:root table.wc-block-mini-cart-items.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__total {
+		grid-area: 2 / 2;
+		justify-content: flex-start;
+		text-align: start;
+	}
+
+	:root table.wc-block-mini-cart-items .wc-block-cart-item__total-price-and-sale-badge-wrapper {
+		align-items: flex-start;
+	}
 }
 
 @container (width < 16.9rem) {

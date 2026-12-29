@@ -214,6 +214,8 @@ const tests = {
 		const add = ( id ) =>
 			`${ pages.shop }${ pages.shop.includes( '?' ) ? '&' : '?' }add-to-cart=${ id }`;
 		const sizes = [
+			[ 100, 360 ],
+			[ 100, 371 ],
 			[ 150, 390 ],
 			[ 150, 320 ],
 			[ 200, 390 ],
@@ -222,7 +224,7 @@ const tests = {
 			[ 200, 1280 ],
 		];
 		for ( const isFilled of [ false, true ] ) {
-			for ( const id of isFilled ? products : [] ) {
+			for ( const id of isFilled ? [ ...products, products[ 1 ] ] : [] ) {
 				await visitor.goto( add( id ) );
 			}
 			for ( const [ text, width ] of sizes ) {

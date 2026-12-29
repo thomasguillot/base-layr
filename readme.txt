@@ -77,6 +77,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * In the Site Editor, the headers show a logo without a set width at the size it has on your site. A square or tall logo no longer has an empty box around it that pushes the site title away. Set the first width under Image width in the sidebar: the handles to drag show after that.
 * On a phone with larger text, the headers show the title of the site again, every button stays on the screen, and the header scrolls away with the page.
 * With larger text, the shop, the cart, the checkout, the order confirmation and the account no longer scroll sideways. Prices, buttons and tables stack where they do not fit, also in the cart that opens beside a page, and the text of the cart grows with the rest.
+* On a narrow phone, a long price no longer pushes the cart sideways, and the cart that opens beside a page no longer cuts it off.
 * With reduced motion set on the device, the label of Add to cart changes without sliding, and nothing else of WooCommerce moves.
 * Product Hero and Shop Home Page lead with a product that can be bought. One that is sold out or has no price shows only when nothing else is left.
 * While WooCommerce is turned off, the words, pictures and buttons you put beside a product or above a list of products stay on the page. Version 1.1.0 left them out.
