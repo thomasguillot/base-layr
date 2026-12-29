@@ -100,6 +100,8 @@ describe( 'bin/install-wordpress.sh', () => {
 		unzip: `slug="$(tail -1 "${ downloads }" | sed 's|.*/||; s|\\..*||')"; mkdir "wordpress/wp-content/plugins/$slug"; touch plugin.zip`,
 		git: `case "$*" in *clone*) echo "$*" >>"${ downloads }"; mkdir wordpress-develop; touch wordpress-develop/wp-tests-config-sample.php;; esac`,
 		wp: 'exit 0',
+		php: 'exit "${DATABASE_STATUS:-0}"',
+		sleep: 'exit 0',
 	} ) ) {
 		fs.writeFileSync(
 			path.join( commands, name ),
@@ -108,7 +110,7 @@ describe( 'bin/install-wordpress.sh', () => {
 		);
 	}
 
-	const install = ( versions = {} ) => {
+	const install = ( versions = {}, database = 0 ) => {
 		let script = fs.readFileSync(
 			path.join( root, 'bin/install-wordpress.sh' ),
 			'utf8'
@@ -128,8 +130,13 @@ describe( 'bin/install-wordpress.sh', () => {
 				...process.env,
 				BASE_LAYR_TESTS_DIR: path.join( temporary, 'installed' ),
 				PATH: `${ commands }:${ process.env.PATH }`,
+				DATABASE_STATUS: String( database ),
 			},
 		} );
+		if ( database ) {
+			assert.equal( status, 1 );
+			return stderr;
+		}
 		assert.equal( status, 0, stderr );
 		return fs.readFileSync( downloads, 'utf8' );
 	};
@@ -149,5 +156,9 @@ describe( 'bin/install-wordpress.sh', () => {
 	it( 'asks for the test library by a tag of three parts', () => {
 		assert.match( install( { wp: '7.2' } ), /--branch 7\.2\.0 / );
 		assert.match( install( { wp: '7.2.1' } ), /--branch 7\.2\.1 / );
+	} );
+
+	it( 'gives up with a message when no database answers', () => {
+		assert.match( install( {}, 1 ), /No answer from the database/ );
 	} );
 } );

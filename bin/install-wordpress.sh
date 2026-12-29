@@ -68,6 +68,28 @@ sed \
 
 ln -sfn "$root/release/base-layr" "wordpress/wp-content/themes/base-layr"
 
+# A database in a new container takes some seconds to answer.
+# DB_HOST is a host, with a port or the path of a socket after a colon.
+# shellcheck disable=SC2016 # The variables are of PHP.
+connect='mysqli_report( MYSQLI_REPORT_OFF );
+list( $host, $at ) = explode( ":", $argv[1], 2 ) + array( 1 => "" );
+$socket = str_starts_with( $at, "/" ) ? $at : null;
+$port = $socket || ! $at ? null : (int) $at;
+if ( ! @mysqli_connect( $host, $argv[2], $argv[3], $argv[4], $port, $socket ) ) {
+	fwrite( STDERR, mysqli_connect_error() . PHP_EOL );
+	exit( 1 );
+}'
+tries=0
+until error="$(php -r "$connect" -- "$db_host" "$db_user" "$db_password" "$db_name" 2>&1)"; do
+	tries=$((tries + 1))
+	if [ "$tries" -ge 60 ]; then
+		echo "No answer from the database $db_name at $db_host after 60 seconds. Start one, or check DB_HOST, DB_NAME, DB_USER and DB_PASSWORD." >&2
+		echo "$error" >&2
+		exit 1
+	fi
+	sleep 1
+done
+
 cd wordpress
 # WooCommerce opens its setup wizard after it is activated, which would end the next command without a word.
 mkdir -p wp-content/mu-plugins
