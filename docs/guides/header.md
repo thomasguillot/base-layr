@@ -16,7 +16,7 @@ Swap the header for the one with a button, and put your own words in it.
 
    <!-- site: Shot name="header-1" alt="The header template part open with the two designs in the sidebar" -->
 
-3. Click the line of news and type your own. Select its link and the button, and give each an address.
+3. Click **[Your news in one line.]** and type your own. Select its link and the button, and give each an address.
 4. Choose **Save**. The header changes on every page.
 
    <!-- site: Shot name="header-2" alt="The site header with a line of news above the logo, title, menu, button and search icon" -->
