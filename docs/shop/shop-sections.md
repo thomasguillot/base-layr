@@ -32,7 +32,7 @@ A section with nothing to show stays hidden from visitors. The editor always sho
 
 A hidden section shows by itself once there is something for it. If you replace its product block or add a block of your own to it, it always shows.
 
-While WooCommerce is turned off, these sections do not show on the site. If you added a block of your own to a section, or replaced its product block, the section stays, without its products, categories and reviews. What you put inside a product goes with it. A heading with a button to the shop does not show when its products are gone, and neither does the button alone.
+While WooCommerce is turned off, these sections do not show on the site. If you added a block of your own to a section, or replaced its product block, the section stays, without its products, categories and reviews. So does what you put inside a product or above a list of products, such as text, a picture or a button. A heading with a button to the shop does not show when its products are gone, and neither does the button alone.
 
 **Category Grid** picks the categories when you add it. If you have none yet, it shows your largest ones once you do, and the editor asks you to choose a category until then. To change a choice made when you added it, delete the pattern and add it again.
 

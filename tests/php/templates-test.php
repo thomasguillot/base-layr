@@ -1017,7 +1017,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		$hero = $group( '<!-- wp:woocommerce/single-product {"productId":5} --><div class="wp-block-woocommerce-single-product"><!-- wp:post-title {"level":1,"isLink":true} /-->' . $words( 'Buy it now' ) . '</div><!-- /wp:woocommerce/single-product -->', 'base-layr-shop-section' );
 		$html = $this->assert_title( 'left out', $this->page_with( $hero ) );
 		$this->assertSame( 1, substr_count( $html, '<h1' ) );
-		$this->assertStringNotContainsString( 'Buy it now', $html );
+		$this->assertStringContainsString( 'Buy it now', $html );
 	}
 
 	/**
@@ -1055,7 +1055,43 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		$letter  = 'base-layr-letter-line base-layr-shop-section';
 		$hero    = '<!-- wp:woocommerce/single-product {"productId":5} --><div class="wp-block-woocommerce-single-product"><!-- wp:post-title {"level":1,"isLink":true} /-->' . $text( 'Buy it now' ) . '</div><!-- /wp:woocommerce/single-product -->';
 
+		$typed   = '<!-- wp:heading --><h2 class="wp-block-heading">Turned by hand</h2><!-- /wp:heading -->' . $own . '<!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>Oiled twice</li><!-- /wp:list-item --></ul><!-- /wp:list -->' . $picture . $this->button_to( '/visit/' ) . '<!-- wp:paragraph --><p><img class="wp-image-5" src="https://example.com/inline.jpg" alt=""/></p><!-- /wp:paragraph -->';
+		$stays   = array( 'Turned by hand', 'Owner', 'Oiled twice', 'oak.jpg', 'inline.jpg', 'href="/visit/"' );
+		$prints  = '<!-- wp:woocommerce/product-image /--><!-- wp:post-title {"level":3} /--><!-- wp:woocommerce/product-price /--><!-- wp:post-excerpt /-->';
+		$column  = static function ( $inside, $class_name ) {
+			return '<!-- wp:column --><div class="wp-block-column ' . $class_name . '">' . $inside . '</div><!-- /wp:column -->';
+		};
+		$product = static function ( $beside, $in_picture_column = '' ) use ( $column, $prints ) {
+			return '<!-- wp:woocommerce/single-product {"productId":5} --><div class="wp-block-woocommerce-single-product"><!-- wp:columns --><div class="wp-block-columns">' . $column( '<!-- wp:woocommerce/product-image /-->' . $in_picture_column, 'picture-column' ) . $column( $prints . $beside, 'text-column' ) . '</div><!-- /wp:columns --></div><!-- /wp:woocommerce/single-product -->';
+		};
+		$loop    = static function ( $above ) {
+			return '<!-- wp:woocommerce/product-collection --><div class="wp-block-woocommerce-product-collection">' . $above . '<!-- wp:woocommerce/product-template --><!-- wp:post-title {"level":3} /--><!-- wp:paragraph --><p>On each card</p><!-- /wp:paragraph --><!-- /wp:woocommerce/product-template --><!-- wp:query-pagination --><!-- wp:query-pagination-numbers /--><!-- /wp:query-pagination --><!-- wp:woocommerce/product-collection-no-results --><!-- wp:paragraph --><p>No products yet</p><!-- /wp:paragraph --><!-- /wp:woocommerce/product-collection-no-results --></div><!-- /wp:woocommerce/product-collection -->';
+		};
+		$posts   = '<!-- wp:query {"queryId":1,"query":{"perPage":3,"postType":"page","order":"desc","orderBy":"date","inherit":false}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title {"level":4} /--><!-- /wp:post-template --></div><!-- /wp:query -->';
+		$badge   = '<!-- wp:paragraph {"className":"is-style-badge-secondary"} --><p class="is-style-badge-secondary">The one to start with</p><!-- /wp:paragraph -->';
+		$photo   = '<!-- wp:group {"style":{"background":{"backgroundImage":{"url":"https://example.com/photo.jpg","source":"file"}}}} --><div class="wp-block-group"></div><!-- /wp:group -->';
+		$only    = str_replace( '<div class="wp-block-group"></div>', '<div class="wp-block-group"><!-- wp:post-title {"level":3} /--></div>', $photo )
+			. '<!-- wp:group --><div class="wp-block-group"><!-- wp:embed {"url":"https://video.example.com/1"} --><figure class="wp-block-embed"><div class="wp-block-embed__wrapper">https://video.example.com/1</div></figure><!-- /wp:embed --></div><!-- /wp:group -->'
+			. '<!-- wp:social-links --><ul class="wp-block-social-links"><!-- wp:social-link {"url":"https://example.com/us","service":"chain"} /--></ul><!-- /wp:social-links -->'
+			. '<!-- wp:group --><div class="wp-block-group"><!-- wp:search {"label":"Find"} /--></div><!-- /wp:group -->'
+			. '<!-- wp:group --><div class="wp-block-group"><!-- wp:avatar {"userId":1} /--></div><!-- /wp:group -->';
+		$printed = array( '<h3', 'No products yet', 'picture-column', 'wp-block-post-excerpt', 'wp-block-woocommerce' );
+		$inside  = '<!-- wp:woocommerce/product-meta --><div class="wp-block-woocommerce-product-meta"><!-- wp:group --><div class="wp-block-group">SKU<!-- wp:post-terms {"term":"product_tag"} /--></div><!-- /wp:group --></div><!-- /wp:woocommerce/product-meta --><!-- wp:woocommerce/product-image --><!-- wp:woocommerce/product-sale-badge /-->' . $own . '<!-- /wp:woocommerce/product-image -->';
+		$bound   = str_replace( '"className"', '"metadata":{"bindings":{"content":{"source":"core/pattern-overrides"}}},"className"', $badge );
+
 		return array(
+			'words beside a product'        => array( $product( $typed ), array_merge( $stays, array( 'text-column' ) ), $printed ),
+			'words above products'          => array( $loop( $typed ), array_merge( $stays, array( 'On each card' ) ), $printed ),
+			'what is only in attributes'    => array( $product( $only ), array( 'photo.jpg', 'https://video.example.com/1', 'wp-social-link', 'type="search"', 'avatar-' ), $printed ),
+			'a box with a picture outside'  => array( str_replace( '<div class="wp-block-group"></div>', '<div class="wp-block-group">' . $list() . '</div>', $photo ), array( 'photo.jpg' ), array( '<h3' ) ),
+			'words of ours on another page' => array( $product( $badge ), array( 'The one to start' ), $printed ),
+			'words in blocks of a product'  => array( $product( $inside ), array( 'Owner', 'SKU' ), array( 'picture-column', 'wp-block-post-terms' ) ),
+			'words of a pattern in a hero'  => array( $group( $product( $bound ), 'base-layr-shop-section' ), array( 'The one to start' ), $printed ),
+			'words beside a hero'           => array( $group( $product( $badge . $typed ), 'base-layr-shop-section' ), array_merge( $stays, array( 'base-layr-shop-section', 'The one to start' ) ), $printed ),
+			'words above a featured list'   => array( $group( $title . str_replace( '<!-- wp:woocommerce/product-collection -->', '<!-- wp:woocommerce/product-collection {"collection":"woocommerce/product-collection/featured"} -->', $loop( $typed ) ), 'base-layr-shop-section' ), $stays, $printed ),
+			'a hero as it was'              => array( $group( $product( $badge ), 'base-layr-shop-section' ), array(), array( '<div', 'The one to start' ) ),
+			'a product alone in boxes'      => array( $group( $group( $product( '' ), 'inner' ) . '<!-- wp:columns --><div class="wp-block-columns">' . $column( $product( '' ), 'first' ) . '</div><!-- /wp:columns -->', 'outer' ), array(), array( '<div' ) ),
+			'a list of posts and a product' => array( $posts . $product( $posts ), array( '<h4 class="wp-block-post-title', 'text-column' ), $printed ),
 			'products replaced'             => array( $group( $title . $text( 'Intro' ) . $title . $own . $picture, 'base-layr-shop-section' ), array( 'Words', 'Owner', 'oak.jpg' ), array() ),
 			'a paragraph beside products'   => array( $group( $title . $text( 'Intro' ) . $list( 'featured' ) . $own, 'base-layr-shop-section' ), array( 'Words', 'Intro', 'Owner' ), array( '<h3' ) ),
 			'a section as it was'           => array( $group( $title . $text( 'Intro' ) . $list( 'featured' ), 'base-layr-shop-section' ), array(), array( 'Words', 'Intro', '<h3' ) ),
@@ -1068,7 +1104,7 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 			'a button below a list'         => array( $group( $group( $list(), 'columns' ) . $this->button_to( '/the-shop/', 'base-layr-shop-link' ) . $own, 'more' ), array( 'Owner' ), array( 'See all products', '<h3' ) ),
 			'a sentence of a letter'        => array( $group( $text( 'What people buy most:' ) . $list( 'best-sellers' ), $letter ), array(), array( 'What people', '<h3' ) ),
 			'a sentence with more words'    => array( $group( $text( 'What people buy most:' ) . $list( 'best-sellers' ) . $own, $letter ), array( 'Owner' ), array( 'What people', '<h3' ) ),
-			'a hero with more words'        => array( $group( $hero . $own, 'base-layr-shop-section' ), array( '<h1', 'Owner' ), array( 'Buy it now' ) ),
+			'a hero with more words'        => array( $group( $hero . $own, 'base-layr-shop-section' ), array( '<h1', 'Owner', 'Buy it now' ), array() ),
 		);
 	}
 
@@ -1094,6 +1130,74 @@ class Base_Layr_Templates_Test extends WP_UnitTestCase {
 		}
 		foreach ( $goes as $words ) {
 			$this->assertStringNotContainsString( $words, $html );
+		}
+	}
+
+	/**
+	 * A synced pattern is looked into, also when it holds itself.
+	 *
+	 * @group no-shop
+	 */
+	public function test_the_words_in_a_synced_pattern_stay_without_a_shop() {
+		$pattern = self::factory()->post->create( array( 'post_type' => 'wp_block' ) );
+		wp_update_post(
+			array(
+				'ID'           => $pattern,
+				'post_content' => wp_slash( '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph --><!-- wp:post-title {"level":3} /--><!-- wp:block {"ref":' . $pattern . '} /-->' ),
+			)
+		);
+		$this->go_to( get_permalink( $this->page_with( 'Words' ) ) );
+		the_post();
+		$html = do_blocks( '<!-- wp:woocommerce/single-product --><div class="wp-block-woocommerce-single-product"><!-- wp:block {"ref":' . $pattern . '} /--></div><!-- /wp:woocommerce/single-product --><!-- wp:post-title {"level":4} /-->' );
+
+		$this->assertStringContainsString( 'Owner', $html );
+		$this->assertStringNotContainsString( '<h3', $html );
+		$this->assertStringContainsString( '<h4', $html, 'What comes after the product is not in it.' );
+	}
+
+	/**
+	 * What WordPress does not show elsewhere does not show in a product either.
+	 *
+	 * @group no-shop
+	 * @testWith [{"post_status":"draft"}]
+	 *           [{"post_status":"private"}]
+	 *           [{"post_status":"trash"}]
+	 *           [{"post_password":"secret"}]
+	 *
+	 * @param array $state What makes the pattern one that visitors may not see.
+	 */
+	public function test_a_synced_pattern_nobody_may_see_gives_nothing_without_a_shop( $state ) {
+		$pattern = self::factory()->post->create(
+			$state + array(
+				'post_type'    => 'wp_block',
+				'post_content' => '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->',
+			)
+		);
+
+		foreach ( array( 'woocommerce/single-product', 'woocommerce/product-collection' ) as $name ) {
+			$this->assertSame( '', do_blocks( "<!-- wp:$name --><div><!-- wp:block {\"ref\":$pattern} /--></div><!-- /wp:$name -->" ) );
+		}
+	}
+
+	/**
+	 * The title of the page stands in for the name of a product, once at most.
+	 *
+	 * @group no-shop
+	 */
+	public function test_a_page_has_one_main_heading_without_a_shop() {
+		$hero = '<!-- wp:group {"align":"full","className":"base-layr-shop-section"} --><div class="wp-block-group alignfull base-layr-shop-section"><!-- wp:woocommerce/single-product {"productId":5} --><div class="wp-block-woocommerce-single-product"><!-- wp:post-title {"level":1,"isLink":true} /-->%s</div><!-- /wp:woocommerce/single-product --></div><!-- /wp:group -->';
+		$own  = '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->';
+		foreach ( array(
+			'one'                      => sprintf( $hero, '' ),
+			'two'                      => sprintf( $hero, '' ) . sprintf( $hero, $own ),
+			'below the title'          => $own . sprintf( $hero, $own ),
+			'below a heading'          => $this->section() . sprintf( $hero, '' ),
+			'with a heading beside it' => sprintf( $hero, $this->heading() ),
+		) as $name => $content ) {
+			$html = $this->visited_markup( $this->page_with( $content ) );
+			$this->assertSame( 1, substr_count( $html, '<h1' ), $name );
+			$this->assertStringNotContainsString( 'data-base-layr-title', $html, $name );
+			$this->assertSame( str_contains( $content, 'Owner' ), str_contains( $html, 'Owner' ), $name );
 		}
 	}
 
