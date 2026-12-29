@@ -192,6 +192,7 @@
 }
 
 :root .woocommerce-EditAccountForm fieldset {
+	min-width: 0;
 	margin-block-start: var(--wp--preset--spacing--20);
 	padding: var(--wp--preset--spacing--40);
 	border: 1px solid var(--wp--preset--color--border);
