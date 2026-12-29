@@ -132,7 +132,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'A label that says what is in the box, a form that fits on one page, a sign people can find. Half of what we do takes less than a week, and we like that half too.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'A label that says what is in the box, a form that fits on one page, a sign people can find. Half of what we do takes [less than a week], and we like that half too.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

@@ -287,9 +287,9 @@ class Base_Layr_Blocks_Test extends WP_UnitTestCase {
 	 * Somebody can publish a pattern as it is, so what binds a business is in brackets.
 	 */
 	public function test_patterns_hold_no_news_and_no_terms_of_their_own() {
-		$terms = '/\b(every (friday|spring)|a week|once a year|before you pay|call is free|booking is open|working day|two days|six weeks|around the clock|in writing|cancel (at|from)|\d+:\d\d to)\b/i';
+		$terms = '/\b(every (friday|spring)|a week|once a year|before you pay|call is free|booking is open|working day|two days|less than a week|60 days|six weeks|around the clock|in writing|cancel (at|from)|\d+:\d\d to)\b/i';
 		$found = array();
-		foreach ( array( 'header-action', 'hero-split', 'steps', 'text-picture', 'pricing', 'page-services', 'faq', 'contact', 'page-contact', 'page-pricing' ) as $slug ) {
+		foreach ( array( 'header-action', 'hero-split', 'steps', 'text-picture', 'pricing', 'page-services', 'page-work', 'faq', 'contact', 'page-contact', 'page-pricing' ) as $slug ) {
 			$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( "base-layr/$slug" );
 			$text    = preg_replace( '/\[[^\]]*\]/', '', wp_strip_all_tags( $pattern['content'] ) );
 			if ( preg_match_all( $terms, $text, $matches ) ) {

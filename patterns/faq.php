@@ -48,7 +48,7 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'What happens to my data if I leave?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'You can export customers, jobs and invoices as spreadsheets at any time. We delete our copy 60 days after you close the account.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'You can export customers, jobs and invoices as spreadsheets at any time. We delete our copy [60 days] after you close the account.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 

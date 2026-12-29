@@ -404,7 +404,7 @@ def faq(lead="Something else on your mind? A person answers [the same working da
     faqs = questions or [
         ("Can I try it with real jobs?", "Yes. The trial is the full product for 30 days. Anything you enter stays when you pick a plan."),
         ("Do my customers need an account?", "No. They get a link by text or email, where they can accept a quote, pay or change a time."),
-        ("What happens to my data if I leave?", "You can export customers, jobs and invoices as spreadsheets at any time. We delete our copy 60 days after you close the account."),
+        ("What happens to my data if I leave?", "You can export customers, jobs and invoices as spreadsheets at any time. We delete our copy [60 days] after you close the account."),
         ("Does it work with my accounting software?", "It sends invoices and payments to the common accounting packages every night. You can also download them."),
         ("Is there a contract?", "No. Plans are monthly, or yearly with two months free, and you can cancel [from the settings page]."),
     ]
@@ -712,7 +712,7 @@ def page_services():
 
 def page_work():
     small_jobs = picture_row(BOXES, "Not every job makes a nice picture",
-                             "A label that says what is in the box, a form that fits on one page, a sign people can find. Half of what we do takes less than a week, and we like that half too.",
+                             "A label that says what is in the box, a form that fits on one page, a sign people can find. Half of what we do takes [less than a week], and we like that half too.",
                              side="left", links=[button("Ask about a small job", "is-style-outline")])
     return full_page("work", "Work Page", "A page for your projects: three of them with large pictures, a quote on an inverted section, a picture beside a few words and a closing call to action. The pictures are placeholders: select one and choose Replace." + YOUR_TERMS,
                      "work, portfolio, projects, case studies, agency, studio",
