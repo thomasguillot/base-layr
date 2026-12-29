@@ -366,26 +366,36 @@ if ( ! function_exists( 'base_layr_newest_product_id' ) ) :
 	/**
 	 * Returns the newest featured product, or the newest one when none is featured.
 	 *
-	 * Only products that the catalog lists, without a password, are considered.
+	 * Only products that the catalog lists, without a password, are considered. One
+	 * that is sold out comes last, and never in a shop that hides those.
 	 *
 	 * @since Base Layr 1.0.1
 	 *
 	 * @return int Product ID, or 0 in a shop without products.
 	 */
 	function base_layr_newest_product_id() {
-		$newest = array(
+		$newest   = array(
 			'limit'        => 1,
 			'status'       => 'publish',
 			'visibility'   => 'catalog',
 			'has_password' => false,
 			'return'       => 'ids',
 		);
-		$found  = wc_get_products( array_merge( $newest, array( 'featured' => true ) ) );
-		if ( ! $found ) {
-			$found = wc_get_products( $newest );
+		$featured = array( 'featured' => true );
+		$for_sale = array( 'stock_status' => array( 'instock', 'onbackorder' ) );
+		$choices  = array( $featured + $for_sale, $for_sale );
+		if ( 'yes' !== get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
+			array_push( $choices, $featured, array() );
 		}
 
-		return $found ? (int) $found[0] : 0;
+		foreach ( $choices as $choice ) {
+			$found = wc_get_products( $newest + $choice );
+			if ( $found ) {
+				return (int) $found[0];
+			}
+		}
+
+		return 0;
 	}
 endif;
 

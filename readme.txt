@@ -78,6 +78,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * On a phone with larger text, the headers show the title of the site again, and every button stays on the screen.
 * On a phone with larger text, the shop page no longer scrolls sideways.
 * With reduced motion set on the device, the label of Add to cart changes without sliding, and nothing else of WooCommerce moves.
+* Product Hero and Shop Home Page lead with a product that can be bought. A sold out one shows only when nothing else is left.
 * The readme links to the documentation.
 
 = 1.1.0 =

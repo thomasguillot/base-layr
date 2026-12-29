@@ -835,6 +835,50 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A featured product that is sold out comes after any product that can be bought.
+	 */
+	public function test_a_product_hero_leads_with_a_product_that_can_be_bought() {
+		$sold_out = $this->create_product(
+			array(
+				'name'         => 'Sold out',
+				'featured'     => true,
+				'stock_status' => 'outofstock',
+				'date_created' => '2025-01-02',
+			)
+		);
+		$this->assertSame( $sold_out, base_layr_newest_product_id(), 'Alone in the shop.' );
+
+		$backorder = $this->create_product(
+			array(
+				'name'         => 'To order',
+				'stock_status' => 'onbackorder',
+				'date_created' => '2024-01-01',
+			)
+		);
+		$this->assertSame( $backorder, base_layr_newest_product_id(), 'Beside one that can be ordered.' );
+
+		$featured = $this->create_product(
+			array(
+				'name'         => 'In stock',
+				'featured'     => true,
+				'date_created' => '2023-01-01',
+			)
+		);
+		$this->assertSame( $featured, base_layr_newest_product_id(), 'Beside a featured one in stock.' );
+	}
+
+	/**
+	 * A shop that hides what is sold out has nothing to lead with then.
+	 */
+	public function test_a_product_hero_stays_out_when_everything_is_sold_out_and_hidden() {
+		update_option( 'woocommerce_hide_out_of_stock_items', 'yes' );
+		$this->create_product( array( 'stock_status' => 'outofstock' ) );
+
+		$this->assertSame( 0, base_layr_newest_product_id() );
+		$this->assertSame( '', $this->shown_pattern( 'shop-product-hero' ) );
+	}
+
+	/**
 	 * Data for test_a_default_category_the_owner_made_their_own_is_a_category().
 	 *
 	 * @return array[]
