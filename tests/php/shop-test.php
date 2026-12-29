@@ -997,6 +997,94 @@ class Base_Layr_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The Single Products template lists the upsells itself, right above the related products.
+	 */
+	public function test_upsells_show_once_on_a_product() {
+		$this->assertFalse( has_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display' ) );
+
+		$category = $this->create_category( 'Candles' );
+		$in       = array( 'category_ids' => array( $category ) );
+		$upsell   = $this->create_product( $in );
+		$related  = $this->create_product( $in );
+		$product  = $this->create_product( $in + array( 'upsell_ids' => array( $upsell ) ) );
+
+		$this->assertSame( array( $related ), array_map( 'intval', wc_get_related_products( $product ) ) );
+	}
+
+	/**
+	 * A plugin may add a status, so its name and its text are not to be trusted.
+	 */
+	public function test_the_status_of_an_order_is_a_badge() {
+		$order = wc_create_order( array( 'status' => 'on-hold' ) );
+		$badge = get_echo( 'do_action', array( 'woocommerce_my_account_my_orders_column_order-status', $order ) );
+		$this->assertSame( '<span class="base-layr-status is-on-hold">On hold</span>', $badge );
+
+		add_filter(
+			'wc_order_statuses',
+			static function ( $statuses ) {
+				return array( 'wc-on-hold' => 'Waiting <b>for you</b>' ) + $statuses;
+			}
+		);
+		$badge = get_echo( 'do_action', array( 'woocommerce_my_account_my_orders_column_order-status', $order ) );
+		$this->assertStringContainsString( 'Waiting &lt;b&gt;for you', $badge );
+	}
+
+	/**
+	 * WooCommerce puts an account link of its own into a header that it does not know.
+	 */
+	public function test_the_headers_have_one_account_link() {
+		$added = static function ( $slug ) {
+			$header = array(
+				'slug'       => $slug,
+				'blockTypes' => array( 'core/template-part/header' ),
+				'content'    => '<!-- wp:navigation /-->',
+			);
+			return apply_filters( 'hooked_block_types', array(), 'after', 'core/navigation', $header );
+		};
+		$this->assertContains( 'woocommerce/customer-account', $added( 'another/header' ), 'Another header.' );
+
+		foreach ( array( 'base-layr/header', 'base-layr/header-action' ) as $slug ) {
+			$this->assertSame( array(), $added( $slug ), $slug );
+			$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
+			$this->assertSame( 1, substr_count( do_blocks( $pattern['content'] ), 'class="wc-block-customer-account__link' ), $slug );
+		}
+	}
+
+	/**
+	 * Plugins and widgets make a list of pages with this function of WordPress.
+	 */
+	public function test_wp_list_pages_leaves_out_the_cart_checkout_and_account() {
+		foreach ( array( 'cart', 'checkout', 'myaccount' ) as $name ) {
+			update_option(
+				"woocommerce_{$name}_page_id",
+				self::factory()->post->create(
+					array(
+						'post_type'  => 'page',
+						'post_title' => "Utility $name",
+					)
+				)
+			);
+		}
+		$about = self::factory()->post->create(
+			array(
+				'post_type'  => 'page',
+				'post_title' => 'About us',
+			)
+		);
+		$other = self::factory()->post->create( array( 'post_type' => 'page' ) );
+
+		$html = wp_list_pages(
+			array(
+				'echo'    => false,
+				'exclude' => (string) $other,
+			)
+		);
+		$this->assertStringContainsString( get_permalink( $about ), $html );
+		$this->assertStringNotContainsString( 'Utility', $html );
+		$this->assertStringNotContainsString( get_permalink( $other ), $html, 'What the caller leaves out stays out.' );
+	}
+
+	/**
 	 * A page a store takes out of the account menu must not come back as a card.
 	 */
 	public function test_account_cards_follow_the_account_menu() {
