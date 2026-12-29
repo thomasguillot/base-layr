@@ -5,14 +5,14 @@
  * Categories: base-layr
  * Keywords: styles, kitchen sink, buttons, badges, cards, table
  * Viewport width: 1280
- * Description: The theme's block styles, side by side: buttons, badges, cards, alerts, frames, icons, text styles, lists, quotes, separators, tables, search and details.
+ * Description: The theme's block styles, side by side: buttons, badges, cards, alerts, frames, icons, pictures, sections, text styles, lists, quotes, separators, tables, search and details.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
  */
 
 $base_layr_buttons = array(
-	''                     => __( 'Default', 'base-layr' ),
+	''                     => __( 'Fill', 'base-layr' ),
 	'is-style-secondary'   => __( 'Secondary', 'base-layr' ),
 	'is-style-outline'     => __( 'Outline', 'base-layr' ),
 	'is-style-ghost'       => __( 'Ghost', 'base-layr' ),
@@ -35,9 +35,22 @@ $base_layr_rows = array(
 );
 
 $base_layr_tables = array(
-	''                  => __( 'Default table, with a caption and a footer.', 'base-layr' ),
-	'is-style-stripes'  => __( 'Stripes.', 'base-layr' ),
-	'is-style-bordered' => __( 'Bordered.', 'base-layr' ),
+	''                    => __( 'Default table, with a caption and a footer.', 'base-layr' ),
+	'is-style-stripes'    => __( 'Stripes.', 'base-layr' ),
+	'is-style-bordered'   => __( 'Bordered.', 'base-layr' ),
+	'is-style-comparison' => __( 'Comparison, with the third column shaded.', 'base-layr' ),
+);
+
+$base_layr_cells = array(
+	__( 'Hairline Grid', 'base-layr' ) => __( 'A Group block with this style draws the lines.', 'base-layr' ),
+	__( 'One cell', 'base-layr' )      => __( 'Each block inside is a cell.', 'base-layr' ),
+	__( 'Another cell', 'base-layr' )  => __( 'On a phone the cells stack.', 'base-layr' ),
+);
+
+$base_layr_sections = array(
+	'is-style-section-muted'    => __( 'Section, Muted', 'base-layr' ),
+	'is-style-section-inverted' => __( 'Section, Inverted', 'base-layr' ),
+	'is-style-section-inset'    => __( 'Section, Inset', 'base-layr' ),
 );
 
 $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shield' );
@@ -88,7 +101,9 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 
 <!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Keyword', 'base-layr' ) ); ?>,"placeholder":<?php echo serialize_block_attributes( __( 'Type a word…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>} /-->
 
-<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Keyword, with the Outline Button style', 'base-layr' ) ); ?>,"placeholder":<?php echo serialize_block_attributes( __( 'Type a word…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>,"className":"is-style-outline-button"} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Keyword, with the Outline Button style', 'base-layr' ) ); ?>,"placeholder":<?php echo serialize_block_attributes( __( 'Type a word…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>,"className":"is-style-outline-button"} /-->
+
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Keyword, with the Icon style', 'base-layr' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Type a word…', 'base-layr' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'base-layr' ) ); ?>,"buttonPosition":"button-only","buttonUseIcon":true,"className":"is-style-icon"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->
 
@@ -122,7 +137,7 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 <!-- /wp:columns -->
 
 <!-- wp:heading {"className":"is-style-section"} -->
-<h2 class="wp-block-heading is-style-section"><?php esc_html_e( 'Frames, icons and lists', 'base-layr' ); ?></h2>
+<h2 class="wp-block-heading is-style-section"><?php esc_html_e( 'Frames, icons, lists and pictures', 'base-layr' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"className":"is-style-frame","layout":{"type":"default"}} -->
@@ -149,10 +164,56 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 <!-- wp:list-item -->
 <li><?php esc_html_e( 'In a Column with the Card, Highlighted style', 'base-layr' ); ?></li>
 <!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:list {"className":"is-style-muted"} -->
+<ul class="wp-block-list is-style-muted"><!-- wp:list-item -->
+<li><?php esc_html_e( 'A List block with the Muted style', 'base-layr' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'For notes below something else', 'base-layr' ); ?></li>
+<!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-hairline-grid","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"14rem"}} -->
+<div class="wp-block-group is-style-hairline-grid"><?php foreach ( $base_layr_cells as $base_layr_label => $base_layr_note ) : ?>
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"base"} -->
+<h3 class="wp-block-heading has-base-font-size"><?php echo esc_html( $base_layr_label ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php echo esc_html( $base_layr_note ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<?php endforeach; ?></div>
+<!-- /wp:group -->
+
+<!-- wp:image {"aspectRatio":"16/9","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"is-style-bordered"} -->
+<figure class="wp-block-image size-full is-style-bordered"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/pictures/boxes.avif' ) ); ?>" alt="<?php esc_attr_e( 'Placeholder picture of a white box and a black box with large numbers', 'base-layr' ); ?>" style="aspect-ratio:16/9;object-fit:cover"/><figcaption class="wp-element-caption"><?php esc_html_e( 'An Image block with the Bordered style. Featured Image has it too.', 'base-layr' ); ?></figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"className":"is-style-section"} -->
+<h2 class="wp-block-heading is-style-section"><?php esc_html_e( 'Sections', 'base-layr' ); ?></h2>
+<!-- /wp:heading -->
+
+<?php foreach ( $base_layr_sections as $base_layr_class => $base_layr_label ) : ?>
+<!-- wp:group {"className":"<?php echo esc_attr( $base_layr_class ); ?>","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group <?php echo esc_attr( $base_layr_class ); ?>"><!-- wp:heading {"level":3,"fontSize":"base"} -->
+<h3 class="wp-block-heading has-base-font-size"><?php echo esc_html( $base_layr_label ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'A Group block with this style. What you put inside takes its colors.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<?php endforeach; ?>
 
 <!-- wp:heading {"className":"is-style-section"} -->
 <h2 class="wp-block-heading is-style-section"><?php esc_html_e( 'Text', 'base-layr' ); ?></h2>
@@ -170,6 +231,16 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 <p class="is-style-muted"><?php esc_html_e( 'The Muted style: small secondary text.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
+<!-- wp:group {"style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-initials"} -->
+<p class="is-style-initials"><span aria-hidden="true"><?php esc_html_e( 'NA', 'base-layr' ); ?></span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-muted"} -->
+<p class="is-style-muted"><?php esc_html_e( 'The Initials style: letters in place of a photo.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
 <!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:quote -->
@@ -184,6 +255,14 @@ $base_layr_icons = array( 'calendar', 'envelope', 'map-marker', 'people', 'shiel
 <blockquote class="wp-block-quote is-style-card"><!-- wp:paragraph -->
 <p><?php esc_html_e( 'We replaced three plugins with a handful of block styles, and nobody noticed anything except the speed.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --><cite><?php esc_html_e( 'Quote with the Card style', 'base-layr' ); ?></cite></blockquote>
+<!-- /wp:quote --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:quote {"className":"is-style-plain"} -->
+<blockquote class="wp-block-quote is-style-plain"><!-- wp:paragraph -->
+<p><?php esc_html_e( 'The gate codes alone were worth it.', 'base-layr' ); ?></p>
+<!-- /wp:paragraph --><cite><?php esc_html_e( 'Quote with the Plain style', 'base-layr' ); ?></cite></blockquote>
 <!-- /wp:quote --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->

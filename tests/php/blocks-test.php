@@ -315,6 +315,30 @@ class Base_Layr_Blocks_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The documentation says that it does.
+	 */
+	public function test_the_component_showcase_holds_every_block_style() {
+		$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'base-layr/components' );
+		$used    = array();
+		$collect = static function ( $blocks ) use ( &$collect, &$used ) {
+			foreach ( $blocks as $block ) {
+				$used[ (string) $block['blockName'] ][] = $block['attrs']['className'] ?? '';
+				$collect( $block['innerBlocks'] );
+			}
+		};
+		$collect( parse_blocks( $pattern['content'] ) );
+
+		$missing = array();
+		foreach ( WP_Theme_JSON_Resolver::get_style_variations( 'block' ) as $style ) {
+			$classes = array_merge( ...array_map( static fn( $name ) => $used[ $name ] ?? array(), $style['blockTypes'] ) );
+			if ( ! in_array( 'is-style-' . $style['slug'], $classes, true ) ) {
+				$missing[] = $style['title'];
+			}
+		}
+		$this->assertSame( array(), $missing );
+	}
+
+	/**
 	 * Data for test_attributes_of_the_wrong_type_do_not_break_a_block().
 	 *
 	 * @return array[]
