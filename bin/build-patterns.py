@@ -877,12 +877,12 @@ def shop_help(home=False):
 
 def shop_page(slug, title, description, keywords, sections, **options):
     body, setup = joined(sections)
-    return shop_pattern(slug, title, description, "shop, store, home, front page, landing, full page" + keywords, body, setup=setup, page=True, **options)
+    return shop_pattern(slug, title, description, "shop, store, home, front page, landing, full page, " + keywords, body, setup=setup, page=True, **options)
 
 
 def shop_home():
     return shop_page("home", "Shop Home Page", "A front page for a shop that leads with one product: its picture, name and price with a button to its page, then the categories and the newest products.",
-                     ", one product", [shop_product_hero(home=True), shop_category_band(), shop_new_arrivals()])
+                     "one product", [shop_product_hero(home=True), shop_category_band(), shop_new_arrivals()])
 
 
 def shop_home_story():
@@ -898,7 +898,7 @@ def shop_home_story():
         column([products(4, 1, order_by="menu_order", order="asc", align=None, when_empty=NO_PRODUCTS_YET, card=product_row(), class_name="base-layr-product-list")], width="62%"),
     ], align="wide", gap=spacing("70"))])
     return shop_page("home-story", "Shop Home Page, Story", "A front page for a small shop: who you are and what you sell stay beside a list of your products, with shipping and returns below. The text in brackets is a placeholder: put your own words there before you publish.",
-                     ", about, story, list", [story, shop_help(home=True)], since="1.1.0")
+                     "about, story, list", [story, shop_help(home=True)], since="1.1.0")
 
 
 def small_picture(size, **options):
@@ -921,7 +921,7 @@ def shop_home_index():
         small_picture("clamp(3.5rem, 6vw, 5rem)"),
     ], "base-layr-index-row base-layr-linked", layout=ROW, gap=spacing("30"), border_top=True, padding={"top": "0.75rem", "bottom": "0.75rem"})
     return shop_page("home-index", "Shop Home Page, Index", "A front page for a shop whose product names say enough: every product from A to Z in very large letters, with its price and a small picture. The text in brackets is a placeholder: put your own words there before you publish.",
-                     ", index, names, list, large text", [section([
+                     "index, names, list, large text", [section([
                          group([heading(1, "Everything in the shop, A to Z", size="lg"), paragraph("[What you make, in one line.]", "is-style-muted")], align="wide", layout={**BETWEEN, "flexWrap": "wrap"}),
                          # base_layr_show_whole_list() makes it 30.
                          products(10, 1, order_by="title", order="asc", when_empty=NO_PRODUCTS_YET, card=row, class_name="base-layr-index base-layr-index-list base-layr-product-list", query_id=0, after=pages, pages=0,
@@ -949,7 +949,7 @@ def shop_home_letter():
         group([product_name(3, "base"), self_closing("woocommerce/product-price", {"fontSize": "sm"})], gap="0", layout=STACK),
     ], "base-layr-linked", layout=ROW, gap=spacing("30"))
     return shop_page("home-letter", "Shop Home Page, Letter", "A front page that is a letter from you. Your newest products, the one that sells most and your categories are words in it and stay up to date, with prices below. The text in brackets is a placeholder: put your own words there before you publish.",
-                     ", letter, story, text, personal", [
+                     "letter, story, text, personal", [
                          section([letter], size="60rem"),
                          section([
                              group([heading(2, "From the shop", size="lg"), buttons([shop_button("See all products", "is-style-ghost")])], "base-layr-shop-heading", layout={**BETWEEN, "flexWrap": "wrap"}),
@@ -995,7 +995,7 @@ def shop_home_price_list():
         buttons([shop_button("See all products", "is-style-ghost")], layout={"type": "flex", "justifyContent": "right"}, class_name="base-layr-shop-link"),
     ], "is-style-card", align="wide", gap=spacing("50"), padding={side: "clamp(1.25rem, 5vw, 4rem)" for side in SIDES})
     return shop_page("home-price-list", "Shop Home Page, Price List", "A front page for a small shop people come back to: what you have in stock on one sheet, by category, without pictures. Every line has the number, name and price of a product, and a way to buy it. A list holds up to 100 products, and a button leads to the whole shop. The text in brackets is a placeholder: put your own terms there before you publish.",
-                     ", price list, order form, table, trade, wholesale", [Pattern("", "", section([sheet], "is-style-section-muted", padding="60"), """// The editor makes requests for every list, so only the largest categories get one.
+                     "price list, order form, table, trade, wholesale", [Pattern("", "", section([sheet], "is-style-section-muted", padding="60"), """// The editor makes requests for every list, so only the largest categories get one.
 $base_layr_families = base_layr_category_families( 8 );
 $base_layr_listed   = array_merge( ...array_values( $base_layr_families ) );
 $base_layr_rest     = $base_layr_listed ? array( 'exclude' => array( 'product_cat' => $base_layr_listed ) ) : (object) array();""")], since="1.1.0")
@@ -1010,7 +1010,7 @@ def shop_home_newest():
               layout={"type": "flex", "flexWrap": "wrap", "verticalAlignment": "center"}, gap="0 0.75rem", background="background", radius="var:preset|border-radius|md", padding={"top": "0.375rem", "right": "0.75rem", "bottom": "0.375rem", "left": "0.75rem"}),
     ], "base-layr-newest-tile base-layr-linked")
     return shop_page("home-newest", "Shop Home Page, Newest Largest", "A front page for a shop with something new every few weeks. The newest product fills the window, and the ones before it get smaller row by row, from edge to edge.",
-                     ", new, pictures, wall, edge to edge", [group([
+                     "new, pictures, wall, edge to edge", [group([
                          group([heading(1, "The newest is the largest", size="lg"), buttons([shop_button("See all products", "is-style-ghost")])], "base-layr-shop-heading", align="wide", layout={**BETWEEN, "flexWrap": "wrap"}, padding={"top": spacing("30"), "bottom": spacing("30")}),
                          products(10, 4, align="full", when_empty=no_products_yet(from_edge_to_edge=True), card=tile, class_name="base-layr-newest base-layr-product-list"),
                      ], align="full", layout={"type": "constrained"}, margin=ZERO, gap="0")], since="1.1.0")
