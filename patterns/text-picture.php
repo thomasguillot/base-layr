@@ -5,7 +5,7 @@
  * Categories: base-layr, about, featured, services
  * Keywords: text, picture, image, photo, media, split, side by side
  * Viewport width: 1280
- * Description: A heading, a paragraph and a button beside a large picture. The picture is a placeholder: select it and choose Replace. Show media on left puts the picture on the other side.
+ * Description: A heading, a paragraph and a button beside a large picture. The picture is a placeholder: select it and choose Replace. Show media on left puts the picture on the other side. The text is a sample. Replace all of it before you publish, above all what is in brackets.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0
@@ -20,7 +20,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Show us what you use today and what gets in the way. You get one plan and one price, both in writing, and all the time you want to think about it.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Show us what you use today and what gets in the way. You get [one plan and one price, both in writing], and all the time you want to think about it.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

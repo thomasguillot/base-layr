@@ -80,6 +80,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * With reduced motion set on the device, the label of Add to cart changes without sliding, and nothing else of WooCommerce moves.
 * Product Hero and Shop Home Page lead with a product that can be bought. A sold out one shows only when nothing else is left.
 * Header with a Button holds a placeholder instead of made-up news.
+* Words that would bind you are in brackets in the sample texts, so that you do not publish them by accident: in Hero, Split, Steps, Text and Picture, Pricing Cards, Questions and Answers, Contact, and the Services, Work, Pricing and Contact pages.
 * The readme links to the documentation.
 
 = 1.1.0 =

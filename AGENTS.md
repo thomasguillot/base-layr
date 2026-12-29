@@ -147,6 +147,7 @@ These are on purpose. Do not undo one along the way.
 - **Shop home pages.** There are six: Shop Home Page, and Story, Index, Letter, Price List and Newest Largest.
 - **Shop patterns.** A shop pattern has one category, Base Layr Shop, and never gets a second one.
 - **New pages and posts.** A new page offers the full pages, those of the shop too. A new post offers no patterns, so every pattern for `core/post-content` also says `Post Types: page`.
+- **Brackets in patterns.** Square brackets hold only words that would bind a site when somebody publishes them by accident, as few as possible, and never in a heading or a button. [Add a pattern to the theme](docs/developers/new-pattern.md#write-it) lists them. The line of news in Header with a Button is in brackets too, because it shows on every page. Three headings of Shipping and Returns are older than this rule and stay.
 - **Page title.** In the Pages template, a page that starts with a full-width section with a heading of its own shows no page title above it. Nobody has to pick another template for that. `inc/page-title.php` says what counts as such a heading.
 - **Back to top.** The page moves over the last part only, and in a short time, however long it is. [How the theme is built](docs/developers/structure.md#motion) explains it.
 

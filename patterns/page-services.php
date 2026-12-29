@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1280
- * Description: A page for what you do: three services, each beside a picture, the steps from the first call to the last day, questions and a closing call to action. The pictures are placeholders: select one and choose Replace.
+ * Description: A page for what you do: three services, each beside a picture, the steps from the first call to the last day, questions and a closing call to action. The pictures are placeholders: select one and choose Replace. The text is a sample. Replace all of it before you publish, above all what is in brackets.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0
@@ -55,11 +55,11 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Two versions to compare', 'base-layr' ); ?></li>
+<li><?php esc_html_e( '[Two] versions to compare', 'base-layr' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'One price in writing', 'base-layr' ); ?></li>
+<li><?php esc_html_e( '[One price in writing]', 'base-layr' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group --></div></div>
@@ -81,7 +81,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'A short note every Friday', 'base-layr' ); ?></li>
+<li><?php esc_html_e( 'A short note [every Friday]', 'base-layr' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -98,16 +98,16 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Prices change and labels run out. We come back once a year, check everything we made and fix what needs it.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'Prices change and labels run out. We come back [once a year], check everything we made and fix what needs it.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"is-style-check"} -->
 <ul class="wp-block-list is-style-check"><!-- wp:list-item -->
-<li><?php esc_html_e( 'A visit every spring', 'base-layr' ); ?></li>
+<li><?php esc_html_e( 'A visit [every spring]', 'base-layr' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Small changes included', 'base-layr' ); ?></li>
+<li><?php esc_html_e( '[Small changes included]', 'base-layr' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -147,7 +147,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( '20 minutes', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( '[20 minutes]', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -171,13 +171,13 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'Within a week', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'Within [a week]', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"43%"} -->
 <div class="wp-block-column" style="flex-basis:43%"><!-- wp:paragraph {"textColor":"muted-foreground"} -->
-<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We come by, look at what you have and ask questions. A few days later you have a plan and one price in writing.', 'base-layr' ); ?></p>
+<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We come by, look at what you have and ask questions. [A few days] later you have a plan and [one price in writing].', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -201,7 +201,7 @@
 
 <!-- wp:column {"width":"43%"} -->
 <div class="wp-block-column" style="flex-basis:43%"><!-- wp:paragraph {"textColor":"muted-foreground"} -->
-<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'The same people come from the first day to the last. Every Friday you get a short note on what is done and what is next.', 'base-layr' ); ?></p>
+<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'The same people come from the first day to the last. [Every Friday] you get a short note on what is done and what is next.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -225,7 +225,7 @@
 
 <!-- wp:column {"width":"43%"} -->
 <div class="wp-block-column" style="flex-basis:43%"><!-- wp:paragraph {"textColor":"muted-foreground"} -->
-<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We go through everything together. What is not right gets fixed before you pay the last part.', 'base-layr' ); ?></p>
+<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We go through everything together. What is not right gets fixed [before you pay the last part].', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
@@ -256,25 +256,25 @@
 <div class="wp-block-column" style="flex-basis:62%"><!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:details {"showContent":true} -->
 <details class="wp-block-details" open><summary><?php esc_html_e( 'Do you take small jobs?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Yes. About half of our jobs take less than a week. Small ones often fit between two large ones.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'Yes. About half of our jobs take [less than a week]. Small ones often fit between two large ones.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'How soon can you start?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Usually four to six weeks after you say yes. If the printer needs it sooner, call us and we look for a gap.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'Usually [four to six weeks] after you say yes. If the printer needs it sooner, call us and we look for a gap.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'Who owns the files?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'You do. After the last payment you get all of them, also the ones we worked in.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'You do. After the last payment you get [all of them, also the ones we worked in].', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'What if the price changes?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'It does not, unless you change the plan. Then you get the new price first and decide.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( '[It does not, unless you change the plan.] Then you get the new price first and decide.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group --></div>
@@ -288,7 +288,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","style":{"typography":{"textAlign":"center"}}} -->
-<p class="has-text-align-center is-style-lead"><?php esc_html_e( 'A few words and a photo are enough to start. We call back within two days.', 'base-layr' ); ?></p>
+<p class="has-text-align-center is-style-lead"><?php esc_html_e( 'A few words and a photo are enough to start. We call back within [two days].', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->

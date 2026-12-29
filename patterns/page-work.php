@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page
  * Viewport width: 1280
- * Description: A page for your projects: three of them with large pictures, a quote on an inverted section, a picture beside a few words and a closing call to action. The pictures are placeholders: select one and choose Replace.
+ * Description: A page for your projects: three of them with large pictures, a quote on an inverted section, a picture beside a few words and a closing call to action. The pictures are placeholders: select one and choose Replace. The text is a sample. Replace all of it before you publish, above all what is in brackets.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0
@@ -150,7 +150,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","style":{"typography":{"textAlign":"center"}}} -->
-<p class="has-text-align-center is-style-lead"><?php esc_html_e( 'Tell us what you have and what you would like to change. The first call is free.', 'base-layr' ); ?></p>
+<p class="has-text-align-center is-style-lead"><?php esc_html_e( 'Tell us what you have and what you want to change. The first call is [free].', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->

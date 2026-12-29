@@ -11,7 +11,8 @@ Write a function in `bin/build-patterns.py` and add it to `PATTERNS`. Copy the p
 - **Heading.** A section without a heading is fine. When it has one, it is level 2, and what is under it uses level 3. Only a pattern that opens a page has a level 1 heading.
 - **Title, description and keywords.** The title is in Title Case, such as **Stats Row**. The description is one or two sentences on what the pattern holds and what to replace. Keywords are words that somebody types in the inserter, with commas between them.
 - **Slug.** It is saved in the posts of sites, so it never changes. `full_page()` puts `page-` in front of it, and `shop_pattern()` and `shop_page()` put `shop-`.
-- **Sample text.** Write about a made-up business, such as the booking app for trades and the studio in the other patterns. Invent every name, and search the web for a new one first. In a shop, put in brackets what a shop could publish as its own, such as its terms.
+- **Sample text.** Write about a made-up business, such as the booking app for trades and the studio in the other patterns. Invent every name, and search the web for a new one first. 
+- **Brackets.** Square brackets are only for words that would bind a site when somebody publishes them by accident: shipping, returns and refunds, how long work takes and what a client gets for the price, how to cancel, and ways to reach somebody. Put as few words as possible in them, such as **We reply [the same working day]**. Never use them in a heading or a button. Headings, names, quotes, figures and prices are good sample text without them. End the description with `YOUR_TERMS` then, which says to replace the sample. The pattern has to look finished in the inserter.
 - **Since.** Say in the pull request that the pattern is new. A maintainer sets the version in the `@since` line before the release.
 
 Then run `npm run build`.

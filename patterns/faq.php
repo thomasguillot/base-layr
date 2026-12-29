@@ -5,7 +5,7 @@
  * Categories: base-layr, text, about
  * Keywords: faq, questions, answers, accordion, help, support
  * Viewport width: 1280
- * Description: A heading and a contact button beside a list of questions that open to show their answers.
+ * Description: A heading and a contact button beside a list of questions that open to show their answers. The text is a sample. Replace all of it before you publish, above all what is in brackets.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -21,7 +21,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"base"} -->
-<p class="is-style-lead has-base-font-size"><?php esc_html_e( 'Something else on your mind? A person answers the same working day.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-base-font-size"><?php esc_html_e( 'Something else on your mind? A person answers [the same working day].', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -60,7 +60,7 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'Is there a contract?', 'base-layr' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'No. Plans are monthly, or yearly with two months free, and you can cancel from the settings page.', 'base-layr' ); ?></p>
+<p><?php esc_html_e( 'No. Plans are monthly, or yearly with two months free, and you can cancel [from the settings page].', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group --></div>

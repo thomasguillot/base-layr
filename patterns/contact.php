@@ -5,7 +5,7 @@
  * Categories: base-layr, contact
  * Keywords: contact, address, email, phone, form, support
  * Viewport width: 1280
- * Description: Contact details beside a card that sends people to the right place by topic. The card has room for a form block if you use one.
+ * Description: Contact details beside a card that sends people to the right place by topic. The card has room for a form block if you use one. The text is a sample. Replace all of it before you publish, above all what is in brackets.
  *
  * @package Base_Layr
  * @since Base Layr 1.0.0
@@ -20,7 +20,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-lead","fontSize":"lg"} -->
-<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'The office is open Monday to Friday, 7:00 to 5:00. Outside those hours, email is best.', 'base-layr' ); ?></p>
+<p class="is-style-lead has-lg-font-size"><?php esc_html_e( 'The office is open [Monday to Friday, 7:00 to 5:00]. Outside those hours, email is best.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
@@ -29,11 +29,11 @@
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"500","lineHeight":"1.4"}},"fontSize":"base"} -->
-<p class="has-base-font-size" style="font-weight:500;line-height:1.4"><?php esc_html_e( 'hello@example.com', 'base-layr' ); ?></p>
+<p class="has-base-font-size" style="font-weight:500;line-height:1.4"><?php esc_html_e( '[hello@example.com]', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'We reply the same working day', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'We reply [the same working day]', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -43,7 +43,7 @@
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"500","lineHeight":"1.4"}},"fontSize":"base"} -->
-<p class="has-base-font-size" style="font-weight:500;line-height:1.4"><?php esc_html_e( '(555) 010-0118', 'base-layr' ); ?></p>
+<p class="has-base-font-size" style="font-weight:500;line-height:1.4"><?php esc_html_e( '[(555) 010-0118]', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
@@ -57,7 +57,7 @@
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"500","lineHeight":"1.4"}},"fontSize":"base"} -->
-<p class="has-base-font-size" style="font-weight:500;line-height:1.4"><?php esc_html_e( '48 Foundry Lane, Unit 3', 'base-layr' ); ?></p>
+<p class="has-base-font-size" style="font-weight:500;line-height:1.4"><?php esc_html_e( '[48 Foundry Lane, Unit 3]', 'base-layr' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
@@ -123,7 +123,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'We check this inbox around the clock', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'We check this inbox [around the clock]', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

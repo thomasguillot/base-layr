@@ -59,6 +59,9 @@ def shop_pattern(slug, title, description, keywords, body, **options):
 
 ZERO = {"top": "0", "bottom": "0"}
 
+# The end of the description of a pattern with terms in brackets. docs/developers/new-pattern.md says what goes in brackets.
+YOUR_TERMS = " The text is a sample. Replace all of it before you publish, above all what is in brackets."
+
 
 def section(blocks, class_name="", size=None, gap="60", padding=None, from_shop=False):
     """A full-width band. Its margins are zero, so that bands with a background touch.
@@ -264,7 +267,7 @@ def hero():
 
 
 def hero_split():
-    return section_pattern("hero-split", "Hero, Split", "Text and buttons on one side, a framed product shot on the other. Swap the cards in the frame for an image of your own. Its heading is the title of the page.",
+    return section_pattern("hero-split", "Hero, Split", "Text and buttons on one side, a framed product shot on the other. Swap the cards in the frame for an image of your own. Its heading is the title of the page." + YOUR_TERMS,
         ["banner", "featured"], "hero, split, product shot, screenshot, intro",
         section([columns([
             column([
@@ -272,7 +275,7 @@ def hero_split():
                 heading(1, "Quotes out by lunch, paid by Friday", size="display-lg"),
                 paragraph("Turn a site visit into a quote before you leave the driveway. When the customer accepts, the job is already in the calendar.", "is-style-lead"),
                 buttons([button("Start a free trial"), button("Book a demo", "is-style-ghost")]),
-                bullet_list(["Free for 30 days, no card needed", "Import customers from a spreadsheet", "Cancel from the settings page"]),
+                bullet_list(["Free for 30 days, no card needed", "Import customers from a spreadsheet", "Cancel [from the settings page]"]),
             ], width="46%", vertical_align="center", gap=spacing("40")),
             column([group([
                 shot_invoice(),
@@ -397,16 +400,16 @@ def testimonial_large(text="We booked forty more jobs this spring with the same 
         ], "is-style-section-inverted", size="56rem", gap="50"))
 
 
-def faq(lead="Something else on your mind? A person answers the same working day.", ask=True, answers=None, questions=None):
+def faq(lead="Something else on your mind? A person answers [the same working day].", ask=True, answers=None, questions=None):
     faqs = questions or [
         ("Can I try it with real jobs?", "Yes. The trial is the full product for 30 days. Anything you enter stays when you pick a plan."),
         ("Do my customers need an account?", "No. They get a link by text or email, where they can accept a quote, pay or change a time."),
         ("What happens to my data if I leave?", "You can export customers, jobs and invoices as spreadsheets at any time. We delete our copy 60 days after you close the account."),
         ("Does it work with my accounting software?", "It sends invoices and payments to the common accounting packages every night. You can also download them."),
-        ("Is there a contract?", "No. Plans are monthly, or yearly with two months free, and you can cancel from the settings page."),
+        ("Is there a contract?", "No. Plans are monthly, or yearly with two months free, and you can cancel [from the settings page]."),
     ]
 
-    return section_pattern("faq", "Questions and Answers", "A heading and a contact button beside a list of questions that open to show their answers.",
+    return section_pattern("faq", "Questions and Answers", "A heading and a contact button beside a list of questions that open to show their answers." + YOUR_TERMS,
         ["text", "about"], "faq, questions, answers, accordion, help, support",
         section([columns([
             column([group([
@@ -418,7 +421,7 @@ def faq(lead="Something else on your mind? A person answers the same working day
         ], align="wide", gap=spacing("70"))]))
 
 
-def pricing(note="Paid plans start with 30 free days. Change or cancel at any time.", level=2):
+def pricing(level=2):
     plans = [
         ("Solo", "", "$0", "For one person and one van.", ["20 jobs a month", "Quotes and invoices", "Email support"], "Start for free", "is-style-outline", "is-style-card"),
         ("Crew", "Most popular", "$39", "For teams that share a calendar.", ["Unlimited jobs", "Up to 10 people", "Text message reminders", "Card payments", "Phone support"], "Start a free trial", "", "is-style-card-highlighted"),
@@ -434,10 +437,10 @@ def pricing(note="Paid plans start with 30 free days. Change or cancel at any ti
             bullet_list(items),
         ], card)
 
-    return section_pattern("pricing", "Pricing Cards", "Three plans as cards with a price, a button and what is included. The middle plan is highlighted.",
+    return section_pattern("pricing", "Pricing Cards", "Three plans as cards with a price, a button and what is included. The middle plan is highlighted." + YOUR_TERMS,
         ["call-to-action", "services"], "pricing, plans, cards, subscription, tiers",
         section([
-            intro("Pay for the crew you have", note, center=True, level=level),
+            intro("Pay for the crew you have", "Paid plans start with 30 free days. Change or cancel [at any time].", center=True, level=level),
             columns([plan(*x) for x in plans], align="wide", gap=spacing("30")),
         ]))
 
@@ -496,19 +499,19 @@ def contact(level=2):
     def topic(title, text, cta):
         return group([label(title, text), buttons([button(cta, "is-style-outline")])], layout=BETWEEN, border_top=True, padding={"top": spacing("30")}, gap=spacing("30"))
 
-    return section_pattern("contact", "Contact", "Contact details beside a card that sends people to the right place by topic. The card has room for a form block if you use one.",
+    return section_pattern("contact", "Contact", "Contact details beside a card that sends people to the right place by topic. The card has room for a form block if you use one." + YOUR_TERMS,
         ["contact"], "contact, address, email, phone, form, support",
         section([columns([
             column([
                 heading(level, "Talk to a person", size="display-sm"),
-                paragraph("The office is open Monday to Friday, 7:00 to 5:00. Outside those hours, email is best.", "is-style-lead", size="lg"),
-                group([detail("envelope", "hello@example.com", "We reply the same working day"), detail("mobile", "(555) 010-0118", "Press 1 for urgent job problems"), detail("map-marker", "48 Foundry Lane, Unit 3", "Visitors welcome, coffee provided")], layout=STACK, gap=spacing("40")),
+                paragraph("The office is open [Monday to Friday, 7:00 to 5:00]. Outside those hours, email is best.", "is-style-lead", size="lg"),
+                group([detail("envelope", "[hello@example.com]", "We reply [the same working day]"), detail("mobile", "[(555) 010-0118]", "Press 1 for urgent job problems"), detail("map-marker", "[48 Foundry Lane, Unit 3]", "Visitors welcome, coffee provided")], layout=STACK, gap=spacing("40")),
             ], width="46%", gap=spacing("40")),
             column([group([
                 group([heading(level + 1, "What is it about?", size="lg"), paragraph("Pick the closest one, so your message reaches the right desk.", "is-style-muted")], layout=STACK, gap=spacing("10")),
                 topic("Trying it out", "A 20 minute call with a demo of your own jobs", "Book a call"),
                 topic("Help with an account", "Billing, access and importing data", "Get help"),
-                topic("Something is broken", "We check this inbox around the clock", "Report it"),
+                topic("Something is broken", "We check this inbox [around the clock]", "Report it"),
                 separator(),
                 paragraph("Prefer to write? Email us at any time and we will pass it on.", "is-style-muted"),
             ], "is-style-card", layout=STACK, gap=spacing("30"))], width="54%"),
@@ -560,21 +563,21 @@ BOXES = ("boxes", "Placeholder picture of a white box and a black box with large
 
 
 def text_picture():
-    return section_pattern("text-picture", "Text and Picture", "A heading, a paragraph and a button beside a large picture. The picture is a placeholder: select it and choose Replace. Show media on left puts the picture on the other side.",
+    return section_pattern("text-picture", "Text and Picture", "A heading, a paragraph and a button beside a large picture. The picture is a placeholder: select it and choose Replace. Show media on left puts the picture on the other side." + YOUR_TERMS,
         ["about", "featured", "services"], "text, picture, image, photo, media, split, side by side",
         section([picture_row(SCREEN, "We look at how you work before we name a price",
-                             "Show us what you use today and what gets in the way. You get one plan and one price, both in writing, and all the time you want to think about it.",
+                             "Show us what you use today and what gets in the way. You get [one plan and one price, both in writing], and all the time you want to think about it.",
                              links=[button("How a project works", "is-style-outline")])]), since="1.1.0")
 
 
 def steps():
     stages = [
-        ("20 minutes", "A first call", "You say what you have in mind and by when. We say whether we are the right people for it, and who is if we are not."),
-        ("Within a week", "A visit and a price", "We come by, look at what you have and ask questions. A few days later you have a plan and one price in writing."),
-        ("On the days we agreed", "The work", "The same people come from the first day to the last. Every Friday you get a short note on what is done and what is next."),
-        ("On the last day", "A walk through it", "We go through everything together. What is not right gets fixed before you pay the last part."),
+        ("[20 minutes]", "A first call", "You say what you have in mind and by when. We say whether we are the right people for it, and who is if we are not."),
+        ("Within [a week]", "A visit and a price", "We come by, look at what you have and ask questions. [A few days] later you have a plan and [one price in writing]."),
+        ("On the days we agreed", "The work", "The same people come from the first day to the last. [Every Friday] you get a short note on what is done and what is next."),
+        ("On the last day", "A walk through it", "We go through everything together. What is not right gets fixed [before you pay the last part]."),
     ]
-    return section_pattern("steps", "Steps", "How it works, in four numbered steps from the first call to the last day, each with how long it takes, on a muted section.",
+    return section_pattern("steps", "Steps", "How it works, in four numbered steps from the first call to the last day, each with how long it takes, on a muted section." + YOUR_TERMS,
         ["services", "about"], "steps, process, how it works, timeline, numbers",
         section([
             intro("From the first call to the last day", "Four steps, whatever the size of the job. You always know which one comes next."),
@@ -671,13 +674,13 @@ def page_pricing():
         "Do my customers need an account?": "No. They get a link by text or email, where they can accept a quote or change a time. On the Crew and Company plans they can also pay there by card.",
         "Does it work with my accounting software?": "Yes, on the Company plan. It sends invoices and payments to the common accounting packages every night. On any plan you can download them.",
     }
-    return full_page("pricing", "Pricing Page", "A page for your plans: pricing cards, a comparison table, questions and a closing call to action.",
-                     "pricing, plans", [pricing("Paid plans start with 30 free days. Change or cancel at any time.", level=1), comparison(), faq(answers=answers), cta()])
+    return full_page("pricing", "Pricing Page", "A page for your plans: pricing cards, a comparison table, questions and a closing call to action." + YOUR_TERMS,
+                     "pricing, plans", [pricing(level=1), comparison(), faq(answers=answers), cta()])
 
 
 def page_contact():
     # The contact section already says how to reach somebody, and how fast.
-    return full_page("contact", "Contact Page", "A page to get in touch: contact details, common questions and a newsletter sign-up.",
+    return full_page("contact", "Contact Page", "A page to get in touch: contact details, common questions and a newsletter sign-up." + YOUR_TERMS,
                      "contact, support", [contact(level=1), faq("Short answers to what we hear most.", ask=False), newsletter()])
 
 
@@ -687,36 +690,36 @@ def page_services():
                               level=1, links=[button("Book a first call"), button("See our work", "is-style-ghost")])
     services = [
         (MAGAZINE, "Plans you can read", "Sketches at their real size and no secret language. You see what changes, what stays and what each part costs.",
-         ["A call and a visit", "Two versions to compare", "One price in writing"]),
+         ["A call and a visit", "[Two] versions to compare", "[One price in writing]"]),
         (SCREEN, "Built by the people who planned it", "Nobody has to explain your job to the next team. The person who drew the screen is there when it goes live.",
-         ["One person to call", "A short note every Friday", "Dates that we keep, or call about"]),
-        (BOXES, "Looked after once it is done", "Prices change and labels run out. We come back once a year, check everything we made and fix what needs it.",
-         ["A visit every spring", "Small changes included", "New files, ready to print"]),
+         ["One person to call", "A short note [every Friday]", "Dates that we keep, or call about"]),
+        (BOXES, "Looked after once it is done", "Prices change and labels run out. We come back [once a year], check everything we made and fix what needs it.",
+         ["A visit [every spring]", "[Small changes included]", "New files, ready to print"]),
     ]
     questions = [
-        ("Do you take small jobs?", "Yes. About half of our jobs take less than a week. Small ones often fit between two large ones."),
-        ("How soon can you start?", "Usually four to six weeks after you say yes. If the printer needs it sooner, call us and we look for a gap."),
-        ("Who owns the files?", "You do. After the last payment you get all of them, also the ones we worked in."),
-        ("What if the price changes?", "It does not, unless you change the plan. Then you get the new price first and decide."),
+        ("Do you take small jobs?", "Yes. About half of our jobs take [less than a week]. Small ones often fit between two large ones."),
+        ("How soon can you start?", "Usually [four to six weeks] after you say yes. If the printer needs it sooner, call us and we look for a gap."),
+        ("Who owns the files?", "You do. After the last payment you get [all of them, also the ones we worked in]."),
+        ("What if the price changes?", "[It does not, unless you change the plan.] Then you get the new price first and decide."),
     ]
     rows = [picture_row(picture, title, text, side="left" if i % 2 == 0 else "right", items=items) for i, (picture, title, text, items) in enumerate(services)]
-    return full_page("services", "Services Page", "A page for what you do: three services, each beside a picture, the steps from the first call to the last day, questions and a closing call to action. The pictures are placeholders: select one and choose Replace.",
+    return full_page("services", "Services Page", "A page for what you do: three services, each beside a picture, the steps from the first call to the last day, questions and a closing call to action. The pictures are placeholders: select one and choose Replace." + YOUR_TERMS,
                      "services, what we do, agency, studio, process",
                      [section([opening_row]), section(rows, gap="80"), steps(),
                       faq("Something else on your mind? Ask, and a person answers.", questions=questions),
-                      cta("Tell us what needs doing", "A few words and a photo are enough to start. We call back within two days.", ("Book a first call", "See our work"))])
+                      cta("Tell us what needs doing", "A few words and a photo are enough to start. We call back within [two days].", ("Book a first call", "See our work"))])
 
 
 def page_work():
     small_jobs = picture_row(BOXES, "Not every job makes a nice picture",
                              "A label that says what is in the box, a form that fits on one page, a sign people can find. Half of what we do takes less than a week, and we like that half too.",
                              side="left", links=[button("Ask about a small job", "is-style-outline")])
-    return full_page("work", "Work Page", "A page for your projects: three of them with large pictures, a quote on an inverted section, a picture beside a few words and a closing call to action. The pictures are placeholders: select one and choose Replace.",
+    return full_page("work", "Work Page", "A page for your projects: three of them with large pictures, a quote on an inverted section, a picture beside a few words and a closing call to action. The pictures are placeholders: select one and choose Replace." + YOUR_TERMS,
                      "work, portfolio, projects, case studies, agency, studio",
                      [selected_work(level=1),
                       testimonial_large("They told us which parts to leave alone. That saved us a month and most of the budget.", ("JO", "June Okada", "Owner, Okada Pools")),
                       section([small_jobs]),
-                      cta("Yours could be the next one", "Tell us what you have and what you would like to change. The first call is free.", ("Start a project", "How we work"))])
+                      cta("Yours could be the next one", "Tell us what you have and what you want to change. The first call is [free].", ("Start a project", "How we work"))])
 
 
 def event_date(date, time, tickets=None):

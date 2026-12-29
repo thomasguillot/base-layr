@@ -5,7 +5,7 @@
  * Categories: base-layr, services, about
  * Keywords: steps, process, how it works, timeline, numbers
  * Viewport width: 1280
- * Description: How it works, in four numbered steps from the first call to the last day, each with how long it takes, on a muted section.
+ * Description: How it works, in four numbered steps from the first call to the last day, each with how long it takes, on a muted section. The text is a sample. Replace all of it before you publish, above all what is in brackets.
  *
  * @package Base_Layr
  * @since Base Layr 1.1.0
@@ -41,7 +41,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( '20 minutes', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( '[20 minutes]', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -65,13 +65,13 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-muted"} -->
-<p class="is-style-muted"><?php esc_html_e( 'Within a week', 'base-layr' ); ?></p>
+<p class="is-style-muted"><?php esc_html_e( 'Within [a week]', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"43%"} -->
 <div class="wp-block-column" style="flex-basis:43%"><!-- wp:paragraph {"textColor":"muted-foreground"} -->
-<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We come by, look at what you have and ask questions. A few days later you have a plan and one price in writing.', 'base-layr' ); ?></p>
+<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We come by, look at what you have and ask questions. [A few days] later you have a plan and [one price in writing].', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -95,7 +95,7 @@
 
 <!-- wp:column {"width":"43%"} -->
 <div class="wp-block-column" style="flex-basis:43%"><!-- wp:paragraph {"textColor":"muted-foreground"} -->
-<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'The same people come from the first day to the last. Every Friday you get a short note on what is done and what is next.', 'base-layr' ); ?></p>
+<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'The same people come from the first day to the last. [Every Friday] you get a short note on what is done and what is next.', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -119,7 +119,7 @@
 
 <!-- wp:column {"width":"43%"} -->
 <div class="wp-block-column" style="flex-basis:43%"><!-- wp:paragraph {"textColor":"muted-foreground"} -->
-<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We go through everything together. What is not right gets fixed before you pay the last part.', 'base-layr' ); ?></p>
+<p class="has-muted-foreground-color has-text-color"><?php esc_html_e( 'We go through everything together. What is not right gets fixed [before you pay the last part].', 'base-layr' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
