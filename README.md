@@ -19,8 +19,6 @@ Copy or symlink this folder into `wp-content/themes/base-layr` and activate **Ba
 
 [Try Base Layr in WordPress](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/base-layr/main/blueprint.json). It opens WordPress Playground, another website, with a made-up web agency and its shop. There is nothing to install.
 
-The link works once this repository is public and `demo/` and `blueprint.json` are on `main`.
-
 `bin/`, `demo/`, `docs/`, `tests/`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
 `screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It shows the homepage of the demo with its shop, signed out, so it looks like the demo that people can try. The screenshot must show the name of the theme as the site title, and the theme's default style as it is right after activation. Here that is Base Layr. Retake it when the design changes, with `node bin/screenshot.mjs`, and compress it losslessly. It serves the site on port 9472; set `BASE_LAYR_SCREENSHOT_PORT` to use another.
