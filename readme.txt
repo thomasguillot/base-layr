@@ -51,7 +51,7 @@ While WooCommerce is not active, its styles do not load and its templates and pa
 
 How to set up the theme and change it, step by step and with pictures: https://base-layr-wp.space.fast
 
-A list of all the documentation pages, for programs that read them: https://base-layr-wp.space.fast/llms.txt
+For AI assistants, a list of all the documentation pages: https://base-layr-wp.space.fast/llms.txt
 
 == Frequently Asked Questions ==
 
