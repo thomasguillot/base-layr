@@ -35,6 +35,60 @@ export const wp = ( ...args ) =>
 		}
 	);
 
+// Puts back what startOver() wrote down: what is newer than the last post and the last
+// term goes, and the options get their old value.
+const PUT_BACK = `
+global $wpdb;
+$before = get_option( 'base_layr_before_test' );
+if ( $before ) {
+	$orders = function_exists( 'wc_get_orders' ) ? wc_get_orders( array( 'limit' => -1, 'return' => 'ids' ) ) : array();
+	foreach ( $orders as $id ) {
+		if ( $id > $before['post'] ) {
+			wc_get_order( $id )->delete( true );
+		}
+	}
+	foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE ID > %d", $before['post'] ) ) as $id ) {
+		wp_delete_post( $id, true );
+	}
+	foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT term_id, taxonomy FROM $wpdb->term_taxonomy WHERE term_id > %d", $before['term'] ) ) as $term ) {
+		wp_delete_term( $term->term_id, $term->taxonomy );
+	}
+	foreach ( $before['options'] as $name => $value ) {
+		null === $value ? delete_option( $name ) : update_option( $name, $value );
+	}
+	delete_option( 'base_layr_before_test' );
+}`;
+
+const WRITE_DOWN = `
+global $wpdb;
+$options = array();
+foreach ( array( 'blogname', 'site_logo', 'wc_downloads_approved_directories_mode', 'woocommerce_calc_taxes', 'woocommerce_coming_soon', 'woocommerce_price_display_suffix' ) as $name ) {
+	$options[ $name ] = get_option( $name, null );
+}
+update_option(
+	'base_layr_before_test',
+	array(
+		'post'    => (int) $wpdb->get_var( "SELECT MAX( ID ) FROM $wpdb->posts" ),
+		'term'    => (int) $wpdb->get_var( "SELECT MAX( term_id ) FROM $wpdb->terms" ),
+		'options' => $options,
+	)
+);`;
+
+/**
+ * Starts a test that adds something to the site. When the script ends, also with
+ * Ctrl+C, the site is as it was. After a script that was killed, the next one
+ * that calls this does it first.
+ */
+export function startOver() {
+	const putBack = () => {
+		wp( 'plugin', 'activate', 'woocommerce', '--quiet' );
+		wp( 'eval', PUT_BACK );
+	};
+	putBack();
+	wp( 'eval', WRITE_DOWN );
+	process.once( 'exit', putBack );
+}
+
 const answers = ( port ) =>
 	new Promise( ( resolve ) => {
 		const socket = net.connect( port, '127.0.0.1' );
@@ -97,6 +151,9 @@ export async function serve( folder = wordpress, port = PORT ) {
 	}
 	return stop;
 }
+
+// Playwright would end the script itself, before the server is stopped.
+export const LAUNCH = { handleSIGINT: false, handleSIGTERM: false };
 
 /**
  * Signs in as the administrator of the site.

@@ -17,7 +17,7 @@
 /* eslint-disable no-console -- command-line script. */
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
-import { SITE, SLUG, serve, wp } from './site.mjs';
+import { LAUNCH, SITE, SLUG, serve, wp } from './site.mjs';
 
 const AXE = createRequire( import.meta.url ).resolve( 'axe-core' );
 // The rules that accessibility.txt names.
@@ -356,11 +356,7 @@ try {
 		added = true;
 		wp( 'eval', SETUP );
 	}
-	// Playwright would end the script itself, before the server is stopped.
-	browser = await chromium.launch( {
-		handleSIGINT: false,
-		handleSIGTERM: false,
-	} );
+	browser = await chromium.launch( LAUNCH );
 	const opens = ( { name, types } ) =>
 		OPENERS.includes( name ) || types.includes( 'core/post-content' );
 

@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { SITE, SLUG, serve, signIn, wp } from './site.mjs';
+import { LAUNCH, SITE, SLUG, serve, signIn, startOver, wp } from './site.mjs';
 
 // 640 pixels is a window of 1280 at 200% zoom, 320 the same window at 400%.
 const WIDTHS = [ 320, 390, 599, 600, 640, 782, 959, 960, 1280, 1440 ];
@@ -229,7 +229,8 @@ const importLogo = async ( page, { width, height } ) => {
 };
 
 const stop = await serve();
-const browser = await chromium.launch();
+startOver();
+const browser = await chromium.launch( LAUNCH );
 try {
 	const admin = await signIn( browser );
 	const request = ( options ) =>
