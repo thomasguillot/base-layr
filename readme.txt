@@ -80,7 +80,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 * On a narrow phone, a long price no longer pushes the cart sideways, and the cart that opens beside a page no longer cuts it off.
 * With reduced motion set on the device, the label of Add to cart changes without sliding, and nothing else of WooCommerce moves.
 * Product Hero and Shop Home Page lead with a product that can be bought. One that is sold out or has no price shows only when nothing else is left.
-* While WooCommerce is turned off, what you put in a shop section or beside a product yourself stays on the page, also a text you changed. Version 1.1.0 left it out.
+* While WooCommerce is turned off, what you put in a shop section or beside a product yourself stays on the page, also a text or a link you changed. Version 1.1.0 left it out.
 * Header with a Button holds a placeholder instead of made-up news.
 * Words that would bind you are in brackets in the sample texts, so that you do not publish them by accident: in Hero, Split, Steps, Text and Picture, Pricing Cards, Questions and Answers, Contact, and the Services, Work, Pricing and Contact pages.
 * Component Showcase holds every block style.

@@ -840,4 +840,114 @@ class Base_Layr_No_Shop_Test extends WP_UnitTestCase {
 		$changed = str_replace( '} /-->', ',"content":{"Above":{"content":"Owner"},"Inside":{"content":"Mine"}}} /-->', $pattern );
 		$this->assertSame( 'OwnerMine', $this->text( $changed ) );
 	}
+
+	/**
+	 * Data for test_a_link_of_the_owner_stays().
+	 *
+	 * @return array[]
+	 */
+	public function data_links() {
+		$home = array( 'http://example.org', 'https://moved.example.com' );
+
+		return array(
+			'the shop'                      => array( $home[0] . '/shop/', false ),
+			'the shop on another domain'    => array( $home[1] . '/shop', false ),
+			'the shop without a domain'     => array( '/shop/', false ),
+			'the page of the shop'          => array( $home[1] . '/store/', false ),
+			'the shop without pretty links' => array( $home[1] . '/?page_id=%d', false ),
+			'nowhere'                       => array( '#', false ),
+			'a page'                        => array( $home[0] . '/visit/', true ),
+			'a page below the shop'         => array( $home[0] . '/shop/lamps/', true ),
+			'a part of the shop'            => array( $home[0] . '/shop/#lamps', true ),
+			'the shop with a filter'        => array( $home[0] . '/shop/?on_sale=1', true ),
+			'another page of a site'        => array( $home[0] . '/?page_id=99999', true ),
+			'the front page'                => array( $home[0] . '/', true ),
+			'an address to write to'        => array( 'mailto:shop@example.com', true ),
+		);
+	}
+
+	/**
+	 * A button keeps its text when somebody gives it another address.
+	 *
+	 * @dataProvider data_links
+	 *
+	 * @param string $url   Address of the button, with a place for the ID of the shop page.
+	 * @param bool   $stays Whether somebody chose it.
+	 */
+	public function test_a_link_of_the_owner_stays( $url, $stays ) {
+		$this->set_permalink_structure( '/%postname%/' );
+		$shop = self::factory()->post->create(
+			array(
+				'post_type' => 'page',
+				'post_name' => 'store',
+			)
+		);
+		update_option( 'woocommerce_shop_page_id', $shop );
+		$url = sprintf( $url, $shop );
+
+		foreach ( array( 'shop-best-sellers', 'shop-sale-banner', 'shop-new-arrivals' ) as $slug ) {
+			$saved = str_replace( 'href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '"', 'href="' . $url . '"', $this->saved_pattern( $slug ), $count );
+			$this->assertSame( 1, $count );
+			$html = $this->shown( $saved );
+			if ( $stays ) {
+				$this->assertStringContainsString( 'href="' . $url . '"', $html, $slug );
+				$this->assertStringContainsString( '<h2', $html, $slug );
+			} else {
+				$this->assertSame( '', $html, $slug );
+			}
+		}
+	}
+
+	/**
+	 * The address of a page without a shop page is the front page.
+	 */
+	public function test_a_button_to_the_front_page_goes_when_there_was_no_shop_page() {
+		delete_option( 'woocommerce_shop_page_id' );
+		$saved = str_replace( wc_get_page_permalink( 'shop' ), home_url( '/' ), $this->saved_pattern( 'shop-best-sellers' ) );
+		$this->assertSame( '', $this->shown( $saved ) );
+	}
+
+	/**
+	 * Somebody can link a word of the theme, and the button about returns.
+	 */
+	public function test_a_text_of_the_theme_with_a_link_stays() {
+		foreach ( array(
+			'shop-featured'     => array( 'Picked by us', '<a href="/visit/">Picked by us</a>' ),
+			'shop-reviews'      => array( 'What customers say', '<a href="/visit/">What customers say</a>' ),
+			'shop-product-hero' => array( 'The one to start with', '<a href="/visit/">The one to start with</a>' ),
+			'shop-sale-banner'  => array( 'href="#"', 'href="/visit/"' ),
+		) as $slug => $change ) {
+			$saved = str_replace( $change[0], $change[1], $this->saved_pattern( $slug ) );
+			$this->assertStringContainsString( '/visit/', $this->shown( $saved ), $slug );
+		}
+	}
+
+	/**
+	 * A section without its heading would be an empty band.
+	 */
+	public function test_a_section_goes_with_a_main_heading_that_is_one_too_many() {
+		$hero  = $this->saved_pattern( 'shop-product-hero' );
+		$own   = '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->';
+		$h1    = '<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Mine</h1><!-- /wp:heading -->';
+		$show  = fn( $content ) => apply_filters( 'the_content', $this->shown( $content, 'page-no-title' ) );
+		$bands = static fn( $html ) => substr_count( $html, 'base-layr-shop-section' );
+
+		$this->assertSame( 1, $bands( $show( $hero ) ) );
+		$this->assertSame( 1, $bands( $show( $hero . $hero ) ) );
+		$this->assertSame( 0, $bands( $show( $h1 . $hero . $hero ) ) );
+		$this->assertStringNotContainsString( '<div', $show( $h1 . $hero ) );
+
+		$typed = preg_replace( '#(?=<!-- wp:woocommerce/product-rating)#', $own, $hero, 1 );
+		$html  = $show( $h1 . $typed );
+		$this->assertSame( 1, $bands( $html ) );
+		$this->assertStringContainsString( 'Owner', $html );
+
+		$picture = preg_replace( '#"style":\{"spacing"#', '"style":{"background":{"backgroundImage":{"url":"https://example.com/oak.jpg"}},"spacing"', $hero, 1 );
+		$this->assertStringContainsString( 'oak.jpg', $show( $h1 . $picture ) );
+
+		$group = '<!-- wp:group {"className":"mine"} --><div class="wp-block-group mine">' . $hero . '</div><!-- /wp:group -->';
+		$html  = $show( $h1 . $group );
+		$this->assertSame( 0, $bands( $html ) );
+		$this->assertStringContainsString( 'mine', $html, 'The box of somebody around it.' );
+	}
 }

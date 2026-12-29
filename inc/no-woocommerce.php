@@ -466,6 +466,46 @@ if ( ! function_exists( 'base_layr_has_typed' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'base_layr_has_own_link' ) ) :
+	/**
+	 * Says whether somebody chose where a text of the theme leads.
+	 *
+	 * Headings and paragraphs of the theme have no link. A button has the address of
+	 * the shop, or none yet. The domain does not count, because a site can move.
+	 *
+	 * @since Base Layr 1.1.1
+	 *
+	 * @param array $block The parsed block.
+	 * @return bool
+	 */
+	function base_layr_has_own_link( $block ) {
+		$shop    = (int) get_option( 'woocommerce_shop_page_id' );
+		$home    = home_url( '/' );
+		$address = $shop ? get_permalink( $shop ) : false;
+		$places  = array( '#', $home . 'shop/', $home . '?page_id=' . $shop, $address ? $address : $home );
+		$path    = static function ( $url ) {
+			$parts = wp_parse_url( html_entity_decode( $url, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+			if ( ! is_array( $parts ) || ! in_array( $parts['scheme'] ?? 'https', array( 'http', 'https' ), true ) ) {
+				return null;
+			}
+			return array( trim( $parts['path'] ?? '', '/' ), $parts['query'] ?? '', $parts['fragment'] ?? '', isset( $parts['path'] ) || isset( $parts['host'] ) );
+		};
+
+		$tags = new WP_HTML_Tag_Processor( $block['innerHTML'] );
+		while ( $tags->next_tag( 'A' ) ) {
+			if ( 'core/button' !== $block['blockName'] ) {
+				return true;
+			}
+			$url = $tags->get_attribute( 'href' );
+			if ( is_string( $url ) && '' !== $url && ! in_array( $path( $url ), array_map( $path, $places ), true ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+endif;
+
 if ( ! function_exists( 'base_layr_is_shop_word' ) ) :
 	/**
 	 * Says whether a block is a text of the theme that nobody changed.
@@ -483,7 +523,9 @@ if ( ! function_exists( 'base_layr_is_shop_word' ) ) :
 			return false;
 		}
 
-		return in_array( $block['blockName'], array( 'core/heading', 'core/paragraph', 'core/button' ), true ) && in_array( base_layr_text_of_block( $block ), $words, true );
+		return in_array( $block['blockName'], array( 'core/heading', 'core/paragraph', 'core/button' ), true )
+			&& in_array( base_layr_text_of_block( $block ), $words, true )
+			&& ! base_layr_has_own_link( $block );
 	}
 endif;
 
@@ -650,6 +692,9 @@ if ( ! function_exists( 'base_layr_keep_one_main_heading' ) ) :
 	 * Takes out the marked titles when the content has another main heading, and
 	 * all but the first when it has none.
 	 *
+	 * A shop section with nothing else in it goes too. A box with a background
+	 * picture or an anchor stays.
+	 *
 	 * @since Base Layr 1.1.1
 	 *
 	 * @param string $content Markup of the content.
@@ -658,15 +703,32 @@ if ( ! function_exists( 'base_layr_keep_one_main_heading' ) ) :
 	function base_layr_keep_one_main_heading( $content ) {
 		$is_needed = substr_count( $content, '<h1 data-base-layr-title' ) === preg_match_all( '#<h1\b#', $content );
 
-		return preg_replace_callback(
+		$content = preg_replace_callback(
 			'#<h1 data-base-layr-title\b(.*?</h1>)#s',
 			static function ( $title ) use ( &$is_needed ) {
-				$kept      = $is_needed ? '<h1' . $title[1] : '';
+				$kept      = $is_needed ? '<h1' . $title[1] : '<h1 data-base-layr-title></h1>';
 				$is_needed = false;
 				return $kept;
 			},
 			$content
 		);
+
+		$gone = '<h1 data-base-layr-title></h1>';
+		while ( str_contains( $content, $gone ) ) {
+			list( $before, $after ) = explode( $gone, $content, 2 );
+
+			$content = $before . $after;
+			while ( preg_match( '#<(\w+)\b([^>]*)>\s*$#', $before, $start ) && preg_match( '#^\s*</' . $start[1] . '>#', $after, $end ) && ! preg_match( '#url\(|\s(?:id|aria-label)=#', $start[2] ) ) {
+				$before = substr( $before, 0, -strlen( $start[0] ) );
+				$after  = substr( $after, strlen( $end[0] ) );
+				if ( str_contains( $start[2], 'base-layr-shop-section' ) ) {
+					$content = $before . $after;
+					break;
+				}
+			}
+		}
+
+		return $content;
 	}
 endif;
 add_filter( 'the_content', 'base_layr_keep_one_main_heading', 20 );
