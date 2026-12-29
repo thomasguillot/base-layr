@@ -13,7 +13,14 @@
 /* eslint-disable no-console -- command-line script. */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { LAUNCH, serve, setTextSize, signIn, startOver, wp } from './site.mjs';
+import {
+	launchWithScrollbar,
+	serve,
+	setTextSize,
+	signIn,
+	startOver,
+	wp,
+} from './site.mjs';
 
 // Attributes and ways to ship are kept in tables of their own, and gone again with REMOVE.
 const ATTRIBUTES = [ 'Color', 'Material', 'Size' ];
@@ -86,12 +93,19 @@ const CART = '.wp-site-blocks > header .wc-block-mini-cart__button';
 const ADD = '.wc-block-product-template .add_to_cart_button';
 const DRAWER = '.wc-block-mini-cart__drawer[aria-modal="true"]';
 
-// Runs in the page. Says how far it scrolls sideways, what leaves the open cart, and what is under the card with the totals.
+// Runs in the page. Says how far it scrolls sideways, what leaves the open cart, and what is too close to the card with the totals.
 const over = () => {
 	const { clientWidth, scrollWidth } = document.documentElement;
+	if ( window.innerWidth - clientWidth !== 16 ) {
+		return [ 'no scrollbar' ];
+	}
 	const card = document
 		.querySelector( '.wc-block-cart__sidebar' )
 		?.getBoundingClientRect();
+	// Typefaces are a little wider on some systems, so a price has to keep away from the card.
+	const room = window.parseFloat(
+		window.getComputedStyle( document.documentElement ).fontSize
+	);
 	const under = [
 		...document.querySelectorAll( '.wc-block-cart__main tbody td *' ),
 	].filter( ( element ) => {
@@ -99,8 +113,8 @@ const over = () => {
 		return (
 			card &&
 			element.checkVisibility() &&
-			left < card.right &&
-			right > card.left &&
+			left < card.right + room &&
+			right > card.left - room &&
 			top < card.bottom &&
 			bottom > card.top
 		);
@@ -121,7 +135,7 @@ const over = () => {
 			? [ `${ scrollWidth - clientWidth }px sideways` ]
 			: [] ),
 		...new Set( found.map( ( { className } ) => String( className ) ) ),
-		...( under.length ? [ 'prices under the totals' ] : [] ),
+		...( under.length ? [ 'prices too close to the totals' ] : [] ),
 	];
 };
 
@@ -233,15 +247,18 @@ const tests = {
 		const add = ( id ) =>
 			`${ pages.shop }${ pages.shop.includes( '?' ) ? '&' : '?' }add-to-cart=${ id }`;
 		const sizes = [
-			[ 100, 360 ],
-			[ 100, 371 ],
-			[ 100, 372 ],
-			[ 100, 389 ],
+			// The scrollbar takes 16 pixels, so these are the edges of the limits.
+			[ 100, 376 ],
+			[ 100, 387 ],
+			[ 100, 388 ],
+			[ 100, 405 ],
 			[ 150, 390 ],
 			[ 150, 320 ],
 			[ 200, 390 ],
 			[ 200, 320 ],
+			[ 150, 1040 ],
 			[ 200, 1024 ],
+			[ 200, 1040 ],
 			[ 200, 1280 ],
 		];
 		for ( const isFilled of [ false, true ] ) {
@@ -342,7 +359,7 @@ try {
 		wp( 'eval', CONTENT ).trim().split( '\n' ).pop()
 	);
 	const { shop } = pages;
-	const browser = await chromium.launch( LAUNCH );
+	const browser = await launchWithScrollbar( chromium );
 	for ( const [ name, test ] of Object.entries( tests ) ) {
 		const page = await browser.newPage();
 		page.setDefaultTimeout( 10000 );

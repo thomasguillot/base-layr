@@ -156,6 +156,34 @@ export async function serve( folder = wordpress, port = PORT ) {
 export const LAUNCH = { handleSIGINT: false, handleSIGTERM: false };
 
 /**
+ * Starts a browser with a scrollbar that takes room from the page, as on Windows and
+ * Linux. Without it a page can fit here and not there. Chromium only.
+ *
+ * @param {Object} chromium Chromium of Playwright.
+ * @return {Promise<Object>} Browser.
+ */
+export async function launchWithScrollbar( chromium ) {
+	const browser = await chromium.launch( {
+		...LAUNCH,
+		ignoreDefaultArgs: [ '--hide-scrollbars' ],
+	} );
+	const newPage = browser.newPage.bind( browser );
+	browser.newPage = async ( options ) => {
+		const page = await newPage( options );
+		await page.addInitScript( () => {
+			document.addEventListener( 'DOMContentLoaded', () => {
+				const style = document.createElement( 'style' );
+				style.textContent =
+					'html { overflow-y: scroll } ::-webkit-scrollbar { width: 16px }';
+				document.head.append( style );
+			} );
+		} );
+		return page;
+	};
+	return browser;
+}
+
+/**
  * Sets the size of text in the settings of the browser, as people do who need
  * larger text. Chromium only.
  *
