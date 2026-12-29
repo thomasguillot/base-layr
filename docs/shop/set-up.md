@@ -2,7 +2,7 @@
 
 Add WooCommerce. The shop takes the design of your site.
 
-Base Layr is tested with WooCommerce 11.4.1.
+The shop needs WooCommerce 11.4 or later. Older versions are not supported, so [update WooCommerce](https://woocommerce.com/document/how-to-update-woocommerce/) first if yours is older. Base Layr is tested with 11.4.1.
 
 ## Steps
 

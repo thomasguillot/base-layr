@@ -115,7 +115,7 @@ The start says "WordPress latest", but the blueprint picks 7.2. The demo has the
 
 ## Rules for a change
 
-- **Versions.** WordPress 7.2 and PHP 8.3 are the lowest. Newer functions need a check that they exist.
+- **Versions.** WordPress 7.2 and PHP 8.3 are the lowest. Newer functions need a check that they exist. The shop is for WooCommerce 11.4 or later, see [Decisions to keep](#decisions-to-keep).
 - **Blocks.** Patterns and templates use blocks of WordPress only, and of WooCommerce in the shop. The theme never needs a plugin. One pattern uses more when it can: Logo Cloud inserts a gallery of [Simple Logo Gallery](https://github.com/thomasguillot/simple-logo-gallery) when that block is registered, and blocks of WordPress when it is not.
 - **Where a value goes.** What `theme.json` can say goes into `bin/build-theme-json.py`. Only the rest goes into the stylesheets.
 - **CSS.** No comments in stylesheets: the linter refuses them. Write a reason that is not obvious into [How the theme is built](docs/developers/structure.md). Use logical properties, such as `margin-inline-start`, because sites are also read from right to left.
@@ -144,6 +144,7 @@ File names in `styles/` may change. The slug inside may not.
 These are on purpose. Do not undo one along the way.
 
 - **Search in the header.** It is an icon, not a field, and comes after the account and the cart. It opens a box that shows results while somebody types. On a touch screen the box closes with a cross, elsewhere the button says Esc.
+- **WooCommerce.** The theme is for modern versions, 11.4 or later. Write no fallback for an older one.
 - **Shop home pages.** There are six: Shop Home Page, and Story, Index, Letter, Price List and Newest Largest.
 - **Shop patterns.** A shop pattern has one category, Base Layr Shop, and never gets a second one.
 - **New pages and posts.** A new page offers the full pages, those of the shop too. A new post offers no patterns, so every pattern for `core/post-content` also says `Post Types: page`.

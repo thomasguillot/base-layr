@@ -38,7 +38,7 @@ The contact and newsletter patterns use links and buttons, not a form. Put a for
 
 == WooCommerce ==
 
-The theme works without WooCommerce. With it, the shop is designed in the same style, in every palette, in Light and Dark and with every corner option. Tested with WooCommerce 11.4.1.
+The theme works without WooCommerce. The shop needs WooCommerce 11.4 or later: there is no support for older versions. With it, the shop is designed in the same style, in every palette, in Light and Dark and with every corner option. Tested with WooCommerce 11.4.1.
 
 * Templates: product catalog, product categories, tags, brands and attributes, product search, single product, cart, checkout, order confirmation, my account and coming soon. The mini cart and the checkout header are template parts.
 * Patterns, in the Base Layr Shop category: a product hero, featured products, new arrivals, best sellers, a category grid, shop by category, a sale banner, customer reviews, shipping and returns, and six shop home pages. They fill themselves with your products, categories and reviews. A section about a sale, featured products, best sellers or reviews shows once your shop has them.
