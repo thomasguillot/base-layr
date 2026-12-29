@@ -47,6 +47,12 @@ The theme works without WooCommerce. With it, the shop is designed in the same s
 
 While WooCommerce is not active, its styles do not load and its templates and patterns do not show in the editor, apart from any templates you have edited.
 
+== Documentation ==
+
+How to set up the theme and change it, step by step and with pictures: https://base-layr-wp.space.fast
+
+A list of all the documentation pages, for programs that read them: https://base-layr-wp.space.fast/llms.txt
+
 == Frequently Asked Questions ==
 
 = My page shows its title above a pattern. How do I hide it? =
@@ -69,6 +75,7 @@ Colors use the CSS light-dark() function, which Chrome and Edge 123, Firefox 120
 
 = 1.1.1 =
 * In the Site Editor, the headers show a logo without a set width at the size it has on your site. A square or tall logo no longer has an empty box around it that pushes the site title away. Set the first width under Image width in the sidebar: the handles to drag show after that.
+* The readme links to the documentation.
 
 = 1.1.0 =
 * A new page offers full pages to start from, such as Home Page, About Page, Services Page, Work Page, Pricing Page, Contact Page and Event Page.
