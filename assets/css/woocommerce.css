@@ -1475,6 +1475,17 @@
 	}
 }
 
+@media (min-width: 372px) and (max-width: 389.98px) {
+
+	:root .wc-block-cart:has(.wc-block-components-sale-badge) table.wc-block-cart-items .wc-block-cart-items__row {
+		grid-template-columns: 60px minmax(0, 1fr) auto;
+	}
+
+	:root .wc-block-cart:has(.wc-block-components-sale-badge) {
+		overflow-wrap: anywhere;
+	}
+}
+
 :root .wc-block-mini-cart__items {
 	container: base-layr-open-cart / inline-size;
 }
@@ -1497,7 +1508,25 @@
 	}
 }
 
-@container (width < 16.9rem) {
+@container base-layr-open-cart (width >= 20.25rem) and (width < 21.35rem) {
+
+	:root table.wc-block-mini-cart-items.wc-block-cart-items:has(.wc-block-components-sale-badge:not([hidden])) .wc-block-cart-items__row {
+		grid-template-columns: 60px minmax(0, 1fr);
+		row-gap: var(--wp--preset--spacing--20);
+	}
+
+	:root table.wc-block-mini-cart-items.wc-block-cart-items:has(.wc-block-components-sale-badge:not([hidden])) .wc-block-cart-items__row .wc-block-cart-item__total {
+		grid-area: 2 / 2;
+		justify-content: flex-start;
+		text-align: start;
+	}
+
+	:root table.wc-block-mini-cart-items:has(.wc-block-components-sale-badge:not([hidden])) .wc-block-cart-item__total-price-and-sale-badge-wrapper {
+		align-items: flex-start;
+	}
+}
+
+@container ((width < 16.9rem) or ((width >= 920px) and (width < 35rem))) {
 
 	:root table.wc-block-cart-items.wc-block-cart-items .wc-block-cart-items__row {
 		grid-template-columns: 60px minmax(0, 1fr);

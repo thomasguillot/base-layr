@@ -624,7 +624,7 @@
 	}
 }
 
-@media (max-width: 19.99em) {
+@container ((width < 16.9rem) or ((width >= 920px) and (width < 52rem))) {
 
 	:root .wp-block-woocommerce-checkout-order-summary-block .wc-block-components-checkout-order-summary__title {
 		flex-wrap: wrap;
@@ -651,6 +651,9 @@
 	:root .wc-block-components-order-summary .wc-block-cart-item__total-price-and-sale-badge-wrapper {
 		align-items: flex-start;
 	}
+}
+
+@media (max-width: 19.99em) {
 
 	:root .wc-block-order-confirmation-totals table :is(thead, tbody, tfoot) {
 		display: block;

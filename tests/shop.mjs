@@ -57,7 +57,7 @@ $category = wp_insert_term( 'Candles', 'product_cat', array( 'slug' => 'shop-tes
 $products = array();
 foreach ( array( 'Taper', 'Brass candle holder with a long name', 'Match box' ) as $i => $name ) {
 	$product = new WC_Product_Simple();
-	$product->set_props( array( 'name' => $name, 'regular_price' => 20 + 1230 * $i, 'sale_price' => 1 === $i ? 999 : '', 'category_ids' => array( $category ), 'stock_status' => 2 === $i ? 'outofstock' : 'instock' ) );
+	$product->set_props( array( 'name' => $name, 'regular_price' => array( 20, 14999.99, 2480 )[ $i ], 'sale_price' => 1 === $i ? 12345.67 : '', 'category_ids' => array( $category ), 'stock_status' => 2 === $i ? 'outofstock' : 'instock' ) );
 	$product->set_attributes( $attributes );
 	$id = $product->save();
 	$products[] = $id;
@@ -86,9 +86,25 @@ const CART = '.wp-site-blocks > header .wc-block-mini-cart__button';
 const ADD = '.wc-block-product-template .add_to_cart_button';
 const DRAWER = '.wc-block-mini-cart__drawer[aria-modal="true"]';
 
-// Runs in the page. Says how far it scrolls sideways, and what leaves the open cart.
+// Runs in the page. Says how far it scrolls sideways, what leaves the open cart, and what is under the card with the totals.
 const over = () => {
 	const { clientWidth, scrollWidth } = document.documentElement;
+	const card = document
+		.querySelector( '.wc-block-cart__sidebar' )
+		?.getBoundingClientRect();
+	const under = [
+		...document.querySelectorAll( '.wc-block-cart__main tbody td *' ),
+	].filter( ( element ) => {
+		const { left, right, top, bottom } = element.getBoundingClientRect();
+		return (
+			card &&
+			element.checkVisibility() &&
+			left < card.right &&
+			right > card.left &&
+			top < card.bottom &&
+			bottom > card.top
+		);
+	} );
 	const found = [
 		...document.querySelectorAll( '.wc-block-mini-cart__drawer *' ),
 	].filter( ( element ) => {
@@ -105,6 +121,7 @@ const over = () => {
 			? [ `${ scrollWidth - clientWidth }px sideways` ]
 			: [] ),
 		...new Set( found.map( ( { className } ) => String( className ) ) ),
+		...( under.length ? [ 'prices under the totals' ] : [] ),
 	];
 };
 
@@ -218,6 +235,8 @@ const tests = {
 		const sizes = [
 			[ 100, 360 ],
 			[ 100, 371 ],
+			[ 100, 372 ],
+			[ 100, 389 ],
 			[ 150, 390 ],
 			[ 150, 320 ],
 			[ 200, 390 ],
@@ -226,7 +245,7 @@ const tests = {
 			[ 200, 1280 ],
 		];
 		for ( const isFilled of [ false, true ] ) {
-			for ( const id of isFilled ? [ ...products, products[ 1 ] ] : [] ) {
+			for ( const id of isFilled ? products : [] ) {
 				await visitor.goto( add( id ) );
 			}
 			for ( const [ text, width ] of sizes ) {
@@ -251,7 +270,7 @@ const tests = {
 				if ( isFilled ) {
 					await visitor.goto( pages.checkout );
 					await visitor.waitForSelector(
-						'.wc-block-components-order-summary-item'
+						'.wc-block-components-order-summary-item__total-price .price'
 					);
 					await look( visitor, 'the checkout', size );
 				}
