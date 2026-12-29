@@ -88,7 +88,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:layout` | Long names and words fit in both headers and in three shop home pages, from 320 to 1440 pixels, and a logo takes the same room in the Site Editor and saves the width it is dragged to |
 | `npm run test:search` | The search dialog: what it finds, its keys, a slow connection, and the page without JavaScript |
 | `npm run test:back-to-top` | The link in the footer goes to the top, for the mouse and the keyboard |
-| `npm run test:axe` | axe-core and sideways scrolling on every pattern, in light and in dark, at 1280, 390 and 320 pixels. `npm run test:axe -- stats /sample-page/` takes patterns and addresses |
+| `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, in light and in dark, at 1280, 390 and 320 pixels. `npm run test:axe -- stats /sample-page/` takes patterns and addresses |
 | `npm test` | All tests, also those above |
 
 - `test:search` and `test:back-to-top` take the names of browsers: `npm run test:search -- chromium firefox webkit`. Install them once with `npx playwright install`.
@@ -96,6 +96,8 @@ npm run release:archive && bin/install-wordpress.sh
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `BASE_LAYR_TESTS_DIR` to use another folder than `/tmp/base-layr-tests`, and `BASE_LAYR_TESTS_PORT` to use another port than 8889, for the script and for the tests.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
+- The others, such as `hidden-404`, need the address of a page that shows them, such as `/missing/`. The checkout and its header show only with something in the cart: add a product to the test site, and use `/checkout/?add-to-cart=12` with its ID. The test clicks only the menu button, so open the cart drawer (`hidden-mini-cart`) and check it by hand.
+- `test:axe` has to see an address signed out, because the admin bar has reports of its own. The Playground site below signs you in, so use the test site, with an address that starts with `/`.
 - When `test:axe` was killed, such as with `kill -9`, stop the PHP server that it left on the port and run it once more. It puts the site back in order for the other tests.
 
 With PHP 8.6, WP-CLI 2.12 prints `Deprecated` notices about files in `wp-cli.phar`. They are its own, so look for the results between them.
@@ -317,7 +319,7 @@ No picture of Base Layr is taken by hand. WordPress.org shows no other picture o
 - The subject has at most 72 characters, starts with a small letter and has no period at the end.
 - The subject of a `fix` or `feat` is a line in the public changelog. Write it for the people who use the theme: what they notice, not what you did.
 - One change in one commit, with its tests and docs.
-- Before you open the pull request, run `npm run lint` and `npm test`. CI runs both, and `npm test` runs no linter.
+- Before you open the pull request, run `npm run lint`, `npm run release:archive` and `npm test`, in this order. CI runs all of them. `npm test` runs no linter, and it tests the copy of the theme in `release/`.
 - Open the pull request against `main` and fill in [its template](.github/PULL_REQUEST_TEMPLATE.md), also when you open it from the command line. The branch can have any name.
 - When people can see the change, attach a picture from before and one from after to the pull request. For something new, attach only the one from after. The one from before is in `images/` on the website, or comes from the same script with `main` as the branch.
 

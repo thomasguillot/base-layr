@@ -29,7 +29,7 @@ The link works once this repository is public and `demo/` and `blueprint.json` a
 
 [AGENTS.md](AGENTS.md) has the rules for a change and how to open a pull request.
 
-The theme has no build step of its own. The tools in this repository only check it, and none of them ship. [Install, build and check](AGENTS.md#install-build-and-check) says what they need, how to set them up and what every command does.
+The theme runs without a build step. The tools in this repository write some of its files and check it, and none of them ship. [Install, build and check](AGENTS.md#install-build-and-check) says what they need, how to set them up and what every command does.
 
 `accessibility.txt` says what was tested for accessibility, with which tools, and what still needs a person with a screen reader. Update it when a template, a pattern or a color changes.
 
