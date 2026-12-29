@@ -190,6 +190,11 @@ Copyright 2026 WordPress.org and contributors
 License: GNU General Public License v2 or later
 Source: https://wordpress.org/themes/ipsum/
 
+The two eyes that show and hide a password, in assets/css/woocommerce-account.css
+Drawn for this theme.
+Copyright 2026 Thomas Guillot
+License: GNU General Public License v2 or later
+
 The six placeholder logos in assets/logos/, of made-up companies
 Drawn for this theme. The lettering is outlines of the Geist font, see above.
 Copyright 2026 Thomas Guillot
