@@ -62,6 +62,8 @@ pip install -r requirements-dev.txt
 npx playwright install chromium
 ```
 
+In a new shell, run `. .venv/bin/activate` again before `npm run lint`. Without it the shell does not find Ruff.
+
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Writes the generated files again. Needs Python only |
@@ -111,7 +113,9 @@ A site to look at, with the demo content and your checkout. It needs Node only:
 npx @wp-playground/cli@latest server --port=9482 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/base-layr
 ```
 
-The start says "WordPress latest", but the blueprint picks 7.2. The demo has the shop. To see the theme without WooCommerce, use `--blueprint=demo/blueprint-no-shop-local.json`. Sign in at `/wp-admin/` as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in light and in dark.
+The start says "WordPress latest", but the blueprint picks 7.2. The demo has the shop. To see the theme without WooCommerce, use `--blueprint=demo/blueprint-no-shop-local.json`. Sign in at `/wp-admin/` as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in light and in dark. Look at a phone once more with larger text: in Chrome, open **Settings**, **Appearance**, **Font size** and choose **Very large**.
+
+To check right to left, open **Settings**, **General**, set **Site Language** to עברית and choose **Save Changes**. What the theme says stays in English. Look at the change at 390 and 1280 pixels: everything is mirrored, nothing scrolls sideways, and arrows point the other way.
 
 ## Rules for a change
 

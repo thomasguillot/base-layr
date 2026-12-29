@@ -179,6 +179,7 @@ A picture with the class `base-layr-small-picture` stands beside the name of its
 - Below 960px the menu button comes last in the header, by `order`. `reading-flow` makes the Tab key follow, in the browsers that have it.
 - The header has no backdrop filter while the small-screen menu is open. A filter would confine the fixed sheet to the header’s box.
 - The editor shows the message for a list without posts below the posts as well. The rule for `base-layr-latest-posts` hides it there, like the one for `base-layr-product-list` in a shop.
+- `base-layr-timeline` is the group of entries in Changelog. The line and the dots beside them are drawn on the last column of each entry, so an entry has to be a Columns block directly inside the group.
 - In `base-layr-dates` the bold part of a heading is the large number, so that the date stays one heading that reads as a sentence. Its size follows the width of its column. The blocks of a date share six rows with the dates beside it, which keeps the numbers level when a month takes two lines.
 - The indent of lists and the line of quotes are set here because `theme.json` can only say left or right, not the side reading starts from.
 
