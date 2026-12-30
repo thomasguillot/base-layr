@@ -93,7 +93,7 @@ const CART = '.wp-site-blocks > header .wc-block-mini-cart__button';
 const ADD = '.wc-block-product-template .add_to_cart_button';
 const DRAWER = '.wc-block-mini-cart__drawer[aria-modal="true"]';
 
-// Runs in the page. Says how far it scrolls sideways, what leaves the open cart, and what is too close to the card with the totals.
+// Runs in the page. Says how far it scrolls sideways, what leaves the open cart, what is too close to the card with the totals, and whether a product of the cart has too little room.
 const over = () => {
 	const { clientWidth, scrollWidth } = document.documentElement;
 	if ( window.innerWidth - clientWidth !== 16 ) {
@@ -130,12 +130,22 @@ const over = () => {
 			! element.closest( '[inert], .screen-reader-text' )
 		);
 	} );
+	const squeezed = [
+		...document.querySelectorAll(
+			'.wc-block-cart .wc-block-cart-item__product'
+		),
+	].some(
+		( element ) =>
+			element.checkVisibility() &&
+			element.getBoundingClientRect().width < 4 * room
+	);
 	return [
 		...( scrollWidth > clientWidth
 			? [ `${ scrollWidth - clientWidth }px sideways` ]
 			: [] ),
 		...new Set( found.map( ( { className } ) => String( className ) ) ),
 		...( under.length ? [ 'prices too close to the totals' ] : [] ),
+		...( squeezed ? [ 'no room for the name of a product' ] : [] ),
 	];
 };
 
@@ -255,6 +265,7 @@ const tests = {
 			[ 150, 390 ],
 			[ 150, 320 ],
 			[ 200, 390 ],
+			[ 200, 446 ],
 			[ 200, 320 ],
 			[ 150, 1040 ],
 			[ 200, 1024 ],

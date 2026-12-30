@@ -1479,7 +1479,7 @@
 	}
 }
 
-@container (width >= 324px) and (width < 342px) {
+@container (width >= 324px) and (width < 342px) and (width >= 12.5rem) {
 
 	:root .wc-block-cart:has(.wc-block-components-sale-badge) table.wc-block-cart-items .wc-block-cart-items__row {
 		grid-template-columns: 60px minmax(0, 1fr) auto;
