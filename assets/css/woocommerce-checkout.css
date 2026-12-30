@@ -624,7 +624,7 @@
 	}
 }
 
-@container ((width < 16.9rem) or ((width >= 920px) and (width < 60rem))) {
+@container ((width < 16.9rem) or ((width >= 920px) and (width < calc(100rem - 690px)))) {
 
 	:root .wp-block-woocommerce-checkout-order-summary-block .wc-block-components-checkout-order-summary__title {
 		flex-wrap: wrap;

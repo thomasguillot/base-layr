@@ -304,6 +304,34 @@ const tests = {
 				}
 			}
 		}
+		// Next to the card with the totals, text of the usual size leaves each price beside its name.
+		await setTextSize( visitor, 100 );
+		await visitor.setViewportSize( { width: 1000, height: 844 } );
+		await visitor.goto( pages.checkout );
+		const items = visitor.locator(
+			'.wc-block-checkout__sidebar .wc-block-components-order-summary-item'
+		);
+		await items.first().waitFor();
+		const isBelow = await items.evaluateAll( ( elements ) =>
+			elements.some(
+				( element ) =>
+					element
+						.querySelector(
+							'.wc-block-components-order-summary-item__total-price'
+						)
+						.getBoundingClientRect().top >=
+					element
+						.querySelector(
+							'.wc-block-components-order-summary-item__description'
+						)
+						.getBoundingClientRect().bottom
+			)
+		);
+		if ( isBelow ) {
+			found[ 'the checkout, 100% at 1000' ] = [
+				'prices below the names',
+			];
+		}
 		for ( const [ text, width ] of sizes ) {
 			await setTextSize( customer, text );
 			await customer.setViewportSize( { width, height: 844 } );
